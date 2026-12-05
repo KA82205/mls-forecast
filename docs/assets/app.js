@@ -9,6 +9,8 @@
   const extra = {};             // event id -> lineups, stats and event feed from the match feed
   let roundTab = null;
   let sort = { key: 'power', desc: false };
+  let H = null, hLoading = false;                       // history.json, loaded when the tab opens
+  const hist = { src: null, team: 'all', month: null };
   let timers = [];
   let lastRender = '';
 
@@ -561,6 +563,160 @@
   }
   const viewStandings = () => standingsSection(true);
 
+  /* ------------------------------------------------------------- history */
+  async function loadHistory() {
+    if (H || hLoading) return;
+    hLoading = true;
+    try {
+      const r = await fetch('data/history.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
+      if (r.ok) H = await r.json();
+    } catch (err) { /* shown as unavailable */ }
+    hLoading = false;
+    if (!H) H = { published: [], failed: true };
+    rerender();
+  }
+  /* Every record in one shape: p (home, draw, away), result index, goals, expected goals. */
+  function histRows(src) {
+    if (src === 'published') {
+      return (H.published || []).map(r => ({
+        date: r.date, home: r.home, away: r.away, p: r.p, xg: r.xg, g: r.score, pens: r.pens, et: r.et,
+        res: { H: 0, D: 1, A: 2 }[r.res], ko: r.knockout, adv: r.adv, winner: r.winner, round: r.round, made: r.made,
+      }));
+    }
+    return ((H.replay || {}).rows || []).filter(r => r[0].slice(0, 4) === src).map(r => {
+      const et = r[10].includes('e');
+      return { date: r[0], home: r[1], away: r[2], p: [r[3], r[4], r[5]], xg: [r[6], r[7]], g: [r[8], r[9]], et,
+        res: et ? 1 : r[8] > r[9] ? 0 : r[8] === r[9] ? 1 : 2, ko: r[10].includes('k') };
+    });
+  }
+  function score(rows, base) {
+    const n = rows.length;
+    if (!n) return null;
+    let brier = 0, ll = 0, rps = 0, top = 0, onres = 0, bb = 0, bl = 0, gErr = 0, gN = 0, advN = 0, advOk = 0;
+    const one = (p, r) => {
+      const y = [0, 0, 0]; y[r] = 1;
+      const b = p.reduce((s, v, k) => s + (v - y[k]) ** 2, 0);
+      const c1 = p[0] - y[0], c2 = p[0] + p[1] - y[0] - y[1];
+      return [b, -Math.log(Math.max(p[r], 1e-9)), (c1 * c1 + c2 * c2) / 2];
+    };
+    rows.forEach(r => {
+      const [b, l, q] = one(r.p, r.res);
+      brier += b; ll += l; rps += q; onres += r.p[r.res];
+      if (r.p.indexOf(Math.max(...r.p)) === r.res) top++;
+      if (base) { const [b2, l2] = one(base, r.res); bb += b2; bl += l2; }
+      if (!r.et && r.xg) { gErr += Math.abs(r.xg[0] - r.g[0]) + Math.abs(r.xg[1] - r.g[1]); gN += 2; }
+      if (r.ko && r.adv && r.winner) { advN++; if ((r.winner === r.home ? r.adv[0] : r.adv[1]) > 0.5) advOk++; }
+    });
+    return { n, top, brier: brier / n, ll: ll / n, rps: rps / n, onres: onres / n, bb: base ? bb / n : null, bl: base ? bl / n : null,
+      goals: gN ? gErr / gN : null, advN, advOk };
+  }
+  function calibRows(rows) {
+    const out = [];
+    [['home', 0], ['draw', 1], ['away', 2]].forEach(([name, k]) => {
+      const edges = k === 1 ? [0, 0.2, 0.225, 0.25, 0.275, 0.3, 1] : [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1];
+      for (let i = 0; i < edges.length - 1; i++) {
+        const inb = rows.filter(r => r.p[k] >= edges[i] && r.p[k] < edges[i + 1]);
+        if (!inb.length) continue;
+        out.push({ outcome: name, games: inb.length, predicted: inb.reduce((a, r) => a + r.p[k], 0) / inb.length,
+          actual: inb.filter(r => r.res === k).length / inb.length });
+      }
+    });
+    return out;
+  }
+  function viewHistory() {
+    const head = `<div class="section__head"><h1 class="h2" id="hi-h">History</h1><p class="cap">What the model said before each match, against what happened.</p></div>`;
+    if (!H) { loadHistory(); return `<section class="section" style="margin-top:36px" aria-labelledby="hi-h">${head}<p class="loading">Loading the record…</p></section>`; }
+    if (H.failed) return `<section class="section" style="margin-top:36px" aria-labelledby="hi-h">${head}<p class="empty">The record could not be loaded. Reload the page to try again.</p></section>`;
+    const seasons = ((H.replay || {}).seasons || []).slice().reverse();
+    const srcs = ['published', ...seasons];
+    if (!srcs.includes(hist.src)) hist.src = (H.published || []).length ? 'published' : seasons[0] || 'published';
+    const pub = hist.src === 'published';
+    const confOf = ab => (D.teams[ab] || {}).conference;
+    let rows = histRows(hist.src);
+    if (hist.team === 'East' || hist.team === 'West') rows = rows.filter(r => confOf(r.home) === hist.team || confOf(r.away) === hist.team);
+    else if (hist.team !== 'all') rows = rows.filter(r => r.home === hist.team || r.away === hist.team);
+    const sc = score(rows, H.base);
+    const teams = Object.values(D.teams).sort((a, b) => a.short.localeCompare(b.short));
+    const confs = Object.keys(D.standings || {});
+    const controls = `<div class="hist-controls">
+      <div class="seg" role="group" aria-label="Record">${srcs.map(x => `<button type="button" data-hsrc="${esc(x)}" aria-pressed="${x === hist.src}">${x === 'published' ? 'Published' : esc(x) + ' replay'}</button>`).join('')}</div>
+      <label class="field"><span>Team</span><select data-hteam><option value="all">All teams</option>${confs.map(c => `<option value="${esc(c)}"${hist.team === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}${teams.map(t => `<option value="${esc(t.abbr)}"${hist.team === t.abbr ? ' selected' : ''}>${esc(t.short)}</option>`).join('')}</select></label>
+    </div>`;
+    const rule = pub
+      ? `<p><b>Published.</b> Forecasts this site showed before kickoff, frozen at kickoff and graded when the match was final. Nothing is added after the fact and nothing is edited.</p>`
+      : `<p><b>Replay, not published at the time.</b> Every ${esc(hist.src)} match, predicted the way the model would have predicted it then: ratings built only from earlier matches, parameters fit only on ${esc((H.replay.train || []).join('–'))}. It shows how the method holds up on seasons it was not tuned on.</p>`;
+    const tile = (label, value, note) => `<div class="tile"><span class="tile__label">${label}</span><span class="tile__value">${value}</span>${note ? `<span class="tile__note">${note}</span>` : ''}</div>`;
+    const f3 = x => (x == null ? '–' : x.toFixed(3));
+    const tiles = sc ? `<div class="tiles">
+      ${tile('Matches graded', sc.n.toLocaleString(), rows.length ? `${esc(shortDate(rows[0].date))} to ${esc(shortDate(rows[rows.length - 1].date))}` : '')}
+      ${tile('Top pick right', pct(sc.top / sc.n) + '%', `${sc.top} of ${sc.n}. Draws are rarely the top pick.`)}
+      ${tile('Chance on the result', pct(sc.onres) + '%', 'Average probability given to what happened.')}
+      ${tile('Brier score', f3(sc.brier), sc.bb != null ? `Base rates alone: ${f3(sc.bb)}` : 'Lower is better.')}
+      ${tile('Log loss', f3(sc.ll), sc.bl != null ? `Base rates alone: ${f3(sc.bl)}` : 'Lower is better.')}
+      ${tile('Goals error', sc.goals != null ? sc.goals.toFixed(2) : '–', 'Expected goals against goals scored, per team.')}
+      ${sc.advN ? tile('Advance calls', `${sc.advOk} of ${sc.advN}`, 'Playoff ties where the side over 50% went through.') : ''}
+    </div>` : `<p class="empty">${pub ? 'No published forecast has been graded yet. Forecasts are archived from kickoff and graded when each match is final, so the first ones arrive after the next full time.' : 'No matches for this selection.'}</p>`;
+    // match list, month by month
+    const months = [...new Set(rows.map(r => r.date.slice(0, 7)))];
+    if (!months.includes(hist.month)) hist.month = months[months.length - 1] || null;
+    const mi = months.indexOf(hist.month);
+    const fMonth = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' });
+    const monthName = ym => fMonth.format(new Date(ym + '-15T12:00:00'));
+    const list = rows.filter(r => r.date.slice(0, 7) === hist.month).slice().reverse();
+    const resName = r => (r.res === 0 ? `${r.home} win` : r.res === 2 ? `${r.away} win` : 'Draw');
+    const trs = list.map(r => {
+      const top = r.p.indexOf(Math.max(...r.p)) === r.res;
+      const extra = r.pens ? ` <small>(${r.pens[0]}–${r.pens[1]} pens)</small>` : r.et ? ' <small>(aet)</small>' : '';
+      const adv = r.ko && r.adv && r.winner ? `<small class="hadv">${esc(r.winner)} through · had ${pct(r.winner === r.home ? r.adv[0] : r.adv[1])}%</small>` : '';
+      return `<tr>
+        <td>${esc(shortDate(r.date))}</td>
+        <td style="text-align:left"><span class="hmatch">${crest(r.home)}<b>${esc(r.home)}</b><span class="hscore">${r.g[0]}–${r.g[1]}${extra}</span><b>${esc(r.away)}</b>${crest(r.away)}</span>${adv}</td>
+        <td><span class="hfc"><span>${pct(r.p[0])}</span><span class="bar bar--mini" role="img" aria-label="Forecast: ${esc(r.home)} ${pct(r.p[0])}%, draw ${pct(r.p[1])}%, ${esc(r.away)} ${pct(r.p[2])}%"><i class="b-home" style="flex:${r.p[0]} 1 0"></i><i class="b-draw" style="flex:${r.p[1]} 1 0"></i><i class="b-away" style="flex:${r.p[2]} 1 0"></i></span><span>${pct(r.p[2])}</span></span><small class="hdraw">draw ${pct(r.p[1])}%</small></td>
+        <td style="text-align:left">${esc(resName(r))}${r.ko ? ' <span class="pill">Playoff</span>' : ''}</td>
+        <td>${pct(r.p[r.res])}%</td>
+        <td><span class="hpick ${top ? 'is-ok' : 'is-miss'}">${top ? 'Right' : 'Wrong'}</span></td>
+      </tr>`;
+    }).join('');
+    const nav = months.length ? `<div class="hist-nav">
+      <button type="button" class="hbtn" data-hmove="-1"${mi <= 0 ? ' disabled' : ''} aria-label="Earlier month">${ICON.back}</button>
+      <select data-hmonth aria-label="Month">${months.map(ym => `<option value="${ym}"${ym === hist.month ? ' selected' : ''}>${esc(monthName(ym))}</option>`).join('')}</select>
+      <button type="button" class="hbtn hbtn--next" data-hmove="1"${mi >= months.length - 1 ? ' disabled' : ''} aria-label="Later month">${ICON.back}</button>
+    </div>` : '';
+    const cal = calibRows(rows);
+    const enough = rows.length >= 150;
+    return `<section class="section" style="margin-top:36px" aria-labelledby="hi-h">
+      ${head}
+      ${controls}
+      <div class="hist-rule">${rule}</div>
+      ${tiles}
+    </section>
+    ${enough ? `<section class="section" aria-labelledby="hc-h">
+      <div class="section__head"><h2 class="h2" id="hc-h">Calibration</h2><p class="cap">This selection only. On the line, things happened as often as forecast.</p></div>
+      <div class="charts">${calibChart(cal, 'home', 'Home wins')}${calibChart(cal, 'draw', 'Draws')}${calibChart(cal, 'away', 'Away wins')}</div>
+    </section>` : ''}
+    ${rows.length ? `<section class="section" aria-labelledby="hm-h">
+      <div class="section__head"><h2 class="h2" id="hm-h">Match by match</h2>${nav}</div>
+      <div class="card tscroll"><table class="htable">
+        <thead><tr><th scope="col">Date</th><th scope="col" style="text-align:left">Match</th><th scope="col">Forecast</th><th scope="col" style="text-align:left">After 90 minutes</th><th scope="col" class="wrapok">Chance on result</th><th scope="col">Top pick</th></tr></thead>
+        <tbody>${trs}</tbody></table></div>
+    </section>` : ''}
+    <section class="section" aria-labelledby="hs-h">
+      <h2 class="h3" id="hs-h" style="margin-bottom:10px">How the record is scored</h2>
+      <div class="prose">
+        <p>Every match is graded on its result after 90 minutes: home win, draw or away win. A playoff match that went to extra time or penalties was level after 90, so it counts as a draw here; who went through is graded separately in the advance calls.</p>
+        <ul>
+          <li><b>Top pick right:</b> the outcome with the highest probability happened. A model can be well calibrated and still miss often, because the favourite in soccer usually has well under a 60% chance.</li>
+          <li><b>Chance on the result:</b> the average probability the forecast gave to what actually happened.</li>
+          <li><b>Brier score:</b> the squared gap between the three probabilities and what happened (1 for the result, 0 for the others), summed and averaged. 0 is perfect; lower is better.</li>
+          <li><b>Log loss:</b> minus the log of the probability given to the result, averaged. It punishes confident misses hardest. Lower is better.</li>
+          <li><b>Base rates alone:</b> the same scores for a forecast that ignores the teams and always says ${H.base ? `${pct(H.base[0])}% home, ${pct(H.base[1])}% draw, ${pct(H.base[2])}% away` : 'the long-run home, draw and away rates'}. The model should beat it.</li>
+          <li><b>Goals error:</b> the average gap between each team's expected goals and the goals it scored, leaving out matches that went past 90 minutes.</li>
+        </ul>
+        <p>Calibration needs more than a Brier score: the charts group matches the model gave a similar chance and check that it happened about that often.</p>
+      </div>
+    </section>`;
+  }
+
   /* ------------------------------------------------------------- ratings */
   function viewRatings() {
     const rows = Object.values(D.teams).slice();
@@ -622,45 +778,106 @@
   function viewMethod() {
     const cal = D.calibration || [];
     const abl = D.ablation || [];
+    const M = D.model, P = M.params || {}, V = D.validation, F = FMT();
     const name = r => r['Unnamed: 0'] || r.index || '';
     const full = abl.find(r => name(r) === 'full model');
-    const labels = { 'full model': 'Full model', 'refit without pressure': 'Refit without the pressure input', 'goals only (no xG)': 'Goals only, no expected goals', 'xG only (no goals)': 'Expected goals only, no real goals', 'plain Poisson (rho=0)': 'Without the low-score correction' };
-    const ablRows = abl.filter(r => labels[name(r)]).map(r => `<tr><td style="text-align:left">${labels[name(r)]}</td><td>${r.log_loss.toFixed(4)}</td><td>${r.rps.toFixed(4)}</td></tr>`).join('');
-    return `<section class="section" style="margin-top:36px">
-      <h1 class="h2" style="margin-bottom:18px">Model notes</h1>
-      <div class="prose">
-        <p>Every probability on this site comes from team ratings that are updated after each match. The ratings are built from what a team created and allowed, not only from the goals that went in.</p>
-        <h2 class="h3">Rating a performance</h2>
-        <p>After each match, both teams get a performance score measured in goals. It starts from expected goals: the quality of the chances a team created. Shots taken while the score was level count in full. Shots taken while ahead or behind count for less, because a trailing team piles on low-value shots and a leading team sits back. A share of the real goals is blended in, since finishing and goalkeeping are partly skill. A pressure term adds the value a team built through passing, dribbling and receiving that never became a shot.</p>
-        <h2 class="h3">From ratings to odds</h2>
-        <p>Each team carries an attack rating and a defense rating. Together with home advantage they give expected goals for both sides. Those feed a Dixon-Coles scoreline model, which corrects the usual tendency to under-predict 0-0 and 1-1 draws. Ratings carry over only partly between seasons, and the home edge is re-estimated as the season goes on: MLS home teams win less often than they did a decade ago.</p>
-        <h2 class="h3">The regular season</h2>
-        <p>Projected standings come from playing out every remaining league match ${D.model.sims.toLocaleString()} times with today's ratings, scoring each simulated table with the league's tiebreakers, and seeding the playoffs from it. Playoff and title chances include the bracket that follows.</p>
-        <h2 class="h3">Who advances</h2>
-        <p>${esc(formatText())} Extra time is modelled as a short, lower-scoring match and a shootout as a coin flip.</p>
-        <h2 class="h3">Locked forecasts and live numbers</h2>
-        <p>The pre-match forecast is frozen at kickoff and stays on the page. During a match a separate live win probability is shown. It keeps the pre-match scoring rates, scales them to the time left, and starts from the current score. A red card lowers the short-handed team's rate by about a third and raises the opponent's by about a quarter, in line with published research. It knows nothing else about the match in front of it: not injuries, not substitutions, not momentum.</p>
-        <h2 class="h3">Markets</h2>
-        <p>Where a prediction-market link appears, it is for comparison. Market prices are never an input to the model.</p>
+    const n2 = x => (x == null ? '–' : (+x).toFixed(2)), n3 = x => (x == null ? '–' : (+x).toFixed(3));
+    const labels = { 'full model': 'Full model', 'refit without pressure': 'Refit without the pressure input', 'no pressure (g+)': 'Pressure input switched off', 'no game-state discount': 'No game-state discount', 'goals only (no xG)': 'Goals only, no expected goals', 'xG only (no goals)': 'Expected goals only, no real goals', 'plain Poisson (rho=0)': 'Without the low-score correction' };
+    const ablRows = abl.filter(r => labels[name(r)]).map(r => `<tr><td style="text-align:left">${labels[name(r)]}</td><td>${r.log_loss.toFixed(4)}</td><td>${r.brier.toFixed(4)}</td><td>${r.rps.toFixed(4)}</td><td>${pct(r.pred_draw)}%</td></tr>`).join('');
+    const ent = full ? -['act_home', 'act_draw', 'act_away'].reduce((a, k) => a + full[k] * Math.log(full[k]), 0) : null;
+    const goals = Math.exp(M.mu), homeX = Math.exp(M.home);
+    const tb = ((D.rules || {}).tiebreakers || []).map(t => ({ points: 'points', wins: 'wins', goal_diff: 'goal difference', goals_for: 'goals scored' }[t] || t));
+    const sections = [
+      ['mn-out', 'What the site forecasts', `
+        <p>Three different numbers, each with its own job:</p>
+        <ul>
+          <li><b>Win, draw, loss after 90 minutes.</b> The core forecast for every match, from both teams' expected goals.</li>
+          <li><b>Chances over many matches.</b> Advancing in a playoff tie, making the playoffs, winning the Supporters' Shield or MLS Cup. These come from simulating what is left, ${M.sims.toLocaleString()} times.</li>
+          <li><b>Live probability.</b> During a match, the pre-match scoring rates applied to the time left and the current score. It is shown next to the locked pre-match forecast, never in place of it.</li>
+        </ul>
+        <p>Prediction-market prices, injuries and lineups are shown on match pages but are not model inputs.</p>`],
+      ['mn-ev', 'The evidence', `
+        <div class="card tscroll"><table class="wraptable"><thead><tr><th scope="col" style="text-align:left">Input</th><th scope="col" style="text-align:left">Source</th><th scope="col" style="text-align:left">How it is used</th><th scope="col">Weight</th></tr></thead><tbody>
+          <tr><td style="text-align:left">Expected goals while level</td><td style="text-align:left">American Soccer Analysis</td><td style="text-align:left">The base of every performance score</td><td>1</td></tr>
+          <tr><td style="text-align:left">Expected goals while ahead or behind</td><td style="text-align:left">American Soccer Analysis</td><td style="text-align:left">Discounted: trailing teams pile on weak shots, leading teams sit back</td><td>${n2(P.beta)}</td></tr>
+          <tr><td style="text-align:left">Goals scored</td><td style="text-align:left">American Soccer Analysis</td><td style="text-align:left">Blended with expected goals; finishing and goalkeeping are partly skill</td><td>${n2(P.w_goals)}</td></tr>
+          <tr><td style="text-align:left">Buildup goals added (g+)</td><td style="text-align:left">American Soccer Analysis</td><td style="text-align:left">Value created passing, dribbling and receiving, per season standard deviation</td><td>${n2(P.w_press)}</td></tr>
+          <tr><td style="text-align:left">Match length</td><td style="text-align:left">American Soccer Analysis</td><td style="text-align:left">Performances in extra time scaled back to 95 minutes</td><td>–</td></tr>
+          <tr><td style="text-align:left">Home field</td><td style="text-align:left">Fitted, then tracked</td><td style="text-align:left">Added to the home side's expected goals; drifts with results</td><td>×${homeX.toFixed(2)}</td></tr>
+          <tr><td style="text-align:left">Schedule, results, standings</td><td style="text-align:left">ESPN</td><td style="text-align:left">What is left to simulate, and from what table</td><td>–</td></tr>
+        </tbody></table></div>
+        <p>History: ${M.matches.toLocaleString()} matches over ${M.seasons} seasons, from ${esc(M.first_season)}. Data through ${esc(shortDate(D.data_through))}.</p>`],
+      ['mn-perf', 'Rating a performance', `
+        <p>After every match each team gets one number in goals: how much it created, as the evidence suggests.</p>
+        <div class="eq">xG′ = (xG<sub>level</sub> + β · (xG − xG<sub>level</sub>)) ÷ (0.5 + 0.5β)<br>performance = (1 − w<sub>g</sub>) · xG′ + w<sub>g</sub> · goals + w<sub>p</sub> · z(g+)</div>
+        <p>β = ${n3(P.beta)}, w<sub>g</sub> = ${n3(P.w_goals)}, w<sub>p</sub> = ${n3(P.w_press)}. The divisor keeps the game-state discount from shrinking the league's scoring level. z(g+) is the team's buildup goals added, standardised within its season. A performance is never scored below 0.05.</p>`],
+      ['mn-rate', 'Ratings and how they move', `
+        <p>Every team has an attack rating a and a defence rating d on the log-goals scale. Before a match:</p>
+        <div class="eq">λ<sub>home</sub> = exp(μ + h + a<sub>home</sub> − d<sub>away</sub>)<br>λ<sub>away</sub> = exp(μ + a<sub>away</sub> − d<sub>home</sub>)</div>
+        <p>After it, both ratings move toward the performance score in proportion to the miss: a<sub>team</sub> += k · (performance − λ) and d<sub>opponent</sub> −= k · (performance − λ), with k = ${n3(P.k)}. That is a gradient step on a Poisson likelihood, so ratings settle where expected goals match what performances say.</p>
+        <ul>
+          <li><b>League level μ</b> drifts slowly with all misses (rate ${n3(P.mu_rate)}). Today it is ${n3(M.mu)}: about ${goals.toFixed(2)} goals per team per match before home field.</li>
+          <li><b>Home edge h</b> started at ${n2(P.home)} and drifts with real goals (rate ${n3(P.home_rate)}), because MLS home sides have won less often than they used to. Today it is ${n3(M.home)}: the home side's expected goals are multiplied by ${homeX.toFixed(2)}.</li>
+          <li><b>Between seasons</b> ratings keep ${pct(P.carry)}% of their value and are re-centred. An expansion team starts ${n2(P.exp_pen)} below average in both attack and defence. When a new season's schedule appears before its first result, the carryover is applied straight away.</li>
+        </ul>`],
+      ['mn-dc', 'From expected goals to a scoreline', `
+        <p>The two expected-goal numbers feed a Dixon-Coles scoreline model: independent Poisson goals for each side, with a correction for the four low scores plain Poisson gets wrong.</p>
+        <div class="eq">P(x, y) = τ(x, y) · Pois(x; λ<sub>home</sub>) · Pois(y; λ<sub>away</sub>)<br>τ(0,0) = 1 − λ<sub>h</sub>λ<sub>a</sub>ρ · τ(0,1) = 1 + λ<sub>h</sub>ρ · τ(1,0) = 1 + λ<sub>a</sub>ρ · τ(1,1) = 1 − ρ</div>
+        <p>ρ = ${n3(P.rho)}. Win, draw and loss are sums over the scoreline grid; the most likely scores on each match page are its largest cells.</p>`],
+      ['mn-ko', 'Knockout games', `
+        <p>${esc(formatText())}</p>
+        <ul>
+          <li><b>Extra time</b> is a short match: ${Math.round(M.et_share * 90)} minutes at the 90-minute scoring rates, cut by ${pct(1 - M.et_fatigue)}% for tired legs.</li>
+          <li><b>Penalties</b> are treated as even (${pct(M.shootout_home)}% for the home side). Shootout records do not predict well.</li>
+          <li><b>Best of three</b> is three such games, the higher seed at home in the first and third. A series under way is priced from its current score.</li>
+        </ul>`],
+      ['mn-sim', 'The rest of the season', `
+        <p>Each run plays every remaining league match by drawing a scoreline from its Dixon-Coles grid, so goal difference and goals scored move too. The table is ranked by ${tb.join(', then ')}, then a random draw. The top ${F.per_conference} in each conference are seeded into the bracket, which is played out with the knockout rules above. The Supporters' Shield goes to the best overall record.</p>
+        <p>Ratings stay at today's values inside a run. Real ratings would move with results, so late-season chances are a little more certain than they should be. ${M.sims.toLocaleString()} runs keep the sampling noise under half a percentage point.</p>`],
+      ['mn-live', 'Live probability', `
+        <div class="eq">remaining = time left ÷ 90, at least one minute once stoppage time starts<br>λ<sub>left</sub> = λ<sub>pre-match</sub> · remaining · red-card factors</div>
+        <p>Goals still to come are Poisson with those rates, added to the current score. A red card multiplies the short side's rate by ${M.red_card.own} and the opponent's by ${M.red_card.opponent}, close to published estimates. In a knockout game a level score at full time goes to extra time or penalties, priced as above. It knows nothing else about the match: not injuries, substitutions or momentum.</p>`],
+      ['mn-fit', 'Fitting and testing', `
+        <p>The weights are fit by minimising log loss over walk-forward predictions: each match is predicted from ratings that only know earlier matches. The first season is a burn-in and is not scored.${V ? ` The held-out test fits on ${esc(V.train[0])} to ${esc(V.train[1])} and scores ${esc(V.test[0])} to ${esc(V.test[1])}.` : ''} The parameters used on the site are then refit on every season, and refit again automatically once a new season is complete.</p>
+        ${full ? `<div class="card tscroll"><table><thead><tr><th scope="col" style="text-align:left">Held-out matches</th><th scope="col">Log loss</th><th scope="col">Brier</th><th scope="col">RPS</th></tr></thead><tbody>
+          <tr><td style="text-align:left">Model, ${full.games.toLocaleString()} matches</td><td>${full.log_loss.toFixed(4)}</td><td>${full.brier.toFixed(4)}</td><td>${full.rps.toFixed(4)}</td></tr>
+          ${ent != null ? `<tr><td style="text-align:left">Guessing the long-run home, draw and away rates</td><td>${ent.toFixed(4)}</td><td>–</td><td>–</td></tr>` : ''}
+        </tbody></table></div>
+        <p>The model predicted ${pct(full.pred_home)}% home wins against ${pct(full.act_home)}% actual, ${pct(full.pred_draw)}% draws against ${pct(full.act_draw)}%, and ${pct(full.pred_away)}% away wins against ${pct(full.act_away)}%. It still leans slightly toward home teams.</p>` : ''}
+        <div class="charts">${calibChart(cal, 'home', 'Home wins')}${calibChart(cal, 'draw', 'Draws')}${calibChart(cal, 'away', 'Away wins')}</div>
+        ${ablRows ? `<h3 class="h3" style="margin-top:8px">What each input adds</h3>
+        <div class="card tscroll"><table><thead><tr><th scope="col" style="text-align:left">Version</th><th scope="col">Log loss</th><th scope="col">Brier</th><th scope="col">RPS</th><th scope="col">Draws predicted</th></tr></thead><tbody>${ablRows}</tbody></table></div>
+        <p>Lower is better on the three scores. The pressure input has not clearly improved held-out accuracy, so it carries a small weight and stays under test.</p>` : ''}
+        <p>Every graded forecast, published and replayed, is on the <a href="#history">History</a> page.</p>`],
+      ['mn-cur', 'Staying current', `
+        <ul>
+          <li>The schedule, results, standings and lineups are refreshed every 20 minutes; the match history, with expected goals, four times a day.</li>
+          <li>A match's forecast keeps updating until kickoff, then locks. The time it was last changed is saved with it.</li>
+          <li>During a match the page reads the score and clock straight from the live feed, every 20 seconds.</li>
+          <li>Each refresh is a dated change in the project's public code history, so any number on the site can be traced to the data that made it.</li>
+        </ul>`],
+      ['mn-unc', 'What remains uncertain', `
+        <ul>
+          <li>No lineup, injury, travel or fixture-congestion effects in the ratings. A team missing its best players is rated as if it had them.</li>
+          <li>Ratings are frozen inside each season simulation, which overstates certainty late in a season.</li>
+          <li>Extra time, shootouts and red cards use simple rules, not fitted models.</li>
+          <li>The pressure input is still being tested. New playoff formats are entered from league announcements${F.provisional ? ', and parts of the current one are assumed until confirmed' : ''}.</li>
+          <li>The held-out test covers a few seasons. The published record on the History page is the real test, and it is young.</li>
+        </ul>`],
+    ];
+    return `<div class="notes-page">
+      <div class="section__head" style="margin-top:36px"><h1 class="h2">Model notes</h1><p class="cap">How every number on the site is made, with the values in use today.</p></div>
+      <div class="notes-layout">
+        <nav class="toc" aria-label="On this page"><ol>${sections.map(([id, t]) => `<li><button type="button" data-jump="${id}">${esc(t)}</button></li>`).join('')}</ol></nav>
+        <div class="notes-body">${sections.map(([id, t, body], k) => `<section class="nsec" id="${id}" aria-labelledby="${id}-h"><h2 class="h3" id="${id}-h"><span class="nsec__n">${k + 1}</span>${esc(t)}</h2><div class="prose">${body}</div></section>`).join('')}
+          <section class="nsec" aria-labelledby="mn-src-h"><h2 class="h3" id="mn-src-h">Sources</h2><div class="prose"><ul>
+            <li>Match history, expected goals and goals added: <a href="https://www.americansocceranalysis.com/">American Soccer Analysis</a>, ${esc(M.first_season || '')} onward.</li>
+            <li>Schedule, results, standings, lineups and live match state: ESPN.</li>
+            <li>Player availability: the league's official player status report, entered by hand before each round.</li>
+          </ul></div></section>
+        </div>
       </div>
-    </section>
-    <section class="section" aria-labelledby="cal-h">
-      <div class="section__head"><h2 class="h2" id="cal-h">Does it hold up?</h2><p class="cap">${D.validation ? `Seasons ${esc(D.validation.test[0])} to ${esc(D.validation.test[1])}, predicted by a model fit only on ${esc(D.validation.train[0])} to ${esc(D.validation.train[1])}.` : 'Held-out seasons, predicted by a model fit only on earlier ones.'}</p></div>
-      <p class="lede" style="margin-bottom:16px">Each dot groups matches the model gave a similar chance. On the line, things happened as often as predicted. Larger dots hold more matches.</p>
-      <div class="charts">${calibChart(cal, 'home', 'Home wins')}${calibChart(cal, 'draw', 'Draws')}${calibChart(cal, 'away', 'Away wins')}</div>
-      ${full ? `<p class="prose" style="margin-top:18px">Across ${full.games.toLocaleString()} held-out matches the model predicted ${pct(full.pred_home)}% home wins against ${pct(full.act_home)}% actual, ${pct(full.pred_draw)}% draws against ${pct(full.act_draw)}%, and ${pct(full.pred_away)}% away wins against ${pct(full.act_away)}%. It still leans slightly toward home teams.</p>` : ''}
-      ${ablRows ? `<div class="section__head" style="margin-top:36px"><h2 class="h3">What each input adds</h2><p class="cap">Lower is better on both measures.</p></div>
-      <div class="card tscroll"><table><thead><tr><th scope="col">Version</th><th scope="col">Log loss</th><th scope="col">Ranked probability score</th></tr></thead><tbody>${ablRows}</tbody></table></div>
-      <p class="prose" style="margin-top:14px">The pressure input has not yet improved held-out accuracy, so it carries a small weight. It stays under test.</p>` : ''}
-    </section>
-    <section class="section">
-      <h2 class="h3" style="margin-bottom:10px">Sources</h2>
-      <div class="prose"><ul>
-        <li>Match history, expected goals and goals added: <a href="https://www.americansocceranalysis.com/">American Soccer Analysis</a>, ${esc(D.model.first_season || '')} onward.</li>
-        <li>Schedule, results, lineups and live match state: ESPN.</li>
-        <li>Player availability: the league's official player status report, entered by hand before each round.</li>
-      </ul></div>
-    </section>`;
+    </div>`;
   }
 
   /* ---------------------------------------------------------- match page */
@@ -756,7 +973,6 @@
       return `<section class="card block livepanel on-panel" aria-labelledby="live-h">
         <div class="block__head"><h2 class="h3" id="live-h">Live</h2><span class="tag" style="color:var(--on-panel-muted)">Opens at kickoff · ${esc(kick(v.date))}</span></div>
         <p class="empty">From kickoff this panel shows the clock, the score, goals and cards as they happen, match stats, and a live win probability. The pre-match forecast stays locked above it.</p>
-        <a class="link" style="color:#ffb596" href="#match/${v.id}/preview">Preview the live view ${ICON.arrow}</a>
       </section>`;
     }
     const lp = v.live;
@@ -916,6 +1132,7 @@
       stopPreview();
       if (name === 'ratings') { html = viewRatings(); nav = 'ratings'; }
       else if (name === 'method') { html = viewMethod(); nav = 'method'; }
+      else if (name === 'history') { html = viewHistory(); nav = 'history'; }
       else if (name === 'standings' && knockoutPhase()) { html = viewStandings(); nav = 'standings'; }
       else {
         html = viewHome();
@@ -949,7 +1166,22 @@
     const s = e.target.closest('[data-sort]');
     if (s) { const k = s.dataset.sort; sort = { key: k, desc: sort.key === k ? !sort.desc : ['xgf', 'net', 'pts'].includes(k) }; rerender(); return; }
     const r = e.target.closest('[data-round]');
-    if (r) { roundTab = r.dataset.round; rerender(); }
+    if (r) { roundTab = r.dataset.round; rerender(); return; }
+    const hs = e.target.closest('[data-hsrc]');
+    if (hs) { hist.src = hs.dataset.hsrc; hist.month = null; rerender(); return; }
+    const hm = e.target.closest('[data-hmove]');
+    if (hm && !hm.disabled) {
+      const opts = [...document.querySelectorAll('[data-hmonth] option')].map(o => o.value);
+      const i = opts.indexOf(hist.month) + +hm.dataset.hmove;
+      if (i >= 0 && i < opts.length) { hist.month = opts[i]; rerender(); }
+      return;
+    }
+    const j = e.target.closest('[data-jump]');
+    if (j) { const el = document.getElementById(j.dataset.jump); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  });
+  document.addEventListener('change', e => {
+    if (e.target.matches('[data-hteam]')) { hist.team = e.target.value; hist.month = null; rerender(); }
+    else if (e.target.matches('[data-hmonth]')) { hist.month = e.target.value; rerender(); }
   });
   const showTip = e => {
     const g = e.target.closest && e.target.closest('[data-tip]');

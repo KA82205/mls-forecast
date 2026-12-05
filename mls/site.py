@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from . import history as HIST
 from . import league as L
 from .data import load_all
 from .dixon_coles import score_matrix, wdl
@@ -38,6 +39,7 @@ CONFIG = ROOT / "config"
 OUT = ROOT / "output"
 SITE = ROOT / "docs" / "data"
 LOCKED = ROOT / "data" / "locked.json"
+HISTORY_ARCHIVE = ROOT / "data" / "history.json"
 EASTERN = ZoneInfo("America/New_York")
 RECENT_DAYS = 4        # finished matches stay on the site this long
 AHEAD_DAYS = 8         # upcoming matches listed this far ahead (at least one match day)
@@ -89,6 +91,29 @@ def still_to_play(e: dict) -> bool:
 
 def market_code(dt_local: datetime, home: str, away: str, codes: dict) -> str:
     return f"{dt_local:%y}{dt_local:%b}{dt_local:%d}".upper() + codes.get(home, home) + codes.get(away, away)
+
+
+# -------------------------------------------------------------------- history
+
+def build_history(m: pd.DataFrame, archive: dict, mid_of: dict, known: dict, asa_teams: pd.DataFrame) -> None:
+    """docs/data/history.json: the published record and the held-out replay."""
+    meta = read_json(OUT / "backtest_validation.json") or {}
+    pv = read_json(CONFIG / "params_validation.json")
+    labels = sorted(m["season"].unique())
+    test = [s for s in labels if meta and meta["test"][0] <= s <= meta["test"][1]]
+    train = [s for s in labels if meta and meta["train"][0] <= s <= meta["train"][1]]
+    abbr = dict(zip(asa_teams.team_id, asa_teams.team_abbreviation))
+    abbr.update({mid_of[k]: t["abbr"] for k, t in known.items() if k in mid_of})
+    out = {"published": sorted(archive.values(), key=lambda r: (r["date"], r["id"]))}
+    if pv and test:
+        out["replay"] = {"seasons": test, "train": [train[0], train[-1]] if train else None,
+                         "rows": HIST.replay(m, Params(**pv), test, abbr)}
+        out["base"] = HIST.base_rates(m, train)
+    path = SITE / "history.json"
+    text = json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if not path.exists() or path.read_text() != text:
+        SITE.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
 
 
 # ---------------------------------------------------------------------- build
@@ -275,8 +300,12 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
         "data_through": data_through,
         "model": {"mu": rnd(st.mu), "home": rnd(st.home), "rho": rnd(p.rho), "et_share": rnd(ET_SHARE),
                   "et_fatigue": ET_FATIGUE, "shootout_home": SHOOTOUT_HOME, "sims": sims,
-                  "first_season": labels[0] if labels else None},
+                  "first_season": labels[0] if labels else None, "seasons": len(labels), "matches": int(m["played"].sum()),
+                  "params": {k: rnd(v, 4) for k, v in p.to_dict().items()},
+                  "fit": read_json(CONFIG / "fit.json"),
+                  "red_card": {"own": 0.67, "opponent": 1.25}},
         "format": fmt.to_json(),
+        "rules": {"tiebreakers": cfg["tiebreakers"], "points": cfg["points"]},
         "teams": teams,
         "standings": {c: [abbr[t] for t in order[c]] for c in conferences},
     }
@@ -363,6 +392,9 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
                     adv = pf if H == f0 else 1 - pf
                 fc.update({"home_match": rnd(win), "away_match": rnd(1 - win), "home_advance": rnd(adv),
                            "away_advance": rnd(1 - adv), "extra_time": extra, "best_of": rd.best_of if rd else 1})
+            prev = locked.get(e["id"]) or {}
+            same = {k: v for k, v in prev.items() if k != "made"} == fc
+            fc["made"] = prev.get("made") if same and prev.get("made") else now.isoformat(timespec="minutes")
             locked[e["id"]] = fc
         local = kickoff.tz_convert(EASTERN)
         sinfo = store.get(e["id"], {})
@@ -420,6 +452,21 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
     if write:
         LOCKED.write_text(json.dumps(locked, indent=1, sort_keys=True) + "\n")
     out["matches"] = matches
+
+    # ---- forecast history: published (graded once final) and the held-out replay
+    round_of = {}
+    for e in events:
+        s = slot_of.get(e["id"])
+        if s:
+            r = fmt.round(s["round"])
+            round_of[e["id"]] = f"{(s['conference'] + ' ') if s['conference'] else ''}{r.name if r else ''}".strip()
+        elif e["round"] != "RS":
+            round_of[e["id"]] = "Playoffs"
+    espn_abbr = {k: v["abbr"] for k, v in known.items()}
+    archive = HIST.update_archive(events, locked, espn_abbr, out["season"]["label"], round_of,
+                                  HISTORY_ARCHIVE) if write else read_json(HISTORY_ARCHIVE, {}) or {}
+    if write:
+        build_history(m, archive, mid_of, known, asa_teams)
     if market.get("provider"):
         cup = (market.get("series") or {}).get("cup")
         out["market"] = {"provider": market["provider"], "note": market.get("display_note"),

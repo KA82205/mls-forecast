@@ -84,6 +84,13 @@ is deterministic, so the file only changes when the inputs do. A season ESPN has
 match history has not reached yet gets the between-seasons rating carryover straight away, so
 opening-day forecasts are not stale.
 
+**History.** Every forecast the site published is frozen at kickoff and, once the match is final,
+graded and added to `data/history.json`, which is never edited or pruned. The site's History page
+shows that record next to a replay of the held-out seasons (each match predicted from earlier
+matches only, with parameters fit only on the training seasons), scored with Brier, log loss,
+top-pick accuracy and calibration against a base-rates benchmark. The replay is labelled as such:
+the site did not publish it at the time.
+
 **Locked forecasts.** While a match is still to be played, its forecast is rewritten on every
 build and stored in `data/locked.json`. Once the match kicks off the stored forecast is never
 touched again; the site shows it as the pre-match forecast next to the live numbers.
