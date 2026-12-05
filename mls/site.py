@@ -108,6 +108,15 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
     store = read_json(EXT / "espn_matches.json", {}) or {}
     info = cache.get("season") or {}
     events = sorted((cache.get("events") or {}).values(), key=lambda e: e["date"])
+    # league clubs: the standings, plus any club with a real schedule (an expansion side
+    # before the standings list it). One-off exhibitions such as the All-Star Game drop out.
+    games_of = {}
+    for e in events:
+        for side in ("home", "away"):
+            games_of[e[side]["id"]] = games_of.get(e[side]["id"], 0) + 1
+    clubs = {s["id"] for s in standings} | {t for t, n in games_of.items() if n >= 5}
+    if clubs:
+        events = [e for e in events if e["home"]["id"] in clubs and e["away"]["id"] in clubs]
 
     # ---- teams in play this season (ESPN ids), linked to the match history
     known = {t["id"]: t for t in espn_teams}
@@ -154,7 +163,9 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
             official[mid_of[s["id"]]] = {"played": s["played"], "w": s["wins"], "d": s["draws"], "l": s["losses"],
                                          "gf": s["gf"], "ga": s["ga"], "gd": s["gf"] - s["ga"], "pts": s["points"],
                                          "rank": s["rank"]}
-    use_official = bool(official) and any(official.get(t, {}).get("played", 0) > computed[t]["played"] for t in ids)
+    # the league's own table (official tiebreakers, any deductions) unless it lags the results
+    use_official = bool(official) and all(t in official and official[t]["played"] >= computed[t]["played"]
+                                          for t in ids)
     table = {t: (official.get(t) if use_official and t in official else computed[t]) for t in ids}
     tb = cfg["tiebreakers"]
     order = {}
