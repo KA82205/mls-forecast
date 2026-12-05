@@ -1,0 +1,694 @@
+{
+  "season": 2026,
+  "params": {
+    "mu": 0.33,
+    "home": 0.5,
+    "k": 0.026962889867721423,
+    "carry": 0.46463949783289693,
+    "exp_pen": 0.0566982800906382,
+    "beta": 0.5128814965028984,
+    "w_goals": 0.41069094307170495,
+    "w_press": 0.24878198008342822,
+    "w_vert": 0.0,
+    "rho": -0.051450774379701386,
+    "mu_rate": 0.002,
+    "home_rate": 0.001473936745329762,
+    "mu_now": 0.225938893806941,
+    "home_now": 0.28174950156830875
+  },
+  "ratings": [
+    {
+      "team": "Vancouver",
+      "attack": 0.2527,
+      "defense": 0.2832,
+      "net": 0.5359
+    },
+    {
+      "team": "Nashville",
+      "attack": 0.1729,
+      "defense": 0.3191,
+      "net": 0.492
+    },
+    {
+      "team": "Philadelphia",
+      "attack": 0.283,
+      "defense": 0.1701,
+      "net": 0.4531
+    },
+    {
+      "team": "Los Angeles FC",
+      "attack": 0.1135,
+      "defense": 0.1722,
+      "net": 0.2857
+    },
+    {
+      "team": "Chicago",
+      "attack": 0.2968,
+      "defense": -0.0156,
+      "net": 0.2811
+    },
+    {
+      "team": "Dallas",
+      "attack": 0.1751,
+      "defense": 0.065,
+      "net": 0.2401
+    },
+    {
+      "team": "Columbus",
+      "attack": 0.0747,
+      "defense": 0.1591,
+      "net": 0.2337
+    },
+    {
+      "team": "Miami",
+      "attack": 0.3102,
+      "defense": -0.1019,
+      "net": 0.2083
+    },
+    {
+      "team": "St. Louis",
+      "attack": 0.191,
+      "defense": 0.0134,
+      "net": 0.2045
+    },
+    {
+      "team": "New York",
+      "attack": 0.1962,
+      "defense": -0.1047,
+      "net": 0.0915
+    },
+    {
+      "team": "Minnesota",
+      "attack": 0.1153,
+      "defense": -0.053,
+      "net": 0.0623
+    },
+    {
+      "team": "New York City",
+      "attack": -0.042,
+      "defense": 0.0951,
+      "net": 0.0531
+    },
+    {
+      "team": "Cincinnati",
+      "attack": 0.1254,
+      "defense": -0.1002,
+      "net": 0.0252
+    },
+    {
+      "team": "San Jose",
+      "attack": 0.0778,
+      "defense": -0.0654,
+      "net": 0.0124
+    },
+    {
+      "team": "Charlotte",
+      "attack": 0.1465,
+      "defense": -0.1416,
+      "net": 0.005
+    },
+    {
+      "team": "Salt Lake",
+      "attack": -0.0279,
+      "defense": -0.0045,
+      "net": -0.0325
+    },
+    {
+      "team": "New England",
+      "attack": -0.0692,
+      "defense": 0.0165,
+      "net": -0.0527
+    },
+    {
+      "team": "San Diego",
+      "attack": 0.1216,
+      "defense": -0.1748,
+      "net": -0.0532
+    },
+    {
+      "team": "Portland",
+      "attack": 0.0356,
+      "defense": -0.0932,
+      "net": -0.0576
+    },
+    {
+      "team": "Colorado",
+      "attack": -0.0363,
+      "defense": -0.0432,
+      "net": -0.0795
+    },
+    {
+      "team": "Seattle",
+      "attack": -0.0617,
+      "defense": -0.0493,
+      "net": -0.111
+    },
+    {
+      "team": "Orlando City",
+      "attack": 0.1221,
+      "defense": -0.2977,
+      "net": -0.1755
+    },
+    {
+      "team": "Houston",
+      "attack": -0.223,
+      "defense": 0.0408,
+      "net": -0.1822
+    },
+    {
+      "team": "Atlanta",
+      "attack": -0.0717,
+      "defense": -0.1385,
+      "net": -0.2102
+    },
+    {
+      "team": "Toronto",
+      "attack": -0.1,
+      "defense": -0.1488,
+      "net": -0.2488
+    },
+    {
+      "team": "LA Galaxy",
+      "attack": 0.0194,
+      "defense": -0.2701,
+      "net": -0.2507
+    },
+    {
+      "team": "D.C. United",
+      "attack": -0.18,
+      "defense": -0.1675,
+      "net": -0.3475
+    },
+    {
+      "team": "Kansas City",
+      "attack": -0.1143,
+      "defense": -0.2888,
+      "net": -0.4032
+    },
+    {
+      "team": "Montr\u00e9al",
+      "attack": -0.2647,
+      "defense": -0.1977,
+      "net": -0.4624
+    },
+    {
+      "team": "Austin",
+      "attack": -0.232,
+      "defense": -0.2848,
+      "net": -0.5168
+    }
+  ],
+  "upcoming": [],
+  "playoffs": {
+    "Nashville": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Inter Miami": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "New England": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.4947,
+      "Final": 0.2902,
+      "Champion": 0.10055
+    },
+    "Chicago": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Charlotte": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.61195,
+      "Final": 0.28425,
+      "Champion": 0.08905
+    },
+    "Philadelphia": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Columbus": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.5053,
+      "Final": 0.28075,
+      "Champion": 0.0994
+    },
+    "East 8 seed": {
+      "Playoffs": 1.0,
+      "R1": 0.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Cincinnati": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.38805,
+      "Final": 0.1448,
+      "Champion": 0.038
+    },
+    "Vancouver": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.7735,
+      "Final": 0.54565,
+      "Champion": 0.41375
+    },
+    "Dallas": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.6221,
+      "Final": 0.24185,
+      "Champion": 0.1482
+    },
+    "St. Louis": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.3779,
+      "Final": 0.13995,
+      "Champion": 0.07725
+    },
+    "San Jose": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.2265,
+      "Final": 0.07255,
+      "Champion": 0.0338
+    },
+    "Houston": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "LAFC": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Portland": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Seattle": {
+      "Playoffs": 1.0,
+      "R1": 0.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Real Salt Lake": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    }
+  },
+  "seeds": {
+    "Nashville": 1,
+    "Inter Miami": 2,
+    "New England": 3,
+    "Chicago": 4,
+    "Charlotte": 5,
+    "Philadelphia": 6,
+    "Columbus": 7,
+    "East 8 seed": 8,
+    "Cincinnati": 9,
+    "Vancouver": 1,
+    "Dallas": 2,
+    "St. Louis": 3,
+    "San Jose": 4,
+    "Houston": 5,
+    "LAFC": 6,
+    "Portland": 7,
+    "Seattle": 8,
+    "Real Salt Lake": 9
+  },
+  "conference": {
+    "Nashville": "East",
+    "Inter Miami": "East",
+    "New England": "East",
+    "Chicago": "East",
+    "Charlotte": "East",
+    "Philadelphia": "East",
+    "Columbus": "East",
+    "East 8 seed": "East",
+    "Cincinnati": "East",
+    "Vancouver": "West",
+    "Dallas": "West",
+    "St. Louis": "West",
+    "San Jose": "West",
+    "Houston": "West",
+    "LAFC": "West",
+    "Portland": "West",
+    "Seattle": "West",
+    "Real Salt Lake": "West"
+  },
+  "next_matches": [
+    {
+      "stage": "Conference Semifinal",
+      "conference": "East",
+      "home": "Charlotte",
+      "away": "Cincinnati",
+      "home_seed": 5,
+      "away_seed": 9,
+      "home_xg": 2.13,
+      "away_xg": 1.64,
+      "home_win": 0.4880006911308139,
+      "draw": 0.21659540958463164,
+      "away_win": 0.2954038992845545,
+      "home_advance": 0.6061996107102344,
+      "away_advance": 0.3938003892897656
+    },
+    {
+      "stage": "Conference Semifinal",
+      "conference": "East",
+      "home": "New England",
+      "away": "Columbus",
+      "home_seed": 3,
+      "away_seed": 7,
+      "home_xg": 1.32,
+      "away_xg": 1.33,
+      "home_win": 0.3617091360883154,
+      "draw": 0.27370637798626374,
+      "away_win": 0.3645844859254209,
+      "home_advance": 0.4983869597051663,
+      "away_advance": 0.5016130402948338
+    },
+    {
+      "stage": "Conference Semifinal",
+      "conference": "West",
+      "home": "Vancouver",
+      "away": "San Jose",
+      "home_seed": 1,
+      "away_seed": 4,
+      "home_xg": 2.28,
+      "away_xg": 1.02,
+      "home_win": 0.652992211080226,
+      "draw": 0.19599441631082526,
+      "away_win": 0.1510133726089486,
+      "home_advance": 0.7748912485913031,
+      "away_advance": 0.2251087514086969
+    },
+    {
+      "stage": "Conference Semifinal",
+      "conference": "West",
+      "home": "Dallas",
+      "away": "St. Louis",
+      "home_seed": 2,
+      "away_seed": 3,
+      "home_xg": 1.95,
+      "away_xg": 1.42,
+      "home_win": 0.49495876183011756,
+      "draw": 0.2293242027351942,
+      "away_win": 0.2757170354346882,
+      "home_advance": 0.6213859601485923,
+      "away_advance": 0.37861403985140774
+    }
+  ],
+  "updated": "2026-12-05T04:11+00:00",
+  "last_game": "2026-12-03",
+  "calibration_validation": [
+    {
+      "outcome": "home",
+      "bucket": "(0.1, 0.2]",
+      "games": 2,
+      "predicted": 0.1814,
+      "actual": 0.0
+    },
+    {
+      "outcome": "home",
+      "bucket": "(0.2, 0.3]",
+      "games": 33,
+      "predicted": 0.2686,
+      "actual": 0.1212
+    },
+    {
+      "outcome": "home",
+      "bucket": "(0.3, 0.4]",
+      "games": 291,
+      "predicted": 0.3639,
+      "actual": 0.3368
+    },
+    {
+      "outcome": "home",
+      "bucket": "(0.4, 0.5]",
+      "games": 789,
+      "predicted": 0.4544,
+      "actual": 0.4094
+    },
+    {
+      "outcome": "home",
+      "bucket": "(0.5, 0.6]",
+      "games": 732,
+      "predicted": 0.5435,
+      "actual": 0.5287
+    },
+    {
+      "outcome": "home",
+      "bucket": "(0.6, 0.7]",
+      "games": 214,
+      "predicted": 0.6362,
+      "actual": 0.6121
+    },
+    {
+      "outcome": "home",
+      "bucket": "(0.7, 0.8]",
+      "games": 30,
+      "predicted": 0.7318,
+      "actual": 0.7667
+    },
+    {
+      "outcome": "draw",
+      "bucket": "(0.15, 0.175]",
+      "games": 33,
+      "predicted": 0.1636,
+      "actual": 0.2121
+    },
+    {
+      "outcome": "draw",
+      "bucket": "(0.175, 0.2]",
+      "games": 90,
+      "predicted": 0.1908,
+      "actual": 0.2
+    },
+    {
+      "outcome": "draw",
+      "bucket": "(0.2, 0.225]",
+      "games": 296,
+      "predicted": 0.2151,
+      "actual": 0.1791
+    },
+    {
+      "outcome": "draw",
+      "bucket": "(0.225, 0.25]",
+      "games": 770,
+      "predicted": 0.2392,
+      "actual": 0.2429
+    },
+    {
+      "outcome": "draw",
+      "bucket": "(0.25, 0.275]",
+      "games": 768,
+      "predicted": 0.2603,
+      "actual": 0.3047
+    },
+    {
+      "outcome": "draw",
+      "bucket": "(0.275, 0.3]",
+      "games": 127,
+      "predicted": 0.2821,
+      "actual": 0.2992
+    },
+    {
+      "outcome": "draw",
+      "bucket": "(0.3, 0.325]",
+      "games": 2,
+      "predicted": 0.3047,
+      "actual": 0.5
+    },
+    {
+      "outcome": "away",
+      "bucket": "(0.0, 0.1]",
+      "games": 9,
+      "predicted": 0.0932,
+      "actual": 0.2222
+    },
+    {
+      "outcome": "away",
+      "bucket": "(0.1, 0.2]",
+      "games": 383,
+      "predicted": 0.1685,
+      "actual": 0.1906
+    },
+    {
+      "outcome": "away",
+      "bucket": "(0.2, 0.3]",
+      "games": 1093,
+      "predicted": 0.2486,
+      "actual": 0.2543
+    },
+    {
+      "outcome": "away",
+      "bucket": "(0.3, 0.4]",
+      "games": 499,
+      "predicted": 0.3389,
+      "actual": 0.3607
+    },
+    {
+      "outcome": "away",
+      "bucket": "(0.4, 0.5]",
+      "games": 98,
+      "predicted": 0.4349,
+      "actual": 0.4694
+    },
+    {
+      "outcome": "away",
+      "bucket": "(0.5, 0.6]",
+      "games": 8,
+      "predicted": 0.5442,
+      "actual": 0.75
+    },
+    {
+      "outcome": "away",
+      "bucket": "(0.6, 0.7]",
+      "games": 1,
+      "predicted": 0.6227,
+      "actual": 1.0
+    }
+  ],
+  "ablation_validation": [
+    {
+      "Unnamed: 0": "full model",
+      "games": 2091.0,
+      "log_loss": 1.0393,
+      "brier": 0.6244,
+      "rps": 0.2171,
+      "pred_home": 0.4924,
+      "pred_draw": 0.2427,
+      "pred_away": 0.2649,
+      "act_home": 0.462,
+      "act_draw": 0.2578,
+      "act_away": 0.2802
+    },
+    {
+      "Unnamed: 0": "no pressure (g+)",
+      "games": 2091.0,
+      "log_loss": 1.0419,
+      "brier": 0.6264,
+      "rps": 0.218,
+      "pred_home": 0.4932,
+      "pred_draw": 0.244,
+      "pred_away": 0.2628,
+      "act_home": 0.462,
+      "act_draw": 0.2578,
+      "act_away": 0.2802
+    },
+    {
+      "Unnamed: 0": "no game-state discount",
+      "games": 2091.0,
+      "log_loss": 1.0387,
+      "brier": 0.6238,
+      "rps": 0.2167,
+      "pred_home": 0.4933,
+      "pred_draw": 0.2369,
+      "pred_away": 0.2698,
+      "act_home": 0.462,
+      "act_draw": 0.2578,
+      "act_away": 0.2802
+    },
+    {
+      "Unnamed: 0": "goals only (no xG)",
+      "games": 2091.0,
+      "log_loss": 1.0435,
+      "brier": 0.6269,
+      "rps": 0.218,
+      "pred_home": 0.492,
+      "pred_draw": 0.2347,
+      "pred_away": 0.2733,
+      "act_home": 0.462,
+      "act_draw": 0.2578,
+      "act_away": 0.2802
+    },
+    {
+      "Unnamed: 0": "xG only (no goals)",
+      "games": 2091.0,
+      "log_loss": 1.0426,
+      "brier": 0.627,
+      "rps": 0.2184,
+      "pred_home": 0.4925,
+      "pred_draw": 0.2472,
+      "pred_away": 0.2603,
+      "act_home": 0.462,
+      "act_draw": 0.2578,
+      "act_away": 0.2802
+    },
+    {
+      "Unnamed: 0": "plain Poisson (rho=0)",
+      "games": 2091.0,
+      "log_loss": 1.0396,
+      "brier": 0.6246,
+      "rps": 0.2172,
+      "pred_home": 0.4941,
+      "pred_draw": 0.2393,
+      "pred_away": 0.2666,
+      "act_home": 0.462,
+      "act_draw": 0.2578,
+      "act_away": 0.2802
+    },
+    {
+      "Unnamed: 0": "refit without pressure",
+      "games": 2091.0,
+      "log_loss": 1.0393,
+      "brier": 0.6244,
+      "rps": 0.2171,
+      "pred_home": 0.4936,
+      "pred_draw": 0.2421,
+      "pred_away": 0.2643,
+      "act_home": 0.462,
+      "act_draw": 0.2578,
+      "act_away": 0.2802
+    }
+  ]
+}
