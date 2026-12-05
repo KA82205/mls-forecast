@@ -48,7 +48,10 @@ def _get(endpoint: str, params: dict | None = None) -> pd.DataFrame:
         if len(page) < PAGE:
             break
         offset += PAGE
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    # the API can return the same row on two pages; drop exact repeats
+    hashable = [c for c in df.columns if not df[c].map(lambda v: isinstance(v, (list, dict))).any()]
+    return df.drop_duplicates(subset=hashable or None).reset_index(drop=True)
 
 
 def fetch_season(season: int | str) -> dict[str, pd.DataFrame]:
@@ -68,6 +71,7 @@ def team_gplus_by_game(player_gplus: pd.DataFrame) -> pd.DataFrame:
     """Sum player g+ to team-game level: buildup (pass/dribble/receive) and total."""
     if player_gplus.empty:
         return pd.DataFrame(columns=["game_id", "team_id", "gplus_buildup", "gplus_total"])
+    player_gplus = player_gplus.drop_duplicates(subset=[c for c in ("player_id", "game_id", "team_id") if c in player_gplus])
     recs = []
     for row in player_gplus.itertuples(index=False):
         build = total = 0.0

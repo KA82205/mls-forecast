@@ -29,7 +29,7 @@ def outcomes(m: pd.DataFrame) -> np.ndarray:
 def scoreable(m: pd.DataFrame) -> np.ndarray:
     """Played games whose recorded score is a 90-minute score.
     Knockout games that went to extra time are left out of scoring."""
-    et = m["knockout"] & (m["minutes"].fillna(95) > 110)
+    et = m["extra_time"] if "extra_time" in m else m["knockout"] & (m["minutes"].fillna(95) > 110)
     return (m["played"] & ~et).to_numpy()
 
 

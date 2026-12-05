@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       refit:
-        description: "Download full history and refit parameters"
+        description: "Refit parameters on the saved history"
         type: boolean
         default: false
 
@@ -28,15 +28,30 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
-      - name: Full history and refit
+      - name: Git identity
+        run: |
+          git config user.name "KA82205"
+          git config user.email "KA82205@users.noreply.github.com"
+
+      - name: Download data
+        run: |
+          if [ ! -d data/raw/2013 ]; then
+            python run.py fetch 2013-2026
+          else
+            python run.py fetch 2026
+          fi
+
+      - name: Save data
+        run: |
+          git add -A data
+          git diff --cached --quiet || git commit -m "Update MLS data $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Refit
         if: ${{ inputs.refit || hashFiles('config/params.json') == '' }}
         run: |
-          python run.py fetch 2013-2026
           python run.py fit
           python run.py backtest
-
-      - name: Refresh current season
-        run: python run.py fetch 2026
 
       - name: Forecast
         run: |
@@ -48,8 +63,6 @@ jobs:
 
       - name: Commit results
         run: |
-          git config user.name "KA82205"
-          git config user.email "KA82205@users.noreply.github.com"
           git add -A data output config
           git diff --cached --quiet || git commit -m "Update MLS forecast $(date -u +%Y-%m-%d)"
           git push

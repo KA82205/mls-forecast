@@ -1,7 +1,7 @@
 """Assemble cached ASA files into one match table, one row per game.
 
 Columns produced:
-  game_id, date, season, knockout, played, minutes,
+  game_id, date, season, knockout, extra_time, played, minutes,
   home_id, away_id, hg, ag,
   home_xg, away_xg                 all shots
   home_xg_even, away_xg_even       shots while the score was level
@@ -21,7 +21,11 @@ from .fetch import DATA_DIR
 
 
 def _read(path: Path) -> pd.DataFrame:
-    return pd.read_csv(path) if path.exists() and path.stat().st_size > 1 else pd.DataFrame()
+    if not path.exists() or path.stat().st_size <= 1:
+        return pd.DataFrame()
+    df = pd.read_csv(path)
+    keys = [c for c in ("game_id", "team_id") if c in df]
+    return df.drop_duplicates(subset=keys) if keys else df
 
 
 def _team_side(df: pd.DataFrame, value_cols: dict[str, str]) -> pd.DataFrame:
@@ -54,6 +58,8 @@ def load_season(season: int | str, data_dir: Path = DATA_DIR) -> pd.DataFrame:
     if "stage_name" in games:
         ko |= ~games["stage_name"].fillna("Regular Season").str.contains("Regular", case=False)
     m["knockout"] = ko
+    et = games.get("extra_time", pd.Series(False, index=games.index)).fillna(False).astype(bool)
+    m["extra_time"] = et | (m["minutes"].fillna(95) > 112)
     status = games.get("status")
     m["played"] = (status.eq("FullTime") if status is not None else m["hg"].notna()) & m["hg"].notna()
 
