@@ -1,0 +1,534 @@
+{
+ "cursor": "",
+ "events": [
+  {
+   "category": "Sports",
+   "collateral_return_type": "",
+   "event_ticker": "KXMLS2HSPREAD-26DEC05NECLB",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-04T01:25:48.18331Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T00:30:00Z",
+     "created_time": "2026-12-04T01:02:12.017462Z",
+     "custom_strike": {
+      "soccer_team": "5e1c3590-b0c1-415c-b127-d6a30676836b"
+     },
+     "early_close_condition": "This market will close and expire after the half ends.",
+     "event_ticker": "KXMLS2HSPREAD-26DEC05NECLB",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T04:30:00Z",
+     "expiration_value": "",
+     "floor_strike": 1.5,
+     "last_price_dollars": "0.0000",
+     "latest_expiration_time": "2026-12-08T00:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0100",
+     "no_sub_title": "New England wins the 2H by more than 1.5 goals",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T04:30:00Z",
+     "open_interest_fp": "0.00",
+     "open_time": "2026-12-04T01:06:00Z",
+     "previous_price_dollars": "0.0000",
+     "previous_yes_ask_dollars": "0.9700",
+     "previous_yes_bid_dollars": "0.0000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If New England win by more than 1.5 goals in the 2nd Half of the New England vs Columbus professional MLS soccer game originally scheduled for Dec 5, 2026, then the market resolves to Yes.",
+     "rules_secondary": "If the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 30,
+     "status": "active",
+     "strike_type": "greater",
+     "ticker": "KXMLS2HSPREAD-26DEC05NECLB-NE2",
+     "title": "New England wins by more than 1.5 goals in the 2nd Half",
+     "updated_time": "2026-12-04T01:09:45.533985Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "0.00",
+     "yes_ask_dollars": "0.9900",
+     "yes_ask_size_fp": "28.00",
+     "yes_bid_dollars": "0.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_sub_title": "New England wins the 2H by more than 1.5 goals"
+    },
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T00:30:00Z",
+     "created_time": "2026-12-04T01:02:12.017462Z",
+     "custom_strike": {
+      "soccer_team": "a88c1376-454e-46d0-a974-1d9639dd6a18"
+     },
+     "early_close_condition": "This market will close and expire after the half ends.",
+     "event_ticker": "KXMLS2HSPREAD-26DEC05NECLB",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T04:30:00Z",
+     "expiration_value": "",
+     "floor_strike": 1.5,
+     "last_price_dollars": "0.0000",
+     "latest_expiration_time": "2026-12-08T00:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0100",
+     "no_sub_title": "Columbus wins the 2H by more than 1.5 goals",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T04:30:00Z",
+     "open_interest_fp": "0.00",
+     "open_time": "2026-12-04T01:06:00Z",
+     "previous_price_dollars": "0.0000",
+     "previous_yes_ask_dollars": "0.9700",
+     "previous_yes_bid_dollars": "0.0000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Columbus win by more than 1.5 goals in the 2nd Half of the New England vs Columbus professional MLS soccer game originally scheduled for Dec 5, 2026, then the market resolves to Yes.",
+     "rules_secondary": "If the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 30,
+     "status": "active",
+     "strike_type": "greater",
+     "ticker": "KXMLS2HSPREAD-26DEC05NECLB-CLB2",
+     "title": "Columbus wins by more than 1.5 goals in the 2nd Half",
+     "updated_time": "2026-12-04T01:09:45.533985Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "0.00",
+     "yes_ask_dollars": "0.9900",
+     "yes_ask_size_fp": "28.00",
+     "yes_bid_dollars": "0.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_sub_title": "Columbus wins the 2H by more than 1.5 goals"
+    }
+   ],
+   "mutually_exclusive": false,
+   "product_metadata": {
+    "competition": "MLS",
+    "competition_scope": "2nd Half Spread"
+   },
+   "series_ticker": "KXMLS2HSPREAD",
+   "settlement_sources": [
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://espn.com"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "NE vs CLB (Dec 5)",
+   "title": "New England vs Columbus: Second Half Spread"
+  },
+  {
+   "category": "Sports",
+   "collateral_return_type": "",
+   "event_ticker": "KXMLS2HSPREAD-26DEC06CLTCIN",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-04T17:08:17.404883Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T17:00:00Z",
+     "created_time": "2026-12-04T17:03:07.795884Z",
+     "custom_strike": {
+      "soccer_team": "a0d8250b-a13f-4849-9844-4106ae45671f"
+     },
+     "early_close_condition": "This market will close and expire after the half ends.",
+     "event_ticker": "KXMLS2HSPREAD-26DEC06CLTCIN",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T21:00:00Z",
+     "expiration_value": "",
+     "floor_strike": 1.5,
+     "last_price_dollars": "0.0000",
+     "latest_expiration_time": "2026-12-08T17:00:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0400",
+     "no_sub_title": "Charlotte wins the 2H by more than 1.5 goals",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T21:00:00Z",
+     "open_interest_fp": "0.00",
+     "open_time": "2026-12-04T17:06:00Z",
+     "previous_price_dollars": "0.0000",
+     "previous_yes_ask_dollars": "0.0000",
+     "previous_yes_bid_dollars": "0.0000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Charlotte win by more than 1.5 goals in the 2nd Half of the Charlotte vs Cincinnati professional MLS soccer game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+     "rules_secondary": "If the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 30,
+     "status": "active",
+     "strike_type": "greater",
+     "ticker": "KXMLS2HSPREAD-26DEC06CLTCIN-CLT2",
+     "title": "Charlotte wins by more than 1.5 goals in the 2nd Half",
+     "updated_time": "2026-12-04T17:06:01.110877Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "0.00",
+     "yes_ask_dollars": "0.9600",
+     "yes_ask_size_fp": "85.00",
+     "yes_bid_dollars": "0.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_sub_title": "Charlotte wins the 2H by more than 1.5 goals"
+    },
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T17:00:00Z",
+     "created_time": "2026-12-04T17:03:07.795884Z",
+     "custom_strike": {
+      "soccer_team": "0d8decc6-c81f-407a-aeaf-3877020182ce"
+     },
+     "early_close_condition": "This market will close and expire after the half ends.",
+     "event_ticker": "KXMLS2HSPREAD-26DEC06CLTCIN",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T21:00:00Z",
+     "expiration_value": "",
+     "floor_strike": 1.5,
+     "last_price_dollars": "0.0000",
+     "latest_expiration_time": "2026-12-08T17:00:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0400",
+     "no_sub_title": "Cincinnati wins the 2H by more than 1.5 goals",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T21:00:00Z",
+     "open_interest_fp": "0.00",
+     "open_time": "2026-12-04T17:06:00Z",
+     "previous_price_dollars": "0.0000",
+     "previous_yes_ask_dollars": "0.0000",
+     "previous_yes_bid_dollars": "0.0000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Cincinnati win by more than 1.5 goals in the 2nd Half of the Charlotte vs Cincinnati professional MLS soccer game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+     "rules_secondary": "If the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 30,
+     "status": "active",
+     "strike_type": "greater",
+     "ticker": "KXMLS2HSPREAD-26DEC06CLTCIN-CIN2",
+     "title": "Cincinnati wins by more than 1.5 goals in the 2nd Half",
+     "updated_time": "2026-12-04T17:06:01.110877Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "0.00",
+     "yes_ask_dollars": "0.9600",
+     "yes_ask_size_fp": "150.00",
+     "yes_bid_dollars": "0.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_sub_title": "Cincinnati wins the 2H by more than 1.5 goals"
+    }
+   ],
+   "mutually_exclusive": false,
+   "product_metadata": {
+    "competition": "MLS",
+    "competition_scope": "2nd Half Spread"
+   },
+   "series_ticker": "KXMLS2HSPREAD",
+   "settlement_sources": [
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://espn.com"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "CLT vs CIN (Dec 6)",
+   "title": "Charlotte vs Cincinnati: Second Half Spread"
+  },
+  {
+   "category": "Sports",
+   "collateral_return_type": "",
+   "event_ticker": "KXMLS2HSPREAD-26DEC06DALSTL",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-04T21:17:41.161861Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T20:30:00Z",
+     "created_time": "2026-12-04T21:03:13.763671Z",
+     "custom_strike": {
+      "soccer_team": "310d308b-19f3-4f87-8cf1-bf8a1d3cc1db"
+     },
+     "early_close_condition": "This market will close and expire after the half ends.",
+     "event_ticker": "KXMLS2HSPREAD-26DEC06DALSTL",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-07T00:30:00Z",
+     "expiration_value": "",
+     "floor_strike": 1.5,
+     "last_price_dollars": "0.0000",
+     "latest_expiration_time": "2026-12-08T20:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0200",
+     "no_sub_title": "Dallas wins the 2H by more than 1.5 goals",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-07T00:30:00Z",
+     "open_interest_fp": "0.00",
+     "open_time": "2026-12-04T21:07:00Z",
+     "previous_price_dollars": "0.0000",
+     "previous_yes_ask_dollars": "0.0000",
+     "previous_yes_bid_dollars": "0.0000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Dallas win by more than 1.5 goals in the 2nd Half of the Dallas vs Saint Louis professional MLS soccer game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+     "rules_secondary": "If the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 30,
+     "status": "active",
+     "strike_type": "greater",
+     "ticker": "KXMLS2HSPREAD-26DEC06DALSTL-DAL2",
+     "title": "Dallas wins by more than 1.5 goals in the 2nd Half",
+     "updated_time": "2026-12-04T21:16:48.85116Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "0.00",
+     "yes_ask_dollars": "0.9800",
+     "yes_ask_size_fp": "345.00",
+     "yes_bid_dollars": "0.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_sub_title": "Dallas wins the 2H by more than 1.5 goals"
+    },
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T20:30:00Z",
+     "created_time": "2026-12-04T21:03:13.763671Z",
+     "custom_strike": {
+      "soccer_team": "26c2c786-7e85-4e51-ae96-8ccfa3c3f0b7"
+     },
+     "early_close_condition": "This market will close and expire after the half ends.",
+     "event_ticker": "KXMLS2HSPREAD-26DEC06DALSTL",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-07T00:30:00Z",
+     "expiration_value": "",
+     "floor_strike": 1.5,
+     "last_price_dollars": "0.0000",
+     "latest_expiration_time": "2026-12-08T20:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0200",
+     "no_sub_title": "Saint Louis wins the 2H by more than 1.5 goals",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-07T00:30:00Z",
+     "open_interest_fp": "0.00",
+     "open_time": "2026-12-04T21:07:00Z",
+     "previous_price_dollars": "0.0000",
+     "previous_yes_ask_dollars": "0.0000",
+     "previous_yes_bid_dollars": "0.0000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Saint Louis win by more than 1.5 goals in the 2nd Half of the Dallas vs Saint Louis professional MLS soccer game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+     "rules_secondary": "If the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 30,
+     "status": "active",
+     "strike_type": "greater",
+     "ticker": "KXMLS2HSPREAD-26DEC06DALSTL-STL2",
+     "title": "Saint Louis wins by more than 1.5 goals in the 2nd Half",
+     "updated_time": "2026-12-04T21:16:48.85116Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "0.00",
+     "yes_ask_dollars": "0.9800",
+     "yes_ask_size_fp": "345.00",
+     "yes_bid_dollars": "0.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_sub_title": "Saint Louis wins the 2H by more than 1.5 goals"
+    }
+   ],
+   "mutually_exclusive": false,
+   "product_metadata": {
+    "competition": "MLS",
+    "competition_scope": "2nd Half Spread"
+   },
+   "series_ticker": "KXMLS2HSPREAD",
+   "settlement_sources": [
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://espn.com"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "DAL vs STL (Dec 6)",
+   "title": "Dallas vs Saint Louis: Second Half Spread"
+  },
+  {
+   "category": "Sports",
+   "collateral_return_type": "",
+   "event_ticker": "KXMLS2HSPREAD-26DEC06VANSJ",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-05T00:05:45.561058Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T23:30:00Z",
+     "created_time": "2026-12-05T00:03:00.53887Z",
+     "custom_strike": {
+      "soccer_team": "b3fea460-61a1-48c7-a27e-9a01c39cd113"
+     },
+     "early_close_condition": "This market will close and expire after the half ends.",
+     "event_ticker": "KXMLS2HSPREAD-26DEC06VANSJ",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-07T03:30:00Z",
+     "expiration_value": "",
+     "floor_strike": 1.5,
+     "last_price_dollars": "0.0000",
+     "latest_expiration_time": "2026-12-08T23:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0200",
+     "no_sub_title": "Vancouver wins the 2H by more than 1.5 goals",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-07T03:30:00Z",
+     "open_interest_fp": "0.00",
+     "open_time": "2026-12-05T00:06:00Z",
+     "previous_price_dollars": "0.0000",
+     "previous_yes_ask_dollars": "0.0000",
+     "previous_yes_bid_dollars": "0.0000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Vancouver win by more than 1.5 goals in the 2nd Half of the Vancouver vs San Jose professional MLS soccer game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+     "rules_secondary": "If the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 30,
+     "status": "active",
+     "strike_type": "greater",
+     "ticker": "KXMLS2HSPREAD-26DEC06VANSJ-VAN2",
+     "title": "Vancouver wins by more than 1.5 goals in the 2nd Half",
+     "updated_time": "2026-12-05T00:06:01.015614Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "0.00",
+     "yes_ask_dollars": "0.9800",
+     "yes_ask_size_fp": "345.00",
+     "yes_bid_dollars": "0.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_sub_title": "Vancouver wins the 2H by more than 1.5 goals"
+    },
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T23:30:00Z",
+     "created_time": "2026-12-05T00:03:00.53887Z",
+     "custom_strike": {
+      "soccer_team": "2f088540-9c53-49d5-b38b-c75321c3e738"
+     },
+     "early_close_condition": "This market will close and expire after the half ends.",
+     "event_ticker": "KXMLS2HSPREAD-26DEC06VANSJ",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-07T03:30:00Z",
+     "expiration_value": "",
+     "floor_strike": 1.5,
+     "last_price_dollars": "0.0000",
+     "latest_expiration_time": "2026-12-08T23:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "1.0000",
+     "no_bid_dollars": "0.0200",
+     "no_sub_title": "San Jose wins the 2H by more than 1.5 goals",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-07T03:30:00Z",
+     "open_interest_fp": "0.00",
+     "open_time": "2026-12-05T00:06:00Z",
+     "previous_price_dollars": "0.0000",
+     "previous_yes_ask_dollars": "0.0000",
+     "previous_yes_bid_dollars": "0.0000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If San Jose win by more than 1.5 goals in the 2nd Half of the Vancouver vs San Jose professional MLS soccer game originally scheduled for Dec 6, 2026, then the market resolves to Yes.",
+     "rules_secondary": "If the match is cancelled before kickoff or kickoff is delayed by more than 48 hours from its originally scheduled time, this market settles at the fair market price.\n\nIf the match begins play and is suspended or abandoned and does not resume within 48 hours of the originally scheduled kickoff, any market whose outcome is already certain settles on that result. All remaining markets settle at the fair market price at the time of suspension.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 30,
+     "status": "active",
+     "strike_type": "greater",
+     "ticker": "KXMLS2HSPREAD-26DEC06VANSJ-SJ2",
+     "title": "San Jose wins by more than 1.5 goals in the 2nd Half",
+     "updated_time": "2026-12-05T00:06:01.015614Z",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "0.00",
+     "yes_ask_dollars": "0.9800",
+     "yes_ask_size_fp": "345.00",
+     "yes_bid_dollars": "0.0000",
+     "yes_bid_size_fp": "0.00",
+     "yes_sub_title": "San Jose wins the 2H by more than 1.5 goals"
+    }
+   ],
+   "mutually_exclusive": false,
+   "product_metadata": {
+    "competition": "MLS",
+    "competition_scope": "2nd Half Spread"
+   },
+   "series_ticker": "KXMLS2HSPREAD",
+   "settlement_sources": [
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com"
+    },
+    {
+     "name": "ESPN",
+     "url": "https://espn.com"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "VAN vs SJ (Dec 6)",
+   "title": "Vancouver vs San Jose: Second Half Spread"
+  }
+ ],
+ "milestones": []
+}
