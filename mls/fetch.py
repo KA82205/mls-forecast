@@ -84,7 +84,10 @@ def team_gplus_by_game(player_gplus: pd.DataFrame) -> pd.DataFrame:
     return df.groupby(["game_id", "team_id"], as_index=False).sum()
 
 
-def save_season(season: int | str, frames: dict[str, pd.DataFrame]) -> None:
+def save_season(season: int | str, frames: dict[str, pd.DataFrame]) -> bool:
+    """Save one season's files; a season ASA has no games for is not saved."""
+    if frames.get("games") is None or frames["games"].empty:
+        return False
     d = DATA_DIR / str(season)
     d.mkdir(parents=True, exist_ok=True)
     for name, df in frames.items():
@@ -92,6 +95,7 @@ def save_season(season: int | str, frames: dict[str, pd.DataFrame]) -> None:
             team_gplus_by_game(df).to_csv(d / "team_gplus.csv", index=False)
         else:
             df.to_csv(d / f"{name}.csv", index=False)
+    return True
 
 
 def fetch_teams() -> pd.DataFrame:
@@ -105,20 +109,21 @@ def fetch_teams() -> pd.DataFrame:
     return df
 
 
-if __name__ == "__main__":
-    import argparse
+def has_games(season: str) -> bool:
+    """Does ASA list any games under this season label? One quick request."""
+    try:
+        r = requests.get(BASE_URL + "games", params={"season_name": season}, timeout=60)
+        return r.status_code == 200 and isinstance(r.json(), list) and len(r.json()) > 0
+    except (requests.RequestException, ValueError):
+        return False
 
-    p = argparse.ArgumentParser(description="Download MLS seasons from ASA")
-    p.add_argument("seasons", nargs="+", help="e.g. 2013 2014 ... or 2013-2026")
-    a = p.parse_args()
-    seasons: list[int] = []
-    for tok in a.seasons:
-        if "-" in tok:
-            lo, hi = map(int, tok.split("-"))
-            seasons += list(range(lo, hi + 1))
-        else:
-            seasons.append(int(tok))
-    fetch_teams()
-    for s in seasons:
-        print(f"fetching {s} ...", flush=True)
-        save_season(s, fetch_season(s))
+
+def current_seasons(today, saved_labels: list[str]) -> list[str]:
+    """Seasons worth refreshing now: whichever labels ASA uses for the season in
+    progress (or about to start), plus the newest saved season in case its last
+    results are still coming in."""
+    from .seasons import candidates
+    found = [s for s in candidates(today) if s in saved_labels or has_games(s)]
+    if saved_labels and saved_labels[-1] not in found:
+        found.append(saved_labels[-1])
+    return sorted(set(found))

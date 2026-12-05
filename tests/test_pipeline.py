@@ -19,9 +19,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mls import backtest as bt  # noqa: E402
 from mls.data import load_all  # noqa: E402
 from mls.dixon_coles import wdl  # noqa: E402
-from mls.playoffs import best_of_three, match_advance, extra_time_wdl, Bracket, simulate_playoffs  # noqa: E402
+from mls import league as L  # noqa: E402
+from mls.playoffs import best_of_three, match_advance, extra_time_wdl  # noqa: E402
 from mls.ratings import Params, walk  # noqa: E402
-from mls.simulate import simulate_season  # noqa: E402
+from mls.seasons import candidates, expand, validation_split  # noqa: E402
 
 
 def make_data(root: Path, seasons=range(2013, 2027), n_teams=20, seed=1):
@@ -84,20 +85,65 @@ def test_playoff_formulas():
     print(f"playoff formulas ok: single={g1:.3f} best-of-3={closed:.3f}")
 
 
+def test_seasons():
+    from datetime import date
+    assert sorted(["2027-28", "2026", "2027", "2028-29"]) == ["2026", "2027", "2027-28", "2028-29"]
+    assert "2027" in candidates(date(2027, 3, 1)) and "2027-28" in candidates(date(2027, 9, 1))
+    assert "2027-28" in candidates(date(2028, 3, 1))
+    assert expand(["2013..2015"], [], date(2026, 1, 1)) == ["2013", "2014", "2015"]
+    tr, te = validation_split([str(y) for y in range(2013, 2027)])
+    assert tr[-1] == "2022" and te == ["2023", "2024", "2025", "2026"]
+    cfg = L.load_config()
+    assert L.format_for("2026-01-01", cfg).per_conference == 9
+    assert L.format_for("2027-01-01", cfg).id == "sprint-2027"
+    assert L.format_for("2027-07-15", cfg).id == cfg["default_format"]
+    print("season labels and formats ok")
+
+
+def test_bracket_resolution():
+    """Fill a bracket from seeds and a few results, in both formats."""
+    cfg = L.load_config()
+    fmt = L.format_for("2026-01-01", cfg)
+    east = [f"E{i}" for i in range(1, 10)]
+    west = [f"W{i}" for i in range(1, 10)]
+    better = {t: 100 - i for i, t in enumerate(east + west)}
+    games = [  # 8 v 9 Wild Card won by 9 on penalties; 1 v 9 series 1-1 so far
+        {"id": "g1", "date": "2026-11-01", "state": "post", "home": "E8", "away": "E9", "score": [1, 1],
+         "pens": [3, 4], "winner": "E9"},
+        {"id": "g2", "date": "2026-11-03", "state": "post", "home": "E1", "away": "E9", "score": [2, 0],
+         "pens": [None, None], "winner": "E1"},
+        {"id": "g3", "date": "2026-11-06", "state": "post", "home": "E9", "away": "E1", "score": [1, 0],
+         "pens": [None, None], "winner": "E9"},
+    ]
+    b = L.resolve_bracket(fmt, ["East", "West"], {"East": east, "West": west}, better, games)
+    assert b["East"]["WC"][0]["winner"] == "E9"
+    r1 = b["East"]["R1"][0]
+    assert r1["teams"] == ["E1", "E9"] and r1["wins"] == [1, 1] and r1["winner"] is None
+    assert b["East"]["SF"][0]["teams"] == [None, None]
+    sprint = L.format_for("2027-03-01", cfg)
+    b2 = L.resolve_bracket(sprint, ["East", "West"], {"East": east[:8], "West": west[:8]}, better, [])
+    assert [s["teams"] for s in b2["East"]["QF"]] == [["E1", "E8"], ["E4", "E5"], ["E2", "E7"], ["E3", "E6"]]
+    assert "WC" not in b2["East"] and b2["Final"]["teams"] == [None, None]
+    print("bracket resolution ok")
+
+
 def main():
     test_playoff_formulas()
+    test_seasons()
+    test_bracket_resolution()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         teams = make_data(root)
         m = load_all(range(2013, 2027), root)
+        assert m["season"].iloc[0] == "2013" and m["season"].iloc[-1] == "2026"
         assert len(m) > 5000 and m["home_xg_even"].notna().mean() > 0.9
         p0 = Params()
         P = bt.predict(m, p0)
         assert np.allclose(P.sum(1), 1) and (P >= 0).all()
 
-        p = bt.fit(m, range(2013, 2023), p0=Params(home=0.1, k=0.02, w_press=0.0), maxiter=250)
+        p = bt.fit(m, [str(y) for y in range(2013, 2023)], p0=Params(home=0.1, k=0.02, w_press=0.0), maxiter=250)
         print("fitted:", {k: round(v, 3) for k, v in p.to_dict().items()})
-        test = range(2023, 2027)
+        test = [str(y) for y in range(2023, 2027)]
         res = bt.evaluate(m, p, test)
         print({k: round(v, 4) for k, v in res.items()})
         assert 0.1 < p.home < 0.35, "home edge should be near the true 0.22"
@@ -112,18 +158,36 @@ def main():
         print(bt.ablation(m, p, test)[["log_loss", "rps", "pred_draw", "act_draw"]].round(4))
 
         st, _, _ = walk(m, p)
-        cur = m[m.season == 2026]
+        cur = m[m.season == "2026"]
         conf_of = {t: ("East" if i % 2 else "West") for i, t in enumerate(teams)}
-        sim = simulate_season(cur, st, p, conf_of, n=400, spots=9)
-        assert abs(sim["Champion"].sum() - 1) < 1e-9 and abs(sim["shield"].sum() - 1) < 1e-9
-        assert abs(sim["playoffs"].sum() - 18) < 1e-9
-        print(sim[["conference", "proj_points", "playoffs", "shield", "Champion"]].head(6).round(3))
+        cfg = L.load_config()
+        lam = lambda h, a: st.lambdas(h, a, p)
+        done, left = cur[cur.played], cur[~cur.played]
+        base = L.table_from_results(list(zip(done.home_id, done.away_id, done.hg.astype(int), done.ag.astype(int))),
+                                    teams, cfg)
+        for start, spots in (("2026-01-01", 9), ("2027-01-01", 8)):
+            fmt = L.format_for(start, cfg)
+            sim = L.simulate_season(teams, conf_of, ["East", "West"], base, list(zip(left.home_id, left.away_id)),
+                                    lam, p.rho, fmt, cfg, n=4000)
+            tot = lambda k: sum(v[k] for v in sim.values())
+            assert abs(tot("Champion") - 1) < 1e-9 and abs(tot("shield") - 1) < 1e-9
+            assert abs(tot("Playoffs") - 2 * spots) < 1e-9 and abs(tot(fmt.final.key) - 2) < 1e-9
+            pts_now = {t: base[t]["pts"] for t in teams}
+            assert all(sim[t]["proj_pts"] >= pts_now[t] for t in teams)
+            print(fmt.id, {t: round(v["Champion"], 3) for t, v in sorted(sim.items(), key=lambda x: -x[1]["Champion"])[:4]})
 
-        east = [t for t in sim.index if conf_of[t] == "East"][:9]
-        west = [t for t in sim.index if conf_of[t] == "West"][:9]
-        po = simulate_playoffs(st, p, Bracket(east, west, {}, decided={"E-WC": east[8]}), n=4000)
-        assert po[east[7]]["R1"] == 0 and po[east[8]]["R1"] == 1
-        assert abs(sum(v["Champion"] for v in po.values()) - 1) < 1e-9
+        # a decided Wild Card: the 8 seed never reaches Round One, the 9 seed always does
+        fmt = L.format_for("2026-01-01", cfg)
+        M = L.Matchups(teams, lam, p.rho)
+        east = [t for t in teams if conf_of[t] == "East"][:9]
+        west = [t for t in teams if conf_of[t] == "West"][:9]
+        n = 4000
+        seeds = {c: np.tile(np.array([M.idx[t] for t in lst]), (n, 1)) for c, lst in (("East", east), ("West", west))}
+        strength = np.tile(np.arange(len(teams), dtype=float)[::-1], (n, 1))
+        counts = L.simulate_playoffs(fmt, ["East", "West"], seeds, strength, M, np.random.default_rng(3),
+                                     decided={"E-WC-1": M.idx[east[8]]})
+        assert counts["R1"][M.idx[east[7]]] == 0 and counts["R1"][M.idx[east[8]]] == n
+        assert counts["Champion"].sum() == n
         print("all checks passed")
 
 

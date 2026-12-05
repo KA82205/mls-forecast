@@ -1,7 +1,14 @@
 # MLS Forecast
 
-Match-by-match win/draw/loss probabilities for Major League Soccer, a simulated playoff bracket
-with title odds, team power ratings, and a live match view. Site: https://ka82205.github.io/mls-forecast/
+Match-by-match win/draw/loss probabilities for Major League Soccer, projected standings with
+playoff and title odds, the playoff bracket, team power ratings, and a live match view.
+Site: https://ka82205.github.io/mls-forecast/
+
+The site follows the season by itself. Before and during the regular season it shows every
+upcoming match, projected standings and playoff, Supporters' Shield and MLS Cup chances. Once the
+regular season ends it switches to the bracket. Nothing in the code names a year: seasons, the
+schedule and the standings come from the data, and the playoff format comes from
+`config/league.json`.
 
 ## How the model works
 
@@ -23,8 +30,14 @@ teams win less often than they did a decade ago).
 Poisson's tendency to under-predict 0-0 and 1-1 draws. Every parameter is fit on past seasons by
 minimising out-of-sample prediction error, and the model is checked for calibration.
 
-**4. Playoffs: who advances.** A playoff game cannot end level, so the 90-minute draw chance is
-resolved by round:
+**4. The rest of the season.** Every remaining league match is played out 20,000 times with
+today's ratings. Each simulated table is ranked with the league's tiebreakers (points, wins, goal
+difference, goals scored), seeds the playoffs, and the bracket is played too. That gives projected
+points and the chances to make the playoffs, finish first, win the Supporters' Shield and win
+MLS Cup.
+
+**5. Playoffs: who advances.** A playoff game cannot end level, so the 90-minute draw chance is
+resolved by each round's rule in `config/league.json`. In the current format:
 
 | Round | After 90 minutes level |
 |---|---|
@@ -34,7 +47,7 @@ resolved by round:
 
 Shootouts are treated as 50/50.
 
-**5. Live win probability** (in the browser). During a match the pre-match scoring rates are
+**6. Live win probability** (in the browser). During a match the pre-match scoring rates are
 scaled to the time left and applied from the current score. A red card lowers the short-handed
 side's rate by about a third and raises the opponent's by about a quarter.
 
@@ -43,25 +56,33 @@ side's rate by about a third and raises the opponent's by about a quarter.
 | Source | Used for | Where it lands |
 |---|---|---|
 | [American Soccer Analysis](https://www.americansocceranalysis.com/) API | Results, xG (all shots and level-score shots), passing, goals added, 2013 onward | `data/raw/` |
-| ESPN public feed | Playoff schedule and results, seeds, club names, colours and crest addresses, lineups, live match state | `data/ext/`, and read directly by the site during matches |
+| ESPN public feed | The season's schedule and results, standings, club names, colours and crest addresses, lineups, live match state | `data/ext/`, and read directly by the site during matches |
 | League player status report | Injuries and suspensions, entered by hand | `config/availability.json` |
 
 ## Pipeline
 
 ```
 pip install -r requirements.txt
-python run.py fetch 2013-2026     # match history (slow the first time)
+python run.py fetch current       # the season in progress; the whole history on a first run
 python run.py names               # club and head-coach names only (fetch does this too)
-python run.py fit                 # fit parameters (train 2013-2022)
+python run.py fit                 # fit parameters, holding out the four most recent seasons
 python run.py backtest            # held-out scores, calibration, ablation
-python run.py ext                 # schedule, results, seeds, lineups
+python run.py refit-if-due        # validate and refit once a new season has been completed
+python run.py ext                 # schedule, results, standings, lineups
 python run.py site                # docs/data/forecast.json for the website
 ```
 
-`python run.py site` builds everything the site shows: team ratings, the bracket worked out from
-the seeds and results so far, 20,000 simulations of what is left, a forecast for every upcoming
-match, lineups, match notes and form. It is deterministic, so the file only changes when the
-inputs do.
+Seasons are named the way American Soccer Analysis names them: `2026` for a calendar-year season,
+something like `2027-28` for one that spans two years. `fetch current` tries the likely names for
+today's date and keeps the ones that exist, so the move to a summer-to-spring calendar needs no
+code change. Season names sort correctly as text, which is all the model needs.
+
+`python run.py site` builds everything the site shows: team ratings, standings, the simulation of
+the rest of the season (or of the bracket, once the playoffs start), a forecast for every match
+in the next week or so (always at least the next full round), lineups, match notes and form. It
+is deterministic, so the file only changes when the inputs do. A season ESPN has started but the
+match history has not reached yet gets the between-seasons rating carryover straight away, so
+opening-day forecasts are not stale.
 
 **Locked forecasts.** While a match is still to be played, its forecast is rewritten on every
 build and stored in `data/locked.json`. Once the match kicks off the stored forecast is never
@@ -72,18 +93,25 @@ touched again; the site shows it as the pre-match forecast next to the live numb
 - `.github/workflows/live.yml` runs every 20 minutes and on changes to code or config: ESPN
   snapshot, site build, commit if anything changed.
 - `.github/workflows/update.yml` runs four times a day: refreshes the current season's match
-  history, then the same snapshot and build. Run it by hand with **refit** ticked to re-fit the
-  parameters.
+  history, refits the parameters if a season has been completed since the last fit, then the
+  same snapshot and build. Run it by hand with **refit** ticked to force a refit.
 
 ## Things to maintain by hand
 
 - **`config/availability.json`**: before each round, copy the entries from the league's player
   status report, set `updated`, and list the match days it covers (US Eastern dates) in `covers`.
   Saving the file rebuilds the site.
-- **`config/market.json`**: links to prediction markets. `enabled` is `false`, so no market prices
-  are fetched or shown. Turn it on only with the provider's permission to republish its prices.
-- **`config/conferences.json`** and the season numbers in the workflows change when the league's
-  format or calendar does.
+- **`config/league.json`**: points, tiebreakers and playoff formats. A format lists its rounds in
+  order; each round names its ties by seed (`1`) or by the winner of an earlier tie (`"R1.2"`),
+  says whether it is one game or a best of three, and whether a level game goes to extra time or
+  straight to penalties. `formats_by_date` says which format applies to seasons starting in a date
+  range. The 2027 Sprint Season format is entered from the league's announcement (top eight per
+  conference, single elimination, better record hosts); the pairings and extra-time rule are
+  assumed until MLS confirms them, and the site says so. When MLS announces the 2027-28 playoff
+  format, add it here and point a date range at it.
+- **`config/market.json`**: links to prediction markets, built from the match date and club codes.
+  `enabled` is `false`, so no market prices are fetched or shown. Turn it on only with the
+  provider's permission to republish its prices.
 
 ## Checking the model
 

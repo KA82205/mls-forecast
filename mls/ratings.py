@@ -86,7 +86,7 @@ class State:
     d: dict = field(default_factory=dict)
     mu: float = 0.33
     home: float | None = None
-    season: int | None = None
+    season: str | None = None
     gplus_mean: float = 0.0
     vert_mean: float = 0.0
 
@@ -96,7 +96,7 @@ class State:
         la = np.exp(self.mu + self.a.get(away_id, 0.0) - self.d.get(home_id, 0.0))
         return float(lh), float(la)
 
-    def new_season(self, season: int, teams, p: Params):
+    def new_season(self, season: str, teams, p: Params):
         for t in list(self.a):
             self.a[t] *= p.carry
             self.d[t] *= p.carry
@@ -140,7 +140,7 @@ def walk(matches: pd.DataFrame, p: Params, state: State | None = None, record: b
     cols = ["home_id", "away_id", "hg", "ag", "home_xg", "away_xg", "home_xg_even", "away_xg_even",
             "home_gplus", "away_gplus", "home_vert", "away_vert", "played", "minutes"]
     for i, r in enumerate(matches[cols].itertuples(index=False)):
-        s = int(seasons[i])
+        s = seasons[i]
         if st.season != s:
             st.new_season(s, season_teams[s], p)
         lh, la = st.lambdas(r.home_id, r.away_id, p)

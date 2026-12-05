@@ -24,7 +24,18 @@
   const fMonthDay = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
   const kick = iso => `${fDow.format(new Date(iso))} ${fTime.format(new Date(iso))}`;
   const kickShort = iso => `${fDow.format(new Date(iso))} ${fClock.format(new Date(iso))}`;
-  const roundTag = v => (v.round === 'SF' ? `${v.conference} semifinal` : v.round === 'CF' ? `${v.conference} final` : v.round === 'R1' ? `${v.conference} Round One` : v.round === 'WC' ? `${v.conference} Wild Card` : 'MLS Cup');
+  const FMT = () => D.format || { rounds: [], final: { key: 'Final', name: 'MLS Cup', plural: 'MLS Cup' } };
+  const RD = key => { const f = FMT(); return key === f.final.key ? f.final : f.rounds.find(r => r.key === key) || null; };
+  const isKO = v => (v.knockout != null ? !!v.knockout : v.round !== 'RS');
+  const PHASE = () => (D.season && D.season.phase) || 'playoffs';
+  const knockoutPhase = () => ['playoffs', 'complete'].includes(PHASE());
+  const roundTag = v => {
+    if (!isKO(v)) return 'Regular season';
+    const r = RD(v.round);
+    if (!r) return 'Playoffs';
+    if (v.round === FMT().final.key) return r.name;
+    return `${v.conference || ''} ${r.name.replace(/^Conference\s+/i, '')}`.trim();
+  };
   const dayRange = days => {
     if (!days.length) return '';
     const a = new Date(days[0] + 'T12:00:00'), b = new Date(days[days.length - 1] + 'T12:00:00');
@@ -164,13 +175,14 @@
     const t = clockParts(v.clock);
     const k = M.et_share * M.et_fatigue;
     const viaExtra = (ld, frac) => { const [w, d] = spread(lh * k * frac, la * k * frac, ld); return w + d * M.shootout_home; };
-    if (ph === 'et') { const p = viaExtra(lead, clamp((120 - Math.min(t.min, 120)) / 30, 0.03, 1)); return { home: p, away: 1 - p }; }
+    if (ph === 'et' && isKO(v)) { const p = viaExtra(lead, clamp((120 - Math.min(t.min, 120)) / 30, 0.03, 1)); return { home: p, away: 1 - p }; }
     let frac;
     if (ph === 'ht') frac = 0.5;
     else if (ph === 'break') frac = 0;
     else if (ph === 'h1') frac = (90 - Math.min(t.min, 45)) / 90;
     else frac = t.min >= 90 ? Math.max(1, 5 - t.added) / 90 : (90 - t.min) / 90;
     const [w, d, l] = spread(lh * frac, la * frac, lead);
+    if (!isKO(v)) return { home: w, draw: d, away: l, reg: [w, d, l], reds: rh + ra, league: true };
     const level = fc.extra_time ? viaExtra(0, 1) : M.shootout_home;
     const p = w + d * level;
     return { home: p, away: 1 - p, reg: [w, d, l], reds: rh + ra };
@@ -195,13 +207,17 @@
     const c = fieldPair(v.h, v.a);
     const ph = phase(v);
     const scored = v.state !== 'pre';
+    const ko = isKO(v);
     const side = (t, away) => {
-      const adv = v.fc ? (away ? v.fc.away_advance : v.fc.home_advance) : null;
+      const adv = v.fc ? (ko ? (away ? v.fc.away_advance : v.fc.home_advance) : (away ? v.fc.away_win : v.fc.home_win)) : null;
       const lv = v.live && v.live.home != null ? (away ? v.live.away : v.live.home) : null;
       let line = '';
-      if (ph === 'post') line = v.winner === t.abbr ? '<b>Advances</b>' : (adv != null ? `<b>${pct(adv)}%</b> pre-match` : '');
-      else if (lv != null) line = `<b>${pct(lv)}%</b> live`;
-      else if (adv != null) line = `<b>${pct(adv)}%</b> to advance`;
+      if (ph === 'post') {
+        if (v.winner === t.abbr) line = !ko ? '<b>Won</b>' : v.round === FMT().final.key ? '<b>Champions</b>' : '<b>Advances</b>';
+        else if (!ko && !v.winner && v.score[0] != null) line = '<b>Draw</b>';
+        else if (adv != null) line = `<b>${pct(adv)}%</b> pre-match`;
+      } else if (lv != null) line = `<b>${pct(lv)}%</b> ${ko ? 'live' : 'to win, live'}`;
+      else if (adv != null) line = `<b>${pct(adv)}%</b> ${ko ? 'to advance' : 'to win'}`;
       return `<div class="plate__side${away ? ' plate__side--away' : ''}">
         <span class="disc">${crest(t.abbr)}</span>
         <strong class="plate__abbr">${esc(t.abbr)}</strong>
@@ -211,7 +227,7 @@
     };
     const mid = scored
       ? `<div class="plate__mid plate__mid--score" aria-label="Score">${v.score[0] ?? 0}<span aria-hidden="true">–</span>${v.score[1] ?? 0}</div>`
-      : '<div class="plate__mid" aria-hidden="true">VS</div>';
+      : `<div class="plate__mid" aria-hidden="true">VS${!ko && v.fc ? `<small>Draw ${pct(v.fc.draw)}%</small>` : ''}</div>`;
     const where = [v.venue, v.city].filter(Boolean).map(esc).join(' · ');
     return `<article class="plate${small ? ' plate--sm' : ''}" style="--c-home:${c.hc};--c-away:${c.ac};--t-home:${c.th};--t-away:${c.ta}">
       <div class="plate__fields" aria-hidden="true"><i></i><i></i></div>
@@ -234,16 +250,22 @@
   function lockbox(v) {
     const fc = v.fc;
     if (!fc) return '';
-    const fav = fc.home_advance >= fc.away_advance ? [v.home, fc.home_advance] : [v.away, fc.away_advance];
+    const ko = isKO(v);
+    const hp = ko ? fc.home_advance : fc.home_win, ap = ko ? fc.away_advance : fc.away_win;
+    const fav = hp >= ap ? [v.home, hp] : [v.away, ap];
     const s = fc.scores && fc.scores[0];
     const pre = v.state === 'pre';
     let out = `<div class="lockbox">
       <div class="lockbox__top"><span class="tag tag--accent stamp">${ICON.lock} Pre-match forecast</span><span class="tag tag--muted">${pre ? 'Locks at kickoff' : 'Locked · ' + esc(fClock.format(new Date(v.date)))}</span></div>
-      <div class="lockbox__line"><span>${esc(v.home)} <b>${fc.home_xg.toFixed(1)}</b> : <b>${fc.away_xg.toFixed(1)}</b> ${esc(v.away)} <span class="cap">expected goals</span></span><span><b>${esc(fav[0])} ${pct(fav[1])}%</b> to advance</span></div>
+      <div class="lockbox__line"><span>${esc(v.home)} <b>${fc.home_xg.toFixed(1)}</b> : <b>${fc.away_xg.toFixed(1)}</b> ${esc(v.away)} <span class="cap">expected goals</span></span><span><b>${esc(fav[0])} ${pct(fav[1])}%</b> ${ko ? 'to advance' : `to win · draw ${pct(fc.draw)}%`}</span></div>
       ${pre && s ? `<div class="cap">Most likely score ${s.h}–${s.a} (${pct(s.p)}%)</div>` : ''}
     </div>`;
     if (v.live && v.live.home != null) {
       const lf = v.live.home >= v.live.away ? [v.home, v.live.home] : [v.away, v.live.away];
+      if (v.live.league) {
+        out += `<div class="lockbox lockbox--live"><div class="lockbox__line"><span class="tag tag--live"><span class="dot"></span> Live</span><span><b>${esc(v.home)} ${pct(v.live.home)}%</b> · draw ${pct(v.live.draw)}% · <b>${esc(v.away)} ${pct(v.live.away)}%</b></span></div></div>`;
+        return out;
+      }
       out += `<div class="lockbox lockbox--live"><div class="lockbox__line"><span class="tag tag--live"><span class="dot"></span> Live win probability</span><span><b>${esc(lf[0])} ${pct(lf[1])}%</b></span></div></div>`;
     }
     return out;
@@ -255,11 +277,11 @@
       const lost = v.state === 'post' && v.winner && v.winner !== t.abbr;
       const val = scored
         ? `${v.score[i] ?? 0}${v.pens[i] != null ? `<small>(${v.pens[i]})</small>` : ''}`
-        : (v.fc ? `${pct(i ? v.fc.away_advance : v.fc.home_advance)}<small>%</small>` : '');
+        : (v.fc ? `${pct(isKO(v) ? (i ? v.fc.away_advance : v.fc.home_advance) : (i ? v.fc.away_win : v.fc.home_win))}<small>%</small>` : '');
       return `<div class="fx__row${lost ? ' is-out' : ''}">${crest(t.abbr)}<span class="fx__team">${esc(t.abbr)}${i === 0 ? ' <span class="pill">Home</span>' : ''}</span><span class="fx__val">${val}</span></div>`;
     };
     return `<article class="fx">
-      <div class="fx__meta"><span class="tag ${isLive(v) ? 'tag--live' : 'tag--muted'}">${isLive(v) ? '<span class="dot"></span>' : ''}${esc(statusLabel(v))}</span><span class="tag tag--muted">${scored ? 'Score' : 'To advance'}</span></div>
+      <div class="fx__meta"><span class="tag ${isLive(v) ? 'tag--live' : 'tag--muted'}">${isLive(v) ? '<span class="dot"></span>' : ''}${esc(statusLabel(v))}</span><span class="tag tag--muted">${scored ? 'Score' : isKO(v) ? 'To advance' : 'To win'}</span></div>
       ${row(v.h, 0)}${row(v.a, 1)}
       <div class="cap">${esc(v.conference ? v.conference + ' · ' : '')}${esc(v.venue || '')}</div>
       ${lockbox(v)}
@@ -267,10 +289,65 @@
     </article>`;
   }
 
+  /* One league match as a compact row: time, home, three-way bar or score, away. */
+  function fxRow(v) {
+    const scored = v.state !== 'pre';
+    const fc = v.fc;
+    const lp = v.live && v.live.league ? v.live : null;
+    const p = lp ? [lp.home, lp.draw, lp.away] : fc ? [fc.home_win, fc.draw, fc.away_win] : null;
+    let mid;
+    if (scored) {
+      mid = `<span class="fr__score">${v.score[0] ?? 0}<span aria-hidden="true">–</span>${v.score[1] ?? 0}</span>`;
+    } else if (p) {
+      mid = `<span class="fr__odds"><b>${pct(p[0])}</b><span class="bar bar--mini" role="img" aria-label="${esc(v.h.short)} ${pct(p[0])}%, draw ${pct(p[1])}%, ${esc(v.a.short)} ${pct(p[2])}%"><i class="b-home" style="flex:${Math.max(p[0], 0.001).toFixed(4)} 1 0"></i><i class="b-draw" style="flex:${Math.max(p[1], 0.001).toFixed(4)} 1 0"></i><i class="b-away" style="flex:${Math.max(p[2], 0.001).toFixed(4)} 1 0"></i></span><b>${pct(p[2])}</b></span>`;
+    } else mid = '<span class="fr__odds"></span>';
+    const when = isLive(v) ? `<span class="tag tag--live"><span class="dot"></span>${esc(v.clock || 'Live')}</span>`
+      : v.state === 'post' ? '<span class="tag tag--muted">Final</span>' : `<span class="fr__time">${esc(fClock.format(new Date(v.date)))}</span>`;
+    const lost = i => v.state === 'post' && v.winner && v.winner !== (i ? v.away : v.home);
+    return `<a class="fr${isLive(v) ? ' is-live' : ''}" href="#match/${v.id}">
+      <span class="fr__when">${when}</span>
+      <span class="fr__team${lost(0) ? ' is-out' : ''}">${crest(v.home)}<span>${esc(v.home)}</span></span>
+      ${mid}
+      <span class="fr__team fr__team--away${lost(1) ? ' is-out' : ''}"><span>${esc(v.away)}</span>${crest(v.away)}</span>
+    </a>`;
+  }
+  function slateDays(list) {
+    const days = [...new Set(list.map(v => v.day))].sort();
+    return days.map(d => `<div class="fday"><div class="fday__head">${esc(fDay.format(new Date(d + 'T12:00:00')))}</div>${list.filter(v => v.day === d).map(fxRow).join('')}</div>`).join('');
+  }
+
   /* ------------------------------------------------------------- bracket */
-  const ROUND_LABEL = { WC: 'Wild Card', R1: 'Round One', SF: 'Semifinals', CF: 'Conference final', Final: 'MLS Cup' };
-  const ROUND_PLURAL = { WC: 'Wild Card', R1: 'Round One', SF: 'Conference Semifinals', CF: 'Conference Finals', Final: 'MLS Cup' };
-  function slotHTML(s, feeders) {
+  /* Where each tie sits: the round with the most ties sets the rows; later
+     rounds span their feeders, earlier (play-in) rounds sit beside the tie they feed. */
+  function bracketLayout() {
+    const rounds = FMT().rounds;
+    if (!rounds.length) return { R: 1, span: {} };
+    let base = 0;
+    rounds.forEach((r, i) => { if (r.pairs.length > rounds[base].pairs.length) base = i; });
+    const R = rounds[base].pairs.length, span = {};
+    rounds[base].pairs.forEach((_, i) => { span[`${rounds[base].key}.${i + 1}`] = [i, i + 1]; });
+    for (let r = base + 1; r < rounds.length; r++) {
+      rounds[r].pairs.forEach((pr, i) => {
+        const sp = pr.map(ref => span[ref]).filter(Boolean);
+        span[`${rounds[r].key}.${i + 1}`] = sp.length ? [Math.min(...sp.map(x => x[0])), Math.max(...sp.map(x => x[1]))] : [0, R];
+      });
+    }
+    for (let r = base - 1; r >= 0; r--) {
+      rounds[r].pairs.forEach((_, i) => {
+        const ref = `${rounds[r].key}.${i + 1}`;
+        const j = rounds[r + 1].pairs.findIndex(pr => pr.map(String).includes(ref));
+        const tgt = j >= 0 ? span[`${rounds[r + 1].key}.${j + 1}`] : [i, i + 1];
+        span[ref] = [tgt[0], tgt[0] + 1];
+      });
+    }
+    return { R, span };
+  }
+  const feederOf = (c, ref) => {
+    const m = /^(\w+)\.(\d+)$/.exec(String(ref));
+    return m && D.bracket[c] && D.bracket[c][m[1]] ? D.bracket[c][m[1]][+m[2] - 1] : null;
+  };
+  const feedersOf = (c, s) => (s.from || []).map(ref => feederOf(c, ref));
+  function slotHTML(s, feeders, style) {
     const g = s.games[s.games.length - 1];
     const L = g && live[g.id];
     const inPlay = L && L.state === 'in';
@@ -278,13 +355,14 @@
     const linkId = g && D.matches.some(m => m.id === g.id) ? g.id : null;
     const done = !!s.winner || !!justDone;
     const winner = s.winner || (justDone ? L.winner : null);
+    const fin = s.round === FMT().final.key;
     const row = i => {
       const ab = s.teams[i];
       if (!ab) {
         const f = feeders && feeders[i];
         const names = f && f.teams ? (f.winner ? [f.winner] : f.teams.filter(Boolean)) : [];
-        const blank = s.round === 'Final' ? (i === 0 ? 'West winner' : 'East winner') : 'To be decided';
-        return `<div class="slot__row"><span></span><span class="slot__abbr">${names.length ? names.map(esc).join(' / ') : blank}</span><span></span></div>`;
+        const blank = fin ? `${(s.from || [])[i] || ''} champion`.trim() : 'To be decided';
+        return `<div class="slot__row"><span></span><span class="slot__abbr">${names.length ? names.map(esc).join(' / ') : esc(blank)}</span><span></span></div>`;
       }
       let val = '';
       if (inPlay || justDone) {
@@ -302,112 +380,186 @@
     else if (justDone) meta = L.pens[0] != null ? 'On penalties' : 'Final';
     else if (done) meta = s.best_of > 1 ? `Goals ${s.agg[0]}–${s.agg[1]}` : (g && g.pens[0] != null ? 'On penalties' : 'Final');
     else if (g && g.state === 'pre') meta = esc(kickShort(g.date));
-    const cls = `slot${done ? ' is-done' : ''}${inPlay ? ' is-live' : ''}${!done && s.prob ? ' is-next' : ''}${s.round === 'Final' ? ' slot--final' : ''}${!s.teams[0] && !s.teams[1] ? ' slot--tbd' : ''}`;
+    const cls = `slot${done ? ' is-done' : ''}${inPlay ? ' is-live' : ''}${!done && s.prob ? ' is-next' : ''}${fin ? ' slot--final' : ''}${!s.teams[0] && !s.teams[1] ? ' slot--tbd' : ''}`;
     const body = `${row(0)}${row(1)}${meta ? `<div class="slot__meta">${meta}</div>` : ''}`;
+    const st = style ? ` style="${style}"` : '';
     return linkId
-      ? `<a class="${cls}" data-key="${esc(s.key)}" href="#match/${linkId}">${body}</a>`
-      : `<div class="${cls}" data-key="${esc(s.key)}">${body}</div>`;
+      ? `<a class="${cls}" data-key="${esc(s.key)}" href="#match/${linkId}"${st}>${body}</a>`
+      : `<div class="${cls}" data-key="${esc(s.key)}"${st}>${body}</div>`;
   }
   function bracketHTML() {
     const B = D.bracket;
     if (!B) return '';
-    const col = (label, slots, kind) => `<div class="bcol bcol--${kind}"><div class="bcol__label tag tag--muted">${label}</div><div class="bcol__slots">${slots.join('')}</div></div>`;
-    const conf = (c, mirror) => {
-      const b = B[c];
-      const cols = [
-        col(ROUND_LABEL.WC, [slotHTML(b.WC)], 'wc'),
-        col(ROUND_LABEL.R1, b.R1.map((s, i) => slotHTML(s, i === 0 ? [null, b.WC] : null)), 'r1'),
-        col(ROUND_LABEL.SF, b.SF.map((s, i) => slotHTML(s, [b.R1[2 * i], b.R1[2 * i + 1]])), 'sf'),
-        col(c + ' final', [slotHTML(b.CF, [b.SF[0], b.SF[1]])], 'cf'),
-      ];
-      return (mirror ? cols.reverse() : cols).join('');
+    const F = FMT(), rounds = F.rounds, confs = Object.keys(B).filter(k => k !== 'Final');
+    const { R, span } = bracketLayout();
+    const label = (r, c) => (r === rounds[rounds.length - 1] ? `${c} final` : r.short || r.name);
+    const col = (c, r) => {
+      const slots = (B[c][r.key] || []).map((s, i) => {
+        const sp = span[`${r.key}.${i + 1}`] || [i, i + 1];
+        return slotHTML(s, feedersOf(c, s), `grid-row:${sp[0] + 1} / ${sp[1] + 1}`);
+      });
+      return `<div class="bcol"><div class="bcol__label tag tag--muted">${esc(label(r, c))}</div><div class="bcol__slots" style="grid-template-rows:repeat(${R}, minmax(0, 1fr))">${slots.join('')}</div></div>`;
     };
-    const fin = `<div class="bcol bcol--final"><div class="bcol__label tag tag--muted">${ROUND_LABEL.Final}</div><div class="bcol__slots"><div class="cup">${ICON.cup}</div>${slotHTML(B.Final, [B.West.CF, B.East.CF])}</div></div>`;
-    const order = ['SF', 'CF', 'Final', 'R1', 'WC'];
-    const cur = roundTab || (D.matches.find(m => m.state !== 'post') || {}).round || 'Final';
-    const list = r => r === 'Final'
-      ? `<div><div class="rlist__grid">${slotHTML(B.Final, [B.West.CF, B.East.CF])}</div></div>`
-      : ['West', 'East'].map(c => {
-        const b = B[c];
-        const slots = r === 'WC' ? [slotHTML(b.WC)] : r === 'R1' ? b.R1.map((s, i) => slotHTML(s, i === 0 ? [null, b.WC] : null))
-          : r === 'SF' ? b.SF.map((s, i) => slotHTML(s, [b.R1[2 * i], b.R1[2 * i + 1]])) : [slotHTML(b.CF, [b.SF[0], b.SF[1]])];
-        return `<div><span class="tag tag--muted">${c}</span><div class="rlist__grid">${slots.join('')}</div></div>`;
-      }).join('');
-    return `<div class="rounds" role="group" aria-label="Round">${order.map(r => `<button type="button" data-round="${r}" aria-pressed="${r === cur}">${ROUND_LABEL[r]}</button>`).join('')}</div>
+    const side = (c, mirror) => { const cols = rounds.map(r => col(c, r)); return (mirror ? cols.reverse() : cols).join(''); };
+    const finalFeed = confs.map(c => B[c][rounds[rounds.length - 1].key].slice(-1)[0]);
+    const fin = B.Final ? `<div class="bcol bcol--final"><div class="bcol__label tag tag--muted">${esc(F.final.name)}</div><div class="bcol__slots"><div class="cup">${ICON.cup}</div>${slotHTML(B.Final, finalFeed)}</div></div>` : '';
+    const tabs = [...rounds.map(r => r.key), F.final.key];
+    const next = (D.matches.find(m => m.state !== 'post' && isKO(m)) || {}).round;
+    const cur = tabs.includes(roundTab) ? roundTab : tabs.includes(next) ? next : F.final.key;
+    const list = r => r === F.final.key
+      ? (B.Final ? `<div><div class="rlist__grid">${slotHTML(B.Final, finalFeed)}</div></div>` : '')
+      : confs.map(c => `<div><span class="tag tag--muted">${esc(c)}</span><div class="rlist__grid">${(B[c][r] || []).map(s => slotHTML(s, feedersOf(c, s))).join('')}</div></div>`).join('');
+    const tabName = k => { const r = RD(k); return r ? (r.short || r.name) : k; };
+    const n = rounds.length;
+    const cols = `repeat(${n}, minmax(0, 1fr)) minmax(0, 1.12fr) repeat(${n}, minmax(0, 1fr))`;
+    const [west, east] = confs.length === 2 ? [confs[1], confs[0]] : [confs[0], null];
+    return `<div class="rounds" role="group" aria-label="Round">${tabs.map(k => `<button type="button" data-round="${esc(k)}" aria-pressed="${k === cur}">${esc(tabName(k))}</button>`).join('')}</div>
       <div class="rlist">${list(cur)}</div>
-      <div class="bracket" id="bracket-tree">${conf('West', false)}${fin}${conf('East', true)}<svg class="wires" aria-hidden="true"></svg></div>`;
+      <div class="bracket" id="bracket-tree" style="grid-template-columns:${cols}">${side(west, false)}${fin}${east ? side(east, true) : ''}<svg class="wires" aria-hidden="true"></svg></div>`;
   }
   function drawWires() {
     const root = document.getElementById('bracket-tree');
-    if (!root || !root.offsetParent) return;
+    if (!root || !root.offsetParent || !D.bracket) return;
     const svg = root.querySelector('svg.wires');
     const box = root.getBoundingClientRect();
-    const at = key => { const el = root.querySelector(`[data-key="${CSS.escape(key)}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, y: r.top - box.top + r.height / 2 }; };
+    const at = key => { const el = root.querySelector(`[data-key="${CSS.escape(key)}"]`); if (!el) return null; const r = el.getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 }; };
     const B = D.bracket, paths = [];
-    const join = (from, to, west) => {
+    const join = (from, to) => {
       const a = at(from), b = at(to);
       if (!a || !b) return;
-      const x1 = west ? a.r : a.l, x2 = west ? b.l : b.r, mid = (x1 + x2) / 2;
+      const ltr = a.x < b.x;
+      const x1 = ltr ? a.r : a.l, x2 = ltr ? b.l : b.r, mid = (x1 + x2) / 2;
       paths.push(`<path d="M${x1} ${a.y}H${mid}V${b.y}H${x2}"/>`);
     };
-    ['West', 'East'].forEach(c => {
-      const b = B[c], west = c === 'West';
-      join(b.WC.key, b.R1[0].key, west);
-      b.SF.forEach((s, i) => { join(b.R1[2 * i].key, s.key, west); join(b.R1[2 * i + 1].key, s.key, west); });
-      b.SF.forEach(s => join(s.key, b.CF.key, west));
-      join(b.CF.key, B.Final.key, west);
+    const rounds = FMT().rounds;
+    Object.keys(B).filter(k => k !== 'Final').forEach(c => {
+      rounds.forEach(r => (B[c][r.key] || []).forEach(s => feedersOf(c, s).forEach(f => { if (f) join(f.key, s.key); })));
+      const last = (B[c][rounds[rounds.length - 1].key] || []).slice(-1)[0];
+      if (last && B.Final) join(last.key, B.Final.key);
     });
     svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
     svg.innerHTML = paths.join('');
   }
 
   /* ---------------------------------------------------------------- home */
-  const NUMWORD = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight' };
+  const NUMWORD = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' };
+  function titleRace(limit) {
+    const F = FMT(), last = F.rounds[F.rounds.length - 1];
+    const rows = (D.odds || []).filter(o => (knockoutPhase() ? o.alive : true)).slice(0, limit || 99);
+    const top = Math.max(...rows.map(o => o.champion), 0.01);
+    const league = !knockoutPhase();
+    const head = league
+      ? '<th scope="col" class="wrapok">Make playoffs</th><th scope="col" class="wrapok">Win Shield</th>'
+      : `<th scope="col" class="wrapok">Reach ${esc((last && last.name || '').replace(/^Conference\s+/i, 'conf. ').toLowerCase())}</th><th scope="col" class="wrapok">Reach ${esc(F.final.name)}</th>`;
+    const body = rows.map(o => {
+      const t = T(o.team);
+      const a = league ? [o.playoffs, o.shield] : [o.reach[last.key], o.reach[F.final.key]];
+      return `<tr><td><span class="tteam">${crest(o.team)}<span>${esc(t.short)} <small>${esc(o.conference || '')}${o.seed ? ' ' + o.seed : ''}</small></span></span></td>
+        <td>${pct(a[0])}%</td><td>${pct(a[1])}%</td>
+        <td><span class="cellbar"><b>${pct(o.champion)}%</b><span class="cellbar__t"><i style="width:${Math.max(2, o.champion / top * 100)}%"></i></span></span></td></tr>`;
+    }).join('');
+    return `<div class="card tscroll"><table>
+      <thead><tr><th scope="col">Team</th>${head}<th scope="col" class="wrapok">Win ${esc(F.final.name)}</th></tr></thead>
+      <tbody>${body}</tbody></table></div>`;
+  }
   function viewHome() {
     const ms = matches();
+    const ph = PHASE();
+    const mk = D.market || {};
+    const label = (D.season && D.season.label) || '';
+    if (!knockoutPhase()) {
+      const open = ms.filter(v => v.state !== 'post');
+      const feat = ms.find(isLive) || open[0] || ms[ms.length - 1];
+      const recent = ms.filter(v => v.state === 'post').slice(-12);
+      const head = ph === 'offseason' ? 'Between seasons. <em>Back soon.</em>'
+        : ph === 'preseason' ? `The ${esc(label)} season. <em>Every match.</em>` : `${esc(label)} season. <em>Every match.</em>`;
+      const left = D.season ? D.season.league_left : 0;
+      return `<div class="home">
+        <div class="home__intro">
+          <h1 class="h1">${head}</h1>
+          <p class="lede">Win, draw and loss odds for every match, projected standings, and playoff and title chances, from a model built on expected goals.</p>
+        </div>
+        ${feat ? plate(feat, false) : ''}
+        <section class="card slate" aria-labelledby="slate-h">
+          <div class="slate__head"><h2 class="h2" id="slate-h">Matches</h2><span class="cap">${open.length ? esc(dayRange([...new Set(open.map(v => v.day))].sort())) : ''}</span></div>
+          ${open.length ? slateDays(open) : '<p class="empty" style="margin:16px 0">No matches are scheduled right now.</p>'}
+          ${recent.length ? `<details class="recent"><summary>Recent results</summary>${slateDays(recent)}</details>` : ''}
+        </section>
+        ${(D.odds || []).length ? `<section class="home__odds" id="odds" aria-labelledby="odds-h">
+          <div class="section__head"><h2 class="h2" id="odds-h">Title race</h2><p class="cap">${D.model.sims.toLocaleString()} simulations of the ${left ? `${left} league matches left and the` : ''} playoffs.</p></div>
+          ${titleRace(10)}
+          <div class="mkt"><a class="link" href="#standings">Full projected standings ${ICON.arrow}</a>${mk.cup_url ? `<a class="link link--market" href="${esc(mk.cup_url)}" target="_blank" rel="noopener">${esc(mk.provider)} title market ${ICON.arrow}</a>` : ''}</div>
+        </section>` : ''}
+      </div>
+      ${D.standings && Object.keys(D.standings).length ? standingsSection(false) : ''}`;
+    }
     const open = ms.filter(v => v.state !== 'post');
     const feat = ms.find(isLive) || open[0] || ms[ms.length - 1];
     const round = feat ? feat.round : null;
     const slate = ms.filter(v => v.round === round);
-    const champ = D.bracket && D.bracket.Final.winner;
+    const fin = D.bracket && D.bracket.Final;
+    const champ = fin && fin.winner;
     const alive = (D.odds || []).filter(o => o.alive).length;
     const head = champ ? `${esc(T(champ).short)} <em>are champions.</em>`
-      : alive > 1 ? `${NUMWORD[alive] || alive} teams left. <em>One Cup.</em>` : 'MLS Cup Playoffs. <em>Every match.</em>';
+      : alive > 1 ? `${NUMWORD[alive] || alive} teams left. <em>One Cup.</em>` : `${esc(FMT().name || 'The playoffs')}. <em>Every match.</em>`;
     const days = [...new Set(slate.map(v => v.day))].sort();
-    const range = dayRange(days);
-    const live_ = (D.odds || []).filter(o => o.alive);
-    const top = Math.max(...live_.map(o => o.Champion), 0.01);
-    const oddsRows = live_.map(o => {
-      const t = T(o.team);
-      return `<tr><td><span class="tteam">${crest(o.team)}<span>${esc(t.short)} <small>${esc(o.conference)} ${o.seed}</small></span></span></td>
-        <td>${pct(o.CF)}%</td><td>${pct(o.Final)}%</td>
-        <td><span class="cellbar"><b>${pct(o.Champion)}%</b><span class="cellbar__t"><i style="width:${Math.max(2, o.Champion / top * 100)}%"></i></span></span></td></tr>`;
-    }).join('');
     const gone = (D.odds || []).filter(o => !o.alive).map(o => T(o.team).short);
-    const mk = D.market || {};
+    const rd = RD(round);
     return `<div class="home">
       <div class="home__intro">
         <h1 class="h1">${head}</h1>
-        <p class="lede">Match odds, a simulated bracket and live win probability for the MLS Cup Playoffs, from a model built on expected goals.</p>
+        <p class="lede">Match odds, a simulated bracket and live win probability for the ${esc(FMT().name || 'playoffs')}, from a model built on expected goals.</p>
       </div>
       ${feat ? plate(feat, false) : ''}
       <section class="card slate" aria-labelledby="slate-h">
-        <div class="slate__head"><h2 class="h2" id="slate-h">${esc(ROUND_PLURAL[round] || 'Matches')}</h2><span class="cap">${esc(range)}</span></div>
+        <div class="slate__head"><h2 class="h2" id="slate-h">${esc(rd ? rd.plural || rd.name : 'Matches')}</h2><span class="cap">${esc(dayRange(days))}</span></div>
         ${slate.length ? slate.map(fixture).join('') : '<p class="empty" style="margin:16px 0">No matches are scheduled right now.</p>'}
       </section>
       <section class="home__odds" id="odds" aria-labelledby="odds-h">
         <div class="section__head"><h2 class="h2" id="odds-h">Title race</h2><p class="cap">${D.model.sims.toLocaleString()} simulations of the remaining bracket.</p></div>
-        <div class="card tscroll"><table>
-          <thead><tr><th scope="col">Team</th><th scope="col" class="wrapok">Conference final</th><th scope="col" class="wrapok">MLS Cup final</th><th scope="col" class="wrapok">Win MLS Cup</th></tr></thead>
-          <tbody>${oddsRows}</tbody></table></div>
+        ${titleRace()}
         <div class="mkt">${gone.length ? `<span>Eliminated: ${gone.map(esc).join(', ')}.</span>` : ''}${mk.cup_url ? `<a class="link link--market" href="${esc(mk.cup_url)}" target="_blank" rel="noopener">${esc(mk.provider)} title market ${ICON.arrow}</a>` : ''}</div>
       </section>
     </div>
     <section class="section" id="bracket" aria-labelledby="bracket-h">
-      <div class="section__head"><h2 class="h2" id="bracket-h">The bracket</h2><p class="cap">Decided ties show the result. Open ties show each side's chance to advance.</p></div>
+      <div class="section__head"><h2 class="h2" id="bracket-h">The bracket</h2><p class="cap">Decided ties show the result. Open ties show each side's chance to advance.${FMT().provisional ? ' Format partly assumed until the league confirms it.' : ''}</p></div>
       <div class="card bracket-card">${bracketHTML()}</div>
     </section>`;
   }
+
+  /* ----------------------------------------------------------- standings */
+  function standingsTable(c) {
+    const line = FMT().per_conference;
+    const league = !knockoutPhase();
+    const proj = league && (D.odds || []).length > 0;
+    const od = Object.fromEntries((D.odds || []).map(o => [o.team, o]));
+    const rows = (D.standings[c] || []).map((ab, i) => {
+      const t = T(ab), o = od[ab] || {};
+      const model = !league ? `<td>${t.seed ?? ''}</td><td>${o.champion != null && t.alive ? pct(o.champion) + '%' : t.seed ? 'Out' : ''}</td>`
+        : !proj ? '' : `<td>${o.proj_pts != null ? Math.round(o.proj_pts) : ''}</td><td>${o.playoffs != null ? pct(o.playoffs) + '%' : ''}</td><td>${o.champion != null ? pct(o.champion) + '%' : ''}</td>`;
+      return `<tr class="${i + 1 === line ? 'is-line' : ''}"><td>${i + 1}</td>
+        <td style="text-align:left"><span class="tteam">${crest(ab)}<span>${esc(t.short)}</span></span></td>
+        <td>${t.played}</td><td>${t.w}-${t.d}-${t.l}</td><td>${t.gd > 0 ? '+' : t.gd < 0 ? '−' : ''}${Math.abs(t.gd)}</td><td><b>${t.points}</b></td>${model}</tr>`;
+    }).join('');
+    const mh = !league ? '<th scope="col">Seed</th><th scope="col" class="wrapok">Win Cup</th>' : !proj ? '' : '<th scope="col" class="wrapok">Proj. points</th><th scope="col" class="wrapok">Make playoffs</th><th scope="col" class="wrapok">Win Cup</th>';
+    return `<div class="card tscroll standings"><table>
+      <caption class="sr">${esc(c)} conference standings</caption>
+      <thead><tr><th scope="col">#</th><th scope="col" style="text-align:left">${esc(c)}</th><th scope="col">P</th><th scope="col">W-D-L</th><th scope="col">GD</th><th scope="col">Pts</th>${mh}</tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+  }
+  function standingsSection(isPage) {
+    const confs = Object.keys(D.standings || {});
+    const league = !knockoutPhase();
+    const proj = league && (D.odds || []).length > 0;
+    const cap = !league ? `Final regular-season table. The top ${FMT().per_conference} in each conference made the playoffs (line).`
+      : !proj ? 'Latest table.' : `Projections from ${D.model.sims.toLocaleString()} simulations of the rest of the season. The top ${FMT().per_conference} in each conference make the playoffs (line).`;
+    const H = isPage ? 'h1' : 'h2';
+    return `<section class="section" id="standings"${isPage ? ' style="margin-top:36px"' : ''} aria-labelledby="st-h">
+      <div class="section__head"><${H} class="h2" id="st-h">${proj ? 'Projected standings' : 'Standings'}</${H}><p class="cap">${esc(cap)}</p></div>
+      <div class="stand-grid">${confs.map(standingsTable).join('')}</div>
+    </section>`;
+  }
+  const viewStandings = () => standingsSection(true);
 
   /* ------------------------------------------------------------- ratings */
   function viewRatings() {
@@ -457,6 +609,16 @@
       <details><summary>Show as a table</summary><div class="tscroll"><table><thead><tr><th scope="col">Predicted</th><th scope="col">Happened</th><th scope="col">Matches</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details>
     </figure>`;
   }
+  /* The playoff rules in words, from the season's format. */
+  function formatText() {
+    const F = FMT(), rs = F.rounds;
+    if (!rs.length) return '';
+    const per = `The top ${F.per_conference} in each conference qualify.`;
+    const parts = rs.map(r => `${r.plural || r.name}: ${r.best_of > 1 ? `best of ${r.best_of}, every game level after 90 minutes ` : 'one game, level after 90 minutes '}${r.tie === 'penalties' ? 'goes straight to penalties' : 'gets 30 minutes of extra time, then penalties'}.`);
+    const fin = `${F.final.name}: one game, ${F.final.tie === 'penalties' ? 'straight to penalties if level' : 'extra time then penalties if level'}, hosted by the finalist with the better regular-season record.`;
+    const host = F.host === 'points' ? ' The club with the better regular-season record hosts.' : ' The higher seed hosts.';
+    return `${per}${host} ${parts.join(' ')} ${fin}${F.provisional ? ' Parts of this format are assumed until the league confirms them.' : ''}`;
+  }
   function viewMethod() {
     const cal = D.calibration || [];
     const abl = D.ablation || [];
@@ -472,8 +634,10 @@
         <p>After each match, both teams get a performance score measured in goals. It starts from expected goals: the quality of the chances a team created. Shots taken while the score was level count in full. Shots taken while ahead or behind count for less, because a trailing team piles on low-value shots and a leading team sits back. A share of the real goals is blended in, since finishing and goalkeeping are partly skill. A pressure term adds the value a team built through passing, dribbling and receiving that never became a shot.</p>
         <h2 class="h3">From ratings to odds</h2>
         <p>Each team carries an attack rating and a defense rating. Together with home advantage they give expected goals for both sides. Those feed a Dixon-Coles scoreline model, which corrects the usual tendency to under-predict 0-0 and 1-1 draws. Ratings carry over only partly between seasons, and the home edge is re-estimated as the season goes on: MLS home teams win less often than they did a decade ago.</p>
+        <h2 class="h3">The regular season</h2>
+        <p>Projected standings come from playing out every remaining league match ${D.model.sims.toLocaleString()} times with today's ratings, scoring each simulated table with the league's tiebreakers, and seeding the playoffs from it. Playoff and title chances include the bracket that follows.</p>
         <h2 class="h3">Who advances</h2>
-        <p>A playoff match cannot end level. In the Wild Card and Round One a draw after 90 minutes goes straight to penalties, and Round One is a best-of-three. From the Conference Semifinals on, a level match gets 30 minutes of extra time and then penalties. Extra time is modelled as a short, lower-scoring match and a shootout as a coin flip.</p>
+        <p>${esc(formatText())} Extra time is modelled as a short, lower-scoring match and a shootout as a coin flip.</p>
         <h2 class="h3">Locked forecasts and live numbers</h2>
         <p>The pre-match forecast is frozen at kickoff and stays on the page. During a match a separate live win probability is shown. It keeps the pre-match scoring rates, scales them to the time left, and starts from the current score. A red card lowers the short-handed team's rate by about a third and raises the opponent's by about a quarter, in line with published research. It knows nothing else about the match in front of it: not injuries, not substitutions, not momentum.</p>
         <h2 class="h3">Markets</h2>
@@ -481,7 +645,7 @@
       </div>
     </section>
     <section class="section" aria-labelledby="cal-h">
-      <div class="section__head"><h2 class="h2" id="cal-h">Does it hold up?</h2><p class="cap">Seasons 2023 to 2026, predicted by a model fit only on 2013 to 2022.</p></div>
+      <div class="section__head"><h2 class="h2" id="cal-h">Does it hold up?</h2><p class="cap">${D.validation ? `Seasons ${esc(D.validation.test[0])} to ${esc(D.validation.test[1])}, predicted by a model fit only on ${esc(D.validation.train[0])} to ${esc(D.validation.train[1])}.` : 'Held-out seasons, predicted by a model fit only on earlier ones.'}</p></div>
       <p class="lede" style="margin-bottom:16px">Each dot groups matches the model gave a similar chance. On the line, things happened as often as predicted. Larger dots hold more matches.</p>
       <div class="charts">${calibChart(cal, 'home', 'Home wins')}${calibChart(cal, 'draw', 'Draws')}${calibChart(cal, 'away', 'Away wins')}</div>
       ${full ? `<p class="prose" style="margin-top:18px">Across ${full.games.toLocaleString()} held-out matches the model predicted ${pct(full.pred_home)}% home wins against ${pct(full.act_home)}% actual, ${pct(full.pred_draw)}% draws against ${pct(full.act_draw)}%, and ${pct(full.pred_away)}% away wins against ${pct(full.act_away)}%. It still leans slightly toward home teams.</p>` : ''}
@@ -492,7 +656,7 @@
     <section class="section">
       <h2 class="h3" style="margin-bottom:10px">Sources</h2>
       <div class="prose"><ul>
-        <li>Match history, expected goals and goals added: <a href="https://www.americansocceranalysis.com/">American Soccer Analysis</a>, 2013 onward.</li>
+        <li>Match history, expected goals and goals added: <a href="https://www.americansocceranalysis.com/">American Soccer Analysis</a>, ${esc(D.model.first_season || '')} onward.</li>
         <li>Schedule, results, lineups and live match state: ESPN.</li>
         <li>Player availability: the league's official player status report, entered by hand before each round.</li>
       </ul></div>
@@ -599,14 +763,20 @@
     let prob = '';
     if (ph === 'post') prob = '';
     else if (lp && lp.shootout) prob = '<p class="empty">Penalty shootout. The model treats a shootout as even.</p>';
-    else if (lp) {
+    else if (lp && lp.league) {
+      prob = `<div>
+        <div class="advance advance--three"><div class="advance__side"><span class="advance__pct">${pct(lp.home)}%</span><span class="advance__lab">${esc(v.h.short)} win</span></div><div class="advance__side advance__side--mid"><span class="advance__pct">${pct(lp.draw)}%</span><span class="advance__lab">Draw</span></div><div class="advance__side"><span class="advance__pct">${pct(lp.away)}%</span><span class="advance__lab">${esc(v.a.short)} win</span></div></div>
+        <div style="margin-top:12px">${wdlBar(lp.home, lp.draw, lp.away, v.home, v.away)}</div>
+        <p class="cap" style="margin-top:8px">Live probabilities from the score, the time left${lp.reds ? ' and the red card' : ''}. Before kickoff: ${esc(v.home)} ${pct(v.fc.home_win)}%, draw ${pct(v.fc.draw)}%, ${esc(v.away)} ${pct(v.fc.away_win)}%.</p>
+      </div>`;
+    } else if (lp) {
       prob = `<div>
         <div class="advance"><div class="advance__side"><span class="advance__pct">${pct(lp.home)}%</span><span class="advance__lab">${esc(v.h.short)} to advance</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct(lp.away)}%</span><span class="advance__lab">${esc(v.a.short)} to advance</span></div></div>
         <div style="margin-top:12px">${twoBar(lp.home, `Live win probability: ${v.h.short} ${pct(lp.home)}%, ${v.a.short} ${pct(lp.away)}%`, v.id + ':live')}</div>
         <p class="cap" style="margin-top:8px">Live win probability from the score, the time left${lp.reds ? ' and the red card' : ''}. Before kickoff: ${esc(v.home)} ${pct(v.fc.home_advance)}%, ${esc(v.away)} ${pct(v.fc.away_advance)}%.</p>
       </div>`;
     }
-    const mk = v.market && v.market.advance && (ph === 'h2' || ph === 'et' || ph === 'break') ? marketLine(v) : '';
+    const mk = v.market && (v.market.advance || v.market.game) && (ph === 'h2' || ph === 'et' || ph === 'break') ? marketLine(v) : '';
     return `<section class="card block livepanel on-panel" aria-labelledby="live-h" aria-live="polite">
       <div class="block__head"><h2 class="h3" id="live-h">${ph === 'post' ? 'Full time' : 'Live'}</h2><span class="tag ${ph === 'post' ? '' : 'tag--live'}" style="${ph === 'post' ? 'color:var(--on-panel-muted)' : 'color:#ff8a93'}">${ph === 'post' ? '' : '<span class="dot"></span>'}${esc(statusLabel(v))}</span></div>
       ${v.preview ? `<p class="empty">Preview with made-up events, to show how this panel works during a match. Not a real match state. <a href="#match/${v.id}" style="color:#ffb596">Exit the preview</a></p>` : ''}
@@ -618,6 +788,7 @@
       ${feedHTML(v)}
     </section>`;
   }
+  /* Market quote -> {home abbr, away abbr, TIE: share}. */
   function implied(q) {
     if (!q) return null;
     const mid = x => (x.bid > 0 && x.ask > 0 && x.ask - x.bid <= 0.1 ? (x.bid + x.ask) / 2 : x.last || (x.bid + x.ask) / 2);
@@ -626,18 +797,20 @@
     return Object.fromEntries(keys.map(k => [k, mid(q[k]) / tot]));
   }
   function marketLine(v) {
-    const im = implied(v.market.advance);
+    const im = implied(isKO(v) ? v.market.advance : v.market.game);
     if (!im || im[v.home] == null) return '';
-    return `<div class="lockbox" style="border-color:var(--panel-line)"><div class="lockbox__line"><span class="tag" style="color:#49d5b1">${esc(v.market.provider)} market</span><span style="color:#49d5b1"><b>${esc(v.home)} ${pct(im[v.home])}%</b> · <b>${esc(v.away)} ${pct(im[v.away])}%</b></span></div></div>`;
+    return `<div class="lockbox" style="border-color:var(--panel-line)"><div class="lockbox__line"><span class="tag" style="color:#49d5b1">${esc(v.market.provider)} market</span><span style="color:#49d5b1"><b>${esc(v.home)} ${pct(im[v.home])}%</b>${im.TIE != null ? ` · draw ${pct(im.TIE)}%` : ''} · <b>${esc(v.away)} ${pct(im[v.away])}%</b></span></div></div>`;
   }
   function marketCard(v) {
     const mk = v.market || {};
     if (!mk.provider || v.state === 'post') return '';
-    const im = implied(mk.advance);
+    const ko = isKO(v);
+    const im = implied(ko ? mk.advance : mk.game);
+    const what = ko ? 'to advance' : 'to win';
     return `<section class="card block market" aria-labelledby="mk-h">
       <div class="block__head"><h2 class="h3" id="mk-h">Market odds</h2><span class="tag tag--market">${esc(mk.provider)}</span></div>
-      ${im && im[v.home] != null ? `<div class="mrow"><span>${esc(v.h.short)} to advance</span><b>${pct(im[v.home])}%</b></div><div class="mrow"><span>${esc(v.a.short)} to advance</span><b>${pct(im[v.away])}%</b></div>
-        ${mk.fetched ? `<p class="cap">Prices as of ${esc(fClock.format(new Date(mk.fetched)))}.</p>` : ''}` : `<p>See what traders are paying for each side of this tie.</p>`}
+      ${im && im[v.home] != null ? `<div class="mrow"><span>${esc(v.h.short)} ${what}</span><b>${pct(im[v.home])}%</b></div>${im.TIE != null ? `<div class="mrow"><span>Draw</span><b>${pct(im.TIE)}%</b></div>` : ''}<div class="mrow"><span>${esc(v.a.short)} ${what}</span><b>${pct(im[v.away])}%</b></div>
+        ${mk.fetched ? `<p class="cap">Prices as of ${esc(fClock.format(new Date(mk.fetched)))}.</p>` : ''}` : `<p>See what traders are paying on ${ko ? 'each side of this tie' : 'this match'}.</p>`}
       ${mk.url ? `<a class="link link--market" href="${esc(mk.url)}" target="_blank" rel="noopener">Open the ${esc(mk.provider)} market ${ICON.arrow}</a>` : ''}
       <p class="cap">${esc(im && im[v.home] != null ? mk.note || '' : 'Market prices are not an input to the model.')}</p>
     </section>`;
@@ -646,6 +819,19 @@
     const fc = v.fc;
     if (!fc) return `<section class="card block"><h2 class="h3">Forecast</h2><p class="empty">This match was played before the site started publishing forecasts.</p></section>`;
     const pre = v.state === 'pre';
+    if (!isKO(v)) {
+      return `<section class="card block" aria-labelledby="fc-h">
+      <div class="block__head"><h2 class="h3" id="fc-h">Pre-match forecast</h2><span class="tag ${pre ? 'tag--muted' : 'tag--accent'} stamp">${ICON.lock} ${pre ? 'Locks at kickoff' : 'Locked at kickoff · ' + esc(fClock.format(new Date(v.date)))}</span></div>
+      <div class="advance advance--three"><div class="advance__side"><span class="advance__pct">${pct(fc.home_win)}%</span><span class="advance__lab">${esc(v.h.short)} win</span></div><div class="advance__side advance__side--mid"><span class="advance__pct">${pct(fc.draw)}%</span><span class="advance__lab">Draw</span></div><div class="advance__side"><span class="advance__pct">${pct(fc.away_win)}%</span><span class="advance__lab">${esc(v.a.short)} win</span></div></div>
+      ${wdlBar(fc.home_win, fc.draw, fc.away_win, v.home, v.away)}
+      <dl class="kv" style="margin:0">
+        <div><dt>Expected goals</dt><dd>${fc.home_xg.toFixed(2)} – ${fc.away_xg.toFixed(2)}</dd></div>
+        <div><dt>Power rank</dt><dd>${v.h.power} v ${v.a.power}</dd></div>
+        <div><dt>Data through</dt><dd>${esc(shortDate(fc.data_through))}</dd></div>
+      </dl>
+      <div><p class="cap" style="margin-bottom:8px">Most likely scores</p><div class="scores">${fc.scores.map(s => `<span><b>${s.h}–${s.a}</b>${pct(s.p)}%</span>`).join('')}</div></div>
+    </section>`;
+    }
     return `<section class="card block" aria-labelledby="fc-h">
       <div class="block__head"><h2 class="h3" id="fc-h">Pre-match forecast</h2><span class="tag ${pre ? 'tag--muted' : 'tag--accent'} stamp">${ICON.lock} ${pre ? 'Locks at kickoff' : 'Locked at kickoff · ' + esc(fClock.format(new Date(v.date)))}</span></div>
       <div class="advance"><div class="advance__side"><span class="advance__pct">${pct(fc.home_advance)}%</span><span class="advance__lab">${esc(v.h.short)} to advance</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct(fc.away_advance)}%</span><span class="advance__lab">${esc(v.a.short)} to advance</span></div></div>
@@ -664,7 +850,7 @@
     if (!v.insights.length) return '';
     const col = (s, t) => `<div><div class="side-head">${crest(t.abbr)}${esc(t.short)}</div><ul class="notes">${side(s).map(i => `<li>${esc(i.text)}</li>`).join('')}</ul></div>`;
     return `<section class="card block" aria-labelledby="in-h">
-      <div class="block__head"><h2 class="h3" id="in-h">Match notes</h2><span class="cap">From MLS regular-season and playoff matches since 2013.</span></div>
+      <div class="block__head"><h2 class="h3" id="in-h">Match notes</h2><span class="cap">From MLS regular-season and playoff matches since ${esc(D.model.first_season || '')}.</span></div>
       <div class="two">${col('home', v.h)}${col('away', v.a)}</div>
     </section>`;
   }
@@ -730,7 +916,11 @@
       stopPreview();
       if (name === 'ratings') { html = viewRatings(); nav = 'ratings'; }
       else if (name === 'method') { html = viewMethod(); nav = 'method'; }
-      else { html = viewHome(); if (name === 'bracket' || name === 'odds') { anchor = name; nav = name; } }
+      else if (name === 'standings' && knockoutPhase()) { html = viewStandings(); nav = 'standings'; }
+      else {
+        html = viewHome();
+        if (['bracket', 'odds', 'standings'].includes(name)) { anchor = name; nav = name; }
+      }
     }
     const key = h + '|' + html;
     const changedRoute = !lastRender.startsWith(h + '|');
@@ -915,9 +1105,14 @@
   async function refreshData() {
     try {
       const next = await loadData();
-      if (next.updated !== D.updated) { D = next; setStamp(); rerender(); }
+      if (next.updated !== D.updated) { D = next; setStamp(); setNav(); rerender(); }
     } catch (err) { /* keep the current data */ }
     timers.push(setTimeout(refreshData, matches().some(isLive) ? 180e3 : 900e3));
+  }
+  /* Menu items follow the phase of the season. */
+  function setNav() {
+    const show = { bracket: !!D.bracket, odds: !!(D.odds || []).length, standings: !!Object.keys(D.standings || {}).length };
+    document.querySelectorAll('.nav a[data-needs]').forEach(a => { a.hidden = !show[a.dataset.needs]; });
   }
   function setStamp() {
     const el = document.getElementById('stamp');
@@ -925,7 +1120,7 @@
   }
   window.MLSForecast = { liveProb, lines, fieldPair, shirtPair, phase };   // for tests
   loadData().then(d => {
-    D = d; setStamp(); route(); pollScoreboard();
+    D = d; setStamp(); setNav(); route(); pollScoreboard();
     timers.push(setTimeout(refreshData, 180e3));
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) return;

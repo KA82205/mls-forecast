@@ -131,6 +131,7 @@ h1, h2, h3, p { margin: 0; }
 .plate__pct b { font: 800 26px/1 var(--display); letter-spacing: 0; margin-right: 6px; }
 .plate__mid { align-self: center; font: 800 20px/1 var(--display); letter-spacing: .04em; padding: 8px 10px; border-radius: 8px; background: rgba(8, 13, 19, .85); color: #fff; }
 .plate__mid--score { font-size: 44px; letter-spacing: 0; padding: 8px 14px; }
+.plate__mid small { display: block; margin-top: 6px; font: 600 11px/1.1 var(--body); letter-spacing: .02em; text-transform: none; color: rgba(255, 255, 255, .8); white-space: nowrap; }
 .plate__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 13px 20px; background: var(--panel); font-size: 12.5px; color: var(--on-panel-muted); }
 .plate__foot .link { color: #ffb596; }
 .plate--sm .plate__sides { min-height: 0; padding: 20px 22px 18px; align-items: center; }
@@ -158,6 +159,33 @@ h1, h2, h3, p { margin: 0; }
 .lockbox--live { border-color: color-mix(in srgb, var(--live) 35%, var(--line)); background: color-mix(in srgb, var(--live) 4%, var(--card)); }
 .fx__links { display: flex; gap: 18px; flex-wrap: wrap; }
 
+/* league match days: compact rows */
+.fday { padding: 12px 0 4px; }
+.fday + .fday { border-top: 1px solid var(--line); }
+.fday__head { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; }
+.fr { display: grid; grid-template-columns: 74px minmax(0, 1fr) minmax(120px, 1.3fr) minmax(0, 1fr); align-items: center; gap: 10px; padding: 9px 6px; margin: 0 -6px; border-radius: var(--r-sm); text-decoration: none; color: inherit; }
+.fr:hover { background: var(--wash); }
+.fr.is-live { background: color-mix(in srgb, var(--live) 5%, var(--card)); }
+.fr__when { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.fr__team { display: flex; align-items: center; gap: 8px; min-width: 0; font: 800 19px/1 var(--display); text-transform: uppercase; }
+.fr__team .crest { --s: 24px; flex: none; }
+.fr__team--away { justify-content: flex-end; }
+.fr__team.is-out { color: var(--muted); }
+.fr__odds { display: grid; grid-template-columns: 3ch minmax(0, 1fr) 3ch; align-items: center; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.fr__odds b:last-child { text-align: right; }
+.fr__score { justify-self: center; font: 800 24px/1 var(--display); letter-spacing: .02em; }
+.fr__score span { margin: 0 6px; color: var(--muted); }
+.bar.bar--mini { height: 8px; gap: 2px; }
+.bar.bar--mini i { padding: 0; border-radius: 99px; font-size: 0; }
+.recent { border-top: 1px solid var(--line); padding: 12px 0; }
+.recent > summary { font-weight: 600; font-size: 13px; padding: 2px 0; }
+
+/* standings */
+.stand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr)); gap: 24px; align-items: start; }
+.standings tr.is-line td { border-bottom: 2px dashed var(--line-2); }
+.standings th, .standings td { padding-left: 9px; padding-right: 9px; }
+.standings td b { font-weight: 700; }
+
 /* probability bars */
 .bar { display: flex; gap: 2px; height: 28px; }
 .bar i { display: flex; align-items: center; min-width: 0; padding: 0 8px; border-radius: 4px; font: 700 12px/1 var(--body); font-style: normal; color: #fff; transition: flex-grow .7s var(--ease); }
@@ -171,19 +199,18 @@ h1, h2, h3, p { margin: 0; }
 .legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
 .on-panel .bar .b-home { background: var(--home-d); }
 .on-panel .bar .b-away { background: var(--away-d); }
+.on-panel .legend { color: var(--on-panel-muted); }
 .on-panel .bar .b-draw { background: var(--draw-d); color: #fff; }
 
 /* ---------- bracket ---------- */
 .bracket-card { padding: 20px 18px 18px; position: relative; }
-.bracket { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.12fr) repeat(4, minmax(0, 1fr)); column-gap: 16px; align-items: stretch; }
+.bracket { position: relative; display: grid; column-gap: 16px; align-items: stretch; }
 .bracket svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .bracket svg.wires path { fill: none; stroke: var(--line-2); stroke-width: 1.25; }
 .bcol { display: grid; grid-template-rows: auto 1fr; gap: 12px; min-width: 0; }
 .bcol__label { text-align: center; white-space: nowrap; }
-.bcol__slots { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.bcol__slots { display: grid; gap: 10px; }
 .bcol__slots > * { align-self: center; min-width: 0; }
-.bcol--sf .bcol__slots > * { grid-row: span 2; }
-.bcol--cf .bcol__slots > * { grid-row: 1 / -1; }
 .bcol--final .bcol__slots { grid-template-rows: none; align-content: center; }
 .slot { position: relative; z-index: 1; display: grid; gap: 3px; padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
 a.slot:hover { border-color: var(--ink); box-shadow: var(--shadow); }
@@ -250,6 +277,9 @@ th.wrapok { white-space: normal; }
 .advance { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 12px; }
 .advance__side { display: grid; gap: 2px; }
 .advance__side:last-child { text-align: right; justify-items: end; }
+.advance--three { grid-template-columns: 1fr auto 1fr; align-items: end; }
+.advance__side--mid { text-align: center; justify-items: center; }
+.advance--three .advance__side--mid .advance__pct { color: var(--muted); }
 .advance__pct { font: 900 56px/.9 var(--display); letter-spacing: -.02em; }
 .advance__lab { font-size: 12.5px; color: var(--muted); }
 .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
@@ -392,6 +422,12 @@ footer.foot { margin-top: 72px; border-top: 1px solid var(--line); padding: 28px
   .plate--sm .disc { width: 56px; height: 56px; }
   .plate--sm .disc .crest { --s: 38px; }
   .advance__pct { font-size: 44px; }
+  .advance--three .advance__pct { font-size: 34px; }
+  .fr { grid-template-columns: 50px minmax(0, 1fr) minmax(112px, 1.5fr) minmax(0, 1fr); gap: 6px; }
+  .fr__when { font-size: 11.5px; }
+  .fr__team { font-size: 15px; gap: 5px; }
+  .fr__team .crest { --s: 18px; }
+  .fr__odds { gap: 5px; font-size: 12px; }
   .two, .bench { grid-template-columns: minmax(0, 1fr); }
   .block { padding: 16px; }
   .pitch { aspect-ratio: 62 / 100; }

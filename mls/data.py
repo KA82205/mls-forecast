@@ -1,7 +1,8 @@
 """Assemble cached ASA files into one match table, one row per game.
 
 Columns produced:
-  game_id, date, season, knockout, extra_time, played, minutes,
+  game_id, date, season (text label, e.g. "2026" or "2027-28"), knockout,
+  extra_time, played, minutes,
   home_id, away_id, hg, ag,
   hp, ap                           shootout kicks scored (playoff games decided on penalties)
   home_xg, away_xg                 all shots
@@ -48,7 +49,7 @@ def load_season(season: int | str, data_dir: Path = DATA_DIR) -> pd.DataFrame:
     m = pd.DataFrame({
         "game_id": games["game_id"],
         "date": pd.to_datetime(games["date_time_utc"].str.replace(" UTC", ""), utc=True),
-        "season": int(season),
+        "season": str(season),
         "home_id": games["home_team_id"],
         "away_id": games["away_team_id"],
         "hg": games.get("home_score"),
@@ -94,8 +95,11 @@ def load_season(season: int | str, data_dir: Path = DATA_DIR) -> pd.DataFrame:
     return m.sort_values("date").reset_index(drop=True)
 
 
-def load_all(seasons, data_dir: Path = DATA_DIR) -> pd.DataFrame:
-    frames = [load_season(s, data_dir) for s in seasons]
+def load_all(seasons=None, data_dir: Path = DATA_DIR) -> pd.DataFrame:
+    """Every saved season (or the ones named), one row per game, in date order."""
+    from .seasons import saved
+    labels = saved(data_dir) if seasons is None else [str(s) for s in seasons]
+    frames = [load_season(s, data_dir) for s in labels]
     frames = [f for f in frames if not f.empty]
     return pd.concat(frames, ignore_index=True).sort_values("date").reset_index(drop=True)
 

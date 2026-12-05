@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       refit:
-        description: "Refit parameters on the saved history"
+        description: "Refit parameters now, even if no new season has been completed"
         type: boolean
         default: false
 
@@ -34,12 +34,9 @@ jobs:
           git config user.email "KA82205@users.noreply.github.com"
 
       - name: Download match history
-        run: |
-          if [ ! -d data/raw/2013 ]; then
-            python run.py fetch 2013-2026
-          else
-            python run.py fetch 2026
-          fi
+        # the season in progress, whatever the source calls it ("2026", "2027-28"...);
+        # on a first run, the whole history before it
+        run: python run.py fetch current
 
       - name: Save match history
         run: |
@@ -48,16 +45,10 @@ jobs:
           git pull --rebase -q origin main
           git push
 
-      - name: Refit
-        if: ${{ inputs.refit || hashFiles('config/params.json') == '' }}
-        run: |
-          # validate on held-out seasons, keep those numbers, then fit on everything
-          python run.py fit
-          python run.py backtest
-          cp config/params.json config/params_validation.json
-          cp output/calibration.csv output/calibration_validation.csv
-          cp output/ablation.csv output/ablation_validation.csv
-          python run.py fit --train-end 2026
+      - name: Refit once a season is complete
+        # validates on the four most recent seasons, keeps those numbers for the
+        # site, then fits on everything; does nothing until a new season is done
+        run: python run.py refit-if-due ${{ inputs.refit && '--force' || '' }}
 
       - name: Schedule, results and lineups
         run: python run.py ext

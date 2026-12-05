@@ -4,8 +4,9 @@ Everything is reduced to the facts the site needs (no headlines, articles or
 commentary text) and saved under data/ext/, so the site build runs offline.
 
   espn_teams.json      id, abbreviation, names, colours, logo addresses
-  espn_standings.json  conference, rank (playoff seed), record, points
-  espn_events.json     playoff schedule and results, with goals and cards
+  espn_standings.json  conference, rank, record, points
+  espn_events.json     the current season's schedule and results (every match day
+                       ESPN lists), with goals and cards for recent matches
   espn_matches.json    per match: lineups, formation, season leaders
 
 Market prices are optional and off by default; see config/market.json.
@@ -27,7 +28,10 @@ ROOT = Path(__file__).resolve().parent.parent
 EXT_DIR = ROOT / "data" / "ext"
 HEADERS = {"User-Agent": "mls-forecast (+https://github.com/KA82205/mls-forecast)",
            "Accept": "application/json"}
-PLAYOFFS_START = "20261118"   # first day to track; earlier days are regular season
+HORIZON_DAYS = 21       # match days this close are refreshed on every run
+DETAIL_DAYS = 10        # goals and cards are kept for matches this recent
+FAR_REFRESH_H = 72      # further-off match days are re-checked this often
+LINEUP_DAYS = 8         # lineups and leaders are fetched for matches this close
 
 
 def get(url: str, params: dict | None = None):
@@ -87,10 +91,24 @@ def update_teams() -> list[dict]:
     return out
 
 
+def conference_name(name: str) -> str:
+    """ESPN's group name -> the short name used in config/league.json ("East")."""
+    try:
+        rules = json.loads((ROOT / "config" / "league.json").read_text()).get("conferences", {})
+    except (OSError, json.JSONDecodeError):
+        rules = {}
+    low = (name or "").lower()
+    for short, pattern in rules.items():
+        if pattern in low:
+            return short
+    return name or ""
+
+
 def compact_standings(d: dict) -> list[dict]:
     out = []
-    for conf in d.get("children", []):
-        cname = "East" if "east" in conf.get("name", "").lower() else "West"
+    groups = d.get("children") or [d]
+    for conf in groups:
+        cname = conference_name(conf.get("name", ""))
         for e in conf["standings"]["entries"]:
             s = {x["name"]: x.get("value") for x in e.get("stats", [])}
             out.append({"id": e["team"]["id"], "conference": cname, "rank": int(s.get("rank") or 0),
@@ -118,6 +136,8 @@ def parse_round(slug: str, note: str = "") -> tuple[str, str]:
     conf = "East" if "eastern" in s else "West" if "western" in s else ""
     if "wild" in s:
         rnd = "WC"
+    elif "quarter" in s:
+        rnd = "QF"
     elif "round one" in s:
         rnd = "R1"
     elif "semifinal" in s:
@@ -170,20 +190,59 @@ def compact_event(e: dict) -> dict:
     }
 
 
+def season_info(league: dict) -> dict:
+    se = league.get("season") or {}
+    name = re.sub(r"\s*\bMLS\b\s*", " ", se.get("displayName") or "").strip() or str(se.get("year") or "")
+    return {"year": se.get("year"), "name": name,
+            "start": (se.get("startDate") or "")[:10], "end": (se.get("endDate") or "")[:10]}
+
+
+def calendar_days(league: dict) -> list[str]:
+    days = set()
+    for d in league.get("calendar") or []:
+        v = d if isinstance(d, str) else (d.get("startDate") or d.get("value") or "")
+        if v:
+            days.add(v[:10].replace("-", ""))
+    return sorted(days)
+
+
 def update_events(now: datetime | None = None) -> dict:
-    """Refresh playoff days that are unfinished or recent; finished days stay cached."""
+    """Keep every match day of the current season.
+
+    Finished days are fetched once; days around today on every run; days further
+    ahead every few days (schedules move). A new season starts a new cache.
+    """
     now = now or datetime.now(timezone.utc)
-    cache = load("espn_events.json", {"days": {}, "events": {}})
+    cache = load("espn_events.json", {}) or {}
     sb = get(ESPN + "scoreboard")
-    if not sb:
-        return cache
-    cal = sorted({d[:10].replace("-", "") for d in sb["leagues"][0].get("calendar", [])})
+    if not sb or not sb.get("leagues"):
+        return cache or {"season": {}, "days": {}, "events": {}}
+    league = sb["leagues"][0]
+    info = season_info(league)
+    days = calendar_days(league)
+    if not days:      # no calendar: keep what we have rather than lose the season
+        return cache or {"season": info, "days": {}, "events": {}}
+    old = cache.get("season") or {}
+    if old.get("start") != info["start"] or old.get("year") != info["year"]:
+        cache = {"season": info, "days": {}, "events": {}}       # a new season (or the first run)
+    cache.setdefault("days", {})
+    cache.setdefault("events", {})
+    cache["season"] = info
+    today = now.strftime("%Y%m%d")
     recent = (now - timedelta(days=2)).strftime("%Y%m%d")
-    horizon = (now + timedelta(days=21)).strftime("%Y%m%d")
-    for day in cal:
-        if day < PLAYOFFS_START or day > horizon:
-            continue
-        if cache["days"].get(day, {}).get("complete") and day < recent:
+    horizon = (now + timedelta(days=HORIZON_DAYS)).strftime("%Y%m%d")
+    stamp = now.isoformat(timespec="minutes")
+
+    def age_h(day):
+        f = cache["days"].get(day, {}).get("fetched")
+        return (now - datetime.fromisoformat(f)).total_seconds() / 3600 if f else 1e9
+
+    for day in days:
+        known = cache["days"].get(day, {})
+        if day < recent:
+            if known.get("complete") or (known and age_h(day) < 12):
+                continue
+        elif day > horizon and known and age_h(day) < FAR_REFRESH_H:
             continue
         d = get(ESPN + "scoreboard", {"dates": day})
         if d is None:
@@ -191,11 +250,14 @@ def update_events(now: datetime | None = None) -> dict:
         evs = [compact_event(e) for e in d.get("events", [])]
         for ev in evs:
             cache["events"][ev["id"]] = ev
-        cache["days"][day] = {"ids": sorted(ev["id"] for ev in evs),
+        cache["days"][day] = {"ids": sorted(ev["id"] for ev in evs), "fetched": stamp,
                               "complete": bool(evs) and all(ev["state"] == "post" for ev in evs)}
-    # drop events ESPN no longer lists on a tracked day (postponed or moved)
     listed = {i for d in cache["days"].values() for i in d["ids"]}
     cache["events"] = {i: ev for i, ev in cache["events"].items() if i in listed}
+    old = (now - timedelta(days=DETAIL_DAYS)).isoformat()
+    for ev in cache["events"].values():
+        if ev["date"] < old:
+            ev["details"] = []
     save("espn_events.json", cache)
     return cache
 
@@ -247,18 +309,21 @@ def compact_summary(sm: dict, final: bool) -> dict:
     return {"lineups": lineups, "leaders": compact_leaders(sm), "final": final and bool(lineups)}
 
 
-def update_matches(cache: dict) -> dict:
-    """Lineups for each surviving team's latest finished match, plus info for upcoming ones."""
-    store = load("espn_matches.json", {})
-    events = sorted(cache["events"].values(), key=lambda e: e["date"])
+def update_matches(cache: dict, now: datetime | None = None) -> dict:
+    """Lineups from each team's latest finished match, for teams playing soon,
+    plus season leaders for the upcoming matches."""
+    now = now or datetime.now(timezone.utc)
+    store = load("espn_matches.json", {}) or {}
+    events = sorted(cache.get("events", {}).values(), key=lambda e: e["date"])
     last_done = {}
     for ev in events:
         if ev["state"] == "post":
             last_done[ev["home"]["id"]] = ev["id"]
             last_done[ev["away"]["id"]] = ev["id"]
-    upcoming = [ev for ev in events if ev["state"] != "post"]
-    alive = {s["id"] for ev in upcoming for s in (ev["home"], ev["away"])}
-    wanted = {last_done[t] for t in alive if t in last_done} | {ev["id"] for ev in upcoming}
+    soon = (now + timedelta(days=LINEUP_DAYS)).isoformat()
+    upcoming = [ev for ev in events if ev["state"] != "post" and ev["date"] <= soon]
+    playing = {s["id"] for ev in upcoming for s in (ev["home"], ev["away"])}
+    wanted = {last_done[t] for t in playing if t in last_done} | {ev["id"] for ev in upcoming}
     for eid in sorted(wanted):
         ev = cache["events"][eid]
         if store.get(eid, {}).get("final") and ev["state"] == "post":

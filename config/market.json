@@ -1,18 +1,17 @@
 {
-  "_note": "Prediction-market reference. Links are always shown. Prices are fetched and displayed only when 'enabled' is true; turn it on only with the provider's permission to republish its data.",
+  "_note": "Prediction-market reference. Links are always shown and are built from the match date and club codes (KXMLSGAME-27MAR01NECLB). Prices are fetched and displayed only when 'enabled' is true; turn it on only with the provider's permission to republish its data.",
   "provider": "Kalshi",
   "enabled": false,
   "display_note": "Market prices are shown for comparison only and are not an input to the model.",
-  "series": {"advance": "KXMLSADVANCE", "game": "KXMLSGAME", "cup": "KXMLSCUP"},
-  "event_suffix": {
-    "401937601": "26DEC05NECLB",
-    "401937455": "26DEC06CLTCIN",
-    "401937600": "26DEC06DALSTL",
-    "401937447": "26DEC06VANSJ"
+  "series": {
+    "advance": "KXMLSADVANCE",
+    "game": "KXMLSGAME",
+    "cup": "KXMLSCUP"
   },
+  "codes": {},
+  "_codes_note": "Club codes that differ from ESPN's abbreviation, e.g. {\"RBNY\": \"NY\"}.",
   "links": {
     "event": "https://kalshi.com/events/{series}-{suffix}",
-    "series": "https://kalshi.com/markets/{series}",
-    "cup": "https://kalshi.com/markets/kxmlscup/mls-cup-champion/kxmlscup-26"
+    "series": "https://kalshi.com/markets/{series}"
   }
 }

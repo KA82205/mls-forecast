@@ -1,0 +1,52 @@
+{
+  "_note": "League rules the model and site follow. Nothing here names a season's teams or dates except 'formats_by_date', which says which playoff format applies to seasons that start in a date range. When MLS announces a new format, add it under 'playoff_formats' and point a date range at it.",
+
+  "conferences": {"East": "east", "West": "west"},
+  "points": {"win": 3, "draw": 1},
+  "tiebreakers": ["points", "wins", "goal_diff", "goals_for"],
+
+  "default_format": "mls-2023",
+  "formats_by_date": [
+    {"from": "2027-01-01", "to": "2027-06-30", "format": "sprint-2027",
+     "_note": "2027 Sprint Season (February to May 2027)"}
+  ],
+
+  "playoff_formats": {
+    "mls-2023": {
+      "name": "MLS Cup Playoffs",
+      "per_conference": 9,
+      "host": "seed",
+      "rounds": [
+        {"key": "WC", "name": "Wild Card", "plural": "Wild Card", "best_of": 1, "tie": "penalties",
+         "pairs": [[8, 9]]},
+        {"key": "R1", "name": "Round One", "plural": "Round One", "best_of": 3, "tie": "penalties",
+         "pairs": [[1, "WC.1"], [4, 5], [2, 7], [3, 6]]},
+        {"key": "SF", "name": "Conference Semifinal", "plural": "Conference Semifinals", "short": "Semifinals",
+         "best_of": 1, "tie": "extra_time", "pairs": [["R1.1", "R1.2"], ["R1.3", "R1.4"]]},
+        {"key": "CF", "name": "Conference Final", "plural": "Conference Finals", "short": "Conference final",
+         "best_of": 1, "tie": "extra_time", "pairs": [["SF.1", "SF.2"]]}
+      ],
+      "final": {"key": "Final", "name": "MLS Cup", "plural": "MLS Cup", "best_of": 1, "tie": "extra_time",
+                "host": "points"}
+    },
+    "sprint-2027": {
+      "name": "MLS Cup Playoffs",
+      "per_conference": 8,
+      "host": "points",
+      "provisional": true,
+      "_note": "Announced: top eight per conference, single elimination, the club higher in the Supporters' Shield standings hosts every game. Assumed until MLS confirms: 1 v 8, 4 v 5, 2 v 7, 3 v 6, and extra time then penalties.",
+      "rounds": [
+        {"key": "QF", "name": "Conference Quarterfinal", "plural": "Conference Quarterfinals", "short": "Quarterfinals",
+         "best_of": 1, "tie": "extra_time", "pairs": [[1, 8], [4, 5], [2, 7], [3, 6]]},
+        {"key": "SF", "name": "Conference Semifinal", "plural": "Conference Semifinals", "short": "Semifinals",
+         "best_of": 1, "tie": "extra_time", "pairs": [["QF.1", "QF.2"], ["QF.3", "QF.4"]]},
+        {"key": "CF", "name": "Conference Final", "plural": "Conference Finals", "short": "Conference final",
+         "best_of": 1, "tie": "extra_time", "pairs": [["SF.1", "SF.2"]]}
+      ],
+      "final": {"key": "Final", "name": "MLS Cup", "plural": "MLS Cup", "best_of": 1, "tie": "extra_time",
+                "host": "points"}
+    }
+  },
+
+  "name_aliases": {"new york red bulls": "red bull new york", "los angeles fc": "lafc"}
+}
