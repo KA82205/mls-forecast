@@ -38,13 +38,22 @@
     if (v.round === FMT().final.key) return r.name;
     return `${v.conference || ''} ${r.name.replace(/^Conference\s+/i, '')}`.trim();
   };
-  const dayRange = days => {
-    if (!days.length) return '';
-    const a = new Date(days[0] + 'T12:00:00'), b = new Date(days[days.length - 1] + 'T12:00:00');
-    if (days.length === 1) return fMonthDay.format(a);
-    return a.getMonth() === b.getMonth() ? `${fMonthDay.format(a)}–${b.getDate()}` : `${fMonthDay.format(a)} – ${fMonthDay.format(b)}`;
-  };
   const shortDate = ymd => fMonthDay.format(new Date(ymd + 'T12:00:00'));
+  /* Dates in Eastern time, which the schedule's match days use. */
+  const etParts = (ms = Date.now()) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  const ymdET = (days = 0) => { const q = etParts(Date.now() + days * 864e5); return `${q.year}-${q.month}-${q.day}`; };
+  /* The slate: a day with a match in play; last night's until 4 a.m.; today's; else the next day
+     with matches; else the last day that had some. */
+  const slateDay = ms => {
+    const days = [...new Set(ms.map(v => v.day))].sort();
+    const today = ymdET(0), yday = ymdET(-1);
+    const live = ms.find(isLive);
+    if (live) return live.day;
+    if (Number(etParts().hour) < 4 && days.includes(yday)) return yday;
+    if (days.includes(today)) return today;
+    return days.find(d => d > today) || days[days.length - 1] || null;
+  };
   const surname = p => String(p.short || p.name || '').replace(/^[A-ZÀ-Þ]\.\s+/, '');
 
   const ICON = {
@@ -216,7 +225,26 @@
   const matches = () => D.matches.map(vm);
 
   /* -------------------------------------------------------------- pieces */
-  function plate(v, small) {
+  /* The featured game: the best pair of clubs by power rank, weighted by how close the odds are. */
+  const powerShare = abbr => {
+    const n = Object.values(D.teams).filter(t => t.power).length, t = D.teams[abbr];
+    return t && t.power && n > 1 ? 1 - (t.power - 1) / (n - 1) : 0.5;
+  };
+  function featureScore(v) {
+    const f = v.fc || {}, ko = isKO(v);
+    const ph = ko ? f.home_advance : f.home_win, pa = ko ? f.away_advance : f.away_win;
+    const close = ph != null && pa != null ? 1 - Math.abs(ph - pa) : 0.5;
+    return (powerShare(v.home) + powerShare(v.away)) / 2 * close;
+  }
+  const featuredOf = list => list.slice().sort((a, b) => featureScore(b) - featureScore(a) || new Date(a.date) - new Date(b.date))[0];
+  function slateHead(day, slate) {
+    const today = ymdET(0);
+    const title = !day ? 'Matches' : day === today ? 'Today’s slate' : day === ymdET(1) ? 'Tomorrow’s slate' : day === ymdET(-1) ? 'Yesterday’s slate' : day < today ? 'Latest results' : 'Next slate';
+    const rounds = [...new Set(slate.filter(isKO).map(v => { const r = RD(v.round); return r ? r.plural || r.name : ''; }).filter(Boolean))];
+    const cap = [day ? fDay.format(new Date(day + 'T12:00:00')) : '', ...rounds].filter(Boolean).join(' · ');
+    return `<div class="slate__head"><h2 class="h2" id="slate-h">${title}</h2><span class="cap">${esc(cap)}</span></div>`;
+  }
+  function plate(v, small, tag) {
     const c = fieldPair(v.h, v.a);
     const ph = phase(v);
     const scored = v.state !== 'pre';
@@ -244,7 +272,7 @@
     const where = [v.venue, v.city].filter(Boolean).map(esc).join(' · ');
     return `<article class="scarf${small ? ' scarf--sm' : ''}" style="--h:${c.hc};--a:${c.ac};--th:${c.th};--ta:${c.ta}">
       <div class="scarf__top">
-        <span class="chip">${esc(roundTag(v))}</span>
+        <span class="chip${tag ? ' chip--feature' : ''}">${esc(tag || roundTag(v))}</span>
         <span class="chip${isLive(v) ? ' chip--live' : ''}">${isLive(v) ? '<span class="dot"></span>' : ''}${esc(statusLabel(v))}</span>
       </div>
       <div class="scarf__body"><i class="fringe fringe--h" aria-hidden="true"></i>${side(v.h, false)}${mid}${side(v.a, true)}<i class="fringe fringe--a" aria-hidden="true"></i></div>
@@ -483,9 +511,11 @@
     const mk = D.market || {};
     const label = (D.season && D.season.label) || '';
     if (!knockoutPhase()) {
-      const open = ms.filter(v => v.state !== 'post');
-      const feat = ms.find(isLive) || open[0] || ms[ms.length - 1];
-      const recent = ms.filter(v => v.state === 'post').slice(-12);
+      const day = slateDay(ms);
+      const slate = ms.filter(v => v.day === day);
+      const feat = featuredOf(slate) || ms[ms.length - 1];
+      const later = ms.filter(v => v.state !== 'post' && day && v.day > day);
+      const recent = ms.filter(v => v.state === 'post' && (!day || v.day < day)).slice(-12);
       const head = ph === 'offseason' ? 'Between seasons. <em>Back soon.</em>'
         : ph === 'preseason' ? `The ${esc(label)} season. <em>Every match.</em>` : `${esc(label)} season. <em>Every match.</em>`;
       const left = D.season ? D.season.league_left : 0;
@@ -494,10 +524,11 @@
           <h1 class="h1">${head}</h1>
           <p class="lede">Win, draw and loss odds for every match, projected standings, and playoff and title chances, from a model built on expected goals.</p>
         </div>
-        ${feat ? plate(feat, false) : ''}
+        ${feat ? plate(feat, false, slate.includes(feat) ? 'Featured game' : '') : ''}
         <section class="card slate" aria-labelledby="slate-h">
-          <div class="slate__head"><h2 class="h2" id="slate-h">Matches</h2><span class="cap">${open.length ? esc(dayRange([...new Set(open.map(v => v.day))].sort())) : ''}</span></div>
-          ${open.length ? slateDays(open) : '<p class="empty" style="margin:16px 0">No matches are scheduled right now.</p>'}
+          ${slateHead(day, slate)}
+          ${slate.length ? `<div class="fday">${slate.map(fxRow).join('')}</div>` : '<p class="empty" style="margin:16px 0">No matches are scheduled right now.</p>'}
+          ${later.length ? `<details class="recent"><summary>Coming up</summary>${slateDays(later)}</details>` : ''}
           ${recent.length ? `<details class="recent"><summary>Recent results</summary>${slateDays(recent)}</details>` : ''}
         </section>
         ${(D.odds || []).length ? `<section class="home__odds" id="odds" aria-labelledby="odds-h">
@@ -508,27 +539,26 @@
       </div>
       ${D.standings && Object.keys(D.standings).length ? standingsSection(false) : ''}`;
     }
-    const open = ms.filter(v => v.state !== 'post');
-    const feat = ms.find(isLive) || open[0] || ms[ms.length - 1];
-    const round = feat ? feat.round : null;
-    const slate = ms.filter(v => v.round === round);
+    const day = slateDay(ms);
+    const slate = ms.filter(v => v.day === day);
+    const feat = featuredOf(slate) || ms[ms.length - 1];
+    const later = ms.filter(v => v.state !== 'post' && day && v.day > day);
     const fin = D.bracket && D.bracket.Final;
     const champ = fin && fin.winner;
     const alive = (D.odds || []).filter(o => o.alive).length;
     const head = champ ? `${esc(T(champ).short)} <em>are champions.</em>`
       : alive > 1 ? `${NUMWORD[alive] || alive} teams left. <em>One Cup.</em>` : `${esc(FMT().name || 'The playoffs')}. <em>Every match.</em>`;
-    const days = [...new Set(slate.map(v => v.day))].sort();
     const gone = (D.odds || []).filter(o => !o.alive).map(o => T(o.team).short);
-    const rd = RD(round);
     return `<div class="home">
       <div class="home__intro">
         <h1 class="h1">${head}</h1>
         <p class="lede">Match odds, a simulated bracket and live win probability for the ${esc(FMT().name || 'playoffs')}, from a model built on expected goals.</p>
       </div>
-      ${feat ? plate(feat, false) : ''}
+      ${feat ? plate(feat, false, slate.includes(feat) ? `Featured game · ${roundTag(feat)}` : '') : ''}
       <section class="card slate" aria-labelledby="slate-h">
-        <div class="slate__head"><h2 class="h2" id="slate-h">${esc(rd ? rd.plural || rd.name : 'Matches')}</h2><span class="cap">${esc(dayRange(days))}</span></div>
+        ${slateHead(day, slate)}
         ${slate.length ? slate.map(fixture).join('') : '<p class="empty" style="margin:16px 0">No matches are scheduled right now.</p>'}
+        ${later.length ? `<details class="recent"><summary>Coming up</summary>${later.map(fixture).join('')}</details>` : ''}
       </section>
       <section class="home__odds" id="odds" aria-labelledby="odds-h">
         <div class="section__head"><h2 class="h2" id="odds-h">Title race</h2><p class="cap">${D.model.sims.toLocaleString()} simulations of the remaining bracket.</p></div>

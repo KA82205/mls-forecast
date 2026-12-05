@@ -188,6 +188,7 @@ h1, h2, h3, p { margin: 0; }
 .fr__score span { margin: 0 6px; color: var(--muted); }
 .recent { border-top: 1px solid var(--line); padding: 12px 0; }
 .recent > summary { font-weight: 600; font-size: 13px; padding: 2px 0; }
+.chip--feature { background: var(--mustard); color: var(--ground); }
 
 /* ---------- odds as knitted bands ---------- */
 .bar { display: flex; gap: 3px; height: 32px; }
