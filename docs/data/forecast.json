@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:10+00:00",
+ "updated": "2026-12-05T05:27+00:00",
  "season": 2026,
  "data_through": "2026-12-02",
  "model": {
@@ -89,7 +89,7 @@
     "gf": 29,
     "ga": 28
    },
-   "coach": null,
+   "coach": "Bruce Arena",
    "alive": true
   },
   "NE": {
@@ -169,7 +169,7 @@
     "gf": 24,
     "ga": 28
    },
-   "coach": null,
+   "coach": "Marko Mitrovic",
    "alive": true
   },
   "PHI": {
@@ -249,7 +249,7 @@
     "gf": 35,
     "ga": 37
    },
-   "coach": null,
+   "coach": "Ryan Richter",
    "alive": false
   },
   "MTL": {
@@ -329,7 +329,7 @@
     "gf": 18,
     "ga": 44
    },
-   "coach": null,
+   "coach": "Marco Donadel",
    "alive": false
   },
   "DC": {
@@ -489,7 +489,7 @@
     "gf": 17,
     "ga": 27
    },
-   "coach": null,
+   "coach": "Gerardo Martino",
    "alive": false
   },
   "CLT": {
@@ -569,7 +569,7 @@
     "gf": 31,
     "ga": 36
    },
-   "coach": null,
+   "coach": "Dean Smith",
    "alive": true
   },
   "CIN": {
@@ -649,7 +649,7 @@
     "gf": 32,
     "ga": 44
    },
-   "coach": null,
+   "coach": "Pat Noonan",
    "alive": true
   },
   "NYC": {
@@ -729,7 +729,7 @@
     "gf": 19,
     "ga": 21
    },
-   "coach": null,
+   "coach": "Pascal Jansen",
    "alive": false
   },
   "POR": {
@@ -809,7 +809,7 @@
     "gf": 25,
     "ga": 36
    },
-   "coach": null,
+   "coach": "Jack Cassidy",
    "alive": false
   },
   "CHI": {
@@ -889,7 +889,7 @@
     "gf": 32,
     "ga": 31
    },
-   "coach": null,
+   "coach": "Gregg Berhalter",
    "alive": false
   },
   "HOU": {
@@ -969,7 +969,7 @@
     "gf": 26,
     "ga": 33
    },
-   "coach": null,
+   "coach": "Ben Olsen",
    "alive": false
   },
   "SKC": {
@@ -1049,7 +1049,7 @@
     "gf": 16,
     "ga": 46
    },
-   "coach": null,
+   "coach": "Raphaël Wicky",
    "alive": false
   },
   "RSL": {
@@ -1129,7 +1129,7 @@
     "gf": 21,
     "ga": 33
    },
-   "coach": null,
+   "coach": "Pablo Mastroeni",
    "alive": false
   },
   "RBNY": {
@@ -1209,7 +1209,7 @@
     "gf": 21,
     "ga": 33
    },
-   "coach": null,
+   "coach": "Michael Bradley",
    "alive": false
   },
   "LAFC": {
@@ -1289,7 +1289,7 @@
     "gf": 22,
     "ga": 26
    },
-   "coach": null,
+   "coach": "Xavier Tamarit",
    "alive": false
   },
   "ATX": {
@@ -1369,7 +1369,7 @@
     "gf": 20,
     "ga": 40
    },
-   "coach": null,
+   "coach": "Davy Arnaud",
    "alive": false
   },
   "SEA": {
@@ -1449,7 +1449,7 @@
     "gf": 18,
     "ga": 23
    },
-   "coach": null,
+   "coach": "Brian Schmetzer",
    "alive": false
   },
   "ORL": {
@@ -1529,7 +1529,7 @@
     "gf": 30,
     "ga": 56
    },
-   "coach": null,
+   "coach": "Martin Perelman",
    "alive": false
   },
   "TOR": {
@@ -1609,7 +1609,7 @@
     "gf": 16,
     "ga": 34
    },
-   "coach": null,
+   "coach": "Robin Fraser",
    "alive": false
   },
   "MIN": {
@@ -1689,7 +1689,7 @@
     "gf": 31,
     "ga": 36
    },
-   "coach": null,
+   "coach": "Cameron Knowles",
    "alive": false
   },
   "LA": {
@@ -1769,7 +1769,7 @@
     "gf": 24,
     "ga": 36
    },
-   "coach": null,
+   "coach": "Greg Vanney",
    "alive": false
   },
   "VAN": {
@@ -1849,7 +1849,7 @@
     "gf": 31,
     "ga": 18
    },
-   "coach": null,
+   "coach": "Jesper Sørensen",
    "alive": true
   },
   "DAL": {
@@ -1929,7 +1929,7 @@
     "gf": 32,
     "ga": 30
    },
-   "coach": null,
+   "coach": "Eric Quill",
    "alive": true
   },
   "CLB": {
@@ -2009,7 +2009,7 @@
     "gf": 33,
     "ga": 33
    },
-   "coach": null,
+   "coach": "Laurent Courtois",
    "alive": true
   },
   "COL": {
@@ -2249,7 +2249,7 @@
     "gf": 24,
     "ga": 29
    },
-   "coach": null,
+   "coach": "Yoann Damet",
    "alive": true
   },
   "SD": {
@@ -2329,7 +2329,7 @@
     "gf": 20,
     "ga": 33
    },
-   "coach": null,
+   "coach": "Mikey Varas",
    "alive": false
   },
   "MIA": {
@@ -2409,7 +2409,7 @@
     "gf": 34,
     "ga": 29
    },
-   "coach": null,
+   "coach": "Cristian González",
    "alive": false
   }
  },
