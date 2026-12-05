@@ -1103,10 +1103,9 @@
   }
   function formCard(v) {
     const col = t => `<div><div class="side-head">${crest(t.abbr)}${esc(t.short)}</div>
-      <ul class="fm-list" aria-label="${esc(t.short)}, last five matches, most recent first">${(t.form || []).map((f, i) => formLine(t, f, i === 0)).join('')}</ul>
-      <p class="split">Home ${t.home.w}-${t.home.d}-${t.home.l}, ${t.home.gf} scored, ${t.home.ga} conceded<br>Away ${t.away.w}-${t.away.d}-${t.away.l}, ${t.away.gf} scored, ${t.away.ga} conceded</p></div>`;
+      <ul class="fm-list" aria-label="${esc(t.short)}, last five matches, most recent first">${(t.form || []).map((f, i) => formLine(t, f, i === 0)).join('')}</ul></div>`;
     return `<section class="card block" aria-labelledby="fm-h">
-      <div class="block__head"><h2 class="h3" id="fm-h">Team form</h2><span class="cap">Last five, newest on top and underlined. Green is a win, red a loss, grey a draw. A game settled on penalties counts as a draw, with the shootout score underneath. Season record is W-D-L.</span></div>
+      <div class="block__head"><h2 class="h3" id="fm-h">Team form</h2></div>
       <div class="two">${col(v.h)}${col(v.a)}</div>
     </section>`;
   }
