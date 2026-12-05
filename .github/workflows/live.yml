@@ -1,10 +1,16 @@
 name: Live data
 
+# Schedule, results, lineups and the site data file. Light and frequent;
+# the match-history refresh runs separately in update.yml.
 on:
+  schedule:
+    - cron: "*/20 * * * *"
   push:
     branches: [main]
     paths:
-      - "mls/ext.py"
+      - "mls/**"
+      - "config/**"
+      - "run.py"
       - ".github/workflows/live.yml"
   workflow_dispatch:
 
@@ -16,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  ext:
+  live:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,13 +31,18 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Fetch ESPN and Kalshi snapshots
-        run: python -m mls.ext
+      - name: Club and coach names, if not saved yet
+        run: |
+          [ -f data/raw/managers.csv ] || python run.py names || echo "names not fetched"
+      - name: Schedule, results and lineups
+        run: python run.py ext
+      - name: Build site data
+        run: python run.py site
       - name: Commit
         run: |
           git config user.name "KA82205"
           git config user.email "KA82205@users.noreply.github.com"
-          git add -A data/ext
+          git add -A data/raw data/ext data/locked.json docs/data
           git diff --cached --quiet || git commit -m "Update live data $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase -q origin main
           git push

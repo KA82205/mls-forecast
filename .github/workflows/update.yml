@@ -2,7 +2,7 @@ name: Update forecast
 
 on:
   schedule:
-    - cron: "17 10 * * *"   # daily, 5:17 am Eastern
+    - cron: "17 4,10,16,22 * * *"   # four times a day
   workflow_dispatch:
     inputs:
       refit:
@@ -33,7 +33,7 @@ jobs:
           git config user.name "KA82205"
           git config user.email "KA82205@users.noreply.github.com"
 
-      - name: Download data
+      - name: Download match history
         run: |
           if [ ! -d data/raw/2013 ]; then
             python run.py fetch 2013-2026
@@ -41,10 +41,11 @@ jobs:
             python run.py fetch 2026
           fi
 
-      - name: Save data
+      - name: Save match history
         run: |
-          git add -A data
+          git add -A data/raw
           git diff --cached --quiet || git commit -m "Update MLS data $(date -u +%Y-%m-%d)"
+          git pull --rebase -q origin main
           git push
 
       - name: Refit
@@ -58,16 +59,15 @@ jobs:
           cp output/ablation.csv output/ablation_validation.csv
           python run.py fit --train-end 2026
 
-      - name: Forecast
-        run: |
-          if [ -f config/bracket_2026.json ]; then
-            python run.py forecast 2026 --bracket config/bracket_2026.json
-          else
-            python run.py forecast 2026
-          fi
+      - name: Schedule, results and lineups
+        run: python run.py ext
+
+      - name: Build site data
+        run: python run.py site
 
       - name: Commit results
         run: |
           git add -A data output config docs
-          git diff --cached --quiet || git commit -m "Update MLS forecast $(date -u +%Y-%m-%d)"
+          git diff --cached --quiet || git commit -m "Update MLS forecast $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase -q origin main
           git push

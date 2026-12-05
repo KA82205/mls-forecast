@@ -98,6 +98,10 @@ def fetch_teams() -> pd.DataFrame:
     df = _get("teams")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(DATA_DIR / "teams.csv", index=False)
+    try:  # head coaches, for the match pages
+        _get("managers").to_csv(DATA_DIR / "managers.csv", index=False)
+    except Exception as e:  # not essential to the forecast
+        print("managers not fetched:", e)
     return df
 
 

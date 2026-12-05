@@ -1,0 +1,16 @@
+{
+  "_note": "Player availability, entered by hand from the league's official player status report. Update before each round: set 'updated', list the match days the report covers in 'covers' (US Eastern dates), and list each club's entries under its abbreviation.",
+  "source": "MLS Player Status Report",
+  "url": "https://www.mlssoccer.com/news/mls-player-status-report-conference-semifinals",
+  "updated": "2026-12-04",
+  "covers": ["2026-12-05"],
+  "teams": {
+    "NE": [
+      {"player": "Leo Campana", "reason": "Lower body", "status": "Out"},
+      {"player": "Griffin Yow", "reason": "Lower body", "status": "Out"}
+    ],
+    "CLB": [
+      {"player": "Wessam Abou Ali", "reason": "Knee", "status": "Out"}
+    ]
+  }
+}

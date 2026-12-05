@@ -273,6 +273,23 @@ def update_matches(cache: dict) -> dict:
 
 # --------------------------------------------------------------------- market
 
+def compact_market(events_json: dict | None) -> dict:
+    """Active markets of one series: {event ticker: {outcome code: bid, ask, last}}."""
+    events = {}
+    for ev in (events_json or {}).get("events", []):
+        mk = {}
+        for m in ev.get("markets", []):
+            if m.get("status") != "active":
+                continue
+            code = m["ticker"].rsplit("-", 1)[-1]
+            mk[code] = {"bid": float(m.get("yes_bid_dollars") or 0),
+                        "ask": float(m.get("yes_ask_dollars") or 0),
+                        "last": float(m.get("last_price_dollars") or 0)}
+        if mk:
+            events[ev["event_ticker"]] = mk
+    return events
+
+
 def update_market() -> dict | None:
     """Optional market prices. Off unless config/market.json sets "enabled": true."""
     cfg_path = ROOT / "config" / "market.json"
@@ -284,20 +301,8 @@ def update_market() -> dict | None:
         return None
     out = {"fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"), "series": {}}
     for key, ticker in (cfg.get("series") or {}).items():
-        d = get(KALSHI + "events", {"series_ticker": ticker, "status": "open",
-                                    "with_nested_markets": "true", "limit": 100})
-        events = {}
-        for ev in (d or {}).get("events", []):
-            mk = {}
-            for m in ev.get("markets", []):
-                if m.get("status") != "active":
-                    continue
-                code = m["ticker"].rsplit("-", 1)[-1]
-                mk[code] = {"bid": float(m.get("yes_bid_dollars") or 0),
-                            "ask": float(m.get("yes_ask_dollars") or 0),
-                            "last": float(m.get("last_price_dollars") or 0)}
-            events[ev["event_ticker"]] = mk
-        out["series"][key] = events
+        out["series"][key] = compact_market(get(KALSHI + "events", {
+            "series_ticker": ticker, "status": "open", "with_nested_markets": "true", "limit": 100}))
     save("market.json", out)
     return out
 

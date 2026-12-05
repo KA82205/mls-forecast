@@ -1,9 +1,11 @@
 """MLS model command line.
 
-  python run.py fetch 2013-2026        download / refresh seasons from ASA
-  python run.py fit                    fit parameters on past seasons, write config/params.json
-  python run.py backtest               scores, calibration and ablation on held-out seasons
-  python run.py forecast 2026          ratings, upcoming match odds, season + playoff odds
+  python run.py fetch 2013-2026   download or refresh seasons of match history
+  python run.py names             refresh club and head-coach names only
+  python run.py fit               fit parameters on past seasons, write config/params.json
+  python run.py backtest          scores, calibration and ablation on held-out seasons
+  python run.py ext               refresh schedule, results, seeds and lineups
+  python run.py site              rebuild docs/data/forecast.json for the website
 """
 from __future__ import annotations
 
@@ -12,15 +14,11 @@ import json
 from dataclasses import replace
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from mls import backtest as bt
-from mls.data import load_all, team_names
-from mls.dixon_coles import wdl
-from mls.playoffs import Bracket, match_advance, simulate_playoffs
-from mls.ratings import FIT_KEYS, Params, walk
-from mls.simulate import conferences, simulate_season, standings
+from mls.data import load_all
+from mls.ratings import FIT_KEYS, Params
 
 ROOT = Path(__file__).resolve().parent
 PARAMS = ROOT / "config" / "params.json"
@@ -34,6 +32,23 @@ def load_params() -> Params:
 
 def seasons_range(a, b):
     return list(range(a, b + 1))
+
+
+def cmd_fetch(args):
+    from mls import fetch
+    fetch.fetch_teams()
+    seasons = []
+    for tok in args.seasons:
+        lo, _, hi = tok.partition("-")
+        seasons += seasons_range(int(lo), int(hi or lo))
+    for s in seasons:
+        print(f"fetching {s} ...", flush=True)
+        fetch.save_season(s, fetch.fetch_season(s))
+
+
+def cmd_names(args):
+    from mls import fetch
+    fetch.fetch_teams()
 
 
 def cmd_fit(args):
@@ -72,163 +87,37 @@ def cmd_backtest(args):
           abl[["games", "log_loss", "brier", "rps", "pred_draw", "act_draw"]].round(4).to_string())
 
 
-def next_matches(br: Bracket, st, p, names) -> list[dict]:
-    """The playoff matches whose two teams are known but not yet played."""
-    dec = br.decided or {}
-    out = []
-
-    def add(stage, conf, host, vis, seed_of):
-        lh, la = st.lambdas(host, vis, p)
-        h, d, a = wdl(lh, la, p.rho)
-        adv = match_advance(lh, la, p.rho, extra_time=True)
-        out.append({"stage": stage, "conference": conf,
-                    "home": names.get(host, host), "away": names.get(vis, vis),
-                    "home_seed": seed_of[host], "away_seed": seed_of[vis],
-                    "home_xg": round(lh, 2), "away_xg": round(la, 2),
-                    "home_win": h, "draw": d, "away_win": a,
-                    "home_advance": adv, "away_advance": 1 - adv})
-
-    finalists = []
-    for conf, seeds in (("E", br.east), ("W", br.west)):
-        seed_of = {t: i + 1 for i, t in enumerate(seeds)}
-        name = "East" if conf == "E" else "West"
-        wc = dec.get(f"{conf}-WC")
-        r1 = [dec.get(f"{conf}-R1-{a}v{b}") for a, b in
-              ((1, seed_of.get(wc, 9)), (4, 5), (2, 7), (3, 6))]
-        semis = []
-        for a, b in ((r1[0], r1[1]), (r1[2], r1[3])):
-            if not (a and b):
-                semis.append(None)
-                continue
-            host, vis = (a, b) if seed_of[a] < seed_of[b] else (b, a)
-            key = f"{conf}-SF-{seed_of[host]}v{seed_of[vis]}"
-            if key in dec:
-                semis.append(dec[key])
-            else:
-                add("Conference Semifinal", name, host, vis, seed_of)
-                semis.append(None)
-        if all(semis):
-            a, b = semis
-            host, vis = (a, b) if seed_of[a] < seed_of[b] else (b, a)
-            if f"{conf}-CF" in dec:
-                finalists.append(dec[f"{conf}-CF"])
-            else:
-                add("Conference Final", name, host, vis, seed_of)
-    if len(finalists) == 2 and "MLS-Cup" not in dec:
-        e, w = finalists
-        host, vis = (e, w) if br.points.get(e, 0) >= br.points.get(w, 0) else (w, e)
-        seed_of = {t: i + 1 for lst in (br.east, br.west) for i, t in enumerate(lst)}
-        add("MLS Cup", "", host, vis, seed_of)
-    return out
+def cmd_ext(args):
+    from mls import ext
+    ext.snapshot()
 
 
-def cmd_forecast(args):
-    season = args.season
-    m = load_all(seasons_range(FIRST, season))
-    p = load_params()
-    names = team_names()
-    st, _, _ = walk(m, p)
-    cur = m[m["season"] == season]
-    OUT.mkdir(exist_ok=True)
-
-    teams = sorted(set(cur.home_id) | set(cur.away_id))
-    ratings = pd.DataFrame({
-        "team": [names.get(t, t) for t in teams],
-        "attack": [st.a.get(t, 0) for t in teams],
-        "defense": [st.d.get(t, 0) for t in teams],
-    })
-    ratings["net"] = ratings.attack + ratings.defense
-    ratings = ratings.sort_values("net", ascending=False)
-
-    upcoming = cur[~cur["played"]].head(args.upcoming)
-    rows = []
-    for r in upcoming.itertuples(index=False):
-        lh, la = st.lambdas(r.home_id, r.away_id, p)
-        h, d, a = wdl(lh, la, p.rho)
-        rows.append({"date": str(r.date.date()), "home": names.get(r.home_id, r.home_id),
-                     "away": names.get(r.away_id, r.away_id), "home_xg": round(lh, 2),
-                     "away_xg": round(la, 2), "home_win": h, "draw": d, "away_win": a,
-                     "knockout": bool(r.knockout)})
-
-    result = {"season": season, "params": p.to_dict() | {"mu_now": st.mu, "home_now": st.home},
-              "ratings": ratings.round(4).to_dict("records"), "upcoming": rows}
-
-    reg_left = (~cur["knockout"] & ~cur["played"]).sum()
-    conf_of = conferences(season, names)
-    if reg_left > 0:
-        sim = simulate_season(cur, st, p, conf_of, n=args.sims)
-        sim.index = [names.get(t, t) for t in sim.index]
-        result["season_sim"] = sim.round(4).reset_index(names="team").to_dict("records")
-    elif args.bracket:
-        br = json.loads(Path(args.bracket).read_text())
-
-        def id_of(name):
-            # exact name first, then a unique partial match on ASA's team names
-            exact = [k for k, v in names.items() if str(v).lower() == name.lower()]
-            part = [k for k, v in names.items() if name.lower() in str(v).lower()]
-            hits = [k for k in exact or part if k in teams] or exact or part
-            return hits[0] if hits else name
-
-        conv = lambda xs: [id_of(x) for x in xs]
-        reg = cur[~cur["knockout"] & cur["played"]]
-        pts = standings(reg)["pts"].to_dict() if len(reg) else {}
-        bracket = Bracket(conv(br["east"]), conv(br["west"]), pts,
-                          {k: id_of(v) for k, v in br.get("decided", {}).items()},
-                          {k: tuple(v) for k, v in br.get("series", {}).items()})
-        po = simulate_playoffs(st, p, bracket, n=args.sims)
-        result["playoffs"] = {names.get(t, t): v for t, v in po.items()}
-        result["seeds"] = {names.get(t, t): i + 1 for lst in (bracket.east, bracket.west)
-                           for i, t in enumerate(lst)}
-        result["conference"] = {names.get(t, t): c for c, lst in (("East", bracket.east),
-                                ("West", bracket.west)) for t in lst}
-        result["next_matches"] = next_matches(bracket, st, p, names)
-
-    result["updated"] = pd.Timestamp.now(tz="UTC").isoformat(timespec="minutes")
-    result["last_game"] = str(cur.loc[cur["played"], "date"].max().date()) if cur["played"].any() else None
-    # model-check numbers for the site: held-out calibration and ablation
-    for name in ("calibration_validation", "ablation_validation"):
-        f = OUT / f"{name}.csv"
-        if f.exists():
-            result[name] = pd.read_csv(f).round(4).to_dict("records")
-    text = json.dumps(result, indent=2, default=float)
-    (OUT / f"forecast_{season}.json").write_text(text)
-    site = ROOT / "docs" / "data"
-    site.mkdir(parents=True, exist_ok=True)
-    (site / "forecast.json").write_text(text)
-    print(ratings.head(10).round(3).to_string(index=False))
-    if rows:
-        print(pd.DataFrame(rows).round(3).to_string(index=False))
-    if "playoffs" in result:
-        print(pd.DataFrame(result["playoffs"]).T.sort_values("Champion", ascending=False)
-              .round(3).to_string())
+def cmd_site(args):
+    from mls import site
+    out = site.build(sims=args.sims)
+    print(f"site data: {out['updated']}, ratings through {out['data_through']}, "
+          f"{len(out['matches'])} matches listed")
+    for o in out.get("odds", [])[:8]:
+        if o["alive"]:
+            print(f"  {o['team']:5s} final {o['Final']:.3f}  champion {o['Champion']:.3f}")
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    f = sub.add_parser("fetch"); f.add_argument("seasons", nargs="+")
-    ft = sub.add_parser("fit"); ft.add_argument("--train-end", type=int, default=TRAIN_END)
+    f = sub.add_parser("fetch")
+    f.add_argument("seasons", nargs="+")
+    ft = sub.add_parser("fit")
+    ft.add_argument("--train-end", type=int, default=TRAIN_END)
     ft.add_argument("--maxiter", type=int, default=400)
-    b = sub.add_parser("backtest"); b.add_argument("--train-end", type=int, default=TRAIN_END)
-    fc = sub.add_parser("forecast"); fc.add_argument("season", type=int)
-    fc.add_argument("--sims", type=int, default=10000)
-    fc.add_argument("--upcoming", type=int, default=20)
-    fc.add_argument("--bracket", help="JSON file with seeds/decided results for an in-progress playoff")
+    b = sub.add_parser("backtest")
+    b.add_argument("--train-end", type=int, default=TRAIN_END)
+    sub.add_parser("names")
+    sub.add_parser("ext")
+    s = sub.add_parser("site")
+    s.add_argument("--sims", type=int, default=20000)
     a = ap.parse_args()
-    if a.cmd == "fetch":
-        import sys
-        from mls import fetch
-        sys.argv = ["fetch", *a.seasons]
-        fetch.fetch_teams()
-        seasons = []
-        for tok in a.seasons:
-            lo, _, hi = tok.partition("-")
-            seasons += seasons_range(int(lo), int(hi or lo))
-        for s in seasons:
-            print(f"fetching {s} ...", flush=True)
-            fetch.save_season(s, fetch.fetch_season(s))
-    else:
-        {"fit": cmd_fit, "backtest": cmd_backtest, "forecast": cmd_forecast}[a.cmd](a)
+    {"fetch": cmd_fetch, "names": cmd_names, "fit": cmd_fit, "backtest": cmd_backtest, "ext": cmd_ext, "site": cmd_site}[a.cmd](a)
 
 
 if __name__ == "__main__":

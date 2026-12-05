@@ -84,36 +84,34 @@ class Bracket:
     series: dict[str, tuple[int, int]] | None = None  # round-one key -> (higher, lower) wins
 
 
-def _conf_path(conf: str, seeds: list[str], st, p, rng, decided, series, seed_of):
+def _conf_path(conf: str, seeds: list[str], odds, rng, decided, series, seed_of):
     """Simulate one conference once; returns the champion and every team's furthest round."""
     reached = {t: "R1" for t in seeds[:7]}
     reached[seeds[7]] = reached[seeds[8]] = "Playoffs"
 
-    def play(key, prob_first, first, second):
+    def play(key, first, second, kind, wins=(0, 0)):
         if key in decided:
             return decided[key]
-        return first if rng.random() < prob_first else second
+        return first if rng.random() < odds(kind, first, second, wins) else second
 
     s = seeds
-    wc = play(f"{conf}-WC", single_match(st, p, s[7], s[8], extra_time=False), s[7], s[8])
+    wc = play(f"{conf}-WC", s[7], s[8], "pens")
     reached[wc] = "R1"
     r1 = []
     for hi, lo in ((s[0], wc), (s[3], s[4]), (s[1], s[6]), (s[2], s[5])):
         key = f"{conf}-R1-{seed_of[hi]}v{seed_of[lo]}"
-        prob = best_of_three(st, p, hi, lo, (series or {}).get(key, (0, 0)))
-        w = play(key, prob, hi, lo)
+        w = play(key, hi, lo, "series", (series or {}).get(key, (0, 0)))
         reached[w] = "SF"
         r1.append(w)
     semis = []
     for a, b in ((r1[0], r1[1]), (r1[2], r1[3])):
         host, vis = (a, b) if seed_of[a] < seed_of[b] else (b, a)
-        key = f"{conf}-SF-{seed_of[host]}v{seed_of[vis]}"
-        w = play(key, single_match(st, p, host, vis, extra_time=True), host, vis)
+        w = play(f"{conf}-SF-{seed_of[host]}v{seed_of[vis]}", host, vis, "extra")
         reached[w] = "CF"
         semis.append(w)
     a, b = semis
     host, vis = (a, b) if seed_of[a] < seed_of[b] else (b, a)
-    champ = play(f"{conf}-CF", single_match(st, p, host, vis, extra_time=True), host, vis)
+    champ = play(f"{conf}-CF", host, vis, "extra")
     reached[champ] = "Final"
     return champ, reached
 
@@ -128,12 +126,21 @@ def simulate_playoffs(st: State, p: Params, br: Bracket, n: int = 20000, seed: i
     seed_of = {t: i + 1 for i, t in enumerate(br.east)} | {t: i + 1 for i, t in enumerate(br.west)}
     teams = br.east + br.west
     counts = {t: dict.fromkeys(ROUNDS, 0) for t in teams}
+    memo: dict = {}
+
+    def odds(kind, first, second, wins=(0, 0)):
+        """Chance `first` (the host or higher seed) advances; each matchup is priced once."""
+        k = (kind, first, second, wins)
+        if k not in memo:
+            memo[k] = (best_of_three(st, p, first, second, wins) if kind == "series"
+                       else single_match(st, p, first, second, extra_time=kind == "extra"))
+        return memo[k]
+
     for _ in range(n):
-        e, re = _conf_path("E", br.east, st, p, rng, decided, br.series, seed_of)
-        w, rw = _conf_path("W", br.west, st, p, rng, decided, br.series, seed_of)
+        e, re = _conf_path("E", br.east, odds, rng, decided, br.series, seed_of)
+        w, rw = _conf_path("W", br.west, odds, rng, decided, br.series, seed_of)
         host, vis = (e, w) if br.points.get(e, 0) >= br.points.get(w, 0) else (w, e)
-        champ = decided.get("MLS-Cup") or (
-            host if rng.random() < single_match(st, p, host, vis, extra_time=True) else vis)
+        champ = decided.get("MLS-Cup") or (host if rng.random() < odds("extra", host, vis) else vis)
         for reached in (re, rw):
             for t, rd in reached.items():
                 for r in ROUNDS[: ROUNDS.index(rd) + 1]:
