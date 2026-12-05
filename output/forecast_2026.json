@@ -1,0 +1,345 @@
+{
+  "season": 2026,
+  "params": {
+    "mu": 0.33,
+    "home": 0.4343088039622317,
+    "k": 0.022562724001919388,
+    "carry": 0.3984768466234218,
+    "exp_pen": 0.1302303416688692,
+    "beta": 0.2636631529109593,
+    "w_goals": 0.4527157808063421,
+    "w_press": 0.09273077515809296,
+    "w_vert": 0.0,
+    "rho": -0.027014076338986365,
+    "mu_rate": 0.002
+  },
+  "ratings": [
+    {
+      "team": "Vancouver",
+      "attack": 0.2654,
+      "defense": 0.3496,
+      "net": 0.615
+    },
+    {
+      "team": "Nashville",
+      "attack": 0.2201,
+      "defense": 0.3871,
+      "net": 0.6072
+    },
+    {
+      "team": "Philadelphia",
+      "attack": 0.3345,
+      "defense": 0.1885,
+      "net": 0.523
+    },
+    {
+      "team": "New York",
+      "attack": 0.3478,
+      "defense": 0.0574,
+      "net": 0.4052
+    },
+    {
+      "team": "Chicago",
+      "attack": 0.2978,
+      "defense": 0.096,
+      "net": 0.3938
+    },
+    {
+      "team": "Columbus",
+      "attack": 0.0295,
+      "defense": 0.346,
+      "net": 0.3755
+    },
+    {
+      "team": "Los Angeles FC",
+      "attack": 0.1103,
+      "defense": 0.1943,
+      "net": 0.3046
+    },
+    {
+      "team": "St. Louis",
+      "attack": 0.136,
+      "defense": 0.0985,
+      "net": 0.2345
+    },
+    {
+      "team": "Dallas",
+      "attack": 0.1318,
+      "defense": 0.057,
+      "net": 0.1888
+    },
+    {
+      "team": "Miami",
+      "attack": 0.1564,
+      "defense": -0.1202,
+      "net": 0.0363
+    },
+    {
+      "team": "Cincinnati",
+      "attack": 0.1017,
+      "defense": -0.077,
+      "net": 0.0247
+    },
+    {
+      "team": "San Jose",
+      "attack": 0.0639,
+      "defense": -0.0443,
+      "net": 0.0196
+    },
+    {
+      "team": "New York City",
+      "attack": -0.1023,
+      "defense": 0.115,
+      "net": 0.0127
+    },
+    {
+      "team": "Minnesota",
+      "attack": 0.0397,
+      "defense": -0.031,
+      "net": 0.0087
+    },
+    {
+      "team": "Charlotte",
+      "attack": 0.1338,
+      "defense": -0.1263,
+      "net": 0.0075
+    },
+    {
+      "team": "Salt Lake",
+      "attack": -0.021,
+      "defense": 0.0048,
+      "net": -0.0163
+    },
+    {
+      "team": "Orlando City",
+      "attack": 0.1655,
+      "defense": -0.2187,
+      "net": -0.0532
+    },
+    {
+      "team": "New England",
+      "attack": -0.0953,
+      "defense": 0.03,
+      "net": -0.0653
+    },
+    {
+      "team": "Portland",
+      "attack": -0.0184,
+      "defense": -0.0789,
+      "net": -0.0973
+    },
+    {
+      "team": "Seattle",
+      "attack": -0.0983,
+      "defense": -0.0448,
+      "net": -0.1431
+    },
+    {
+      "team": "Colorado",
+      "attack": -0.1546,
+      "defense": -0.0071,
+      "net": -0.1617
+    },
+    {
+      "team": "San Diego",
+      "attack": 0.0643,
+      "defense": -0.2385,
+      "net": -0.1742
+    },
+    {
+      "team": "Toronto",
+      "attack": -0.1489,
+      "defense": -0.0351,
+      "net": -0.184
+    },
+    {
+      "team": "Houston",
+      "attack": -0.2752,
+      "defense": 0.0795,
+      "net": -0.1957
+    },
+    {
+      "team": "Kansas City",
+      "attack": -0.0717,
+      "defense": -0.1753,
+      "net": -0.247
+    },
+    {
+      "team": "Atlanta",
+      "attack": -0.1324,
+      "defense": -0.1488,
+      "net": -0.2812
+    },
+    {
+      "team": "LA Galaxy",
+      "attack": -0.0954,
+      "defense": -0.3033,
+      "net": -0.3988
+    },
+    {
+      "team": "D.C. United",
+      "attack": -0.3,
+      "defense": -0.1628,
+      "net": -0.4628
+    },
+    {
+      "team": "Montr\u00e9al",
+      "attack": -0.3564,
+      "defense": -0.2699,
+      "net": -0.6264
+    },
+    {
+      "team": "Austin",
+      "attack": -0.2266,
+      "defense": -0.4234,
+      "net": -0.65
+    }
+  ],
+  "upcoming": [],
+  "playoffs": {
+    "Nashville": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Inter Miami": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "New England": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.5014,
+      "Final": 0.3162,
+      "Champion": 0.1006
+    },
+    "Chicago": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Charlotte": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.6641,
+      "Final": 0.2932,
+      "Champion": 0.0753
+    },
+    "Philadelphia": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Columbus": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.4986,
+      "Final": 0.2865,
+      "Champion": 0.1055
+    },
+    "East 8 seed": {
+      "Playoffs": 1.0,
+      "R1": 0.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Cincinnati": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.3359,
+      "Final": 0.1041,
+      "Champion": 0.0219
+    },
+    "Vancouver": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.8188,
+      "Final": 0.6322,
+      "Champion": 0.4985
+    },
+    "Dallas": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.6413,
+      "Final": 0.199,
+      "Champion": 0.1166
+    },
+    "St. Louis": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.3587,
+      "Final": 0.1183,
+      "Champion": 0.0542
+    },
+    "San Jose": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 1.0,
+      "CF": 0.1812,
+      "Final": 0.0505,
+      "Champion": 0.0274
+    },
+    "Houston": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "LAFC": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Portland": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Seattle": {
+      "Playoffs": 1.0,
+      "R1": 0.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    },
+    "Real Salt Lake": {
+      "Playoffs": 1.0,
+      "R1": 1.0,
+      "SF": 0.0,
+      "CF": 0.0,
+      "Final": 0.0,
+      "Champion": 0.0
+    }
+  }
+}
