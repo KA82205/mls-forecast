@@ -155,6 +155,7 @@ function matchCard(m) {
 
 function cupTable(d) {
   const rows = Object.entries(d.playoffs).map(([t, v]) => ({ t, ...v, seed: d.seeds[t], conf: d.conference[t] }))
+    .filter(r => r.R1 > 0)  // Wild Card losers never reached the bracket proper
     .sort((a, b) => b.Champion - a.Champion || b.Final - a.Final || b.CF - a.CF || b.SF - a.SF);
   const cols = [['SF', 'Conf. semis'], ['CF', 'Conf. final'], ['Final', 'MLS Cup final'], ['Champion', 'Win MLS Cup']];
   const cell = (x, bar) => x === 0 ? '<td>—</td>' :
