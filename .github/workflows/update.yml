@@ -50,8 +50,13 @@ jobs:
       - name: Refit
         if: ${{ inputs.refit || hashFiles('config/params.json') == '' }}
         run: |
+          # validate on held-out seasons, keep those numbers, then fit on everything
           python run.py fit
           python run.py backtest
+          cp config/params.json config/params_validation.json
+          cp output/calibration.csv output/calibration_validation.csv
+          cp output/ablation.csv output/ablation_validation.csv
+          python run.py fit --train-end 2026
 
       - name: Forecast
         run: |
@@ -63,6 +68,6 @@ jobs:
 
       - name: Commit results
         run: |
-          git add -A data output config
+          git add -A data output config docs
           git diff --cached --quiet || git commit -m "Update MLS forecast $(date -u +%Y-%m-%d)"
           git push

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLS Forecast</title>
+<meta name="description" content="MLS match, season and playoff probabilities built on expected goals and team ratings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#16181d; --muted:#5d6470; --line:#e3e1da;
+  --accent:#0b6e4f; --accent-soft:#d9efe6; --draw:#9aa1ab; --away:#c2410c; --away-soft:#fbe4d6;
+  --east:#1d4ed8; --west:#b45309; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1114; --panel:#171a1f; --ink:#eceef1; --muted:#9aa2ad; --line:#2a2f37;
+  --accent:#34d399; --accent-soft:#10392b; --draw:#6b7280; --away:#fb923c; --away-soft:#3b2414;
+  --east:#60a5fa; --west:#fbbf24; --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#0f1114; --panel:#171a1f; --ink:#eceef1; --muted:#9aa2ad; --line:#2a2f37;
+  --accent:#34d399; --accent-soft:#10392b; --draw:#6b7280; --away:#fb923c; --away-soft:#3b2414;
+  --east:#60a5fa; --west:#fbbf24; --shadow:none;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+header .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px;flex-wrap:wrap}
+.brand{font:800 26px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.meta{color:var(--muted);font-size:13px}
+nav{display:flex;gap:18px;font-size:14px}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--ink)}
+h2{font:700 22px/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:44px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.stage{font:600 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between}
+.team{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+.team .nm{font:700 18px/1.2 "Inter Tight",sans-serif}
+.seed{font:500 12px "JetBrains Mono",monospace;color:var(--muted);margin-right:6px}
+.adv{font:800 28px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.adv small{font-size:14px;font-weight:600}
+.fav .adv{color:var(--accent)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:16px 0 6px;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.xg{font-size:12px;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.scroll{overflow-x:auto}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--panel)}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+td.t{font-weight:600}
+.conf{display:inline-block;font:600 10px Inter,sans-serif;padding:2px 6px;border-radius:4px;margin-left:8px;letter-spacing:.04em;vertical-align:1px}
+.conf.East{color:var(--east);border:1px solid currentColor}
+.conf.West{color:var(--west);border:1px solid currentColor}
+.pct{position:relative}
+.pct b{position:relative;font-weight:600}
+.pct span{position:absolute;left:0;top:6px;bottom:6px;background:var(--accent-soft);border-radius:3px}
+.out td{color:var(--muted)}
+.out td.t{text-decoration:line-through;text-decoration-color:var(--line)}
+.neg{color:var(--away)} .pos{color:var(--accent)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.how h3{font:700 15px "Inter Tight",sans-serif;margin:0 0 6px}
+.how p{margin:0;color:var(--muted);font-size:14px}
+.how .n{font:500 12px "JetBrains Mono",monospace;color:var(--accent);margin-bottom:8px}
+.calib{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.calib svg{width:100%;height:auto;display:block}
+.calib .lbl{font:600 13px Inter,sans-serif;margin-bottom:6px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+footer{margin:56px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer a{color:var(--muted)}
+.empty{color:var(--muted);padding:18px}
+@media (max-width:560px){.brand{font-size:22px} th,td{padding:9px 8px} .adv{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><div class="brand">MLS <span>Forecast</span></div><div class="meta" id="updated">Loading…</div></div>
+  <nav><a href="#matches">Matches</a><a href="#cup">MLS Cup</a><a href="#ratings">Ratings</a><a href="#method">Method</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section id="matches">
+    <h2>Next matches</h2>
+    <p class="sub">Chance to advance includes extra time and penalties. The bar shows the 90-minute result: home win, draw, away win.</p>
+    <div class="grid" id="match-cards"></div>
+  </section>
+
+  <section id="cup">
+    <h2>MLS Cup odds</h2>
+    <p class="sub">Probability of reaching each round, from 20,000 simulations of the remaining bracket.</p>
+    <div class="tbl scroll"><table id="cup-table"></table></div>
+  </section>
+
+  <section id="ratings">
+    <h2>Team ratings</h2>
+    <p class="sub">Expected goals scored and conceded per game against an average MLS team on a neutral field. Net is the difference.</p>
+    <div class="tbl scroll"><table id="ratings-table"></table></div>
+  </section>
+
+  <section id="method">
+    <h2>How it works</h2>
+    <p class="sub">Every probability comes from team ratings that update after each match, built from what a team created rather than only what went in.</p>
+    <div class="how">
+      <div class="card"><div class="n">01</div><h3>Match performance</h3><p>Each team's output in a match: expected goals, with shots taken while level counted in full and shots while ahead or behind discounted; a share of real goals; and buildup value from passing, dribbling and receiving.</p></div>
+      <div class="card"><div class="n">02</div><h3>Ratings</h3><p>Attack and defense ratings move toward each match performance. Ratings carry over only partly between seasons, and the home edge adjusts as it changes; MLS home teams win less often than they did a decade ago.</p></div>
+      <div class="card"><div class="n">03</div><h3>Win, draw, loss</h3><p>Expected goals feed a Dixon-Coles scoreline model, which corrects plain Poisson's tendency to under-predict 0-0 and 1-1 draws. Every setting is fit to past seasons.</p></div>
+      <div class="card"><div class="n">04</div><h3>Who advances</h3><p>Wild Card and Round One games go to penalties after 90 minutes; Round One is a best-of-three. From the Conference Semifinals on, a level game gets 30 minutes of extra time, then penalties, treated as a coin flip.</p></div>
+    </div>
+
+    <h2>Is it calibrated?</h2>
+    <p class="sub">Predictions for the 2023–2026 seasons from a model fit only on 2013–2022. Each dot groups games the model gave a similar chance; on the diagonal, things happen as often as predicted. Dot size shows how many games.</p>
+    <div class="calib" id="calib"></div>
+    <div class="note" id="calib-note"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Data: <a href="https://www.americansocceranalysis.com/">American Soccer Analysis</a>. Updated daily.
+  Code and data on <a href="https://github.com/KA82205/mls-forecast">GitHub</a>.
+</div></footer>
+
+<script>
+const pct = (x, d = 0) => (x * 100).toFixed(d);
+const fmtPct = x => x >= 0.995 && x < 1 ? '>99' : x > 0 && x < 0.005 ? '<1' : pct(x);
+const el = (tag, attrs = {}, html = '') => Object.assign(document.createElement(tag), attrs, { innerHTML: html });
+
+function matchCard(m) {
+  const hFav = m.home_advance >= m.away_advance;
+  const row = (name, seed, adv, fav) => `
+    <div class="team ${fav ? 'fav' : ''}">
+      <div class="nm"><span class="seed">${seed}</span>${name}</div>
+      <div class="adv">${pct(adv)}<small>%</small></div>
+    </div>`;
+  return `<div class="card">
+    <div class="stage"><span>${m.stage}</span><span>${m.conference || ''}</span></div>
+    ${row(m.home, m.home_seed, m.home_advance, hFav)}
+    ${row(m.away, m.away_seed, m.away_advance, !hFav)}
+    <div class="bar" role="img" aria-label="90 minutes: home ${pct(m.home_win)}%, draw ${pct(m.draw)}%, away ${pct(m.away_win)}%">
+      <i style="width:${pct(m.home_win, 1)}%;background:var(--accent)"></i>
+      <i style="width:${pct(m.draw, 1)}%;background:var(--draw)"></i>
+      <i style="width:${pct(m.away_win, 1)}%;background:var(--away)"></i>
+    </div>
+    <div class="legend"><span>${m.home} ${pct(m.home_win)}%</span><span>Draw ${pct(m.draw)}%</span><span>${m.away} ${pct(m.away_win)}%</span></div>
+    <div class="xg">Expected goals: ${m.home_xg.toFixed(2)} – ${m.away_xg.toFixed(2)} · ${m.home} hosts</div>
+  </div>`;
+}
+
+function cupTable(d) {
+  const rows = Object.entries(d.playoffs).map(([t, v]) => ({ t, ...v, seed: d.seeds[t], conf: d.conference[t] }))
+    .sort((a, b) => b.Champion - a.Champion || b.Final - a.Final || b.CF - a.CF || b.SF - a.SF);
+  const cols = [['SF', 'Conf. semis'], ['CF', 'Conf. final'], ['Final', 'MLS Cup final'], ['Champion', 'Win MLS Cup']];
+  const cell = (x, bar) => x === 0 ? '<td>—</td>' :
+    `<td class="pct">${bar ? `<span style="width:${pct(x, 1)}%"></span>` : ''}<b>${fmtPct(x)}%</b></td>`;
+  return `<thead><tr><th>Team</th><th>Seed</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>` +
+    rows.map(r => `<tr class="${r.SF === 0 ? 'out' : ''}"><td class="t">${r.t}<span class="conf ${r.conf}">${r.conf}</span></td><td>${r.seed}</td>` +
+      cols.map(([k], i) => cell(r[k], i === 3)).join('') + '</tr>').join('') + '</tbody>';
+}
+
+function ratingsTable(d) {
+  const mu = d.params.mu_now ?? d.params.mu;
+  const rows = d.ratings.map(r => ({ ...r, gf: Math.exp(mu + r.attack), ga: Math.exp(mu - r.defense) }))
+    .map(r => ({ ...r, net: r.gf - r.ga })).sort((a, b) => b.net - a.net);
+  return `<thead><tr><th>#</th><th style="text-align:left">Team</th><th>Goals for</th><th>Goals against</th><th>Net</th></tr></thead><tbody>` +
+    rows.map((r, i) => `<tr><td>${i + 1}</td><td class="t" style="text-align:left">${r.team}${d.conference?.[r.team] ? '' : ''}</td>
+      <td>${r.gf.toFixed(2)}</td><td>${r.ga.toFixed(2)}</td>
+      <td class="${r.net >= 0 ? 'pos' : 'neg'}">${r.net >= 0 ? '+' : ''}${r.net.toFixed(2)}</td></tr>`).join('') + '</tbody>';
+}
+
+function calibChart(rows, outcome, label, color) {
+  const pts = rows.filter(r => r.outcome === outcome && r.games >= 20);
+  const lo = outcome === 'draw' ? 0.1 : 0, hi = outcome === 'draw' ? 0.4 : 0.9;
+  const W = 300, H = 240, P = 34;
+  const x = v => P + (v - lo) / (hi - lo) * (W - P - 10), y = v => H - P - (v - lo) / (hi - lo) * (H - P - 10);
+  const ticks = outcome === 'draw' ? [0.1, 0.2, 0.3, 0.4] : [0, 0.3, 0.6, 0.9];
+  const maxG = Math.max(...pts.map(p => p.games), 1);
+  const clamp = v => Math.min(hi, Math.max(lo, v));
+  return `<div class="card"><div class="lbl">${label}</div>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label} calibration">
+    ${ticks.map(t => `<line x1="${x(lo)}" x2="${x(hi)}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/>
+      <text x="${P - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${pct(t)}%</text>
+      <text x="${x(t)}" y="${H - P + 16}" text-anchor="middle" font-size="10" fill="var(--muted)">${pct(t)}%</text>`).join('')}
+    <line x1="${x(lo)}" y1="${y(lo)}" x2="${x(hi)}" y2="${y(hi)}" stroke="var(--muted)" stroke-dasharray="4 4"/>
+    ${pts.map(p => `<circle cx="${x(clamp(p.predicted))}" cy="${y(clamp(p.actual))}" r="${3 + 7 * Math.sqrt(p.games / maxG)}"
+      fill="${color}" fill-opacity=".75"><title>${p.games} games: predicted ${pct(p.predicted)}%, happened ${pct(p.actual)}%</title></circle>`).join('')}
+    <text x="${W / 2 + 10}" y="${H - 2}" text-anchor="middle" font-size="10" fill="var(--muted)">Predicted</text>
+  </svg></div>`;
+}
+
+fetch('data/forecast.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  const up = new Date(d.updated);
+  document.getElementById('updated').textContent =
+    `${d.season} season · updated ${up.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}` +
+    (d.last_game ? ` · through games of ${new Date(d.last_game + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` : '');
+
+  const matches = d.next_matches?.length ? d.next_matches : [];
+  document.getElementById('match-cards').innerHTML = matches.length ? matches.map(matchCard).join('')
+    : '<div class="card empty">No scheduled matches right now.</div>';
+
+  if (d.playoffs) document.getElementById('cup-table').innerHTML = cupTable(d);
+  else document.getElementById('cup').style.display = 'none';
+  document.getElementById('ratings-table').innerHTML = ratingsTable(d);
+
+  const cal = d.calibration_validation || [];
+  document.getElementById('calib').innerHTML =
+    calibChart(cal, 'home', 'Home wins', 'var(--accent)') +
+    calibChart(cal, 'draw', 'Draws', 'var(--draw)') +
+    calibChart(cal, 'away', 'Away wins', 'var(--away)');
+  const abl = (d.ablation_validation || []).find(r => (r['Unnamed: 0'] || r.index) === 'full model');
+  if (abl) document.getElementById('calib-note').textContent =
+    `Across ${abl.games} held-out games the model predicted ${pct(abl.pred_home)}% home wins (${pct(abl.act_home)}% happened), ` +
+    `${pct(abl.pred_draw)}% draws (${pct(abl.act_draw)}%) and ${pct(abl.pred_away)}% away wins (${pct(abl.act_away)}%).`;
+}).catch(() => { document.getElementById('updated').textContent = 'Could not load the forecast.'; });
+</script>
+</body>
+</html>

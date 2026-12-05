@@ -18,7 +18,7 @@ import pandas as pd
 from mls import backtest as bt
 from mls.data import load_all, team_names
 from mls.dixon_coles import wdl
-from mls.playoffs import Bracket, simulate_playoffs
+from mls.playoffs import Bracket, match_advance, simulate_playoffs
 from mls.ratings import FIT_KEYS, Params, walk
 from mls.simulate import conferences, simulate_season, standings
 
@@ -72,6 +72,56 @@ def cmd_backtest(args):
           abl[["games", "log_loss", "brier", "rps", "pred_draw", "act_draw"]].round(4).to_string())
 
 
+def next_matches(br: Bracket, st, p, names) -> list[dict]:
+    """The playoff matches whose two teams are known but not yet played."""
+    dec = br.decided or {}
+    out = []
+
+    def add(stage, conf, host, vis, seed_of):
+        lh, la = st.lambdas(host, vis, p)
+        h, d, a = wdl(lh, la, p.rho)
+        adv = match_advance(lh, la, p.rho, extra_time=True)
+        out.append({"stage": stage, "conference": conf,
+                    "home": names.get(host, host), "away": names.get(vis, vis),
+                    "home_seed": seed_of[host], "away_seed": seed_of[vis],
+                    "home_xg": round(lh, 2), "away_xg": round(la, 2),
+                    "home_win": h, "draw": d, "away_win": a,
+                    "home_advance": adv, "away_advance": 1 - adv})
+
+    finalists = []
+    for conf, seeds in (("E", br.east), ("W", br.west)):
+        seed_of = {t: i + 1 for i, t in enumerate(seeds)}
+        name = "East" if conf == "E" else "West"
+        wc = dec.get(f"{conf}-WC")
+        r1 = [dec.get(f"{conf}-R1-{a}v{b}") for a, b in
+              ((1, seed_of.get(wc, 9)), (4, 5), (2, 7), (3, 6))]
+        semis = []
+        for a, b in ((r1[0], r1[1]), (r1[2], r1[3])):
+            if not (a and b):
+                semis.append(None)
+                continue
+            host, vis = (a, b) if seed_of[a] < seed_of[b] else (b, a)
+            key = f"{conf}-SF-{seed_of[host]}v{seed_of[vis]}"
+            if key in dec:
+                semis.append(dec[key])
+            else:
+                add("Conference Semifinal", name, host, vis, seed_of)
+                semis.append(None)
+        if all(semis):
+            a, b = semis
+            host, vis = (a, b) if seed_of[a] < seed_of[b] else (b, a)
+            if f"{conf}-CF" in dec:
+                finalists.append(dec[f"{conf}-CF"])
+            else:
+                add("Conference Final", name, host, vis, seed_of)
+    if len(finalists) == 2 and "MLS-Cup" not in dec:
+        e, w = finalists
+        host, vis = (e, w) if br.points.get(e, 0) >= br.points.get(w, 0) else (w, e)
+        seed_of = {t: i + 1 for lst in (br.east, br.west) for i, t in enumerate(lst)}
+        add("MLS Cup", "", host, vis, seed_of)
+    return out
+
+
 def cmd_forecast(args):
     season = args.season
     m = load_all(seasons_range(FIRST, season))
@@ -100,7 +150,7 @@ def cmd_forecast(args):
                      "away_xg": round(la, 2), "home_win": h, "draw": d, "away_win": a,
                      "knockout": bool(r.knockout)})
 
-    result = {"season": season, "params": p.to_dict(),
+    result = {"season": season, "params": p.to_dict() | {"mu_now": st.mu, "home_now": st.home},
               "ratings": ratings.round(4).to_dict("records"), "upcoming": rows}
 
     reg_left = (~cur["knockout"] & ~cur["played"]).sum()
@@ -127,8 +177,24 @@ def cmd_forecast(args):
                           {k: tuple(v) for k, v in br.get("series", {}).items()})
         po = simulate_playoffs(st, p, bracket, n=args.sims)
         result["playoffs"] = {names.get(t, t): v for t, v in po.items()}
+        result["seeds"] = {names.get(t, t): i + 1 for lst in (bracket.east, bracket.west)
+                           for i, t in enumerate(lst)}
+        result["conference"] = {names.get(t, t): c for c, lst in (("East", bracket.east),
+                                ("West", bracket.west)) for t in lst}
+        result["next_matches"] = next_matches(bracket, st, p, names)
 
-    (OUT / f"forecast_{season}.json").write_text(json.dumps(result, indent=2, default=float))
+    result["updated"] = pd.Timestamp.now(tz="UTC").isoformat(timespec="minutes")
+    result["last_game"] = str(cur.loc[cur["played"], "date"].max().date()) if cur["played"].any() else None
+    # model-check numbers for the site: held-out calibration and ablation
+    for name in ("calibration_validation", "ablation_validation"):
+        f = OUT / f"{name}.csv"
+        if f.exists():
+            result[name] = pd.read_csv(f).round(4).to_dict("records")
+    text = json.dumps(result, indent=2, default=float)
+    (OUT / f"forecast_{season}.json").write_text(text)
+    site = ROOT / "docs" / "data"
+    site.mkdir(parents=True, exist_ok=True)
+    (site / "forecast.json").write_text(text)
     print(ratings.head(10).round(3).to_string(index=False))
     if rows:
         print(pd.DataFrame(rows).round(3).to_string(index=False))
