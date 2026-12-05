@@ -7,7 +7,7 @@
 <meta name="description" content="MLS match, season and playoff probabilities built on expected goals and team ratings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f5f1; --panel:#ffffff; --ink:#16181d; --muted:#5d6470; --line:#e3e1da;
@@ -24,25 +24,25 @@
   --east:#60a5fa; --west:#fbbf24; --shadow:none;}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 header{border-bottom:1px solid var(--line);background:var(--panel)}
 header .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:18px;flex-wrap:wrap}
-.brand{font:800 26px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.brand{font:800 30px/1 "Barlow Condensed",sans-serif;letter-spacing:-.02em}
 .brand span{color:var(--accent)}
 .meta{color:var(--muted);font-size:13px}
 nav{display:flex;gap:18px;font-size:14px}
 nav a{color:var(--muted);text-decoration:none;font-weight:500}
 nav a:hover{color:var(--ink)}
-h2{font:700 22px/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:44px 0 6px}
+h2{font:700 26px/1.15 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:44px 0 6px}
 .sub{color:var(--muted);margin:0 0 18px;max-width:720px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
-.stage{font:600 11px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between}
+.stage{font:600 11px/1 "IBM Plex Sans",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between}
 .team{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
-.team .nm{font:700 18px/1.2 "Inter Tight",sans-serif}
-.seed{font:500 12px "JetBrains Mono",monospace;color:var(--muted);margin-right:6px}
-.adv{font:800 28px/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.team .nm{font:700 21px/1.2 "Barlow Condensed",sans-serif}
+.seed{font:500 12px "IBM Plex Mono",monospace;color:var(--muted);margin-right:6px}
+.adv{font:800 32px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .adv small{font-size:14px;font-weight:600}
 .fav .adv{color:var(--accent)}
 .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:16px 0 6px;background:var(--line)}
@@ -53,11 +53,11 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tbl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
 .scroll{overflow-x:auto}
 th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--panel)}
+th{font:600 11px "IBM Plex Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--panel)}
 th:first-child,td:first-child{text-align:left}
 tr:last-child td{border-bottom:none}
 td.t{font-weight:600}
-.conf{display:inline-block;font:600 10px Inter,sans-serif;padding:2px 6px;border-radius:4px;margin-left:8px;letter-spacing:.04em;vertical-align:1px}
+.conf{display:inline-block;font:600 10px "IBM Plex Sans",sans-serif;padding:2px 6px;border-radius:4px;margin-left:8px;letter-spacing:.04em;vertical-align:1px}
 .conf.East{color:var(--east);border:1px solid currentColor}
 .conf.West{color:var(--west);border:1px solid currentColor}
 .pct{position:relative}
@@ -67,12 +67,12 @@ td.t{font-weight:600}
 .out td.t{text-decoration:line-through;text-decoration-color:var(--line)}
 .neg{color:var(--away)} .pos{color:var(--accent)}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.how h3{font:700 15px "Inter Tight",sans-serif;margin:0 0 6px}
+.how h3{font:700 15px "Barlow Condensed",sans-serif;margin:0 0 6px}
 .how p{margin:0;color:var(--muted);font-size:14px}
-.how .n{font:500 12px "JetBrains Mono",monospace;color:var(--accent);margin-bottom:8px}
+.how .n{font:500 12px "IBM Plex Mono",monospace;color:var(--accent);margin-bottom:8px}
 .calib{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .calib svg{width:100%;height:auto;display:block}
-.calib .lbl{font:600 13px Inter,sans-serif;margin-bottom:6px}
+.calib .lbl{font:600 13px "IBM Plex Sans",sans-serif;margin-bottom:6px}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
 footer{margin:56px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 footer a{color:var(--muted)}
