@@ -1,4 +1,7 @@
-# MLS Forecast
+# Odds & Ends
+
+Every MLS match, end to end.
+
 
 Match-by-match win/draw/loss probabilities for Major League Soccer, projected standings with
 playoff and title odds, the playoff bracket, team power ratings, and a live match view.

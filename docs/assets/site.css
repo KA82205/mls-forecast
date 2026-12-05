@@ -1,4 +1,4 @@
-/* MLS Forecast: matches as supporters' scarves on a floodlit-night ground. */
+/* Odds & Ends: matches as supporters' scarves on a floodlit-night ground. */
 @font-face { font-family: "Jersey 15"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/jersey-15-latin-400-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Jersey 15"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/jersey-15-latin-ext-400-normal.woff2) format("woff2");
@@ -72,9 +72,8 @@ h1, h2, h3, p { margin: 0; }
 .top { position: relative; border-bottom: 1px solid var(--line); background: var(--ground); }
 .top::before { content: ""; display: block; height: 8px; background: var(--knit), repeating-linear-gradient(90deg, var(--mulberry) 0 36px, var(--ink) 36px 40px, var(--mustard-deep) 40px 58px, var(--ink) 58px 62px); }
 .top__in { display: flex; align-items: center; gap: 28px; min-height: 64px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 400 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
-.brand svg { width: 34px; height: 22px; flex: none; }
-.brand b { color: var(--mustard); font-weight: 400; }
+.brand { display: inline-flex; align-items: center; flex: none; text-decoration: none; border-radius: 4px; }
+.brand svg { display: block; width: auto; height: 40px; }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nav a { text-decoration: none; font-weight: 600; font-size: 13px; color: var(--ink-2); padding: 7px 11px; border-radius: 7px; transition: background .15s, color .15s; }
 .nav a:hover { background: var(--raised); color: var(--ink); }
@@ -501,6 +500,7 @@ footer.foot { margin-top: 80px; border-top: 1px solid var(--line); padding: 28px
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
   .top__in { flex-wrap: wrap; gap: 6px 16px; padding: 12px 0 10px; }
+  .brand svg { height: 34px; }
   .nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { white-space: nowrap; }
