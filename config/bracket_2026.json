@@ -1,0 +1,18 @@
+{
+  "_note": "Seeds 1-9 per conference and results already decided. Keys: E-WC / W-WC, {conf}-R1-{higher seed}v{lower seed}, {conf}-SF-{host seed}v{visitor seed}, {conf}-CF, MLS-Cup. Add each result as it happens; 'series' holds a best-of-3 in progress as [higher seed wins, lower seed wins].",
+  "east": ["Nashville", "Inter Miami", "New England", "Chicago", "Charlotte", "Philadelphia", "Columbus", "East 8 seed", "Cincinnati"],
+  "west": ["Vancouver", "Dallas", "St. Louis", "San Jose", "Houston", "LAFC", "Portland", "Seattle", "Real Salt Lake"],
+  "decided": {
+    "E-WC": "Cincinnati",
+    "W-WC": "Real Salt Lake",
+    "E-R1-1v9": "Cincinnati",
+    "E-R1-4v5": "Charlotte",
+    "E-R1-2v7": "Columbus",
+    "E-R1-3v6": "New England",
+    "W-R1-1v9": "Vancouver",
+    "W-R1-4v5": "San Jose",
+    "W-R1-2v7": "Dallas",
+    "W-R1-3v6": "St. Louis"
+  },
+  "series": {}
+}
