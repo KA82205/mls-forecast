@@ -926,15 +926,8 @@
     const ex = extra[v.id] || {};
     const lus = { home: (ex.lineups && ex.lineups.home) || v.lineups.home, away: (ex.lineups && ex.lineups.away) || v.lineups.away };
     if (!lus.home && !lus.away) return '';
-    const head = (side, t) => {
-      const lu = lus[side];
-      const src = !lu ? 'Lineup not available yet'
-        : lu.source === 'last' && lu.from ? `Last starting XI · ${lu.from.ha === 'H' ? 'v' : 'at'} ${esc(T(lu.from.opp).short)}, ${esc(shortDate(lu.from.date))}`
-          : 'Confirmed starting XI';
-      return `<div><span class="xi-team">${side === 'home' ? crest(t.abbr) : ''}${esc(t.short)}${side === 'away' ? crest(t.abbr) : ''}</span>
-        <span class="cap">${src}${lu && lu.formation ? ' · ' + esc(lu.formation) : ''}</span>
-        ${t.coach ? `<span class="cap">Head coach: ${esc(t.coach)}</span>` : ''}</div>`;
-    };
+    const head = (side, t) => `<div><span class="xi-team">${side === 'home' ? crest(t.abbr) : ''}${esc(t.short)}${side === 'away' ? crest(t.abbr) : ''}</span>
+        ${t.coach ? `<span class="cap">Head coach: ${esc(t.coach)}</span>` : ''}${lus[side] ? '' : '<span class="cap">Lineup not available yet</span>'}</div>`;
     const bench = side => {
       const lu = lus[side];
       if (!lu) return '<div></div>';
@@ -943,8 +936,8 @@
     };
     const both = lus.home && lus.away && lus.home.source !== 'last' && lus.away.source !== 'last';
     return `<section class="card block" aria-labelledby="xi-h">
-      <div class="block__head"><h2 class="h3" id="xi-h">${both ? 'Lineups' : 'Projected lineups'}</h2><span class="cap">${both ? 'As announced.' : 'Each side’s most recent starting XI until the official lineup is out, about an hour before kickoff.'}</span></div>
-      <div class="xi-head">${head('home', v.h)}${head('away', v.a)}</div>
+      <div class="block__head"><h2 class="h3" id="xi-h">${both ? 'Lineups' : 'Projected lineups'}</h2><span class="cap">${both ? 'As announced.' : 'Official lineups replace these about an hour before kickoff.'}</span></div>
+      <div class="xi-head">${head('home', v.h)}<span class="xi-mid tag tag--muted">${both ? 'Starting XI' : 'Last starting XI'}</span>${head('away', v.a)}</div>
       ${pitch(v, lus)}
       <details><summary>Benches</summary><div class="bench" style="margin-top:10px">${bench('home')}${bench('away')}</div></details>
     </section>`;
