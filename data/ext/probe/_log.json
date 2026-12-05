@@ -1,0 +1,80 @@
+[
+ {
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard",
+  "params": {
+   "dates": "20261119-20261219",
+   "limit": 300
+  },
+  "status": 400,
+  "cors": "*",
+  "bytes": 55,
+  "body": "{\"code\":400,\"message\":\"Failed to get events endpoint.\"}"
+ },
+ {
+  "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams",
+  "params": {
+   "limit": 100
+  },
+  "status": 200,
+  "cors": null,
+  "bytes": 106332
+ },
+ {
+  "url": "https://site.api.espn.com/apis/v2/sports/soccer/usa.1/standings",
+  "params": {
+   "limit": 100
+  },
+  "status": 200,
+  "cors": "*",
+  "bytes": 137549
+ },
+ {
+  "url": "https://api.elections.kalshi.com/trade-api/v2/series",
+  "params": {
+   "category": "Sports"
+  },
+  "status": 403,
+  "cors": null,
+  "bytes": 0,
+  "body": ""
+ },
+ {
+  "url": "https://api.elections.kalshi.com/trade-api/v2/events",
+  "params": {
+   "series_ticker": "KXMLSGAME",
+   "status": "open",
+   "with_nested_markets": "true",
+   "limit": 100
+  },
+  "status": 403,
+  "cors": null,
+  "bytes": 0,
+  "body": ""
+ },
+ {
+  "url": "https://api.elections.kalshi.com/trade-api/v2/events",
+  "params": {
+   "series_ticker": "KXMLSCUP",
+   "status": "open",
+   "with_nested_markets": "true",
+   "limit": 100
+  },
+  "status": 403,
+  "cors": null,
+  "bytes": 0,
+  "body": ""
+ },
+ {
+  "url": "https://api.elections.kalshi.com/trade-api/v2/events",
+  "params": {
+   "series_ticker": "KXMLS",
+   "status": "open",
+   "with_nested_markets": "true",
+   "limit": 100
+  },
+  "status": 403,
+  "cors": null,
+  "bytes": 0,
+  "body": ""
+ }
+]
