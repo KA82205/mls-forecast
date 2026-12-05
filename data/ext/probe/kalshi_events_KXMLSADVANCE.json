@@ -1,0 +1,526 @@
+{
+ "cursor": "",
+ "events": [
+  {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXMLSADVANCE-26DEC05NECLB",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-03T07:28:54.696819Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T00:30:00Z",
+     "created_time": "2026-12-03T07:27:04.334199Z",
+     "custom_strike": {
+      "soccer_team": "5e1c3590-b0c1-415c-b127-d6a30676836b"
+     },
+     "early_close_condition": "This market will close and expire after a winner is declared.",
+     "event_ticker": "KXMLSADVANCE-26DEC05NECLB",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T03:30:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.5400",
+     "latest_expiration_time": "2026-12-08T00:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.4800",
+     "no_bid_dollars": "0.4700",
+     "no_sub_title": "New England advances",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T03:30:00Z",
+     "open_interest_fp": "391.29",
+     "open_time": "2026-12-03T07:34:00Z",
+     "previous_price_dollars": "0.6400",
+     "previous_yes_ask_dollars": "0.6200",
+     "previous_yes_bid_dollars": "0.4700",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If New England advance past Columbus in the New England vs Columbus soccer tie in the Mls Cup - Conference Semi-Finals of the MLS, then the market resolves to Yes.",
+     "rules_secondary": "Any references to \"FIFA\", the \"FIFA World Cup,\" or any other associated marks are descriptive only, and do not indicate an endorsement of this product or any affiliation between FIFA and Kalshi",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 45,
+     "status": "active",
+     "strike_type": "structured",
+     "ticker": "KXMLSADVANCE-26DEC05NECLB-NE",
+     "title": "New England To Advance",
+     "updated_time": "2026-12-03T07:34:01.044329Z",
+     "volume_24h_fp": "350.51",
+     "volume_fp": "578.31",
+     "yes_ask_dollars": "0.5300",
+     "yes_ask_size_fp": "269.00",
+     "yes_bid_dollars": "0.5200",
+     "yes_bid_size_fp": "1063.00",
+     "yes_sub_title": "New England advances"
+    },
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T00:30:00Z",
+     "created_time": "2026-12-03T07:27:04.334199Z",
+     "custom_strike": {
+      "soccer_team": "a88c1376-454e-46d0-a974-1d9639dd6a18"
+     },
+     "early_close_condition": "This market will close and expire after a winner is declared.",
+     "event_ticker": "KXMLSADVANCE-26DEC05NECLB",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T03:30:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.4800",
+     "latest_expiration_time": "2026-12-08T00:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.5300",
+     "no_bid_dollars": "0.5200",
+     "no_sub_title": "Columbus advances",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T03:30:00Z",
+     "open_interest_fp": "1624.95",
+     "open_time": "2026-12-03T07:34:00Z",
+     "previous_price_dollars": "0.5800",
+     "previous_yes_ask_dollars": "0.5600",
+     "previous_yes_bid_dollars": "0.4200",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Columbus advance past New England in the New England vs Columbus soccer tie in the Mls Cup - Conference Semi-Finals of the MLS, then the market resolves to Yes.",
+     "rules_secondary": "Any references to \"FIFA\", the \"FIFA World Cup,\" or any other associated marks are descriptive only, and do not indicate an endorsement of this product or any affiliation between FIFA and Kalshi",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 45,
+     "status": "active",
+     "strike_type": "structured",
+     "ticker": "KXMLSADVANCE-26DEC05NECLB-CLB",
+     "title": "Columbus To Advance",
+     "updated_time": "2026-12-03T07:34:01.044329Z",
+     "volume_24h_fp": "1531.56",
+     "volume_fp": "1652.27",
+     "yes_ask_dollars": "0.4800",
+     "yes_ask_size_fp": "3389.24",
+     "yes_bid_dollars": "0.4700",
+     "yes_bid_size_fp": "184.00",
+     "yes_sub_title": "Columbus advances"
+    }
+   ],
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "MLS",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXMLSADVANCE",
+   "settlement_sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/"
+    },
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com/"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "NE vs CLB (Dec 5)",
+   "title": "New England vs Columbus"
+  },
+  {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXMLSADVANCE-26DEC06CLTCIN",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-03T07:28:38.242258Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T17:00:00Z",
+     "created_time": "2026-12-03T07:27:02.003547Z",
+     "custom_strike": {
+      "soccer_team": "a0d8250b-a13f-4849-9844-4106ae45671f"
+     },
+     "early_close_condition": "This market will close and expire after a winner is declared.",
+     "event_ticker": "KXMLSADVANCE-26DEC06CLTCIN",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T20:00:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.5800",
+     "latest_expiration_time": "2026-12-08T17:00:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.4800",
+     "no_bid_dollars": "0.3600",
+     "no_sub_title": "Charlotte advances",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T20:00:00Z",
+     "open_interest_fp": "49.02",
+     "open_time": "2026-12-03T07:34:00Z",
+     "previous_price_dollars": "0.7900",
+     "previous_yes_ask_dollars": "0.7900",
+     "previous_yes_bid_dollars": "0.6300",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Charlotte advance past Cincinnati in the Charlotte vs Cincinnati soccer tie in the Mls Cup - Conference Semi-Finals of the MLS, then the market resolves to Yes.",
+     "rules_secondary": "Any references to \"FIFA\", the \"FIFA World Cup,\" or any other associated marks are descriptive only, and do not indicate an endorsement of this product or any affiliation between FIFA and Kalshi",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 45,
+     "status": "active",
+     "strike_type": "structured",
+     "ticker": "KXMLSADVANCE-26DEC06CLTCIN-CLT",
+     "title": "Charlotte To Advance",
+     "updated_time": "2026-12-03T07:34:01.044329Z",
+     "volume_24h_fp": "13.59",
+     "volume_fp": "51.02",
+     "yes_ask_dollars": "0.6400",
+     "yes_ask_size_fp": "37.00",
+     "yes_bid_dollars": "0.5200",
+     "yes_bid_size_fp": "3.34",
+     "yes_sub_title": "Charlotte advances"
+    },
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T17:00:00Z",
+     "created_time": "2026-12-03T07:27:02.003547Z",
+     "custom_strike": {
+      "soccer_team": "0d8decc6-c81f-407a-aeaf-3877020182ce"
+     },
+     "early_close_condition": "This market will close and expire after a winner is declared.",
+     "event_ticker": "KXMLSADVANCE-26DEC06CLTCIN",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T20:00:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.4500",
+     "latest_expiration_time": "2026-12-08T17:00:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.6400",
+     "no_bid_dollars": "0.5400",
+     "no_sub_title": "Cincinnati advances",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T20:00:00Z",
+     "open_interest_fp": "119.52",
+     "open_time": "2026-12-03T07:34:00Z",
+     "previous_price_dollars": "0.5600",
+     "previous_yes_ask_dollars": "0.5500",
+     "previous_yes_bid_dollars": "0.0800",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Cincinnati advance past Charlotte in the Charlotte vs Cincinnati soccer tie in the Mls Cup - Conference Semi-Finals of the MLS, then the market resolves to Yes.",
+     "rules_secondary": "Any references to \"FIFA\", the \"FIFA World Cup,\" or any other associated marks are descriptive only, and do not indicate an endorsement of this product or any affiliation between FIFA and Kalshi",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 45,
+     "status": "active",
+     "strike_type": "structured",
+     "ticker": "KXMLSADVANCE-26DEC06CLTCIN-CIN",
+     "title": "Cincinnati To Advance",
+     "updated_time": "2026-12-03T07:34:01.044329Z",
+     "volume_24h_fp": "73.36",
+     "volume_fp": "119.52",
+     "yes_ask_dollars": "0.4600",
+     "yes_ask_size_fp": "8124.00",
+     "yes_bid_dollars": "0.3600",
+     "yes_bid_size_fp": "25.32",
+     "yes_sub_title": "Cincinnati advances"
+    }
+   ],
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "MLS",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXMLSADVANCE",
+   "settlement_sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/"
+    },
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com/"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "CLT vs CIN (Dec 6)",
+   "title": "Charlotte vs Cincinnati"
+  },
+  {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXMLSADVANCE-26DEC06DALSTL",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-03T07:28:54.712397Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T20:30:00Z",
+     "created_time": "2026-12-03T07:27:00.851969Z",
+     "custom_strike": {
+      "soccer_team": "310d308b-19f3-4f87-8cf1-bf8a1d3cc1db"
+     },
+     "early_close_condition": "This market will close and expire after a winner is declared.",
+     "event_ticker": "KXMLSADVANCE-26DEC06DALSTL",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T23:30:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.6300",
+     "latest_expiration_time": "2026-12-08T20:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.4600",
+     "no_bid_dollars": "0.4200",
+     "no_sub_title": "Dallas advances",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T23:30:00Z",
+     "open_interest_fp": "239.51",
+     "open_time": "2026-12-03T07:34:00Z",
+     "previous_price_dollars": "0.5400",
+     "previous_yes_ask_dollars": "0.6800",
+     "previous_yes_bid_dollars": "0.5400",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Dallas advance past Saint Louis in the Dallas vs Saint Louis soccer tie in the Mls Cup - Conference Semi-Finals of the MLS, then the market resolves to Yes.",
+     "rules_secondary": "Any references to \"FIFA\", the \"FIFA World Cup,\" or any other associated marks are descriptive only, and do not indicate an endorsement of this product or any affiliation between FIFA and Kalshi",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 45,
+     "status": "active",
+     "strike_type": "structured",
+     "ticker": "KXMLSADVANCE-26DEC06DALSTL-DAL",
+     "title": "Dallas To Advance",
+     "updated_time": "2026-12-03T07:34:01.044329Z",
+     "volume_24h_fp": "113.26",
+     "volume_fp": "249.17",
+     "yes_ask_dollars": "0.5800",
+     "yes_ask_size_fp": "5.39",
+     "yes_bid_dollars": "0.5400",
+     "yes_bid_size_fp": "38.63",
+     "yes_sub_title": "Dallas advances"
+    },
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T20:30:00Z",
+     "created_time": "2026-12-03T07:27:00.851969Z",
+     "custom_strike": {
+      "soccer_team": "26c2c786-7e85-4e51-ae96-8ccfa3c3f0b7"
+     },
+     "early_close_condition": "This market will close and expire after a winner is declared.",
+     "event_ticker": "KXMLSADVANCE-26DEC06DALSTL",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-06T23:30:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.4300",
+     "latest_expiration_time": "2026-12-08T20:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.6300",
+     "no_bid_dollars": "0.5700",
+     "no_sub_title": "Saint Louis advances",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-06T23:30:00Z",
+     "open_interest_fp": "1009.20",
+     "open_time": "2026-12-03T07:34:00Z",
+     "previous_price_dollars": "0.6800",
+     "previous_yes_ask_dollars": "0.5300",
+     "previous_yes_bid_dollars": "0.2700",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Saint Louis advance past Dallas in the Dallas vs Saint Louis soccer tie in the Mls Cup - Conference Semi-Finals of the MLS, then the market resolves to Yes.",
+     "rules_secondary": "Any references to \"FIFA\", the \"FIFA World Cup,\" or any other associated marks are descriptive only, and do not indicate an endorsement of this product or any affiliation between FIFA and Kalshi",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 45,
+     "status": "active",
+     "strike_type": "structured",
+     "ticker": "KXMLSADVANCE-26DEC06DALSTL-STL",
+     "title": "Saint Louis To Advance",
+     "updated_time": "2026-12-03T07:34:01.044329Z",
+     "volume_24h_fp": "957.15",
+     "volume_fp": "1009.20",
+     "yes_ask_dollars": "0.4300",
+     "yes_ask_size_fp": "7909.82",
+     "yes_bid_dollars": "0.3700",
+     "yes_bid_size_fp": "1.00",
+     "yes_sub_title": "Saint Louis advances"
+    }
+   ],
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "MLS",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXMLSADVANCE",
+   "settlement_sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/"
+    },
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com/"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "DAL vs STL (Dec 6)",
+   "title": "Dallas vs Saint Louis"
+  },
+  {
+   "category": "Sports",
+   "collateral_return_type": "MECNET",
+   "event_ticker": "KXMLSADVANCE-26DEC06VANSJ",
+   "exchange_index": 0,
+   "last_updated_ts": "2026-12-03T07:28:54.72838Z",
+   "markets": [
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T23:30:00Z",
+     "created_time": "2026-12-03T07:26:58.287098Z",
+     "custom_strike": {
+      "soccer_team": "b3fea460-61a1-48c7-a27e-9a01c39cd113"
+     },
+     "early_close_condition": "This market will close and expire after a winner is declared.",
+     "event_ticker": "KXMLSADVANCE-26DEC06VANSJ",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-07T02:30:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.8400",
+     "latest_expiration_time": "2026-12-08T23:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.2300",
+     "no_bid_dollars": "0.1600",
+     "no_sub_title": "Vancouver advances",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-07T02:30:00Z",
+     "open_interest_fp": "315.10",
+     "open_time": "2026-12-03T07:34:00Z",
+     "previous_price_dollars": "0.8800",
+     "previous_yes_ask_dollars": "0.8200",
+     "previous_yes_bid_dollars": "0.7400",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If Vancouver advance past San Jose in the Vancouver vs San Jose soccer tie in the Mls Cup - Conference Semi-Finals of the MLS, then the market resolves to Yes.",
+     "rules_secondary": "Any references to \"FIFA\", the \"FIFA World Cup,\" or any other associated marks are descriptive only, and do not indicate an endorsement of this product or any affiliation between FIFA and Kalshi",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 45,
+     "status": "active",
+     "strike_type": "structured",
+     "ticker": "KXMLSADVANCE-26DEC06VANSJ-VAN",
+     "title": "Vancouver To Advance",
+     "updated_time": "2026-12-03T07:34:01.044329Z",
+     "volume_24h_fp": "259.17",
+     "volume_fp": "329.10",
+     "yes_ask_dollars": "0.8400",
+     "yes_ask_size_fp": "52.42",
+     "yes_bid_dollars": "0.7700",
+     "yes_bid_size_fp": "2.58",
+     "yes_sub_title": "Vancouver advances"
+    },
+    {
+     "can_close_early": true,
+     "close_time": "2026-12-08T23:30:00Z",
+     "created_time": "2026-12-03T07:26:58.287098Z",
+     "custom_strike": {
+      "soccer_team": "2f088540-9c53-49d5-b38b-c75321c3e738"
+     },
+     "early_close_condition": "This market will close and expire after a winner is declared.",
+     "event_ticker": "KXMLSADVANCE-26DEC06VANSJ",
+     "exchange_index": 0,
+     "expected_expiration_time": "2026-12-07T02:30:00Z",
+     "expiration_value": "",
+     "last_price_dollars": "0.2200",
+     "latest_expiration_time": "2026-12-08T23:30:00Z",
+     "market_type": "binary",
+     "no_ask_dollars": "0.8500",
+     "no_bid_dollars": "0.7900",
+     "no_sub_title": "San Jose advances",
+     "notional_value_dollars": "1.0000",
+     "occurrence_datetime": "2026-12-07T02:30:00Z",
+     "open_interest_fp": "2149.48",
+     "open_time": "2026-12-03T07:34:00Z",
+     "previous_price_dollars": "0.2700",
+     "previous_yes_ask_dollars": "0.2500",
+     "previous_yes_bid_dollars": "0.2000",
+     "price_level_structure": "linear_cent",
+     "price_ranges": [
+      {
+       "end": "1.0000",
+       "start": "0.0000",
+       "step": "0.0100"
+      }
+     ],
+     "result": "",
+     "rules_primary": "If San Jose advance past Vancouver in the Vancouver vs San Jose soccer tie in the Mls Cup - Conference Semi-Finals of the MLS, then the market resolves to Yes.",
+     "rules_secondary": "Any references to \"FIFA\", the \"FIFA World Cup,\" or any other associated marks are descriptive only, and do not indicate an endorsement of this product or any affiliation between FIFA and Kalshi",
+     "settlement_bounds_type": "default",
+     "settlement_timer_seconds": 45,
+     "status": "active",
+     "strike_type": "structured",
+     "ticker": "KXMLSADVANCE-26DEC06VANSJ-SJ",
+     "title": "San Jose To Advance",
+     "updated_time": "2026-12-03T07:34:01.044329Z",
+     "volume_24h_fp": "1377.31",
+     "volume_fp": "2149.48",
+     "yes_ask_dollars": "0.2100",
+     "yes_ask_size_fp": "6.00",
+     "yes_bid_dollars": "0.1500",
+     "yes_bid_size_fp": "103.00",
+     "yes_sub_title": "San Jose advances"
+    }
+   ],
+   "mutually_exclusive": true,
+   "product_metadata": {
+    "competition": "MLS",
+    "competition_scope": "Game"
+   },
+   "series_ticker": "KXMLSADVANCE",
+   "settlement_sources": [
+    {
+     "name": "ESPN",
+     "url": "https://www.espn.com/"
+    },
+    {
+     "name": "Fox Sports",
+     "url": "https://www.foxsports.com/"
+    }
+   ],
+   "strike_period": "",
+   "sub_title": "VAN vs SJ (Dec 6)",
+   "title": "Vancouver vs San Jose"
+  }
+ ],
+ "milestones": []
+}

@@ -1,0 +1,728 @@
+{
+ "top_keys": [
+  "article",
+  "boxscore",
+  "broadcasts",
+  "commentary",
+  "format",
+  "gameInfo",
+  "hasOdds",
+  "header",
+  "keyEvents",
+  "lastFiveGames",
+  "leaders",
+  "meta",
+  "news",
+  "odds",
+  "pickcenter",
+  "rosters",
+  "seasonseries",
+  "standings",
+  "videos",
+  "wallclockAvailable"
+ ],
+ "commentary_count": 120,
+ "commentary_sample": [
+  {
+   "sequence": 0,
+   "time": {
+    "value": 0.0,
+    "displayValue": ""
+   },
+   "text": "<49 chars>"
+  },
+  {
+   "sequence": 1,
+   "time": {
+    "value": 0.0,
+    "displayValue": ""
+   },
+   "text": "<18 chars>",
+   "play": {
+    "id": "55996323",
+    "type": {
+     "id": "80",
+     "text": "Kickoff",
+     "type": "kickoff"
+    },
+    "text": "First Half begins.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 0.0,
+     "displayValue": ""
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:10:48Z"
+   }
+  },
+  {
+   "sequence": 2,
+   "time": {
+    "value": 85.0,
+    "displayValue": "2'"
+   },
+   "text": "<75 chars>",
+   "play": {
+    "id": "55996359",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Bruno Damiani (Philadelphia Union).",
+    "shortText": "Bruno Damiani Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 85.0,
+     "displayValue": "2'"
+    },
+    "team": {
+     "displayName": "Philadelphia Union"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Bruno Damiani"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Wynder"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:12:14Z",
+    "fieldPositionX": 57.4,
+    "fieldPositionY": 6.2
+   }
+  },
+  {
+   "sequence": 3,
+   "time": {
+    "value": 85.0,
+    "displayValue": "2'"
+   },
+   "text": "<43 chars>",
+   "play": {
+    "id": "55996359",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Foul by Bruno Damiani (Philadelphia Union).",
+    "shortText": "Bruno Damiani Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 85.0,
+     "displayValue": "2'"
+    },
+    "team": {
+     "displayName": "Philadelphia Union"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Bruno Damiani"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Joshua Wynder"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:12:14Z",
+    "fieldPositionX": 57.4,
+    "fieldPositionY": 6.2
+   }
+  },
+  {
+   "sequence": 4,
+   "time": {
+    "value": 159.0,
+    "displayValue": "3'"
+   },
+   "text": "<55 chars>",
+   "play": {
+    "id": "55996385",
+    "type": {
+     "id": "95",
+     "text": "Corner Awarded",
+     "type": "corner-awarded"
+    },
+    "text": "Corner, New England Revolution. Conceded by Kai Wagner.",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 159.0,
+     "displayValue": "3'"
+    },
+    "team": {
+     "displayName": "New England Revolution"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:13:28Z",
+    "fieldPositionX": 93.8,
+    "fieldPositionY": 83.8
+   }
+  },
+  {
+   "sequence": 5,
+   "time": {
+    "value": 190.0,
+    "displayValue": "4'"
+   },
+   "text": "<161 chars>",
+   "play": {
+    "id": "55996437",
+    "type": {
+     "id": "135",
+     "text": "Shot Blocked",
+     "type": "shot-blocked"
+    },
+    "text": "Attempt blocked. Peyton Miller (New England Revolution) left footed shot from the right side of the six yard box is blocked. Assisted by Carles Gil with a cross.",
+    "shortText": "Peyton Miller Shot Blocked",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 190.0,
+     "displayValue": "4'"
+    },
+    "team": {
+     "displayName": "New England Revolution"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Peyton Miller"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "Carles Gil"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:13:59Z",
+    "goalPositionY": 49.4,
+    "fieldPositionX": 94.9,
+    "fieldPositionY": 38.8,
+    "fieldPosition2X": 95.2,
+    "fieldPosition2Y": 39.5
+   }
+  },
+  {
+   "sequence": 6,
+   "time": {
+    "value": 257.0,
+    "displayValue": "5'"
+   },
+   "text": "<49 chars>",
+   "play": {
+    "id": "55996405",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Will Sands (New England Revolution) wins a free kick on the left wing.",
+    "shortText": "Danley Jean Jacques Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 257.0,
+     "displayValue": "5'"
+    },
+    "team": {
+     "displayName": "Philadelphia Union"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Danley Jean Jacques"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "William Sands"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:15:05Z",
+    "fieldPositionX": 34.2,
+    "fieldPositionY": 4.0
+   }
+  },
+  {
+   "sequence": 7,
+   "time": {
+    "value": 257.0,
+    "displayValue": "5'"
+   },
+   "text": "<70 chars>",
+   "play": {
+    "id": "55996405",
+    "type": {
+     "id": "66",
+     "text": "Foul",
+     "type": "foul"
+    },
+    "text": "Will Sands (New England Revolution) wins a free kick on the left wing.",
+    "shortText": "Danley Jean Jacques Foul",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 257.0,
+     "displayValue": "5'"
+    },
+    "team": {
+     "displayName": "Philadelphia Union"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Danley Jean Jacques"
+      }
+     },
+     {
+      "athlete": {
+       "displayName": "William Sands"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:15:05Z",
+    "fieldPositionX": 34.2,
+    "fieldPositionY": 4.0
+   }
+  },
+  {
+   "sequence": 8,
+   "time": {
+    "value": 301.0,
+    "displayValue": "6'"
+   },
+   "text": "<68 chars>",
+   "play": {
+    "id": "55996423",
+    "type": {
+     "id": "129",
+     "text": "Start Delay",
+     "type": "start-delay"
+    },
+    "text": "Delay in match because of an injury Kai Wagner (Philadelphia Union).",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 301.0,
+     "displayValue": "6'"
+    },
+    "team": {
+     "displayName": "Philadelphia Union"
+    },
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:15:49Z"
+   }
+  },
+  {
+   "sequence": 9,
+   "time": {
+    "value": 310.0,
+    "displayValue": "6'"
+   },
+   "text": "<79 chars>",
+   "play": {
+    "id": "55996421",
+    "type": {
+     "id": "94",
+     "text": "Yellow Card",
+     "type": "yellow-card"
+    },
+    "text": "Jack Harrison (New England Revolution) is shown the yellow card for a bad foul.",
+    "shortText": "Jack Harrison Yellow Card",
+    "period": {
+     "number": 1
+    },
+    "clock": {
+     "value": 310.0,
+     "displayValue": "6'"
+    },
+    "team": {
+     "displayName": "New England Revolution"
+    },
+    "participants": [
+     {
+      "athlete": {
+       "displayName": "Jack Harrison"
+      }
+     }
+    ],
+    "source": {
+     "id": "38",
+     "description": "SA.ENVOY"
+    },
+    "wallclock": "2026-12-03T00:15:59Z"
+   }
+  }
+ ],
+ "keyEvents_count": 27,
+ "keyEvents_sample": [
+  {
+   "id": "55996323",
+   "type": {
+    "id": "80",
+    "text": "Kickoff",
+    "type": "kickoff"
+   },
+   "text": "<18 chars>",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 0.0,
+    "displayValue": ""
+   },
+   "scoringPlay": false,
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:10:48Z",
+   "shootout": false
+  },
+  {
+   "id": "55996423",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "text": "<68 chars>",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 301.0,
+    "displayValue": "6'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "10739",
+    "displayName": "Philadelphia Union"
+   },
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:15:49Z",
+   "shootout": false
+  },
+  {
+   "id": "55996422",
+   "type": {
+    "id": "129",
+    "text": "Start Delay",
+    "type": "start-delay"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 301.0,
+    "displayValue": "6'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "189",
+    "displayName": "New England Revolution"
+   },
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:15:50Z",
+   "shootout": false
+  },
+  {
+   "id": "55996421",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "<79 chars>",
+   "shortText": "Jack Harrison Yellow Card",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 310.0,
+    "displayValue": "6'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "189",
+    "displayName": "New England Revolution"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "199850",
+      "displayName": "Jack Harrison"
+     }
+    }
+   ],
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:15:59Z",
+   "shootout": false
+  },
+  {
+   "id": "55996425",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "text": "<39 chars>",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 370.0,
+    "displayValue": "7'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "10739",
+    "displayName": "Philadelphia Union"
+   },
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:16:58Z",
+   "shootout": false
+  },
+  {
+   "id": "55996424",
+   "type": {
+    "id": "130",
+    "text": "End Delay",
+    "type": "end-delay"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 370.0,
+    "displayValue": "7'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "189",
+    "displayName": "New England Revolution"
+   },
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:16:59Z",
+   "shootout": false
+  },
+  {
+   "id": "55996504",
+   "type": {
+    "id": "94",
+    "text": "Yellow Card",
+    "type": "yellow-card"
+   },
+   "text": "<78 chars>",
+   "shortText": "Matt Polster Yellow Card",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 788.0,
+    "displayValue": "14'"
+   },
+   "scoringPlay": false,
+   "team": {
+    "id": "189",
+    "displayName": "New England Revolution"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "216609",
+      "displayName": "Matt Polster"
+     }
+    }
+   ],
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:23:56Z",
+   "shootout": false
+  },
+  {
+   "id": "55996781",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "<178 chars>",
+   "shortText": "Jack Harrison Goal",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 1282.0,
+    "displayValue": "22'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "189",
+    "displayName": "New England Revolution"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "199850",
+      "displayName": "Jack Harrison"
+     }
+    },
+    {
+     "athlete": {
+      "id": "152168",
+      "displayName": "Carles Gil"
+     }
+    }
+   ],
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:32:10Z",
+   "shootout": false,
+   "goalPositionY": 53.9,
+   "fieldPositionX": 74.2,
+   "fieldPositionY": 33.6,
+   "fieldPosition2X": 100.0,
+   "fieldPosition2Y": 53.9
+  },
+  {
+   "id": "55998706",
+   "type": {
+    "id": "70",
+    "text": "Goal",
+    "type": "goal"
+   },
+   "text": "<194 chars>",
+   "shortText": "Danley Jean Jacques Goal",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 1941.0,
+    "displayValue": "33'"
+   },
+   "scoringPlay": true,
+   "team": {
+    "id": "10739",
+    "displayName": "Philadelphia Union"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "333939",
+      "displayName": "Danley Jean Jacques"
+     }
+    },
+    {
+     "athlete": {
+      "id": "384397",
+      "displayName": "Cavan Sullivan"
+     }
+    }
+   ],
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:43:10Z",
+   "shootout": false,
+   "goalPositionY": 52.3,
+   "fieldPositionX": 86.9,
+   "fieldPositionY": 46.8,
+   "fieldPosition2X": 100.0,
+   "fieldPosition2Y": 52.3
+  },
+  {
+   "id": "56001336",
+   "type": {
+    "id": "81",
+    "text": "Halftime",
+    "type": "halftime"
+   },
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "value": 2700.0,
+    "displayValue": "45'+4'"
+   },
+   "scoringPlay": false,
+   "source": {
+    "id": "38",
+    "description": "SA.ENVOY"
+   },
+   "wallclock": "2026-12-03T00:59:04Z",
+   "shootout": false
+  }
+ ]
+}

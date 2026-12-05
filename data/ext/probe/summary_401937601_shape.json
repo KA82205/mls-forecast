@@ -1,0 +1,25 @@
+{
+ "top_keys": [
+  "boxscore",
+  "broadcasts",
+  "format",
+  "gameInfo",
+  "hasOdds",
+  "header",
+  "lastFiveGames",
+  "leaders",
+  "meta",
+  "news",
+  "odds",
+  "pickcenter",
+  "rosters",
+  "seasonseries",
+  "standings",
+  "ticketsInfo",
+  "wallclockAvailable"
+ ],
+ "commentary_count": 0,
+ "commentary_sample": [],
+ "keyEvents_count": 0,
+ "keyEvents_sample": []
+}
