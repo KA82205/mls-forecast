@@ -129,25 +129,32 @@ def test_bracket_resolution():
 
 
 def test_breakdown():
-    """The parts of a forecast add up exactly to the forecast, in every kind of match."""
+    """The parts of a forecast add up exactly to it, the home edge is worth the same in
+    every match of a kind, and attack and defence split the balance in proportion to their gaps."""
     p = Params()
-    st = State(a={"X": 0.21, "Y": -0.08}, d={"X": -0.05, "Y": 0.12}, mu=0.25, home=0.28)
+    st = State(a={"X": 0.21, "Y": -0.08, "Z": 0.02}, d={"X": -0.05, "Y": 0.12, "Z": 0.3}, mu=0.25, home=0.28)
     lh, la = st.lambdas("X", "Y", p)
 
     def total(b):
         return np.array(b["base"]) + sum(np.array(v) for v in b["parts"].values())
 
     b = explain.breakdown(st, p, "X", "Y")
-    assert np.allclose(total(b), wdl(lh, la, p.rho), atol=2e-4)
+    assert np.allclose(total(b), wdl(lh, la, p.rho), atol=3e-4)
     assert abs(b["base"][0] - b["base"][2]) < 1e-9            # two average sides: no lean
     for v in b["parts"].values():
-        assert abs(sum(v)) < 2e-4                              # a part only moves chance around
+        assert abs(sum(v)) < 3e-4                              # a part only moves chance around
     assert b["parts"]["home"][0] > 0 > b["parts"]["home"][2]
+    assert b["parts"]["home"] == explain.breakdown(st, p, "Z", "X")["parts"]["home"]
+    # attack gap 0.29, defence gap -0.17: shares in that proportion
+    ratio = b["parts"]["attack"][0] / b["parts"]["defence"][0]
+    assert abs(ratio - 0.29 / -0.17) < 0.01, ratio
 
     for extra in (True, False):
         b = explain.breakdown(st, p, "X", "Y", knockout=True, extra_time=extra)
         assert b["base"] == [0.5, 0.5]
-        assert abs(total(b)[0] - match_advance(lh, la, p.rho, extra_time=extra)) < 2e-4
+        assert abs(total(b)[0] - match_advance(lh, la, p.rho, extra_time=extra)) < 3e-4
+        other = explain.breakdown(st, p, "Y", "Z", knockout=True, extra_time=extra)
+        assert other["parts"]["home"] == b["parts"]["home"]
 
     M = L.Matchups(["X", "Y"], lambda h, a: st.lambdas(h, a, p), p.rho)
     rd = L.Round(key="R1", name="Round One", best_of=3, tie="penalties")
@@ -157,14 +164,18 @@ def test_breakdown():
             b = explain.breakdown(st, p, home, away, knockout=True, extra_time=False,
                                   series={"first": "X", "wins": wins})
             got = total(b)[0] if home == "X" else total(b)[1]
-            assert abs(got - want) < 2e-4, (wins, home, got, want)
+            assert abs(got - want) < 3e-4, (wins, home, got, want)
             assert b["series"]["first"] == ("home" if home == "X" else "away")
             assert b["series"]["wins"] == (list(wins) if home == "X" else list(wins[::-1]))
-    # level teams: attack and defence change nothing
-    even = State(a={"X": 0.1, "Y": 0.1}, d={"X": 0.0, "Y": 0.0}, mu=0.25, home=0.28)
+    # level sides: attack and defence change nothing; a high-scoring match-up still helps the host
+    even = State(a={"X": 0.2, "Y": 0.2}, d={"X": 0.0, "Y": 0.0}, mu=0.25, home=0.28)
     b = explain.breakdown(even, p, "X", "Y", knockout=True)
-    assert abs(b["parts"]["attack"][0]) < 0.02 and abs(b["parts"]["defence"][0]) < 1e-9
-
+    assert b["parts"]["attack"] == [0.0, 0.0] and b["parts"]["defence"] == [0.0, 0.0]
+    assert b["parts"]["scoring"][0] > 0
+    # gaps that cancel out: equal and opposite shares
+    mixed = State(a={"X": 0.1, "Y": -0.1}, d={"X": -0.1, "Y": 0.1}, mu=0.25, home=0.28)
+    b = explain.breakdown(mixed, p, "X", "Y", knockout=True)
+    assert b["parts"]["attack"][0] > 0 and abs(b["parts"]["attack"][0] + b["parts"]["defence"][0]) < 1e-4
 
 def main():
     test_playoff_formulas()

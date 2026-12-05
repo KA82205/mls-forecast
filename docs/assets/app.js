@@ -845,9 +845,16 @@
           <li><b>Best of three</b> is three such games, the higher seed at home in the first and third. A series under way is priced from its current score.</li>
         </ul>`],
       ['mn-why', 'How a forecast adds up', `
-        <p>Every match page splits its pre-match forecast into parts. It starts from two average sides on neutral ground, then adds the home edge, the two attack ratings and the two defence ratings.</p>
-        <div class="eq">share of a part = the average, over all 6 orders of adding the parts, of<br>(forecast once the part is added) − (forecast just before it)</div>
-        <p>Chances do not add up the way goals do, so what a part is worth depends on what is already there. Averaging over every order (the part's Shapley value) makes the shares add up exactly to the forecast. League matches are split by win, draw and loss after 90 minutes; knockout games by the chance to advance, extra time and penalties included; a best of three by the chance to win the series from its current score. The split is saved with the forecast and locks with it at kickoff.</p>`],
+        <p>Every match page splits its pre-match forecast into parts. The expected goals above can be rewritten with three parts on top of the league level μ:</p>
+        <div class="eq">log λ<sub>home</sub> = μ + h + s + G<br>log λ<sub>away</sub> = μ + s − G<br>G = ½(a<sub>home</sub> − a<sub>away</sub>) + ½(d<sub>home</sub> − d<sub>away</sub>) · s = ½(a<sub>home</sub> + a<sub>away</sub>) − ½(d<sub>home</sub> + d<sub>away</sub>)</div>
+        <p>G is the balance between the sides and s the scoring level of the match-up: how far the two attacks together sit above the two defences together, which raises or lowers both sides' goals by the same factor. The forecast is built up in a fixed order, each step a real state of the model:</p>
+        <ul>
+          <li><b>Starting point:</b> two average sides on neutral ground.</li>
+          <li><b>Home advantage:</b> h switched on. It depends on nothing about the two clubs, so it is worth the same on every page of the same kind: every league match, every one-game playoff tie, every best of three at the same series score.</li>
+          <li><b>Attack and defence:</b> G switched on. A unit of attack gap and a unit of defence gap move the expected goals in exactly the same way, so their effect is split in proportion to the two gaps.</li>
+          <li><b>Scoring level:</b> s switched on. More goals mean fewer level games, so the side already ahead gets more from its edge; fewer goals pull the chances together.</li>
+        </ul>
+        <p>The parts add up exactly to the forecast. League matches are split by win, draw and loss after 90 minutes; knockout games by the chance to advance, extra time and penalties included; a best of three by the chance to win the series from its current score. The split is saved with the forecast and locks with it at kickoff.</p>`],
       ['mn-sim', 'The rest of the season', `
         <p>Each run plays every remaining league match by drawing a scoreline from its Dixon-Coles grid, so goal difference and goals scored move too. The table is ranked by ${tb.join(', then ')}, then a random draw. The top ${F.per_conference} in each conference are seeded into the bracket, which is played out with the knockout rules above. The Supporters' Shield goes to the best overall record.</p>
         <p>Ratings stay at today's values inside a run. Real ratings would move with results, so late-season chances are a little more certain than they should be. ${M.sims.toLocaleString()} runs keep the sampling noise under half a percentage point.</p>`],
@@ -1085,14 +1092,15 @@
     }
     return { b, out, t };
   }
-  const WHY_PARTS = [['home', 'Home advantage'], ['attack', 'Attack'], ['defence', 'Defence']];
+  const WHY_PARTS = [['home', 'Home advantage'], ['attack', 'Attack'], ['defence', 'Defence'], ['scoring', 'Scoring level']];
   const signed = n => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
   function whyCard(v) {
     const w = v.fc && v.fc.why;
     if (!w) return '';
     const fc = v.fc, ko = isKO(v), ser = w.series;
     const totals = ko ? [fc.home_advance, fc.away_advance] : [fc.home_win, fc.draw, fc.away_win];
-    const cols = totals.map((t, c) => ledger(w.base[c], WHY_PARTS.map(([k]) => w.parts[k][c]), t));
+    const parts = WHY_PARTS.filter(([k]) => w.parts[k]);
+    const cols = totals.map((t, c) => ledger(w.base[c], parts.map(([k]) => w.parts[k][c]), t));
     const heads = ko ? [v.h.abbr, v.a.abbr] : [v.h.abbr, 'Draw', v.a.abbr];
     const hx = Math.round((w.home_x - 1) * 100);
     const host = ser && ser.first === 'away' ? v.a : v.h;
@@ -1106,11 +1114,20 @@
       attack: `Goals a match against an average defence: ${esc(v.h.abbr)} ${w.attack[0].toFixed(2)}, ${esc(v.a.abbr)} ${w.attack[1].toFixed(2)}.`,
       defence: `Goals allowed a match against an average attack: ${esc(v.h.abbr)} ${w.defence[0].toFixed(2)}, ${esc(v.a.abbr)} ${w.defence[1].toFixed(2)}.`,
     };
+    if (w.level_x != null) {
+      const lx = Math.round((w.level_x - 1) * 100), open = lx > 0;
+      const so = !lx ? '' : ko
+        ? (Math.abs(w.parts.scoring[0]) < 0.005 ? ' With the sides this even, that changes little.'
+          : open ? ' Fewer games end level, which helps the favourite.'
+          : ` More games go to ${fc.extra_time && !ser ? 'extra time and penalties' : 'penalties'}, which helps the underdog.`)
+        : (open ? ' Draws are less likely.' : ' Draws are more likely.');
+      detail.scoring = `${lx ? `These sides make ${Math.abs(lx)}% ${open ? 'more' : 'fewer'} goals than average between them` : 'These sides make an average number of goals between them'}, ${w.goals.toFixed(1)} expected.${so}`;
+    }
     // how far a row leans toward the home side (+) or the away side (−); `even` is no lean
     const lean = (d, even) => (ko ? d[0] - even : (d[0] - d[2]) / 2);
     const rows = [
       { label: 'Starting point', text: start, p: lean(w.base, 0.5), nums: cols.map(c => `${c.b}<small>%</small>`) },
-      ...WHY_PARTS.map(([k, label], i) => ({ label, text: detail[k], p: lean(w.parts[k], 0), nums: cols.map(c => signed(c.out[i])) })),
+      ...parts.map(([k, label], i) => ({ label, text: detail[k], p: lean(w.parts[k], 0), nums: cols.map(c => signed(c.out[i])) })),
       { label: 'Forecast', p: lean(totals, 0.5), nums: totals.map(t => `${pct(t)}<small>%</small>`), total: true },
     ];
     const scale = Math.max(0.2, ...rows.map(r => Math.abs(r.p)));

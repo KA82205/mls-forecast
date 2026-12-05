@@ -1,105 +1,106 @@
 """Where a forecast comes from.
 
-A match forecast starts from two average sides on neutral ground and is built
-from three parts of the model:
+The model's expected goals for a match can be rewritten with three parts on
+top of the league's scoring level mu:
 
-    home      the league-wide home edge (the host's expected goals go up)
-    attack    the two attack ratings
-    defence   the two defence ratings
+    log lam_home = mu + h + s + G
+    log lam_away = mu     + s - G
 
-Switching the parts on in a different order gives each a slightly different
-effect, because probabilities do not add the way goals do. Each part's share
-is therefore its Shapley value: its average effect over every order the parts
-could be switched on in. The shares add up exactly to the forecast.
+    h   the home edge, the same for every home side
+    G   the balance between the two sides: half the gap between their attack
+        ratings plus half the gap between their defence ratings
+    s   the scoring level of the match-up: how far the two attacks together sit
+        above the two defences together; it raises or lowers both sides'
+        goals by the same factor
+
+A forecast is built up in that order, every step a real state of the model:
+two average sides on neutral ground, then the home edge, then the balance
+between the sides, then the scoring level. So:
+
+  * the home edge is worth the same in every match of a kind;
+  * the balance is split between attack and defence in proportion to their two
+    gaps, because the model treats a unit of either gap in exactly the same way;
+  * the scoring level comes last: more goals mean fewer level games, so the
+    side already ahead gets more out of its edge; fewer goals pull the chances
+    together.
+
+The parts add up exactly to the forecast.
 """
 from __future__ import annotations
-
-from itertools import combinations
 
 import numpy as np
 
 from .dixon_coles import wdl
 from .playoffs import best_of_three_from, match_advance
 
-PARTS = ("home", "attack", "defence")
-# Shapley weight for a part joining a group of size s, with three parts: s! (3 - s - 1)! / 3!
-WEIGHT = {0: 1 / 3, 1: 1 / 6, 2: 1 / 3}
-
-
-def shapley(value) -> tuple[np.ndarray, dict[str, np.ndarray]]:
-    """Baseline value(no parts) and each part's share; baseline + shares = value(all parts)."""
-    cache = {}
-
-    def v(group):
-        key = frozenset(group)
-        if key not in cache:
-            cache[key] = np.asarray(value(key), dtype=float)
-        return cache[key]
-
-    shares = {}
-    for part in PARTS:
-        others = [q for q in PARTS if q != part]
-        total = 0.0
-        for size in range(len(others) + 1):
-            for group in combinations(others, size):
-                total = total + WEIGHT[size] * (v({*group, part}) - v(group))
-        shares[part] = total
-    return v(()), shares
+PARTS = ("home", "attack", "defence", "scoring")
 
 
 def breakdown(st, p, home: str, away: str, knockout: bool = False, extra_time: bool = True,
               series: dict | None = None) -> dict:
     """Split one match's forecast into its parts.
 
-    League match: shares of [home win, draw, away win].
-    Knockout match: shares of [home side goes through, away side goes through].
+    League match: changes to [home win, draw, away win].
+    Knockout match: changes to [home side goes through, away side goes through].
     series: {"first": team hosting games one and three, "wins": (first's wins, other's wins)}
-    for a best of three; the shares are then of winning the series.
+    for a best of three; the parts are then changes to the chance of winning the series.
     """
     mu = st.mu
     h = p.home if st.home is None else st.home
-    a = {home: st.a.get(home, 0.0), away: st.a.get(away, 0.0)}
-    d = {home: st.d.get(home, 0.0), away: st.d.get(away, 0.0)}
+    a_h, a_a = st.a.get(home, 0.0), st.a.get(away, 0.0)
+    d_h, d_a = st.d.get(home, 0.0), st.d.get(away, 0.0)
+    g_att, g_def = (a_h - a_a) / 2, (d_h - d_a) / 2         # toward the home side
+    bal = g_att + g_def
+    level = (a_h + a_a) / 2 - (d_h + d_a) / 2
 
-    def lambdas(group, host, visitor):
-        lh = mu + (h if "home" in group else 0.0)
-        la = mu
-        if "attack" in group:
-            lh, la = lh + a[host], la + a[visitor]
-        if "defence" in group:
-            lh, la = lh - d[visitor], la - d[host]
-        return float(np.exp(lh)), float(np.exp(la))
+    def goals(edge, lv, b, host_is_home=True):
+        b = b if host_is_home else -b
+        return float(np.exp(mu + (h if edge else 0.0) + lv + b)), float(np.exp(mu + lv - b))
 
-    def game(group, host, visitor):
-        lh, la = lambdas(group, host, visitor)
-        return match_advance(lh, la, p.rho, extra_time=extra_time)
+    def host_wins(edge, lv, b, host_is_home):
+        return match_advance(*goals(edge, lv, b, host_is_home), p.rho, extra_time=extra_time)
 
     if series:
-        first = series["first"]
-        other = away if first == home else home
+        first_is_home = series["first"] == home
         wins = tuple(series["wins"])
 
-        def value(group):
-            pf = best_of_three_from(game(group, first, other), 1 - game(group, other, first), wins)
-            ph = pf if first == home else 1 - pf
-            return [ph, 1 - ph]
+        def value(edge, lv, b):
+            one = host_wins(edge, lv, b, first_is_home)               # games one and three
+            two = 1 - host_wins(edge, lv, b, not first_is_home)       # game two, away
+            pf = best_of_three_from(one, two, wins)
+            ph = pf if first_is_home else 1 - pf
+            return np.array([ph, 1 - ph])
     elif knockout:
-        def value(group):
-            ph = game(group, home, away)
-            return [ph, 1 - ph]
+        def value(edge, lv, b):
+            ph = host_wins(edge, lv, b, True)
+            return np.array([ph, 1 - ph])
     else:
-        def value(group):
-            return list(wdl(*lambdas(group, home, away), p.rho))
+        def value(edge, lv, b):
+            return np.array(wdl(*goals(edge, lv, b), p.rho))
 
-    base, shares = shapley(value)
+    base = value(False, 0.0, 0.0)
+    with_home = value(True, 0.0, 0.0)
+    balanced = value(True, 0.0, bal)
+    final = value(True, level, bal)
+    strength = balanced - with_home
+    if abs(bal) > 1e-6:
+        attack = strength * (g_att / bal)
+    else:                                   # the two gaps cancel out: split by the slope at no gap
+        eps = 1e-4
+        attack = (value(True, 0.0, eps) - value(True, 0.0, -eps)) / (2 * eps) * g_att
+    parts = {"home": with_home - base, "attack": attack, "defence": strength - attack,
+             "scoring": final - balanced}
+
     r = lambda x, n=4: round(float(x), n)
     out = {
         "base": [r(x) for x in base],
-        "parts": {k: [r(x) for x in shares[k]] for k in PARTS},
-        "avg": r(np.exp(mu), 3),                                     # goals a side, average v average
-        "home_x": r(np.exp(h), 3),                                   # the host's goals multiplier
-        "attack": [r(np.exp(mu + a[home]), 3), r(np.exp(mu + a[away]), 3)],   # v an average defence
-        "defence": [r(np.exp(mu - d[home]), 3), r(np.exp(mu - d[away]), 3)],  # allowed v an average attack
+        "parts": {k: [r(x) for x in parts[k]] for k in PARTS},
+        "avg": r(np.exp(mu), 3),                                                # goals a side, average v average
+        "home_x": r(np.exp(h), 3),                                              # the host's goals multiplier
+        "attack": [r(np.exp(mu + a_h), 3), r(np.exp(mu + a_a), 3)],             # v an average defence
+        "defence": [r(np.exp(mu - d_h), 3), r(np.exp(mu - d_a), 3)],            # allowed v an average attack
+        "level_x": r(np.exp(level), 3),                                         # both sides' goals multiplier
+        "goals": r(sum(goals(True, level, bal)), 2),                            # expected goals in this match
     }
     if series:
         out["series"] = {"first": "home" if series["first"] == home else "away",
