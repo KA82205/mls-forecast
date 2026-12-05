@@ -89,7 +89,8 @@
     return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
   };
   const dE = (a, b) => { const x = oklab(a), y = oklab(b); return 100 * Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
-  const onColor = hex => (contrast(hex, '#ffffff') >= contrast(hex, '#172329') ? '#ffffff' : '#172329');
+  const INK_DARK = '#151417', GROUND = '#1e1c21';
+  const onColor = hex => (contrast(hex, '#ffffff') >= contrast(hex, INK_DARK) ? '#ffffff' : INK_DARK);
   const mix = (hex, to, k) => '#' + rgb(hex).map((c, i) => Math.round((c + (rgb(to)[i] - c) * k) * 255).toString(16).padStart(2, '0')).join('');
   /* Nudge a mid-tone field just far enough that small text on it stays readable. */
   const legible = hex => {
@@ -122,12 +123,22 @@
     const hc = legible(p.hc), ac = legible(p.ac);
     return { hc, ac, th: onColor(hc), ta: onColor(ac) };
   }
-  /* Shirt badges on the dark pitch: true colours, with a pale ring when a dark shirt needs an edge. */
+  /* Shirt badges on the pitch: true colours, with a pale ring when a dark shirt needs an edge. */
   function shirtPair(h, a) {
     const p = pickPair(hexes(h), hexes(a));
-    const ring = c => (contrast(c, '#121a23') < 2.6 ? 'rgba(241,242,237,.75)' : 'transparent');
+    const ring = c => (contrast(c, '#16261d') < 2.6 ? 'rgba(243,239,231,.75)' : 'transparent');
     return { hc: p.hc, ac: p.ac, hr: ring(p.hc), ar: ring(p.ac) };
   }
+  /* Yarn for the odds bands: each club's colours, lifted just enough to read on the dark ground. */
+  const lift = c => { let x = c; for (let i = 0; i < 14 && contrast(x, GROUND) < 1.8; i++) x = mix(x, '#ffffff', 0.1); return x; };
+  const yarn = t => hexes(t).map(x => (contrast(x, GROUND) >= 1.8 ? x : lift(x)));   // keeps the club's own order
+  function scarfPair(h, a) {
+    const p = pickPair(yarn(h), yarn(a));
+    return { hc: p.hc, ac: p.ac, th: onColor(p.hc), ta: onColor(p.ac) };
+  }
+  /* CSS variables that colour every band inside an element in its two clubs' colours. */
+  const tv = (home, away) => { const p = scarfPair(T(home), T(away)); return `--h:${p.hc};--a:${p.ac};--th:${p.th};--ta:${p.ta}`; };
+  const teamYarn = abbr => yarn(T(abbr))[0] || '#c2932c';
 
   /* --------------------------------------------------------- match state */
   const clockParts = c => { const m = /(\d+)'?(?:\+(\d+))?/.exec(c || ''); return { min: m ? +m[1] : 0, added: m && m[2] ? +m[2] : 0 }; };
@@ -215,37 +226,36 @@
       const lv = v.live && v.live.home != null ? (away ? v.live.away : v.live.home) : null;
       let line = '';
       if (ph === 'post') {
-        if (v.winner === t.abbr) line = !ko ? '<b>Won</b>' : v.round === FMT().final.key ? '<b>Champions</b>' : '<b>Advances</b>';
+        if (v.winner === t.abbr) line = !ko ? '<b>Won</b>' : v.round === FMT().final.key ? '<b>Champions</b>' : '<b>Through</b>';
         else if (!ko && !v.winner && v.score[0] != null) line = '<b>Draw</b>';
         else if (adv != null) line = `<b>${pct(adv)}%</b> pre-match`;
       } else if (lv != null) line = `<b>${pct(lv)}%</b> ${ko ? 'live' : 'to win, live'}`;
       else if (adv != null) line = `<b>${pct(adv)}%</b> ${ko ? 'to advance' : 'to win'}`;
-      return `<div class="plate__side${away ? ' plate__side--away' : ''}">
-        <span class="disc">${crest(t.abbr)}</span>
-        <strong class="plate__abbr">${esc(t.abbr)}</strong>
-        ${small ? `<span class="plate__name">${esc(t.name)}</span>` : ''}
-        <span class="plate__pct">${line}</span>
+      return `<div class="scarf__end${away ? ' scarf__end--away' : ''}">
+        <span class="patch">${crest(t.abbr)}</span>
+        <strong class="scarf__abbr">${esc(t.abbr)}</strong>
+        ${small ? `<span class="scarf__name">${esc(t.name)}</span>` : ''}
+        <span class="scarf__pct">${line}</span>
       </div>`;
     };
     const mid = scored
-      ? `<div class="plate__mid plate__mid--score" aria-label="Score">${v.score[0] ?? 0}<span aria-hidden="true">–</span>${v.score[1] ?? 0}</div>`
-      : `<div class="plate__mid" aria-hidden="true">VS${!ko && v.fc ? `<small>Draw ${pct(v.fc.draw)}%</small>` : ''}</div>`;
+      ? `<div class="scarf__mid scarf__mid--score"><div aria-label="Score">${v.score[0] ?? 0}<span aria-hidden="true">–</span>${v.score[1] ?? 0}</div></div>`
+      : `<div class="scarf__mid" aria-hidden="true"><div>VS${!ko && v.fc ? `<small>Draw ${pct(v.fc.draw)}%</small>` : ''}</div></div>`;
     const where = [v.venue, v.city].filter(Boolean).map(esc).join(' · ');
-    return `<article class="plate${small ? ' plate--sm' : ''}" style="--c-home:${c.hc};--c-away:${c.ac};--t-home:${c.th};--t-away:${c.ta}">
-      <div class="plate__fields" aria-hidden="true"><i></i><i></i></div>
-      <div class="plate__top">
+    return `<article class="scarf${small ? ' scarf--sm' : ''}" style="--h:${c.hc};--a:${c.ac};--th:${c.th};--ta:${c.ta}">
+      <div class="scarf__top">
         <span class="chip">${esc(roundTag(v))}</span>
         <span class="chip${isLive(v) ? ' chip--live' : ''}">${isLive(v) ? '<span class="dot"></span>' : ''}${esc(statusLabel(v))}</span>
       </div>
-      <div class="plate__sides">${side(v.h, false)}${mid}${side(v.a, true)}</div>
-      <div class="plate__foot"><span>${where}</span>${small ? '' : `<a class="link" href="#match/${v.id}">${isLive(v) ? 'Follow live' : 'Full forecast'} ${ICON.arrow}</a>`}</div>
+      <div class="scarf__body"><i class="fringe fringe--h" aria-hidden="true"></i>${side(v.h, false)}${mid}${side(v.a, true)}<i class="fringe fringe--a" aria-hidden="true"></i></div>
+      <div class="scarf__foot"><span>${where}</span>${small ? '' : `<a class="link" href="#match/${v.id}">${isLive(v) ? 'Follow live' : 'Full forecast'} ${ICON.arrow}</a>`}</div>
     </article>`;
   }
 
   function wdlBar(h, d, a, hn, an) {
     const seg = (cls, p) => `<i class="${cls}" style="flex:${Math.max(p, 0.001)} 1 0">${p >= 0.11 ? pct(p) + '%' : ''}</i>`;
     return `<div class="bar" role="img" aria-label="After 90 minutes: ${esc(hn)} ${pct(h)}%, draw ${pct(d)}%, ${esc(an)} ${pct(a)}%">${seg('b-home', h)}${seg('b-draw', d)}${seg('b-away', a)}</div>
-      <div class="legend"><span><i style="background:var(--home)"></i>${esc(hn)} ${pct(h)}%</span><span><i style="background:var(--draw)"></i>Draw ${pct(d)}%</span><span><i style="background:var(--away)"></i>${esc(an)} ${pct(a)}%</span></div>`;
+      <div class="legend"><span><i style="background:var(--h, var(--home))"></i>${esc(hn)} ${pct(h)}%</span><span><i style="background:var(--draw)"></i>Draw ${pct(d)}%</span><span><i style="background:var(--a, var(--away))"></i>${esc(an)} ${pct(a)}%</span></div>`;
   }
   const twoBar = (p, label, key) => `<div class="bar bar--thin" role="img" aria-label="${esc(label)}"><i class="b-home" data-k="${key}:h" style="flex:${Math.max(p, 0.001).toFixed(4)} 1 0"></i><i class="b-away" data-k="${key}:a" style="flex:${Math.max(1 - p, 0.001).toFixed(4)} 1 0"></i></div>`;
 
@@ -282,9 +292,12 @@
         : (v.fc ? `${pct(isKO(v) ? (i ? v.fc.away_advance : v.fc.home_advance) : (i ? v.fc.away_win : v.fc.home_win))}<small>%</small>` : '');
       return `<div class="fx__row${lost ? ' is-out' : ''}">${crest(t.abbr)}<span class="fx__team">${esc(t.abbr)}${i === 0 ? ' <span class="pill">Home</span>' : ''}</span><span class="fx__val">${val}</span></div>`;
     };
-    return `<article class="fx">
+    const pb = v.fc && v.state === 'pre' ? (isKO(v) ? twoBar(v.fc.home_advance, `Chance to advance: ${v.h.short} ${pct(v.fc.home_advance)}%, ${v.a.short} ${pct(v.fc.away_advance)}%`, v.id + ':fx')
+      : `<div class="bar bar--thin" role="img" aria-label="${esc(v.h.short)} ${pct(v.fc.home_win)}%, draw ${pct(v.fc.draw)}%, ${esc(v.a.short)} ${pct(v.fc.away_win)}%"><i class="b-home" style="flex:${v.fc.home_win} 1 0"></i><i class="b-draw" style="flex:${v.fc.draw} 1 0"></i><i class="b-away" style="flex:${v.fc.away_win} 1 0"></i></div>`) : '';
+    return `<article class="fx" style="${tv(v.home, v.away)}">
       <div class="fx__meta"><span class="tag ${isLive(v) ? 'tag--live' : 'tag--muted'}">${isLive(v) ? '<span class="dot"></span>' : ''}${esc(statusLabel(v))}</span><span class="tag tag--muted">${scored ? 'Score' : isKO(v) ? 'To advance' : 'To win'}</span></div>
       ${row(v.h, 0)}${row(v.a, 1)}
+      ${pb}
       <div class="cap">${esc(v.conference ? v.conference + ' · ' : '')}${esc(v.venue || '')}</div>
       ${lockbox(v)}
       <div class="fx__links"><a class="link" href="#match/${v.id}">${isLive(v) ? 'Follow live' : v.state === 'post' ? 'Match page' : 'Explore full forecast'} ${ICON.arrow}</a>${v.market && v.market.url && v.state !== 'post' ? `<a class="link link--market" href="${esc(v.market.url)}" target="_blank" rel="noopener">${esc(v.market.provider)} market ${ICON.arrow}</a>` : ''}</div>
@@ -306,7 +319,7 @@
     const when = isLive(v) ? `<span class="tag tag--live"><span class="dot"></span>${esc(v.clock || 'Live')}</span>`
       : v.state === 'post' ? '<span class="tag tag--muted">Final</span>' : `<span class="fr__time">${esc(fClock.format(new Date(v.date)))}</span>`;
     const lost = i => v.state === 'post' && v.winner && v.winner !== (i ? v.away : v.home);
-    return `<a class="fr${isLive(v) ? ' is-live' : ''}" href="#match/${v.id}">
+    return `<a class="fr${isLive(v) ? ' is-live' : ''}" href="#match/${v.id}" style="${tv(v.home, v.away)}">
       <span class="fr__when">${when}</span>
       <span class="fr__team${lost(0) ? ' is-out' : ''}">${crest(v.home)}<span>${esc(v.home)}</span></span>
       ${mid}
@@ -458,7 +471,7 @@
       const a = league ? [o.playoffs, o.shield] : [o.reach[last.key], o.reach[F.final.key]];
       return `<tr><td><span class="tteam">${crest(o.team)}<span>${esc(t.short)} <small>${esc(o.conference || '')}${o.seed ? ' ' + o.seed : ''}</small></span></span></td>
         <td>${pct(a[0])}%</td><td>${pct(a[1])}%</td>
-        <td><span class="cellbar"><b>${pct(o.champion)}%</b><span class="cellbar__t"><i style="width:${Math.max(2, o.champion / top * 100)}%"></i></span></span></td></tr>`;
+        <td><span class="cellbar"><b>${pct(o.champion)}%</b><span class="cellbar__t"><i style="width:${Math.max(2, o.champion / top * 100)}%;--t:${teamYarn(o.team)}"></i></span></span></td></tr>`;
     }).join('');
     return `<div class="card tscroll"><table>
       <thead><tr><th scope="col">Team</th>${head}<th scope="col" class="wrapok">Win ${esc(F.final.name)}</th></tr></thead>
@@ -668,7 +681,7 @@
       const top = r.p.indexOf(Math.max(...r.p)) === r.res;
       const extra = r.pens ? ` <small>(${r.pens[0]}–${r.pens[1]} pens)</small>` : r.et ? ' <small>(aet)</small>' : '';
       const adv = r.ko && r.adv && r.winner ? `<small class="hadv">${esc(r.winner)} through · had ${pct(r.winner === r.home ? r.adv[0] : r.adv[1])}%</small>` : '';
-      return `<tr>
+      return `<tr style="${tv(r.home, r.away)}">
         <td>${esc(shortDate(r.date))}</td>
         <td style="text-align:left"><span class="hmatch">${crest(r.home)}<b>${esc(r.home)}</b><span class="hscore">${r.g[0]}–${r.g[1]}${extra}</span><b>${esc(r.away)}</b>${crest(r.away)}</span>${adv}</td>
         <td><span class="hfc"><span>${pct(r.p[0])}</span><span class="bar bar--mini" role="img" aria-label="Forecast: ${esc(r.home)} ${pct(r.p[0])}%, draw ${pct(r.p[1])}%, ${esc(r.away)} ${pct(r.p[2])}%"><i class="b-home" style="flex:${r.p[0]} 1 0"></i><i class="b-draw" style="flex:${r.p[1]} 1 0"></i><i class="b-away" style="flex:${r.p[2]} 1 0"></i></span><span>${pct(r.p[2])}</span></span><small class="hdraw">draw ${pct(r.p[1])}%</small></td>
@@ -986,7 +999,7 @@
       </div>`;
     }
     const mk = v.market && (v.market.advance || v.market.game) && (ph === 'h2' || ph === 'et' || ph === 'break') ? marketLine(v) : '';
-    return `<section class="card block livepanel on-panel" aria-labelledby="live-h" aria-live="polite">
+    return `<section class="card block livepanel on-panel" aria-labelledby="live-h" aria-live="polite" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="live-h">${ph === 'post' ? 'Full time' : 'Live'}</h2><span class="tag ${ph === 'post' ? '' : 'tag--live'}" style="${ph === 'post' ? 'color:var(--on-panel-muted)' : 'color:#ff8a93'}">${ph === 'post' ? '' : '<span class="dot"></span>'}${esc(statusLabel(v))}</span></div>
       ${v.preview ? `<p class="empty">Preview with made-up events, to show how this panel works during a match. Not a real match state. <a href="#match/${v.id}" style="color:#ffb596">Exit the preview</a></p>` : ''}
       <div class="scoreline"><span class="scoreline__team"><span class="disc">${crest(v.home)}</span>${esc(v.home)}</span>
@@ -1029,7 +1042,7 @@
     if (!fc) return `<section class="card block"><h2 class="h3">Forecast</h2><p class="empty">This match was played before the site started publishing forecasts.</p></section>`;
     const pre = v.state === 'pre';
     if (!isKO(v)) {
-      return `<section class="card block" aria-labelledby="fc-h">
+      return `<section class="card block" aria-labelledby="fc-h" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="fc-h">Pre-match forecast</h2><span class="tag ${pre ? 'tag--muted' : 'tag--accent'} stamp">${ICON.lock} ${pre ? 'Locks at kickoff' : 'Locked at kickoff · ' + esc(fClock.format(new Date(v.date)))}</span></div>
       <div class="advance advance--three"><div class="advance__side"><span class="advance__pct">${pct(fc.home_win)}%</span><span class="advance__lab">${esc(v.h.short)} win</span></div><div class="advance__side advance__side--mid"><span class="advance__pct">${pct(fc.draw)}%</span><span class="advance__lab">Draw</span></div><div class="advance__side"><span class="advance__pct">${pct(fc.away_win)}%</span><span class="advance__lab">${esc(v.a.short)} win</span></div></div>
       ${wdlBar(fc.home_win, fc.draw, fc.away_win, v.home, v.away)}
@@ -1041,7 +1054,7 @@
       <div><p class="cap" style="margin-bottom:8px">Most likely scores</p><div class="scores">${fc.scores.map(s => `<span><b>${s.h}–${s.a}</b>${pct(s.p)}%</span>`).join('')}</div></div>
     </section>`;
     }
-    return `<section class="card block" aria-labelledby="fc-h">
+    return `<section class="card block" aria-labelledby="fc-h" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="fc-h">Pre-match forecast</h2><span class="tag ${pre ? 'tag--muted' : 'tag--accent'} stamp">${ICON.lock} ${pre ? 'Locks at kickoff' : 'Locked at kickoff · ' + esc(fClock.format(new Date(v.date)))}</span></div>
       <div class="advance"><div class="advance__side"><span class="advance__pct">${pct(fc.home_advance)}%</span><span class="advance__lab">${esc(v.h.short)} to advance</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct(fc.away_advance)}%</span><span class="advance__lab">${esc(v.a.short)} to advance</span></div></div>
       ${twoBar(fc.home_advance, `Chance to advance: ${v.h.short} ${pct(fc.home_advance)}%, ${v.a.short} ${pct(fc.away_advance)}%`, v.id + ':pre')}
@@ -1083,7 +1096,7 @@
     const tipText = `${shortDate(f.date)} · ${RES[f.res]}${so}`;
     return `<li class="fm" data-tip="${esc(tipText)}" tabindex="0">
       <span class="fm__t${home ? ' is-me' : ''}">${esc(names[0])}</span>
-      <span class="fm__mid"><span class="fm__s ${f.res}${last ? ' is-last' : ''}">${sc[0]} - ${sc[1]}</span>${pk ? `<small>${pk[0]}–${pk[1]} pens</small>` : ''}</span>
+      <span class="fm__mid"><span class="fm__s ${f.res}${pk ? ' has-pens' : ''}${last ? ' is-last' : ''}">${sc[0]} - ${sc[1]}${pk ? `<small>${pk[0]}–${pk[1]} pens</small>` : ''}</span></span>
       <span class="fm__t${home ? '' : ' is-me'}">${esc(names[1])}</span>
       <span class="sr">${esc(tipText)}${last ? ', most recent' : ''}</span>
     </li>`;
@@ -1138,6 +1151,7 @@
       const before = {};
       view.querySelectorAll('[data-k]').forEach(el => { before[el.dataset.k] = el.style.flexGrow; });
       view.innerHTML = html; lastRender = key; drawWires();
+      if (changedRoute) view.querySelectorAll('.scarf').forEach(el => el.classList.add('is-arriving'));
       // bars that carried over ease from their previous value to the new one
       view.querySelectorAll('[data-k]').forEach(el => {
         const was = before[el.dataset.k], now = el.style.flexGrow;
