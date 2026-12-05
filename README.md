@@ -132,6 +132,6 @@ held-out calibration.
 
 ## Credits
 
-Fonts: Barlow Condensed and DM Sans, both under the SIL Open Font License (`docs/assets/fonts`).
+Fonts: Jersey 15 and Archivo, both under the SIL Open Font License (`docs/assets/fonts`).
 Club names and crests belong to their owners and are used only to identify the teams. This
 project is not affiliated with Major League Soccer, its clubs, ESPN or any prediction market.
