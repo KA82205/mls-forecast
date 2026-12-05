@@ -1,12 +1,21 @@
-"""External snapshots: ESPN (schedule, results, lineups) and Kalshi (market prices).
+"""External snapshots: schedule, results, seeds, team marks and lineups from ESPN.
 
-Raw responses are trimmed of prose (headlines, articles, commentary text) and
-saved under data/ext/, so the rest of the pipeline can build offline.
+Everything is reduced to the facts the site needs (no headlines, articles or
+commentary text) and saved under data/ext/, so the site build runs offline.
+
+  espn_teams.json      id, abbreviation, names, colours, logo addresses
+  espn_standings.json  conference, rank (playoff seed), record, points
+  espn_events.json     playoff schedule and results, with goals and cards
+  espn_matches.json    per match: lineups, formation, season leaders
+
+Market prices are optional and off by default; see config/market.json.
 """
 from __future__ import annotations
 
 import json
+import re
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -14,101 +23,292 @@ import requests
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/"
 ESPN_V2 = "https://site.api.espn.com/apis/v2/sports/soccer/usa.1/"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2/"
-EXT_DIR = Path(__file__).resolve().parent.parent / "data" / "ext"
+ROOT = Path(__file__).resolve().parent.parent
+EXT_DIR = ROOT / "data" / "ext"
 HEADERS = {"User-Agent": "mls-forecast (+https://github.com/KA82205/mls-forecast)",
            "Accept": "application/json"}
-
-# keys that hold prose, media or links rather than match facts
-DROP = {"headlines", "news", "article", "videos", "commentary", "links", "broadcasts",
-        "geoBroadcasts", "tickets", "ticketsInfo", "odds", "pickcenter", "againstTheSpread",
-        "wallclockAvailable", "meta", "broadcast", "highlights", "playByPlaySource"}
+PLAYOFFS_START = "20261118"   # first day to track; earlier days are regular season
 
 
-def trim(x):
-    if isinstance(x, dict):
-        return {k: trim(v) for k, v in x.items() if k not in DROP}
-    if isinstance(x, list):
-        return [trim(v) for v in x]
-    return x
-
-
-def get(url: str, params: dict | None = None, origin: str | None = None):
-    """GET JSON with retries. Returns (json or None, info dict)."""
-    h = dict(HEADERS)
-    if origin:
-        h["Origin"] = origin
-    info = {"url": url, "params": params}
+def get(url: str, params: dict | None = None):
+    """GET JSON with a few retries; returns None if the feed is unavailable."""
     for attempt in range(3):
         try:
-            r = requests.get(url, params=params, headers=h, timeout=30)
-            info.update(status=r.status_code, cors=r.headers.get("access-control-allow-origin"),
-                        bytes=len(r.content))
+            r = requests.get(url, params=params, headers=HEADERS, timeout=30)
             if r.status_code == 200:
-                return r.json(), info
+                return r.json()
             if r.status_code in (400, 401, 403, 404):
-                info["body"] = r.text[:300]
-                return None, info
-        except Exception as e:  # network or JSON error
-            info["error"] = repr(e)[:300]
+                return None
+        except Exception:
+            pass
         time.sleep(1.5 * (attempt + 1))
-    return None, info
+    return None
+
+
+def load(name: str, default=None):
+    p = EXT_DIR / name
+    if p.exists():
+        try:
+            return json.loads(p.read_text())
+        except json.JSONDecodeError:
+            return default
+    return default
 
 
 def save(name: str, obj) -> None:
     path = EXT_DIR / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False))
+    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
 
 
-def probe() -> None:
-    """One-off look at what the feeds return."""
-    log = []
-    origin = "https://ka82205.github.io"
-    sb, i = get(ESPN + "scoreboard", None, origin)
-    log.append(i)
-    days = [d[:10].replace("-", "") for d in (sb or {}).get("leagues", [{}])[0].get("calendar", [])
-            if d[:10] >= "2026-11-18"]
-    events = []
-    for day in days:
-        d, i = get(ESPN + "scoreboard", {"dates": day})
-        i["events"] = len((d or {}).get("events", []))
-        log.append(i)
-        events += (d or {}).get("events", [])
-    save("probe/playoff_scoreboard.json", trim({"days": days, "events": events}))
-    done = [e for e in events if e["status"]["type"].get("completed")]
-    todo = [e for e in events if not e["status"]["type"].get("completed")]
-    for e in done[-3:] + todo[:1]:
-        sm, i = get(ESPN + "summary", {"event": e["id"]}, origin)
-        log.append(i)
+# ---------------------------------------------------------------- teams, seeds
+
+def compact_teams(d: dict) -> list[dict]:
+    out = []
+    for item in d["sports"][0]["leagues"][0]["teams"]:
+        t = item["team"]
+        logos = {tuple(l.get("rel", [])): l["href"] for l in t.get("logos", [])}
+        out.append({
+            "id": t["id"], "abbr": t["abbreviation"], "name": t["displayName"],
+            "short": t.get("shortDisplayName") or t["displayName"],
+            "color": t.get("color"), "alt": t.get("alternateColor"),
+            "logo": logos.get(("full", "default")) or t.get("logo"),
+            "logo_dark": logos.get(("full", "dark")),
+        })
+    return sorted(out, key=lambda t: t["name"])
+
+
+def update_teams() -> list[dict]:
+    d = get(ESPN + "teams", {"limit": 100})
+    if not d:
+        return load("espn_teams.json", [])
+    out = compact_teams(d)
+    save("espn_teams.json", out)
+    return out
+
+
+def compact_standings(d: dict) -> list[dict]:
+    out = []
+    for conf in d.get("children", []):
+        cname = "East" if "east" in conf.get("name", "").lower() else "West"
+        for e in conf["standings"]["entries"]:
+            s = {x["name"]: x.get("value") for x in e.get("stats", [])}
+            out.append({"id": e["team"]["id"], "conference": cname, "rank": int(s.get("rank") or 0),
+                        "played": int(s.get("gamesPlayed") or 0), "wins": int(s.get("wins") or 0),
+                        "draws": int(s.get("ties") or 0), "losses": int(s.get("losses") or 0),
+                        "points": int(s.get("points") or 0), "gf": int(s.get("pointsFor") or 0),
+                        "ga": int(s.get("pointsAgainst") or 0)})
+    return sorted(out, key=lambda r: (r["conference"], r["rank"]))
+
+
+def update_standings() -> list[dict]:
+    d = get(ESPN_V2 + "standings")
+    if not d:
+        return load("espn_standings.json", [])
+    out = compact_standings(d)
+    save("espn_standings.json", out)
+    return out
+
+
+# ------------------------------------------------------------------- schedule
+
+def parse_round(slug: str, note: str = "") -> tuple[str, str]:
+    """('East'|'West'|'', 'WC'|'R1'|'SF'|'CF'|'Final'|'RS') from ESPN's season slug."""
+    s = ((slug or "") + " " + (note or "")).lower().replace("-", " ")
+    conf = "East" if "eastern" in s else "West" if "western" in s else ""
+    if "wild" in s:
+        rnd = "WC"
+    elif "round one" in s:
+        rnd = "R1"
+    elif "semifinal" in s:
+        rnd = "SF"
+    elif "final" in s:
+        rnd = "CF" if conf else "Final"
+    elif "mls cup" in s and "playoff" not in s:
+        rnd = "Final"
+    elif "playoff" in s:
+        rnd = "PO"
+    else:
+        rnd = "RS"
+    return conf, rnd
+
+
+def compact_detail(d: dict) -> dict:
+    ath = (d.get("athletesInvolved") or [{}])[0]
+    kind = ("own_goal" if d.get("ownGoal") else "pen_goal" if d.get("penaltyKick") and d.get("scoringPlay")
+            else "goal" if d.get("scoringPlay") else "red" if d.get("redCard")
+            else "yellow" if d.get("yellowCard") else "other")
+    return {"min": (d.get("clock") or {}).get("displayValue"), "sec": (d.get("clock") or {}).get("value"),
+            "kind": kind, "team": (d.get("team") or {}).get("id"), "shootout": bool(d.get("shootout")),
+            "player": ath.get("shortName") or ath.get("displayName"), "player_id": ath.get("id")}
+
+
+def compact_event(e: dict) -> dict:
+    c = e["competitions"][0]
+    st = e["status"]
+    state = st["type"]["state"]
+    conf, rnd = parse_round(e.get("season", {}).get("slug", ""), c.get("altGameNote", ""))
+
+    def side(t):
+        return {"id": t["team"]["id"], "abbr": t["team"].get("abbreviation"),
+                "score": int(t["score"]) if state != "pre" and str(t.get("score", "")).isdigit() else None,
+                "pens": t.get("shootoutScore"), "winner": bool(t.get("winner")),
+                "advance": t.get("advance")}
+
+    comp = {t["homeAway"]: t for t in c["competitors"]}
+    notes = c.get("notes") or []
+    return {
+        "id": e["id"], "date": e["date"], "conference": conf, "round": rnd,
+        "state": state, "status": st["type"]["name"], "clock": st.get("displayClock"),
+        "period": st.get("period"),
+        "venue": (c.get("venue") or {}).get("fullName"),
+        "city": ((c.get("venue") or {}).get("address") or {}).get("city"),
+        "home": side(comp["home"]), "away": side(comp["away"]),
+        "series_note": notes[0].get("headline") if notes else None,
+        "details": [x for x in (compact_detail(d) for d in c.get("details") or [])
+                    if x["kind"] != "other" and not x["shootout"]],
+    }
+
+
+def update_events(now: datetime | None = None) -> dict:
+    """Refresh playoff days that are unfinished or recent; finished days stay cached."""
+    now = now or datetime.now(timezone.utc)
+    cache = load("espn_events.json", {"days": {}, "events": {}})
+    sb = get(ESPN + "scoreboard")
+    if not sb:
+        return cache
+    cal = sorted({d[:10].replace("-", "") for d in sb["leagues"][0].get("calendar", [])})
+    recent = (now - timedelta(days=2)).strftime("%Y%m%d")
+    horizon = (now + timedelta(days=21)).strftime("%Y%m%d")
+    for day in cal:
+        if day < PLAYOFFS_START or day > horizon:
+            continue
+        if cache["days"].get(day, {}).get("complete") and day < recent:
+            continue
+        d = get(ESPN + "scoreboard", {"dates": day})
+        if d is None:
+            continue
+        evs = [compact_event(e) for e in d.get("events", [])]
+        for ev in evs:
+            cache["events"][ev["id"]] = ev
+        cache["days"][day] = {"ids": sorted(ev["id"] for ev in evs),
+                              "complete": bool(evs) and all(ev["state"] == "post" for ev in evs)}
+    # drop events ESPN no longer lists on a tracked day (postponed or moved)
+    listed = {i for d in cache["days"].values() for i in d["ids"]}
+    cache["events"] = {i: ev for i, ev in cache["events"].items() if i in listed}
+    save("espn_events.json", cache)
+    return cache
+
+
+# -------------------------------------------------------------------- lineups
+
+def _flag(x) -> bool:
+    return bool(x.get("didSub", True)) if isinstance(x, dict) else bool(x)
+
+
+def compact_roster(r: dict) -> dict | None:
+    if not r.get("roster"):
+        return None
+    players = []
+    for p in r["roster"]:
+        a = p.get("athlete", {})
+        players.append({"id": a.get("id"), "n": p.get("jersey"), "name": a.get("displayName"),
+                        "short": a.get("shortName") or a.get("lastName") or a.get("displayName"),
+                        "pos": (p.get("position") or {}).get("abbreviation"),
+                        "place": int(p.get("formationPlace") or 0), "starter": bool(p.get("starter")),
+                        "on": _flag(p.get("subbedIn")), "off": _flag(p.get("subbedOut"))})
+    return {"team": r["team"]["id"], "formation": r.get("formation"), "players": players}
+
+
+def compact_leaders(sm: dict) -> dict:
+    """Each team's season leader for goals and assists, from the match summary."""
+    out = {}
+    for block in sm.get("leaders") or []:
+        tid = block["team"]["id"]
+        rows = []
+        for cat in block.get("leaders") or []:
+            if cat.get("name") not in ("goalsLeaders", "assistsLeaders"):
+                continue
+            for l in (cat.get("leaders") or [])[:1]:
+                txt = l.get("shortDisplayValue") or l.get("displayValue") or ""
+                nums = {k: int(v) for k, v in re.findall(r"\b([MGA]):\s*(\d+)", txt)}
+                rows.append({"cat": cat.get("name"), "name": (l.get("athlete") or {}).get("displayName"),
+                             "matches": nums.get("M"), "goals": nums.get("G"), "assists": nums.get("A")})
+        out[tid] = rows
+    return out
+
+
+def compact_summary(sm: dict, final: bool) -> dict:
+    lineups = {}
+    for r in sm.get("rosters") or []:
+        cr = compact_roster(r)
+        if cr:
+            lineups[r.get("homeAway")] = cr
+    return {"lineups": lineups, "leaders": compact_leaders(sm), "final": final and bool(lineups)}
+
+
+def update_matches(cache: dict) -> dict:
+    """Lineups for each surviving team's latest finished match, plus info for upcoming ones."""
+    store = load("espn_matches.json", {})
+    events = sorted(cache["events"].values(), key=lambda e: e["date"])
+    last_done = {}
+    for ev in events:
+        if ev["state"] == "post":
+            last_done[ev["home"]["id"]] = ev["id"]
+            last_done[ev["away"]["id"]] = ev["id"]
+    upcoming = [ev for ev in events if ev["state"] != "post"]
+    alive = {s["id"] for ev in upcoming for s in (ev["home"], ev["away"])}
+    wanted = {last_done[t] for t in alive if t in last_done} | {ev["id"] for ev in upcoming}
+    for eid in sorted(wanted):
+        ev = cache["events"][eid]
+        if store.get(eid, {}).get("final") and ev["state"] == "post":
+            continue
+        sm = get(ESPN + "summary", {"event": eid})
         if sm:
-            sample = {"top_keys": sorted(sm.keys())}
-            for k in ("commentary", "keyEvents"):
-                items = sm.get(k) or []
-                sample[k + "_count"] = len(items)
-                sample[k + "_sample"] = [
-                    {kk: (vv if kk != "text" else f"<{len(str(vv))} chars>") for kk, vv in it.items()}
-                    for it in items[:10]]
-            save(f"probe/summary_{e['id']}_shape.json", sample)
-            save(f"probe/summary_{e['id']}.json", trim(sm))
-    if events:
-        tid = events[-1]["competitions"][0]["competitors"][0]["team"]["id"]
-        for path in (f"teams/{tid}/roster", f"teams/{tid}", f"teams/{tid}/schedule"):
-            d, i = get(ESPN + path, None, origin)
-            log.append(i)
-            if d:
-                save("probe/" + path.replace("/", "_") + ".json", trim(d))
-    for t in ("KXMLSGAME", "KXMLSADVANCE", "KXMLSCUP", "KXMLSEAST", "KXMLSWEST", "KXMLSMOV"):
-        ev, i = get(KALSHI + "events", {"series_ticker": t, "status": "open",
-                                        "with_nested_markets": "true", "limit": 100})
-        log.append(i)
-        if ev is not None:
-            save(f"probe/kalshi_events_{t}.json", ev)
-    save("probe/_log.json", log)
+            store[eid] = compact_summary(sm, ev["state"] == "post")
+    store = {i: v for i, v in store.items() if i in wanted}
+    save("espn_matches.json", store)
+    return store
+
+
+# --------------------------------------------------------------------- market
+
+def update_market() -> dict | None:
+    """Optional market prices. Off unless config/market.json sets "enabled": true."""
+    cfg_path = ROOT / "config" / "market.json"
+    cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
+    stale = EXT_DIR / "market.json"
+    if not cfg.get("enabled"):
+        if stale.exists():
+            stale.unlink()
+        return None
+    out = {"fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"), "series": {}}
+    for key, ticker in (cfg.get("series") or {}).items():
+        d = get(KALSHI + "events", {"series_ticker": ticker, "status": "open",
+                                    "with_nested_markets": "true", "limit": 100})
+        events = {}
+        for ev in (d or {}).get("events", []):
+            mk = {}
+            for m in ev.get("markets", []):
+                if m.get("status") != "active":
+                    continue
+                code = m["ticker"].rsplit("-", 1)[-1]
+                mk[code] = {"bid": float(m.get("yes_bid_dollars") or 0),
+                            "ask": float(m.get("yes_ask_dollars") or 0),
+                            "last": float(m.get("last_price_dollars") or 0)}
+            events[ev["event_ticker"]] = mk
+        out["series"][key] = events
+    save("market.json", out)
+    return out
+
+
+def snapshot() -> None:
+    update_teams()
+    update_standings()
+    cache = update_events()
+    update_matches(cache)
+    update_market()
 
 
 if __name__ == "__main__":
-    import traceback
-    try:
-        probe()
-    except Exception:
-        save("probe/_error.json", {"traceback": traceback.format_exc()})
+    snapshot()
