@@ -64,61 +64,83 @@ def probe() -> None:
     """One-off look at what the feeds return."""
     log = []
     origin = "https://ka82205.github.io"
-    sb, i = get(ESPN + "scoreboard", {"dates": "20261119-20261219", "limit": 300}, origin)
-    log.append(i)
-    if sb:
-        save("probe/scoreboard.json", trim(sb))
-        events = sb.get("events", [])
-        done = [e for e in events if e["status"]["type"].get("completed")]
-        todo = [e for e in events if not e["status"]["type"].get("completed")]
-        picks = ([done[-1]] if done else []) + ([todo[0]] if todo else [])
-        for e in picks:
-            sm, i = get(ESPN + "summary", {"event": e["id"]}, origin)
+    events = []
+    variants = {"range_nolimit": {"dates": "20261119-20261219"},
+                "week": {"dates": "20261201-20261207", "limit": 100},
+                "week_prev": {"dates": "20261119-20261130", "limit": 100},
+                "day": {"dates": "20261205"},
+                "default": {}}
+    for label, params in variants.items():
+        sb, i = get(ESPN + "scoreboard", params, origin)
+        i["label"] = label
+        i["events"] = len((sb or {}).get("events", []))
+        log.append(i)
+        if sb:
+            save(f"probe/scoreboard_{label}.json", trim(sb))
+            if label in ("range_nolimit", "week", "week_prev"):
+                events += sb.get("events", [])
+    seen, uniq = set(), []
+    for e in sorted(events, key=lambda e: e["date"]):
+        if e["id"] not in seen:
+            seen.add(e["id"])
+            uniq.append(e)
+    done = [e for e in uniq if e["status"]["type"].get("completed")]
+    todo = [e for e in uniq if not e["status"]["type"].get("completed")]
+    for e in ([done[-1]] if done else []) + ([todo[0]] if todo else []):
+        sm, i = get(ESPN + "summary", {"event": e["id"]}, origin)
+        log.append(i)
+        if sm:
+            sample = {"top_keys": sorted(sm.keys())}
+            for k in ("commentary", "keyEvents"):
+                items = sm.get(k) or []
+                sample[k + "_count"] = len(items)
+                sample[k + "_sample"] = [
+                    {kk: (vv if kk != "text" else f"<{len(str(vv))} chars>") for kk, vv in it.items()}
+                    for it in items[:8]]
+            save(f"probe/summary_{e['id']}_shape.json", sample)
+            save(f"probe/summary_{e['id']}.json", trim(sm))
+    if uniq:
+        tid = uniq[-1]["competitions"][0]["competitors"][0]["team"]["id"]
+        for path in (f"teams/{tid}/roster", f"teams/{tid}", f"teams/{tid}/schedule"):
+            d, i = get(ESPN + path, None, origin)
             log.append(i)
-            if sm:
-                # keep a sample of commentary/keyEvents structure without the prose
-                sample = {"top_keys": sorted(sm.keys())}
-                for k in ("commentary", "keyEvents"):
-                    items = sm.get(k) or []
-                    sample[k + "_count"] = len(items)
-                    sample[k + "_sample"] = [
-                        {kk: (vv if kk != "text" else f"<{len(str(vv))} chars>") for kk, vv in it.items()}
-                        for it in items[:6]]
-                save(f"probe/summary_{e['id']}_shape.json", sample)
-                save(f"probe/summary_{e['id']}.json", trim(sm))
-        if events:
-            tid = events[-1]["competitions"][0]["competitors"][0]["team"]["id"]
-            for path in (f"teams/{tid}/roster", f"teams/{tid}", f"teams/{tid}/schedule"):
-                d, i = get(ESPN + path, None, origin)
-                log.append(i)
-                if d:
-                    save("probe/" + path.replace("/", "_") + ".json", trim(d))
-    for name, url in (("teams", ESPN + "teams"), ("standings", ESPN_V2 + "standings")):
-        d, i = get(url, {"limit": 100})
-        log.append(i)
-        if d:
-            save(f"probe/{name}.json", trim(d))
+            if d:
+                save("probe/" + path.replace("/", "_") + ".json", trim(d))
 
-    # Kalshi: which series cover MLS, and what do their markets look like?
-    ser, i = get(KALSHI + "series", {"category": "Sports"}, origin)
-    log.append(i)
-    hits = []
-    if ser:
-        for s in ser.get("series", []):
-            blob = (s.get("title", "") + " " + " ".join(s.get("tags") or []) + " " + s.get("ticker", "")).lower()
-            if "mls" in blob or "major league soccer" in blob:
-                hits.append(s)
-        save("probe/kalshi_series_mls.json", hits)
-        save("probe/kalshi_series_count.json", {"total": len(ser.get("series", [])),
-             "soccer_like": sorted({s.get("ticker") for s in ser.get("series", [])
-                                    if "soccer" in (" ".join(s.get("tags") or []) + s.get("title", "")).lower()})[:400]})
-    tickers = [s["ticker"] for s in hits] or ["KXMLSGAME", "KXMLSCUP", "KXMLS"]
-    for t in tickers[:25]:
-        ev, i = get(KALSHI + "events", {"series_ticker": t, "status": "open",
-                                        "with_nested_markets": "true", "limit": 100}, origin)
+    # Kalshi: is the public market-data API reachable from here, and with which headers?
+    hosts = ["https://api.elections.kalshi.com/trade-api/v2/", "https://api.kalshi.com/trade-api/v2/",
+             "https://trading-api.kalshi.com/trade-api/v2/"]
+    for host in hosts:
+        for label, headers in (("plain", {"Accept": "application/json"}),
+                               ("named", HEADERS),
+                               ("named+origin", dict(HEADERS, Origin=origin))):
+            info = {"url": host + "events", "label": label}
+            try:
+                r = requests.get(host + "events", params={"series_ticker": "KXMLSGAME", "limit": 5},
+                                 headers=headers, timeout=30)
+                info.update(status=r.status_code, cors=r.headers.get("access-control-allow-origin"),
+                            server=r.headers.get("server"), via=r.headers.get("via"),
+                            xcache=r.headers.get("x-cache"), bytes=len(r.content), body=r.text[:200])
+            except Exception as e:
+                info["error"] = repr(e)[:300]
+            log.append(info)
+    ok_host = next((i["url"][:-6] for i in log if i.get("label") == "named" and i.get("status") == 200), None)
+    if ok_host:
+        ser, i = get(ok_host + "series", {"category": "Sports"})
         log.append(i)
-        if ev and ev.get("events"):
-            save(f"probe/kalshi_events_{t}.json", ev)
+        hits = []
+        if ser:
+            for s in ser.get("series", []):
+                blob = (s.get("title", "") + " " + " ".join(s.get("tags") or []) + " " + s.get("ticker", "")).lower()
+                if "mls" in blob or "major league soccer" in blob:
+                    hits.append(s)
+            save("probe/kalshi_series_mls.json", hits)
+        for t in ([s["ticker"] for s in hits] or ["KXMLSGAME", "KXMLSCUP"])[:25]:
+            ev, i = get(ok_host + "events", {"series_ticker": t, "status": "open",
+                                             "with_nested_markets": "true", "limit": 100})
+            log.append(i)
+            if ev and ev.get("events"):
+                save(f"probe/kalshi_events_{t}.json", ev)
     save("probe/_log.json", log)
 
 
