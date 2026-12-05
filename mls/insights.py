@@ -5,6 +5,7 @@ and playoffs since 2013). A match settled on penalties counts as a draw.
 """
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
@@ -27,6 +28,8 @@ def team_log(m: pd.DataFrame, tid: str) -> pd.DataFrame:
         "ga": g["ag"].where(home, g["hg"]).astype(int),
         "xgf": g["home_xg"].where(home, g["away_xg"]),
         "xga": g["away_xg"].where(home, g["home_xg"]),
+        "pf": g["hp"].where(home, g["ap"]) if "hp" in g else np.nan,
+        "pa": g["ap"].where(home, g["hp"]) if "hp" in g else np.nan,
     })
     out["res"] = "D"
     out.loc[out.gf > out.ga, "res"] = "W"
@@ -53,8 +56,11 @@ def form(rows: pd.DataFrame, names: dict, k: int = 5) -> list[dict]:
     """Last k matches, most recent first."""
     out = []
     for r in rows.tail(k).iloc[::-1].itertuples(index=False):
-        out.append({"date": r.date.tz_convert("America/New_York").strftime("%Y-%m-%d"), "res": r.res, "ha": r.ha,
-                    "opp": names.get(r.opp, r.opp), "gf": int(r.gf), "ga": int(r.ga)})
+        f = {"date": r.date.tz_convert("America/New_York").strftime("%Y-%m-%d"), "res": r.res, "ha": r.ha,
+             "opp": names.get(r.opp, r.opp), "gf": int(r.gf), "ga": int(r.ga)}
+        if pd.notna(getattr(r, "pf", np.nan)) and pd.notna(getattr(r, "pa", np.nan)):
+            f["pens"] = [int(r.pf), int(r.pa)]   # shootout, from this team's side; the match itself is a draw
+        out.append(f)
     return out
 
 

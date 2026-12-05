@@ -3,6 +3,7 @@
 Columns produced:
   game_id, date, season, knockout, extra_time, played, minutes,
   home_id, away_id, hg, ag,
+  hp, ap                           shootout kicks scored (playoff games decided on penalties)
   home_xg, away_xg                 all shots
   home_xg_even, away_xg_even       shots while the score was level
   home_gplus, away_gplus           team g+ from passing, dribbling, receiving
@@ -53,6 +54,8 @@ def load_season(season: int | str, data_dir: Path = DATA_DIR) -> pd.DataFrame:
         "hg": games.get("home_score"),
         "ag": games.get("away_score"),
         "minutes": games.get("expanded_minutes", pd.Series(np.nan, index=games.index)),
+        "hp": games.get("home_penalties", pd.Series(np.nan, index=games.index)),
+        "ap": games.get("away_penalties", pd.Series(np.nan, index=games.index)),
     })
     ko = games.get("knockout_game", pd.Series(False, index=games.index)).fillna(False).astype(bool)
     if "stage_name" in games:

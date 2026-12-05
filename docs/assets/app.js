@@ -418,13 +418,14 @@
     const th = (key, label, left) => `<th scope="col"${left ? ' style="text-align:left"' : ''}${sort.key === key ? ` aria-sort="${sort.desc ? 'descending' : 'ascending'}"` : ''}><button type="button" data-sort="${key}">${label}</button></th>`;
     const body = rows.map(t => {
       const w = Math.abs(t.net) / maxNet * 50;
-      const form = (t.form || []).slice().reverse().map(f => `<span class="${f.res}" title="${esc(f.res === 'W' ? 'Won' : f.res === 'L' ? 'Lost' : 'Drew')} ${f.gf}-${f.ga} ${f.ha === 'H' ? 'v' : 'at'} ${esc(f.opp)}">${f.res}</span>`).join('');
+      const n = (t.form || []).length;
+      const form = (t.form || []).slice().reverse().map((f, i) => `<span class="${f.res}${i === n - 1 ? ' is-last' : ''}" title="${esc(f.res === 'W' ? 'Won' : f.res === 'L' ? 'Lost' : 'Drew')} ${f.gf}-${f.ga} ${f.ha === 'H' ? 'v' : 'at'} ${esc(f.opp)}${f.pens ? `, ${f.pens[0] > f.pens[1] ? 'won' : 'lost'} ${Math.max(...f.pens)}-${Math.min(...f.pens)} on penalties` : ''}">${f.res}</span>`).join('');
       return `<tr><td>${t.power}</td>
         <td style="text-align:left"><span class="tteam">${crest(t.abbr)}<span>${esc(t.short)} <small>${esc(t.conference || '')}</small></span></span></td>
         <td>${t.w ?? ''}-${t.d ?? ''}-${t.l ?? ''}</td><td>${t.points ?? ''}</td>
         <td>${t.xgf.toFixed(2)}</td><td>${t.xga.toFixed(2)}</td>
         <td><span class="div"><b>${t.net >= 0 ? '+' : '−'}${Math.abs(t.net).toFixed(2)}</b><span class="div__track"><i class="${t.net < 0 ? 'neg' : ''}" style="width:${w}%"></i></span></span></td>
-        <td><span class="formrow" aria-label="Last five, oldest first">${form}</span></td></tr>`;
+        <td><span class="formrow" aria-label="Last five, oldest first, newest underlined">${form}</span></td></tr>`;
     }).join('');
     return `<section class="section" style="margin-top:36px" aria-labelledby="rat-h">
       <div class="section__head"><h1 class="h2" id="rat-h">Power ratings</h1><p class="cap">Goals a team would be expected to score and concede against an average MLS side on neutral ground. Data through ${esc(shortDate(D.data_through))}.</p></div>
@@ -676,12 +677,28 @@
       ${av.url ? `<a class="link" href="${esc(av.url)}" target="_blank" rel="noopener">${esc(av.source || 'Official report')} ${ICON.arrow}</a>` : ''}
     </section>`;
   }
+  const RES = { W: 'Win', D: 'Draw', L: 'Loss' };
+  /* One past result from a team's side: "Home [score] Away", coloured by how it went for that team. */
+  function formLine(t, f, last) {
+    const home = f.ha === 'H';
+    const names = home ? [t.short, f.opp] : [f.opp, t.short];
+    const sc = home ? [f.gf, f.ga] : [f.ga, f.gf];
+    const pk = f.pens ? (home ? f.pens : [f.pens[1], f.pens[0]]) : null;
+    const so = f.pens ? `, ${f.pens[0] > f.pens[1] ? 'won' : 'lost'} ${Math.max(...f.pens)}–${Math.min(...f.pens)} on penalties` : '';
+    const tipText = `${shortDate(f.date)} · ${RES[f.res]}${so}`;
+    return `<li class="fm" data-tip="${esc(tipText)}" tabindex="0">
+      <span class="fm__t${home ? ' is-me' : ''}">${esc(names[0])}</span>
+      <span class="fm__mid"><span class="fm__s ${f.res}${last ? ' is-last' : ''}">${sc[0]} - ${sc[1]}</span>${pk ? `<small>${pk[0]}–${pk[1]} pens</small>` : ''}</span>
+      <span class="fm__t${home ? '' : ' is-me'}">${esc(names[1])}</span>
+      <span class="sr">${esc(tipText)}${last ? ', most recent' : ''}</span>
+    </li>`;
+  }
   function formCard(v) {
     const col = t => `<div><div class="side-head">${crest(t.abbr)}${esc(t.short)}</div>
-      <ul class="fl">${(t.form || []).map(f => `<li><span class="res ${f.res}">${f.res}</span><span>${f.ha === 'H' ? 'v' : 'at'} ${esc(f.opp)} <small>${esc(shortDate(f.date))}</small></span><b class="num">${f.gf}–${f.ga}</b></li>`).join('')}</ul>
+      <ul class="fm-list" aria-label="${esc(t.short)}, last five matches, most recent first">${(t.form || []).map((f, i) => formLine(t, f, i === 0)).join('')}</ul>
       <p class="split">Home ${t.home.w}-${t.home.d}-${t.home.l}, ${t.home.gf} scored, ${t.home.ga} conceded<br>Away ${t.away.w}-${t.away.d}-${t.away.l}, ${t.away.gf} scored, ${t.away.ga} conceded</p></div>`;
     return `<section class="card block" aria-labelledby="fm-h">
-      <div class="block__head"><h2 class="h3" id="fm-h">Form, home and away</h2><span class="cap">Last five and this season’s record (W-D-L). A shootout counts as a draw.</span></div>
+      <div class="block__head"><h2 class="h3" id="fm-h">Team form</h2><span class="cap">Last five, newest on top and underlined. Green is a win, red a loss, grey a draw. A game settled on penalties counts as a draw, with the shootout score underneath. Season record is W-D-L.</span></div>
       <div class="two">${col(v.h)}${col(v.a)}</div>
     </section>`;
   }
@@ -695,8 +712,9 @@
       ${plate(v, true)}
       <div class="match__grid">
         <div style="display:grid;gap:24px">${v.state === 'pre' ? forecastCard(v) + livePanel(v) : livePanel(v) + forecastCard(v)}${lineupBlock(v)}</div>
-        <div style="display:grid;gap:24px">${marketCard(v)}${notesCard(v)}${availCard(v)}${formCard(v)}</div>
+        <div style="display:grid;gap:24px">${marketCard(v)}${notesCard(v)}${availCard(v)}</div>
       </div>
+      ${formCard(v)}
     </div>`;
   }
 
