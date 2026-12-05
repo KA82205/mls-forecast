@@ -1,0 +1,2166 @@
+{
+ "days": {
+  "20261119": {
+   "complete": true,
+   "ids": [
+    "401933535",
+    "401933555"
+   ]
+  },
+  "20261121": {
+   "complete": true,
+   "ids": [
+    "401933732",
+    "401933733",
+    "401933739"
+   ]
+  },
+  "20261122": {
+   "complete": true,
+   "ids": [
+    "401933729",
+    "401933730",
+    "401933731"
+   ]
+  },
+  "20261123": {
+   "complete": true,
+   "ids": [
+    "401933728"
+   ]
+  },
+  "20261124": {
+   "complete": true,
+   "ids": [
+    "401933738"
+   ]
+  },
+  "20261127": {
+   "complete": true,
+   "ids": [
+    "401933725",
+    "401933727"
+   ]
+  },
+  "20261128": {
+   "complete": true,
+   "ids": [
+    "401933721",
+    "401933722",
+    "401933723",
+    "401933724",
+    "401933726",
+    "401933737"
+   ]
+  },
+  "20261202": {
+   "complete": true,
+   "ids": [
+    "401933715",
+    "401933719",
+    "401933735"
+   ]
+  },
+  "20261205": {
+   "complete": false,
+   "ids": [
+    "401937601"
+   ]
+  },
+  "20261206": {
+   "complete": false,
+   "ids": [
+    "401937447",
+    "401937455",
+    "401937600"
+   ]
+  }
+ },
+ "events": {
+  "401933535": {
+   "away": {
+    "abbr": "CIN",
+    "advance": null,
+    "id": "18267",
+    "pens": null,
+    "score": 3,
+    "winner": true
+   },
+   "city": "Orlando, Florida",
+   "clock": "90'+8'",
+   "conference": "East",
+   "date": "2026-11-20T00:30Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "26'",
+     "player": "M. Ojeda",
+     "player_id": "233401",
+     "sec": 1504.0,
+     "shootout": false,
+     "team": "12011"
+    },
+    {
+     "kind": "pen_goal",
+     "min": "43'",
+     "player": "Evander",
+     "player_id": "86436",
+     "sec": 2553.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "goal",
+     "min": "49'",
+     "player": "Evander",
+     "player_id": "86436",
+     "sec": 2940.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "51'",
+     "player": "T. Barlow",
+     "player_id": "249926",
+     "sec": 3043.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "59'",
+     "player": "P. Bucha",
+     "player_id": "279180",
+     "sec": 3540.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "63'",
+     "player": "O. Nwobodo",
+     "player_id": "275106",
+     "sec": 3747.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "76'",
+     "player": "J. Martínez",
+     "player_id": "287014",
+     "sec": 4533.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "77'",
+     "player": "D. Dike",
+     "player_id": "294211",
+     "sec": 4616.0,
+     "shootout": false,
+     "team": "12011"
+    },
+    {
+     "kind": "goal",
+     "min": "85'",
+     "player": "S. Gidi",
+     "player_id": "363908",
+     "sec": 5046.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+2'",
+     "player": "I. Angulo",
+     "player_id": "250448",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "12011"
+    }
+   ],
+   "home": {
+    "abbr": "ORL",
+    "advance": null,
+    "id": "12011",
+    "pens": null,
+    "score": 1,
+    "winner": false
+   },
+   "id": "401933535",
+   "period": 2,
+   "round": "WC",
+   "series_note": null,
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Inter&Co Stadium"
+  },
+  "401933555": {
+   "away": {
+    "abbr": "RSL",
+    "advance": null,
+    "id": "4771",
+    "pens": 4,
+    "score": 1,
+    "winner": true
+   },
+   "city": "Seattle, Washington",
+   "clock": "102'",
+   "conference": "West",
+   "date": "2026-11-20T03:00Z",
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "34'",
+     "player": "D. Marczuk",
+     "player_id": "364658",
+     "sec": 2009.0,
+     "shootout": false,
+     "team": "4771"
+    },
+    {
+     "kind": "goal",
+     "min": "36'",
+     "player": "A. Rusnák",
+     "player_id": "171573",
+     "sec": 2137.0,
+     "shootout": false,
+     "team": "9726"
+    },
+    {
+     "kind": "yellow",
+     "min": "41'",
+     "player": "M. Guilavogui",
+     "player_id": "305777",
+     "sec": 2449.0,
+     "shootout": false,
+     "team": "4771"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'+2'",
+     "player": "K. Kee-Hee",
+     "player_id": "175922",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "9726"
+    },
+    {
+     "kind": "goal",
+     "min": "63'",
+     "player": "M. Guilavogui",
+     "player_id": "305777",
+     "sec": 3722.0,
+     "shootout": false,
+     "team": "4771"
+    },
+    {
+     "kind": "yellow",
+     "min": "76'",
+     "player": "C. Roldan",
+     "player_id": "216617",
+     "sec": 4537.0,
+     "shootout": false,
+     "team": "9726"
+    }
+   ],
+   "home": {
+    "abbr": "SEA",
+    "advance": null,
+    "id": "9726",
+    "pens": 2,
+    "score": 1,
+    "winner": false
+   },
+   "id": "401933555",
+   "period": 5,
+   "round": "WC",
+   "series_note": "Real Salt Lake win 4-2 on penalties",
+   "state": "post",
+   "status": "STATUS_FINAL_PEN",
+   "venue": "Lumen Field"
+  },
+  "401933715": {
+   "away": {
+    "abbr": "HOU",
+    "advance": false,
+    "id": "6077",
+    "pens": null,
+    "score": 1,
+    "winner": false
+   },
+   "city": "San Jose, California",
+   "clock": "90'+14'",
+   "conference": "West",
+   "date": "2026-12-03T03:00Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "3'",
+     "player": "P. Judd",
+     "player_id": "295339",
+     "sec": 139.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "goal",
+     "min": "25'",
+     "player": "L. Halter",
+     "player_id": "266281",
+     "sec": 1465.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "goal",
+     "min": "51'",
+     "player": "O. Bouda",
+     "player_id": "300420",
+     "sec": 3050.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "yellow",
+     "min": "62'",
+     "player": "L. Halter",
+     "player_id": "266281",
+     "sec": 3706.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "yellow",
+     "min": "81'",
+     "player": "A. Bouzat",
+     "player_id": "233725",
+     "sec": 4845.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "goal",
+     "min": "82'",
+     "player": "P. Judd",
+     "player_id": "295339",
+     "sec": 4889.0,
+     "shootout": false,
+     "team": "191"
+    }
+   ],
+   "home": {
+    "abbr": "SJ",
+    "advance": true,
+    "id": "191",
+    "pens": null,
+    "score": 3,
+    "winner": true
+   },
+   "id": "401933715",
+   "period": 2,
+   "round": "R1",
+   "series_note": "SJ win series 2-1",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "PayPal Park"
+  },
+  "401933719": {
+   "away": {
+    "abbr": "PHI",
+    "advance": false,
+    "id": "10739",
+    "pens": null,
+    "score": 1,
+    "winner": false
+   },
+   "city": "Foxborough, Massachusetts",
+   "clock": "90'+5'",
+   "conference": "East",
+   "date": "2026-12-03T00:00Z",
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "6'",
+     "player": "J. Harrison",
+     "player_id": "199850",
+     "sec": 310.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "14'",
+     "player": "M. Polster",
+     "player_id": "216609",
+     "sec": 788.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "goal",
+     "min": "22'",
+     "player": "J. Harrison",
+     "player_id": "199850",
+     "sec": 1282.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "goal",
+     "min": "33'",
+     "player": "D. Jean Jacques",
+     "player_id": "333939",
+     "sec": 1941.0,
+     "shootout": false,
+     "team": "10739"
+    },
+    {
+     "kind": "yellow",
+     "min": "68'",
+     "player": "D. Jean Jacques",
+     "player_id": "333939",
+     "sec": 4071.0,
+     "shootout": false,
+     "team": "10739"
+    },
+    {
+     "kind": "yellow",
+     "min": "72'",
+     "player": "B. Raines",
+     "player_id": "329364",
+     "sec": 4271.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "85'",
+     "player": "B. Damiani",
+     "player_id": "322680",
+     "sec": 5090.0,
+     "shootout": false,
+     "team": "10739"
+    },
+    {
+     "kind": "yellow",
+     "min": "87'",
+     "player": "N. Harriel",
+     "player_id": "286778",
+     "sec": 5188.0,
+     "shootout": false,
+     "team": "10739"
+    },
+    {
+     "kind": "goal",
+     "min": "89'",
+     "player": "C. Gil",
+     "player_id": "152168",
+     "sec": 5323.0,
+     "shootout": false,
+     "team": "189"
+    }
+   ],
+   "home": {
+    "abbr": "NE",
+    "advance": true,
+    "id": "189",
+    "pens": null,
+    "score": 2,
+    "winner": true
+   },
+   "id": "401933719",
+   "period": 2,
+   "round": "R1",
+   "series_note": "NE win series 2-1",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Gillette Stadium"
+  },
+  "401933721": {
+   "away": {
+    "abbr": "DAL",
+    "advance": null,
+    "id": "185",
+    "pens": 5,
+    "score": 2,
+    "winner": true
+   },
+   "city": "Portland, Oregon",
+   "clock": "101'",
+   "conference": "West",
+   "date": "2026-11-29T04:00Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "12'",
+     "player": "P. Musa",
+     "player_id": "277128",
+     "sec": 690.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "yellow",
+     "min": "25'",
+     "player": "O. Urhoghide",
+     "player_id": "268731",
+     "sec": 1496.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "yellow",
+     "min": "44'",
+     "player": "H. Johansson",
+     "player_id": "312876",
+     "sec": 2639.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "yellow",
+     "min": "65'",
+     "player": "K. Velde",
+     "player_id": "255418",
+     "sec": 3866.0,
+     "shootout": false,
+     "team": "9723"
+    },
+    {
+     "kind": "goal",
+     "min": "76'",
+     "player": "R. Binyamin",
+     "player_id": "362657",
+     "sec": 4514.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "goal",
+     "min": "79'",
+     "player": "J. Caicedo",
+     "player_id": "199782",
+     "sec": 4715.0,
+     "shootout": false,
+     "team": "9723"
+    },
+    {
+     "kind": "goal",
+     "min": "85'",
+     "player": "G. Guerra",
+     "player_id": "391712",
+     "sec": 5091.0,
+     "shootout": false,
+     "team": "9723"
+    },
+    {
+     "kind": "yellow",
+     "min": "89'",
+     "player": "C. Cappis",
+     "player_id": "283864",
+     "sec": 5334.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+2'",
+     "player": "G. Guerra",
+     "player_id": "391712",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "9723"
+    },
+    {
+     "kind": "yellow",
+     "min": "92'",
+     "player": "J. Pantemis",
+     "player_id": "257619",
+     "sec": 5473.0,
+     "shootout": false,
+     "team": "9723"
+    }
+   ],
+   "home": {
+    "abbr": "POR",
+    "advance": null,
+    "id": "9723",
+    "pens": 3,
+    "score": 2,
+    "winner": false
+   },
+   "id": "401933721",
+   "period": 5,
+   "round": "R1",
+   "series_note": "DAL win series 2-0",
+   "state": "post",
+   "status": "STATUS_FINAL_PEN",
+   "venue": "Providence Park"
+  },
+  "401933722": {
+   "away": {
+    "abbr": "NSH",
+    "advance": null,
+    "id": "18986",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "city": "Cincinnati, Ohio",
+   "clock": "90'+12'",
+   "conference": "East",
+   "date": "2026-11-28T23:30Z",
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "41'",
+     "player": "M. Robinson",
+     "player_id": "249768",
+     "sec": 2427.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "goal",
+     "min": "88'",
+     "player": "S. Gidi",
+     "player_id": "363908",
+     "sec": 5248.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+10'",
+     "player": "J. Malatini",
+     "player_id": "309487",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "18267"
+    }
+   ],
+   "home": {
+    "abbr": "CIN",
+    "advance": null,
+    "id": "18267",
+    "pens": null,
+    "score": 1,
+    "winner": true
+   },
+   "id": "401933722",
+   "period": 2,
+   "round": "R1",
+   "series_note": "CIN win series 2-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "TQL Stadium"
+  },
+  "401933723": {
+   "away": {
+    "abbr": "NE",
+    "advance": null,
+    "id": "189",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "city": "Chester, Pennsylvania",
+   "clock": "90'+7'",
+   "conference": "East",
+   "date": "2026-11-28T21:30Z",
+   "details": [
+    {
+     "kind": "pen_goal",
+     "min": "86'",
+     "player": "M. Iloski",
+     "player_id": "263585",
+     "sec": 5139.0,
+     "shootout": false,
+     "team": "10739"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+3'",
+     "player": "M. Turner",
+     "player_id": "303794",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "189"
+    }
+   ],
+   "home": {
+    "abbr": "PHI",
+    "advance": null,
+    "id": "10739",
+    "pens": null,
+    "score": 1,
+    "winner": true
+   },
+   "id": "401933723",
+   "period": 2,
+   "round": "R1",
+   "series_note": "Series tied 1-1",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Subaru Park"
+  },
+  "401933724": {
+   "away": {
+    "abbr": "SJ",
+    "advance": null,
+    "id": "191",
+    "pens": null,
+    "score": 2,
+    "winner": false
+   },
+   "city": "Houston, Texas",
+   "clock": "90'+6'",
+   "conference": "West",
+   "date": "2026-11-28T19:30Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "6'",
+     "player": "M. Bogusz",
+     "player_id": "287841",
+     "sec": 348.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "goal",
+     "min": "13'",
+     "player": "L. Halter",
+     "player_id": "266281",
+     "sec": 762.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "goal",
+     "min": "58'",
+     "player": "O. Bouda",
+     "player_id": "300420",
+     "sec": 3470.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "yellow",
+     "min": "64'",
+     "player": "J. Jasinski",
+     "player_id": "304134",
+     "sec": 3790.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "goal",
+     "min": "68'",
+     "player": "P. Marie",
+     "player_id": "229876",
+     "sec": 4065.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "yellow",
+     "min": "74'",
+     "player": "Artur",
+     "player_id": "236342",
+     "sec": 4422.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+4'",
+     "player": "L. Foster",
+     "player_id": "264751",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "6077"
+    }
+   ],
+   "home": {
+    "abbr": "HOU",
+    "advance": null,
+    "id": "6077",
+    "pens": null,
+    "score": 3,
+    "winner": true
+   },
+   "id": "401933724",
+   "period": 2,
+   "round": "R1",
+   "series_note": "Series tied 1-1",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Shell Energy Stadium"
+  },
+  "401933725": {
+   "away": {
+    "abbr": "VAN",
+    "advance": null,
+    "id": "9727",
+    "pens": null,
+    "score": 1,
+    "winner": true
+   },
+   "city": "Sandy, Utah",
+   "clock": "90'+6'",
+   "conference": "West",
+   "date": "2026-11-28T03:00Z",
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "16'",
+     "player": "P. Quinton",
+     "player_id": "294874",
+     "sec": 913.0,
+     "shootout": false,
+     "team": "4771"
+    },
+    {
+     "kind": "goal",
+     "min": "58'",
+     "player": "E. Sabbi",
+     "player_id": "256209",
+     "sec": 3429.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "69'",
+     "player": "A. Cubas",
+     "player_id": "202501",
+     "sec": 4135.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "77'",
+     "player": "M. Guilavogui",
+     "player_id": "305777",
+     "sec": 4615.0,
+     "shootout": false,
+     "team": "4771"
+    },
+    {
+     "kind": "yellow",
+     "min": "84'",
+     "player": "B. Caicedo",
+     "player_id": "365154",
+     "sec": 5025.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "87'",
+     "player": "J. Sanabria",
+     "player_id": "287497",
+     "sec": 5219.0,
+     "shootout": false,
+     "team": "4771"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+5'",
+     "player": "Y. Diaby",
+     "player_id": "331644",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "9727"
+    }
+   ],
+   "home": {
+    "abbr": "RSL",
+    "advance": null,
+    "id": "4771",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "id": "401933725",
+   "period": 2,
+   "round": "R1",
+   "series_note": "VAN win series 2-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "America First Field"
+  },
+  "401933726": {
+   "away": {
+    "abbr": "STL",
+    "advance": null,
+    "id": "21812",
+    "pens": null,
+    "score": 1,
+    "winner": false
+   },
+   "city": "Los Angeles, California",
+   "clock": "90'+5'",
+   "conference": "West",
+   "date": "2026-11-29T01:30Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "7'",
+     "player": "S. Heung-Min",
+     "player_id": "149945",
+     "sec": 380.0,
+     "shootout": false,
+     "team": "18966"
+    },
+    {
+     "kind": "goal",
+     "min": "20'",
+     "player": "D. Bouanga",
+     "player_id": "213304",
+     "sec": 1181.0,
+     "shootout": false,
+     "team": "18966"
+    },
+    {
+     "kind": "goal",
+     "min": "22'",
+     "player": "S. Heung-Min",
+     "player_id": "149945",
+     "sec": 1279.0,
+     "shootout": false,
+     "team": "18966"
+    },
+    {
+     "kind": "yellow",
+     "min": "30'",
+     "player": "F. Fall",
+     "player_id": "355253",
+     "sec": 1751.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "47'",
+     "player": "T. Baumgartl",
+     "player_id": "198189",
+     "sec": 2795.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "52'",
+     "player": "S. Vásquez",
+     "player_id": "359716",
+     "sec": 3119.0,
+     "shootout": false,
+     "team": "18966"
+    },
+    {
+     "kind": "yellow",
+     "min": "66'",
+     "player": "C. Durkin",
+     "player_id": "220478",
+     "sec": 3952.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "72'",
+     "player": null,
+     "player_id": null,
+     "sec": 4267.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "goal",
+     "min": "80'",
+     "player": "D. Downs",
+     "player_id": "359707",
+     "sec": 4773.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "goal",
+     "min": "85'",
+     "player": "L. Walta",
+     "player_id": "323176",
+     "sec": 5079.0,
+     "shootout": false,
+     "team": "18966"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+3'",
+     "player": "C. Brunet",
+     "player_id": "419163",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "21812"
+    }
+   ],
+   "home": {
+    "abbr": "LAFC",
+    "advance": null,
+    "id": "18966",
+    "pens": null,
+    "score": 4,
+    "winner": true
+   },
+   "id": "401933726",
+   "period": 2,
+   "round": "R1",
+   "series_note": "Series tied 1-1",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "BMO Stadium"
+  },
+  "401933727": {
+   "away": {
+    "abbr": "MIA",
+    "advance": null,
+    "id": "20232",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "city": "Columbus, Ohio",
+   "clock": "90'+5'",
+   "conference": "East",
+   "date": "2026-11-28T01:00Z",
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "18'",
+     "player": "F. Caicedo",
+     "player_id": "402696",
+     "sec": 1061.0,
+     "shootout": false,
+     "team": "20232"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'",
+     "player": "S. Rodríguez",
+     "player_id": "83178",
+     "sec": 2660.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "yellow",
+     "min": "65'",
+     "player": "G. Tapia",
+     "player_id": "297128",
+     "sec": 3853.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "yellow",
+     "min": "79'",
+     "player": "M. Galarza",
+     "player_id": "297328",
+     "sec": 4702.0,
+     "shootout": false,
+     "team": "20232"
+    },
+    {
+     "kind": "yellow",
+     "min": "83'",
+     "player": "S. Zawadzki",
+     "player_id": "296221",
+     "sec": 4945.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+2'",
+     "player": "S. Rodríguez",
+     "player_id": "83178",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "183"
+    }
+   ],
+   "home": {
+    "abbr": "CLB",
+    "advance": null,
+    "id": "183",
+    "pens": null,
+    "score": 1,
+    "winner": true
+   },
+   "id": "401933727",
+   "period": 2,
+   "round": "R1",
+   "series_note": "CLB win series 2-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "ScottsMiracle-Gro Field"
+  },
+  "401933728": {
+   "away": {
+    "abbr": "LAFC",
+    "advance": null,
+    "id": "18966",
+    "pens": null,
+    "score": 2,
+    "winner": false
+   },
+   "city": "St. Louis, Missouri",
+   "clock": "90'+13'",
+   "conference": "West",
+   "date": "2026-11-24T01:15Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "34'",
+     "player": "D. Edelman",
+     "player_id": "304164",
+     "sec": 2040.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "goal",
+     "min": "51'",
+     "player": "J. Sang-Bin",
+     "player_id": "297256",
+     "sec": 3055.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "goal",
+     "min": "62'",
+     "player": "S. Palencia",
+     "player_id": "218252",
+     "sec": 3717.0,
+     "shootout": false,
+     "team": "18966"
+    },
+    {
+     "kind": "goal",
+     "min": "78'",
+     "player": "S. Becher",
+     "player_id": "208341",
+     "sec": 4650.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "80'",
+     "player": "E. Segura",
+     "player_id": "199904",
+     "sec": 4781.0,
+     "shootout": false,
+     "team": "18966"
+    },
+    {
+     "kind": "yellow",
+     "min": "84'",
+     "player": null,
+     "player_id": null,
+     "sec": 5022.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "pen_goal",
+     "min": "85'",
+     "player": "D. Bouanga",
+     "player_id": "213304",
+     "sec": 5063.0,
+     "shootout": false,
+     "team": "18966"
+    },
+    {
+     "kind": "yellow",
+     "min": "85'",
+     "player": "T. Ostrak",
+     "player_id": "289938",
+     "sec": 5075.0,
+     "shootout": false,
+     "team": "21812"
+    }
+   ],
+   "home": {
+    "abbr": "STL",
+    "advance": null,
+    "id": "21812",
+    "pens": null,
+    "score": 3,
+    "winner": true
+   },
+   "id": "401933728",
+   "period": 2,
+   "round": "R1",
+   "series_note": "STL leads series 1-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Energizer Park"
+  },
+  "401933729": {
+   "away": {
+    "abbr": "RSL",
+    "advance": null,
+    "id": "4771",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "city": "Vancouver",
+   "clock": "90'+6'",
+   "conference": "West",
+   "date": "2026-11-23T01:30Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "44'",
+     "player": "É. Ocampo",
+     "player_id": "341727",
+     "sec": 2618.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'+1'",
+     "player": "A. Cubas",
+     "player_id": "202501",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "46'",
+     "player": "J. Sanabria",
+     "player_id": "287497",
+     "sec": 2739.0,
+     "shootout": false,
+     "team": "4771"
+    },
+    {
+     "kind": "goal",
+     "min": "55'",
+     "player": "B. Caicedo",
+     "player_id": "365154",
+     "sec": 3286.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "59'",
+     "player": "O. Larraz",
+     "player_id": "315920",
+     "sec": 3505.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "71'",
+     "player": null,
+     "player_id": null,
+     "sec": 4225.0,
+     "shootout": false,
+     "team": "4771"
+    },
+    {
+     "kind": "yellow",
+     "min": "84'",
+     "player": "D. Yedlin",
+     "player_id": "183778",
+     "sec": 5007.0,
+     "shootout": false,
+     "team": "4771"
+    }
+   ],
+   "home": {
+    "abbr": "VAN",
+    "advance": null,
+    "id": "9727",
+    "pens": null,
+    "score": 2,
+    "winner": true
+   },
+   "id": "401933729",
+   "period": 2,
+   "round": "R1",
+   "series_note": "VAN leads series 1-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "BC Place"
+  },
+  "401933730": {
+   "away": {
+    "abbr": "CLT",
+    "advance": null,
+    "id": "21300",
+    "pens": null,
+    "score": 2,
+    "winner": true
+   },
+   "city": "Bridgeview, Illinois",
+   "clock": "90'+13'",
+   "conference": "East",
+   "date": "2026-11-22T23:30Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "48'",
+     "player": "L. Abada",
+     "player_id": "312976",
+     "sec": 2844.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "goal",
+     "min": "68'",
+     "player": "R. Lewandowski",
+     "player_id": "125824",
+     "sec": 4076.0,
+     "shootout": false,
+     "team": "182"
+    },
+    {
+     "kind": "yellow",
+     "min": "74'",
+     "player": "H. Toffolo",
+     "player_id": "172833",
+     "sec": 4430.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "yellow",
+     "min": "81'",
+     "player": "M. Agyemang",
+     "player_id": "419242",
+     "sec": 4846.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "yellow",
+     "min": "85'",
+     "player": "J. Bamba",
+     "player_id": "210538",
+     "sec": 5050.0,
+     "shootout": false,
+     "team": "182"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+12'",
+     "player": "P. Biel",
+     "player_id": "268604",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "21300"
+    }
+   ],
+   "home": {
+    "abbr": "CHI",
+    "advance": null,
+    "id": "182",
+    "pens": null,
+    "score": 1,
+    "winner": false
+   },
+   "id": "401933730",
+   "period": 2,
+   "round": "R1",
+   "series_note": "CLT leads series 1-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "SeatGeek Stadium"
+  },
+  "401933731": {
+   "away": {
+    "abbr": "CIN",
+    "advance": null,
+    "id": "18267",
+    "pens": null,
+    "score": 1,
+    "winner": true
+   },
+   "city": "Nashville, Tennessee",
+   "clock": "90'+9'",
+   "conference": "East",
+   "date": "2026-11-22T21:00Z",
+   "details": [
+    {
+     "kind": "own_goal",
+     "min": "7'",
+     "player": "P. Yazbek",
+     "player_id": "315524",
+     "sec": 382.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "39'",
+     "player": "M. Robinson",
+     "player_id": "249768",
+     "sec": 2330.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'",
+     "player": "J. Martínez",
+     "player_id": "287014",
+     "sec": 2655.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'+2'",
+     "player": "P. Yazbek",
+     "player_id": "315524",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "18986"
+    },
+    {
+     "kind": "yellow",
+     "min": "78'",
+     "player": "T. Malacia",
+     "player_id": "259863",
+     "sec": 4638.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "85'",
+     "player": "D. Doudera",
+     "player_id": "343937",
+     "sec": 5041.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'",
+     "player": "A. Jabbari",
+     "player_id": "305664",
+     "sec": 5382.0,
+     "shootout": false,
+     "team": "18267"
+    }
+   ],
+   "home": {
+    "abbr": "NSH",
+    "advance": null,
+    "id": "18986",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "id": "401933731",
+   "period": 2,
+   "round": "R1",
+   "series_note": "CIN leads series 1-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "GEODIS Park"
+  },
+  "401933732": {
+   "away": {
+    "abbr": "POR",
+    "advance": null,
+    "id": "9723",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "city": "Toyota Stadium",
+   "clock": "90'+6'",
+   "conference": "West",
+   "date": "2026-11-21T21:00Z",
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "32'",
+     "player": "H. Johansson",
+     "player_id": "312876",
+     "sec": 1911.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "goal",
+     "min": "53'",
+     "player": "J. Valiente",
+     "player_id": "359922",
+     "sec": 3178.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "goal",
+     "min": "55'",
+     "player": "J. Valiente",
+     "player_id": "359922",
+     "sec": 3291.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+1'",
+     "player": "B. Kamungo",
+     "player_id": "318373",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+4'",
+     "player": "S. Sarver",
+     "player_id": "348652",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "185"
+    }
+   ],
+   "home": {
+    "abbr": "DAL",
+    "advance": null,
+    "id": "185",
+    "pens": null,
+    "score": 3,
+    "winner": true
+   },
+   "id": "401933732",
+   "period": 2,
+   "round": "R1",
+   "series_note": "DAL leads series 1-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Toyota Stadium"
+  },
+  "401933733": {
+   "away": {
+    "abbr": "PHI",
+    "advance": null,
+    "id": "10739",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "city": "Foxborough, Massachusetts",
+   "clock": "90'+6'",
+   "conference": "East",
+   "date": "2026-11-21T19:00Z",
+   "details": [
+    {
+     "kind": "own_goal",
+     "min": "10'",
+     "player": "N. Harriel",
+     "player_id": "286778",
+     "sec": 566.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "17'",
+     "player": "N. Harriel",
+     "player_id": "286778",
+     "sec": 1012.0,
+     "shootout": false,
+     "team": "10739"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'",
+     "player": "W. Sands",
+     "player_id": "334227",
+     "sec": 2690.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "goal",
+     "min": "73'",
+     "player": "P. Miller",
+     "player_id": "376513",
+     "sec": 4352.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "76'",
+     "player": "K. Wagner",
+     "player_id": "261317",
+     "sec": 4545.0,
+     "shootout": false,
+     "team": "10739"
+    }
+   ],
+   "home": {
+    "abbr": "NE",
+    "advance": null,
+    "id": "189",
+    "pens": null,
+    "score": 2,
+    "winner": true
+   },
+   "id": "401933733",
+   "period": 2,
+   "round": "R1",
+   "series_note": "NE leads series 1-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Gillette Stadium"
+  },
+  "401933735": {
+   "away": {
+    "abbr": "LAFC",
+    "advance": false,
+    "id": "18966",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "city": "St. Louis, Missouri",
+   "clock": "90'+7'",
+   "conference": "West",
+   "date": "2026-12-03T01:30Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "57'",
+     "player": "A. Matan",
+     "player_id": "239736",
+     "sec": 3376.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "64'",
+     "player": "S. Vásquez",
+     "player_id": "359716",
+     "sec": 3825.0,
+     "shootout": false,
+     "team": "18966"
+    }
+   ],
+   "home": {
+    "abbr": "STL",
+    "advance": true,
+    "id": "21812",
+    "pens": null,
+    "score": 1,
+    "winner": true
+   },
+   "id": "401933735",
+   "period": 2,
+   "round": "R1",
+   "series_note": "STL win series 2-1",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Energizer Park"
+  },
+  "401933737": {
+   "away": {
+    "abbr": "CHI",
+    "advance": null,
+    "id": "182",
+    "pens": null,
+    "score": 1,
+    "winner": false
+   },
+   "city": "Charlotte, North Carolina",
+   "clock": "90'+8'",
+   "conference": "East",
+   "date": "2026-11-28T17:30Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "8'",
+     "player": "A. Saint-Maximin",
+     "player_id": "193281",
+     "sec": 476.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "yellow",
+     "min": "43'",
+     "player": "A. Privett",
+     "player_id": "319014",
+     "sec": 2529.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "goal",
+     "min": "54'",
+     "player": "M. Haile-Selassie",
+     "player_id": "259951",
+     "sec": 3187.0,
+     "shootout": false,
+     "team": "182"
+    },
+    {
+     "kind": "yellow",
+     "min": "81'",
+     "player": "M. Haile-Selassie",
+     "player_id": "259951",
+     "sec": 4843.0,
+     "shootout": false,
+     "team": "182"
+    },
+    {
+     "kind": "yellow",
+     "min": "85'",
+     "player": "D. Schnegg",
+     "player_id": "271242",
+     "sec": 5062.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+5'",
+     "player": "I. Toklomati",
+     "player_id": "340698",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+6'",
+     "player": "I. Toklomati",
+     "player_id": "340698",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "21300"
+    }
+   ],
+   "home": {
+    "abbr": "CLT",
+    "advance": null,
+    "id": "21300",
+    "pens": null,
+    "score": 2,
+    "winner": true
+   },
+   "id": "401933737",
+   "period": 2,
+   "round": "R1",
+   "series_note": "CLT win series 2-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Bank of America Stadium"
+  },
+  "401933738": {
+   "away": {
+    "abbr": "HOU",
+    "advance": null,
+    "id": "6077",
+    "pens": null,
+    "score": 1,
+    "winner": false
+   },
+   "city": "San Jose, California",
+   "clock": "90'+6'",
+   "conference": "West",
+   "date": "2026-11-25T03:00Z",
+   "details": [
+    {
+     "kind": "goal",
+     "min": "11'",
+     "player": "R. Vieira",
+     "player_id": "235593",
+     "sec": 612.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "yellow",
+     "min": "23'",
+     "player": "A. Resch",
+     "player_id": "419253",
+     "sec": 1380.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "goal",
+     "min": "24'",
+     "player": "E. Löwen",
+     "player_id": "189505",
+     "sec": 1423.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "yellow",
+     "min": "30'",
+     "player": "Artur",
+     "player_id": "236342",
+     "sec": 1751.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "yellow",
+     "min": "67'",
+     "player": "T. Werner",
+     "player_id": "191088",
+     "sec": 4017.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "yellow",
+     "min": "70'",
+     "player": "R. Roberts",
+     "player_id": "398860",
+     "sec": 4194.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "goal",
+     "min": "80'",
+     "player": "D. McGuire",
+     "player_id": "294071",
+     "sec": 4760.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "red",
+     "min": "81'",
+     "player": "A. Resch",
+     "player_id": "419253",
+     "sec": 4834.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "yellow",
+     "min": "82'",
+     "player": "L. Halter",
+     "player_id": "266281",
+     "sec": 4916.0,
+     "shootout": false,
+     "team": "6077"
+    },
+    {
+     "kind": "yellow",
+     "min": "87'",
+     "player": "J. Ricketts",
+     "player_id": "380800",
+     "sec": 5198.0,
+     "shootout": false,
+     "team": "191"
+    }
+   ],
+   "home": {
+    "abbr": "SJ",
+    "advance": null,
+    "id": "191",
+    "pens": null,
+    "score": 2,
+    "winner": true
+   },
+   "id": "401933738",
+   "period": 2,
+   "round": "R1",
+   "series_note": "SJ leads series 1-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "PayPal Park"
+  },
+  "401933739": {
+   "away": {
+    "abbr": "CLB",
+    "advance": null,
+    "id": "183",
+    "pens": null,
+    "score": 3,
+    "winner": true
+   },
+   "city": "Miami, Florida",
+   "clock": "90'+3'",
+   "conference": "East",
+   "date": "2026-11-21T23:00Z",
+   "details": [
+    {
+     "kind": "pen_goal",
+     "min": "9'",
+     "player": "G. Tapia",
+     "player_id": "297128",
+     "sec": 522.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "yellow",
+     "min": "13'",
+     "player": "G. Luján",
+     "player_id": "315617",
+     "sec": 727.0,
+     "shootout": false,
+     "team": "20232"
+    },
+    {
+     "kind": "red",
+     "min": "36'",
+     "player": "G. Luján",
+     "player_id": "315617",
+     "sec": 2123.0,
+     "shootout": false,
+     "team": "20232"
+    },
+    {
+     "kind": "yellow",
+     "min": "43'",
+     "player": "D. Chambost",
+     "player_id": "270189",
+     "sec": 2568.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'+4'",
+     "player": "L. Messi",
+     "player_id": "45843",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "20232"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'+4'",
+     "player": "G. Tapia",
+     "player_id": "297128",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'+5'",
+     "player": "Y. Bright",
+     "player_id": "329025",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "20232"
+    },
+    {
+     "kind": "yellow",
+     "min": "47'",
+     "player": "G. Berterame",
+     "player_id": "228394",
+     "sec": 2820.0,
+     "shootout": false,
+     "team": "20232"
+    },
+    {
+     "kind": "goal",
+     "min": "52'",
+     "player": "T. Habroune",
+     "player_id": "362812",
+     "sec": 3084.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "goal",
+     "min": "58'",
+     "player": "G. Tapia",
+     "player_id": "297128",
+     "sec": 3437.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "yellow",
+     "min": "66'",
+     "player": "I. Fray",
+     "player_id": "316269",
+     "sec": 3951.0,
+     "shootout": false,
+     "team": "20232"
+    },
+    {
+     "kind": "yellow",
+     "min": "81'",
+     "player": "J. Martínez",
+     "player_id": "172688",
+     "sec": 4811.0,
+     "shootout": false,
+     "team": "183"
+    }
+   ],
+   "home": {
+    "abbr": "MIA",
+    "advance": null,
+    "id": "20232",
+    "pens": null,
+    "score": 0,
+    "winner": false
+   },
+   "id": "401933739",
+   "period": 2,
+   "round": "R1",
+   "series_note": "CLB leads series 1-0",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
+   "venue": "Nu Stadium"
+  },
+  "401937447": {
+   "away": {
+    "abbr": "SJ",
+    "advance": null,
+    "id": "191",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "city": "Vancouver",
+   "clock": "0'",
+   "conference": "West",
+   "date": "2026-12-06T23:30Z",
+   "details": [],
+   "home": {
+    "abbr": "VAN",
+    "advance": null,
+    "id": "9727",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "id": "401937447",
+   "period": null,
+   "round": "SF",
+   "series_note": null,
+   "state": "pre",
+   "status": "STATUS_SCHEDULED",
+   "venue": "BC Place"
+  },
+  "401937455": {
+   "away": {
+    "abbr": "CIN",
+    "advance": null,
+    "id": "18267",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "city": "Charlotte, North Carolina",
+   "clock": "0'",
+   "conference": "East",
+   "date": "2026-12-06T17:00Z",
+   "details": [],
+   "home": {
+    "abbr": "CLT",
+    "advance": null,
+    "id": "21300",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "id": "401937455",
+   "period": null,
+   "round": "SF",
+   "series_note": null,
+   "state": "pre",
+   "status": "STATUS_SCHEDULED",
+   "venue": "Bank of America Stadium"
+  },
+  "401937600": {
+   "away": {
+    "abbr": "STL",
+    "advance": null,
+    "id": "21812",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "city": "Toyota Stadium",
+   "clock": "0'",
+   "conference": "West",
+   "date": "2026-12-06T20:30Z",
+   "details": [],
+   "home": {
+    "abbr": "DAL",
+    "advance": null,
+    "id": "185",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "id": "401937600",
+   "period": null,
+   "round": "SF",
+   "series_note": null,
+   "state": "pre",
+   "status": "STATUS_SCHEDULED",
+   "venue": "Toyota Stadium"
+  },
+  "401937601": {
+   "away": {
+    "abbr": "CLB",
+    "advance": null,
+    "id": "183",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "city": "Foxborough, Massachusetts",
+   "clock": "0'",
+   "conference": "East",
+   "date": "2026-12-06T00:30Z",
+   "details": [],
+   "home": {
+    "abbr": "NE",
+    "advance": null,
+    "id": "189",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "id": "401937601",
+   "period": null,
+   "round": "SF",
+   "series_note": null,
+   "state": "pre",
+   "status": "STATUS_SCHEDULED",
+   "venue": "Gillette Stadium"
+  }
+ }
+}

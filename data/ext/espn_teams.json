@@ -1,0 +1,302 @@
+[
+ {
+  "abbr": "ATL",
+  "alt": "aa9767",
+  "color": "9d2235",
+  "id": "18418",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18418.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/18418.png",
+  "name": "Atlanta United FC",
+  "short": "Atlanta"
+ },
+ {
+  "abbr": "ATX",
+  "alt": "000000",
+  "color": "00b140",
+  "id": "20906",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20906.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/20906.png",
+  "name": "Austin FC",
+  "short": "Austin"
+ },
+ {
+  "abbr": "MTL",
+  "alt": "c1c5c8",
+  "color": "003da6",
+  "id": "9720",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9720.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/9720.png",
+  "name": "CF Montréal",
+  "short": "CF Montréal"
+ },
+ {
+  "abbr": "CLT",
+  "alt": "000000",
+  "color": "0085ca",
+  "id": "21300",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21300.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/21300.png",
+  "name": "Charlotte FC",
+  "short": "Charlotte"
+ },
+ {
+  "abbr": "CHI",
+  "alt": "ff0000",
+  "color": "7ccdef",
+  "id": "182",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/182.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/182.png",
+  "name": "Chicago Fire FC",
+  "short": "Chicago"
+ },
+ {
+  "abbr": "COL",
+  "alt": "8ab7e9",
+  "color": "8a2432",
+  "id": "184",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/184.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/184.png",
+  "name": "Colorado Rapids",
+  "short": "Colorado"
+ },
+ {
+  "abbr": "CLB",
+  "alt": "fedd00",
+  "color": "000000",
+  "id": "183",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/183.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/183.png",
+  "name": "Columbus Crew",
+  "short": "Columbus"
+ },
+ {
+  "abbr": "DC",
+  "alt": "d61018",
+  "color": "000000",
+  "id": "193",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/193.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/193.png",
+  "name": "D.C. United",
+  "short": "D.C. United"
+ },
+ {
+  "abbr": "CIN",
+  "alt": "fe5000",
+  "color": "003087",
+  "id": "18267",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18267.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/18267.png",
+  "name": "FC Cincinnati",
+  "short": "Cincinnati"
+ },
+ {
+  "abbr": "DAL",
+  "alt": "001f5b",
+  "color": "c6093b",
+  "id": "185",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/185.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/185.png",
+  "name": "FC Dallas",
+  "short": "Dallas"
+ },
+ {
+  "abbr": "HOU",
+  "alt": "101820",
+  "color": "ff6b00",
+  "id": "6077",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6077.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/6077.png",
+  "name": "Houston Dynamo FC",
+  "short": "Houston"
+ },
+ {
+  "abbr": "MIA",
+  "alt": "f7b5cd",
+  "color": "231f20",
+  "id": "20232",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20232.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/20232.png",
+  "name": "Inter Miami CF",
+  "short": "Miami"
+ },
+ {
+  "abbr": "LA",
+  "alt": "ffffff",
+  "color": "00235d",
+  "id": "187",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/187.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/187.png",
+  "name": "LA Galaxy",
+  "short": "LA Galaxy"
+ },
+ {
+  "abbr": "LAFC",
+  "alt": "c7a36f",
+  "color": "000000",
+  "id": "18966",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18966.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/18966.png",
+  "name": "LAFC",
+  "short": "LAFC"
+ },
+ {
+  "abbr": "MIN",
+  "alt": "9bcde4",
+  "color": "000000",
+  "id": "17362",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17362.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/17362.png",
+  "name": "Minnesota United FC",
+  "short": "Minnesota"
+ },
+ {
+  "abbr": "NSH",
+  "alt": "1f1646",
+  "color": "ece83a",
+  "id": "18986",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18986.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/18986.png",
+  "name": "Nashville SC",
+  "short": "Nashville"
+ },
+ {
+  "abbr": "NE",
+  "alt": "ce0e2d",
+  "color": "022166",
+  "id": "189",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/189.png",
+  "name": "New England Revolution",
+  "short": "New England"
+ },
+ {
+  "abbr": "NYC",
+  "alt": "000229",
+  "color": "9fd2ff",
+  "id": "17606",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17606.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/17606.png",
+  "name": "New York City FC",
+  "short": "NYCFC"
+ },
+ {
+  "abbr": "ORL",
+  "alt": "f0d283",
+  "color": "60269e",
+  "id": "12011",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12011.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/12011.png",
+  "name": "Orlando City SC",
+  "short": "Orlando"
+ },
+ {
+  "abbr": "PHI",
+  "alt": "e0d0a6",
+  "color": "051f31",
+  "id": "10739",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10739.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/10739.png",
+  "name": "Philadelphia Union",
+  "short": "Philadelphia"
+ },
+ {
+  "abbr": "POR",
+  "alt": "c99700",
+  "color": "2c5234",
+  "id": "9723",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9723.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/9723.png",
+  "name": "Portland Timbers",
+  "short": "Portland"
+ },
+ {
+  "abbr": "RSL",
+  "alt": "daa900",
+  "color": "a32035",
+  "id": "4771",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4771.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/4771.png",
+  "name": "Real Salt Lake",
+  "short": "Salt Lake"
+ },
+ {
+  "abbr": "RBNY",
+  "alt": "ffc72c",
+  "color": "ba0c2f",
+  "id": "190",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/190.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/190.png",
+  "name": "Red Bull New York",
+  "short": "Red Bull NY"
+ },
+ {
+  "abbr": "SD",
+  "alt": "F89E1A",
+  "color": "697a7C",
+  "id": "22529",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22529.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/22529.png",
+  "name": "San Diego FC",
+  "short": "San Diego"
+ },
+ {
+  "abbr": "SJ",
+  "alt": "ffffff",
+  "color": "003da6",
+  "id": "191",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/191.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/191.png",
+  "name": "San Jose Earthquakes",
+  "short": "San Jose"
+ },
+ {
+  "abbr": "SEA",
+  "alt": "0033a0",
+  "color": "2dc84d",
+  "id": "9726",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9726.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/9726.png",
+  "name": "Seattle Sounders FC",
+  "short": "Seattle"
+ },
+ {
+  "abbr": "SKC",
+  "alt": "0a2240",
+  "color": "a7c6ed",
+  "id": "186",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/186.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/186.png",
+  "name": "Sporting Kansas City",
+  "short": "Kansas City"
+ },
+ {
+  "abbr": "STL",
+  "alt": "001544",
+  "color": "ec1458",
+  "id": "21812",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21812.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/21812.png",
+  "name": "St. Louis CITY SC",
+  "short": "St. Louis"
+ },
+ {
+  "abbr": "TOR",
+  "alt": "a2a9ad",
+  "color": "aa182c",
+  "id": "7318",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7318.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/7318.png",
+  "name": "Toronto FC",
+  "short": "Toronto"
+ },
+ {
+  "abbr": "VAN",
+  "alt": "12284c",
+  "color": "ffffff",
+  "id": "9727",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/9727.png",
+  "name": "Vancouver Whitecaps",
+  "short": "Vancouver"
+ }
+]
