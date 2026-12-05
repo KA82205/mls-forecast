@@ -956,7 +956,7 @@
       const lu = lus[side];
       if (!lu) return '<div></div>';
       const b = lu.players.filter(p => !p.starter);
-      return `<div><span class="tag tag--muted">${esc(T(v[side]).short)} bench</span><ul>${b.map(p => `<li><b>${esc(p.n ?? '')}</b><span>${esc(p.name)}${p.on ? ' <span class="cap">(came on)</span>' : ''}</span></li>`).join('')}</ul></div>`;
+      return `<div><span class="tag tag--muted">${esc(T(v[side]).short)} bench</span><ul>${b.map(p => `<li><b>${esc(p.n ?? '')}</b><span>${esc(p.name)}</span></li>`).join('')}</ul></div>`;
     };
     const both = lus.home && lus.away && lus.home.source !== 'last' && lus.away.source !== 'last';
     return `<section class="card block" aria-labelledby="xi-h">
