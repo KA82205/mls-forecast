@@ -55,8 +55,9 @@ def get(url: str, params: dict | None = None, origin: str | None = None):
 
 
 def save(name: str, obj) -> None:
-    EXT_DIR.mkdir(parents=True, exist_ok=True)
-    (EXT_DIR / name).write_text(json.dumps(obj, indent=1, ensure_ascii=False))
+    path = EXT_DIR / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False))
 
 
 def probe() -> None:
@@ -122,4 +123,8 @@ def probe() -> None:
 
 
 if __name__ == "__main__":
-    probe()
+    import traceback
+    try:
+        probe()
+    except Exception:
+        save("probe/_error.json", {"traceback": traceback.format_exc()})
