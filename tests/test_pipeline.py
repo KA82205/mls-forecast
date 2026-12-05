@@ -17,11 +17,12 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from mls import backtest as bt  # noqa: E402
+from mls import explain  # noqa: E402
 from mls.data import load_all  # noqa: E402
 from mls.dixon_coles import wdl  # noqa: E402
 from mls import league as L  # noqa: E402
 from mls.playoffs import best_of_three, match_advance, extra_time_wdl  # noqa: E402
-from mls.ratings import Params, walk  # noqa: E402
+from mls.ratings import Params, State, walk  # noqa: E402
 from mls.seasons import candidates, expand, validation_split  # noqa: E402
 
 
@@ -127,8 +128,47 @@ def test_bracket_resolution():
     print("bracket resolution ok")
 
 
+def test_breakdown():
+    """The parts of a forecast add up exactly to the forecast, in every kind of match."""
+    p = Params()
+    st = State(a={"X": 0.21, "Y": -0.08}, d={"X": -0.05, "Y": 0.12}, mu=0.25, home=0.28)
+    lh, la = st.lambdas("X", "Y", p)
+
+    def total(b):
+        return np.array(b["base"]) + sum(np.array(v) for v in b["parts"].values())
+
+    b = explain.breakdown(st, p, "X", "Y")
+    assert np.allclose(total(b), wdl(lh, la, p.rho), atol=2e-4)
+    assert abs(b["base"][0] - b["base"][2]) < 1e-9            # two average sides: no lean
+    for v in b["parts"].values():
+        assert abs(sum(v)) < 2e-4                              # a part only moves chance around
+    assert b["parts"]["home"][0] > 0 > b["parts"]["home"][2]
+
+    for extra in (True, False):
+        b = explain.breakdown(st, p, "X", "Y", knockout=True, extra_time=extra)
+        assert b["base"] == [0.5, 0.5]
+        assert abs(total(b)[0] - match_advance(lh, la, p.rho, extra_time=extra)) < 2e-4
+
+    M = L.Matchups(["X", "Y"], lambda h, a: st.lambdas(h, a, p), p.rho)
+    rd = L.Round(key="R1", name="Round One", best_of=3, tie="penalties")
+    for wins in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        want = float(M.advance(np.array([0]), np.array([1]), rd, wins)[0])     # X hosts games one and three
+        for home, away in (("X", "Y"), ("Y", "X")):                            # the page of game one, or game two
+            b = explain.breakdown(st, p, home, away, knockout=True, extra_time=False,
+                                  series={"first": "X", "wins": wins})
+            got = total(b)[0] if home == "X" else total(b)[1]
+            assert abs(got - want) < 2e-4, (wins, home, got, want)
+            assert b["series"]["first"] == ("home" if home == "X" else "away")
+            assert b["series"]["wins"] == (list(wins) if home == "X" else list(wins[::-1]))
+    # level teams: attack and defence change nothing
+    even = State(a={"X": 0.1, "Y": 0.1}, d={"X": 0.0, "Y": 0.0}, mu=0.25, home=0.28)
+    b = explain.breakdown(even, p, "X", "Y", knockout=True)
+    assert abs(b["parts"]["attack"][0]) < 0.02 and abs(b["parts"]["defence"][0]) < 1e-9
+
+
 def main():
     test_playoff_formulas()
+    test_breakdown()
     test_seasons()
     test_bracket_resolution()
     with tempfile.TemporaryDirectory() as tmp:

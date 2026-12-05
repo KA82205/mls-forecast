@@ -844,6 +844,10 @@
           <li><b>Penalties</b> are treated as even (${pct(M.shootout_home)}% for the home side). Shootout records do not predict well.</li>
           <li><b>Best of three</b> is three such games, the higher seed at home in the first and third. A series under way is priced from its current score.</li>
         </ul>`],
+      ['mn-why', 'How a forecast adds up', `
+        <p>Every match page splits its pre-match forecast into parts. It starts from two average sides on neutral ground, then adds the home edge, the two attack ratings and the two defence ratings.</p>
+        <div class="eq">share of a part = the average, over all 6 orders of adding the parts, of<br>(forecast once the part is added) − (forecast just before it)</div>
+        <p>Chances do not add up the way goals do, so what a part is worth depends on what is already there. Averaging over every order (the part's Shapley value) makes the shares add up exactly to the forecast. League matches are split by win, draw and loss after 90 minutes; knockout games by the chance to advance, extra time and penalties included; a best of three by the chance to win the series from its current score. The split is saved with the forecast and locks with it at kickoff.</p>`],
       ['mn-sim', 'The rest of the season', `
         <p>Each run plays every remaining league match by drawing a scoreline from its Dixon-Coles grid, so goal difference and goals scored move too. The table is ranked by ${tb.join(', then ')}, then a random draw. The top ${F.per_conference} in each conference are seeded into the bracket, which is played out with the knockout rules above. The Supporters' Shield goes to the best overall record.</p>
         <p>Ratings stay at today's values inside a run. Real ratings would move with results, so late-season chances are a little more certain than they should be. ${M.sims.toLocaleString()} runs keep the sampling noise under half a percentage point.</p>`],
@@ -1067,6 +1071,74 @@
       <div><p class="cap" style="margin-bottom:8px">Most likely scores after 90 minutes</p><div class="scores">${fc.scores.map(s => `<span><b>${s.h}–${s.a}</b>${pct(s.p)}%</span>`).join('')}</div></div>
     </section>`;
   }
+  /* ------------------------------------------- how the forecast adds up */
+  /* Whole-number shares that land on the rounded totals, so every column adds up on screen. */
+  function ledger(base, shares, total) {
+    const b = Math.round(base * 100), t = Math.round(total * 100);
+    const raw = shares.map(x => x * 100), out = raw.map(x => Math.round(x));
+    let diff = t - b - out.reduce((s, x) => s + x, 0);
+    for (let guard = 0; diff !== 0 && guard < 20; guard++) {
+      const step = Math.sign(diff);
+      let k = 0;
+      raw.forEach((x, i) => { if ((x - out[i]) * step > (raw[k] - out[k]) * step) k = i; });
+      out[k] += step; diff -= step;
+    }
+    return { b, out, t };
+  }
+  const WHY_PARTS = [['home', 'Home advantage'], ['attack', 'Attack'], ['defence', 'Defence']];
+  const signed = n => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
+  function whyCard(v) {
+    const w = v.fc && v.fc.why;
+    if (!w) return '';
+    const fc = v.fc, ko = isKO(v), ser = w.series;
+    const totals = ko ? [fc.home_advance, fc.away_advance] : [fc.home_win, fc.draw, fc.away_win];
+    const cols = totals.map((t, c) => ledger(w.base[c], WHY_PARTS.map(([k]) => w.parts[k][c]), t));
+    const heads = ko ? [v.h.abbr, v.a.abbr] : [v.h.abbr, 'Draw', v.a.abbr];
+    const hx = Math.round((w.home_x - 1) * 100);
+    const host = ser && ser.first === 'away' ? v.a : v.h;
+    let start = `Two average sides on neutral ground, ${w.avg.toFixed(2)} goals each`;
+    if (ser) {
+      const [a, b] = ser.wins;
+      start = a === b ? `Two average sides, series level${a ? ` at ${a}–${b}` : ''}` : `Two average sides, ${esc((a > b ? v.h : v.a).short)} lead the series ${Math.max(a, b)}–${Math.min(a, b)}`;
+    }
+    const detail = {
+      home: `${esc(host.short)} ${ser ? 'host games one and three' : 'at home'}. Home sides score about ${hx}% more.`,
+      attack: `Goals a match against an average defence: ${esc(v.h.abbr)} ${w.attack[0].toFixed(2)}, ${esc(v.a.abbr)} ${w.attack[1].toFixed(2)}.`,
+      defence: `Goals allowed a match against an average attack: ${esc(v.h.abbr)} ${w.defence[0].toFixed(2)}, ${esc(v.a.abbr)} ${w.defence[1].toFixed(2)}.`,
+    };
+    // how far a row leans toward the home side (+) or the away side (−); `even` is no lean
+    const lean = (d, even) => (ko ? d[0] - even : (d[0] - d[2]) / 2);
+    const rows = [
+      { label: 'Starting point', text: start, p: lean(w.base, 0.5), nums: cols.map(c => `${c.b}<small>%</small>`) },
+      ...WHY_PARTS.map(([k, label], i) => ({ label, text: detail[k], p: lean(w.parts[k], 0), nums: cols.map(c => signed(c.out[i])) })),
+      { label: 'Forecast', p: lean(totals, 0.5), nums: totals.map(t => `${pct(t)}<small>%</small>`), total: true },
+    ];
+    const scale = Math.max(0.2, ...rows.map(r => Math.abs(r.p)));
+    const arrow = p => (Math.abs(p) < 0.005 ? ''
+      : `<i class="why__arrow why__arrow--${p > 0 ? 'h' : 'a'}" style="--len:${Math.min(1, Math.abs(p) / scale).toFixed(3)}"></i>`);
+    const said = ko ? [v.h.short, v.a.short] : [`${v.h.short} win`, 'draw', `${v.a.short} win`];
+    const row = r => `<li class="why__row${r.total ? ' why__row--total' : ''}">
+        <b class="why__label">${r.label}</b>
+        <span class="why__lane" aria-hidden="true">${arrow(r.p)}</span>
+        ${r.nums.map((n, c) => `<span class="why__n"><span class="sr">${esc(said[c])} </span>${n}</span>`).join('')}
+        ${r.text ? `<small class="why__text">${r.text}</small>` : ''}
+      </li>`;
+    const what = (ser ? 'chance to win the series' : ko ? 'chance to advance' : 'result after 90 minutes');
+    const cap = v.state === 'pre' ? what[0].toUpperCase() + what.slice(1) : `Pre-match ${what}`;
+    return `<section class="card block why" aria-labelledby="why-h" style="${tv(v.home, v.away)}">
+      <div class="block__head"><h2 class="h3" id="why-h">How the forecast adds up</h2><span class="cap">${cap}, in percentage points</span></div>
+      <div class="why__grid" style="--cols:${heads.length}">
+        <div class="why__row why__row--head" aria-hidden="true">
+          <span class="why__label"></span>
+          <span class="why__lane why__ends">${crest(v.home)}${crest(v.away)}</span>
+          ${heads.map(h => `<span class="why__n">${esc(h)}</span>`).join('')}
+        </div>
+        <ol class="why__rows">${rows.map(row).join('')}</ol>
+      </div>
+      <p class="cap why__note">Attack and defence ratings come from every MLS match since ${esc(D.model.first_season || '')}: expected goals, actual goals and buildup play, with recent matches counting most. Injuries, suspensions and lineups are not in the model.</p>
+      <a class="link" href="#method">How the model works ${ICON.arrow}</a>
+    </section>`;
+  }
   function notesCard(v) {
     const side = s => v.insights.filter(i => i.side === s);
     if (!v.insights.length) return '';
@@ -1113,13 +1185,16 @@
     const m = D.matches.find(x => x.id === id);
     if (!m) return `<section class="section"><h1 class="h2">Match not found</h1><p class="lede" style="margin-top:10px">It may have dropped off the schedule. <a href="#home">Back to all matches</a>.</p></section>`;
     const v = vm(m);
+    const pre = v.state === 'pre';
+    // two columns on wide screens; one column on narrow ones, in the `order` given here
+    const slot = (html, n) => (html ? `<div class="match__slot" style="order:${n}">${html}</div>` : '');
     return `<div class="match">
       <a class="link link--back" href="#home">${ICON.back} All matches</a>
       <h1 class="sr">${esc(v.h.name)} v ${esc(v.a.name)}, ${esc(v.round_name)}</h1>
       ${plate(v, true)}
       <div class="match__grid">
-        <div style="display:grid;gap:24px">${v.state === 'pre' ? forecastCard(v) + livePanel(v) : livePanel(v) + forecastCard(v)}${lineupBlock(v)}</div>
-        <div style="display:grid;gap:24px">${marketCard(v)}${notesCard(v)}${availCard(v)}</div>
+        <div class="match__col">${pre ? slot(forecastCard(v), 1) + slot(livePanel(v), 3) : slot(livePanel(v), 1) + slot(forecastCard(v), 2)}${slot(lineupBlock(v), 4)}</div>
+        <div class="match__col">${slot(whyCard(v), pre ? 2 : 3)}${slot(marketCard(v), 5)}${slot(notesCard(v), 6)}${slot(availCard(v), 7)}</div>
       </div>
       ${formCard(v)}
     </div>`;

@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from . import explain as EXPLAIN
 from . import history as HIST
 from . import league as L
 from .data import load_all
@@ -382,6 +383,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
             fc = {"home_win": rnd(hw), "draw": rnd(dr), "away_win": rnd(aw),
                   "home_xg": rnd(lh, 2), "away_xg": rnd(la, 2), "scores": top_scores(lh, la, p.rho),
                   "knockout": knockout, "data_through": data_through}
+            extra, ser = True, None
             if knockout:
                 extra = rd.extra_time if rd else True
                 win = match_advance(lh, la, p.rho, extra_time=extra)
@@ -390,11 +392,14 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
                     f0, s0 = s["teams"]
                     pf = float(M.advance(np.array([ix[f0]]), np.array([ix[s0]]), rd, tuple(s["wins"]))[0])
                     adv = pf if H == f0 else 1 - pf
+                    ser = {"first": f0, "wins": s["wins"]}
                 fc.update({"home_match": rnd(win), "away_match": rnd(1 - win), "home_advance": rnd(adv),
                            "away_advance": rnd(1 - adv), "extra_time": extra, "best_of": rd.best_of if rd else 1})
             prev = locked.get(e["id"]) or {}
-            same = {k: v for k, v in prev.items() if k != "made"} == fc
+            same = {k: v for k, v in prev.items() if k not in ("made", "why")} == fc
             fc["made"] = prev.get("made") if same and prev.get("made") else now.isoformat(timespec="minutes")
+            # how the forecast was reached, locked with it at kickoff
+            fc["why"] = EXPLAIN.breakdown(st, p, H, A, knockout, extra, ser)
             locked[e["id"]] = fc
         local = kickoff.tz_convert(EASTERN)
         sinfo = store.get(e["id"], {})
