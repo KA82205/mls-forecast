@@ -107,6 +107,11 @@ touched again; the site shows it as the pre-match forecast during and after the 
 - `.github/workflows/update.yml` runs four times a day: refreshes the current season's match
   history, refits the parameters if a season has been completed since the last fit, then the
   same snapshot and build. Run it by hand with **refit** ticked to force a refit.
+- Both start from the newest commit on `main`, never run at the same time, and publish through
+  `.github/scripts/publish.sh`, which commits whole folders (`data/`, `docs/data/`, and for
+  the update `config/` and `output/`) so nothing the build writes is left behind. If another
+  push lands first, the run rebuilds on top of it instead of merging generated files. GitHub
+  starts scheduled runs late when it is busy, so the timings above are the most often they run.
 
 ## Things to maintain by hand
 

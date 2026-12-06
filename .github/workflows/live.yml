@@ -24,9 +24,12 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          ref: main     # the newest data, even when this run waited behind another
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -38,11 +41,7 @@ jobs:
         run: python run.py ext
       - name: Build site data
         run: python run.py site
-      - name: Commit
-        run: |
-          git config user.name "KA82205"
-          git config user.email "KA82205@users.noreply.github.com"
-          git add -A data/raw data/ext data/locked.json docs/data
-          git diff --cached --quiet || git commit -m "Update live data $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase -q origin main
-          git push
+      - name: Publish
+        # all of data/: the schedule cache, the locked forecasts and the graded
+        # record (data/history.json), plus the site's data files
+        run: bash .github/scripts/publish.sh "Update live data" "python run.py ext && python run.py site" data docs/data

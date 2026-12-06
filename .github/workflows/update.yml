@@ -20,18 +20,18 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 180   # a refit can take a while; this only stops a hung run
+    env:
+      REFIT: ${{ inputs.refit && '--force' || '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          ref: main     # the newest data, even when this run waited behind another
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-
-      - name: Git identity
-        run: |
-          git config user.name "KA82205"
-          git config user.email "KA82205@users.noreply.github.com"
 
       - name: Download match history
         # the season in progress, whatever the source calls it ("2026", "2027-28"...);
@@ -39,16 +39,12 @@ jobs:
         run: python run.py fetch current
 
       - name: Save match history
-        run: |
-          git add -A data/raw
-          git diff --cached --quiet || git commit -m "Update MLS data $(date -u +%Y-%m-%d)"
-          git pull --rebase -q origin main
-          git push
+        run: bash .github/scripts/publish.sh "Update MLS data" "python run.py fetch current" data/raw
 
       - name: Refit once a season is complete
         # validates on the four most recent seasons, keeps those numbers for the
         # site, then fits on everything; does nothing until a new season is done
-        run: python run.py refit-if-due ${{ inputs.refit && '--force' || '' }}
+        run: python run.py refit-if-due $REFIT
 
       - name: Schedule, results and lineups
         run: python run.py ext
@@ -56,9 +52,5 @@ jobs:
       - name: Build site data
         run: python run.py site
 
-      - name: Commit results
-        run: |
-          git add -A data output config docs
-          git diff --cached --quiet || git commit -m "Update MLS forecast $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase -q origin main
-          git push
+      - name: Publish
+        run: bash .github/scripts/publish.sh "Update MLS forecast" "python run.py refit-if-due $REFIT && python run.py ext && python run.py site" data config output docs/data

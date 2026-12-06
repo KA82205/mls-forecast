@@ -15,7 +15,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 from mls import backtest as bt  # noqa: E402
 from mls import explain  # noqa: E402
@@ -180,6 +181,22 @@ def test_breakdown():
     b = explain.breakdown(mixed, p, "X", "Y", knockout=True)
     assert b["parts"]["attack"][0] > 0 and abs(b["parts"]["attack"][0] + b["parts"]["defence"][0]) < 1e-4
 
+def test_workflows():
+    """The data jobs publish whole folders, so no file the build writes is left out.
+
+    The live job once listed files one by one and missed data/history.json: the
+    first graded match left it unsaved, and every later run failed to publish.
+    """
+    wf = ROOT / ".github" / "workflows"
+    live, upd = (wf / "live.yml").read_text(), (wf / "update.yml").read_text()
+    assert (ROOT / ".github" / "scripts" / "publish.sh").exists()
+    assert 'publish.sh "Update live data"' in live and live.rstrip().endswith("data docs/data")
+    assert upd.rstrip().endswith("data config output docs/data")
+    for text in (live, upd):
+        assert "ref: main" in text and "pull --rebase" not in text
+        assert "checkout@v4" not in text and "setup-python@v5" not in text   # Node 20 is retired
+
+
 def test_watch():
     """How soon the data should be refreshed: often while a match is on or near, not at all otherwise."""
     from datetime import datetime, timedelta, timezone
@@ -231,6 +248,7 @@ def test_market():
 
 def main():
     test_playoff_formulas()
+    test_workflows()
     test_watch()
     test_market()
     test_breakdown()
