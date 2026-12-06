@@ -921,467 +921,6 @@
    }
   }
  },
- "401933722": {
-  "final": true,
-  "leaders": {
-   "18267": [],
-   "18986": []
-  },
-  "lineups": {
-   "away": {
-    "formation": "4-2-3-1",
-    "players": [
-     {
-      "id": "296695",
-      "n": "99",
-      "name": "Brian Schwake",
-      "off": false,
-      "on": false,
-      "place": 1,
-      "pos": "G",
-      "short": "B. Schwake",
-      "starter": true
-     },
-     {
-      "id": "290031",
-      "n": "3",
-      "name": "Maxwell Woledzi",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "CD-L",
-      "short": "M. Woledzi",
-      "starter": true
-     },
-     {
-      "id": "167061",
-      "n": "4",
-      "name": "Jeisson Palacios",
-      "off": true,
-      "on": false,
-      "place": 5,
-      "pos": "CD-R",
-      "short": "J. Palacios",
-      "starter": true
-     },
-     {
-      "id": "304120",
-      "n": "27",
-      "name": "Reed Baker-Whiting",
-      "off": true,
-      "on": false,
-      "place": 3,
-      "pos": "LB",
-      "short": "R. Baker-Whiting",
-      "starter": true
-     },
-     {
-      "id": "146355",
-      "n": "31",
-      "name": "Andy Nájar",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "RB",
-      "short": "A. Nájar",
-      "starter": true
-     },
-     {
-      "id": "174548",
-      "n": "10",
-      "name": "Hany Mukhtar",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "AM",
-      "short": "H. Mukhtar",
-      "starter": true
-     },
-     {
-      "id": "318341",
-      "n": "16",
-      "name": "Matthew Corcoran",
-      "off": true,
-      "on": false,
-      "place": 4,
-      "pos": "LM",
-      "short": "M. Corcoran",
-      "starter": true
-     },
-     {
-      "id": "315524",
-      "n": "8",
-      "name": "Patrick Yazbek",
-      "off": true,
-      "on": false,
-      "place": 8,
-      "pos": "RM",
-      "short": "P. Yazbek",
-      "starter": true
-     },
-     {
-      "id": "227627",
-      "n": "9",
-      "name": "Sam Surridge",
-      "off": false,
-      "on": false,
-      "place": 9,
-      "pos": "F",
-      "short": "S. Surridge",
-      "starter": true
-     },
-     {
-      "id": "323950",
-      "n": "11",
-      "name": "Elias Saad",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "AM-L",
-      "short": "E. Saad",
-      "starter": true
-     },
-     {
-      "id": "73200",
-      "n": "7",
-      "name": "Cristian Espinoza",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "AM-R",
-      "short": "C. Espinoza",
-      "starter": true
-     },
-     {
-      "id": "156217",
-      "n": "1",
-      "name": "Joe Willis",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "J. Willis",
-      "starter": false
-     },
-     {
-      "id": "313976",
-      "n": "37",
-      "name": "Ahmed Qasim",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "A. Qasim",
-      "starter": false
-     },
-     {
-      "id": "266454",
-      "n": "22",
-      "name": "Josh Bauer",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "J. Bauer",
-      "starter": false
-     },
-     {
-      "id": "310068",
-      "n": "41",
-      "name": "Warren Madrigal",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "W. Madrigal",
-      "starter": false
-     },
-     {
-      "id": "325936",
-      "n": "14",
-      "name": "Shakur Mohammed",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "S. Mohammed",
-      "starter": false
-     },
-     {
-      "id": "201353",
-      "n": "2",
-      "name": "Daniel Lovitz",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "D. Lovitz",
-      "starter": false
-     },
-     {
-      "id": "201136",
-      "n": "6",
-      "name": "Bryan Acosta",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "B. Acosta",
-      "starter": false
-     },
-     {
-      "id": "255501",
-      "n": "5",
-      "name": "Jack Maher",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "J. Maher",
-      "starter": false
-     },
-     {
-      "id": "290109",
-      "n": "20",
-      "name": "Edvard Tagseth",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "E. Tagseth",
-      "starter": false
-     }
-    ],
-    "team": "18986"
-   },
-   "home": {
-    "formation": "3-4-3",
-    "players": [
-     {
-      "id": "315972",
-      "n": "18",
-      "name": "Roman Celentano",
-      "off": false,
-      "on": false,
-      "place": 1,
-      "pos": "G",
-      "short": "R. Celentano",
-      "starter": true
-     },
-     {
-      "id": "309487",
-      "n": "6",
-      "name": "Julian Malatini",
-      "off": false,
-      "on": false,
-      "place": 5,
-      "pos": "CD",
-      "short": "J. Malatini",
-      "starter": true
-     },
-     {
-      "id": "236641",
-      "n": "24",
-      "name": "Kyle Smith",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "CD-L",
-      "short": "K. Smith",
-      "starter": true
-     },
-     {
-      "id": "249768",
-      "n": "12",
-      "name": "Miles Robinson",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "CD-R",
-      "short": "M. Robinson",
-      "starter": true
-     },
-     {
-      "id": "275106",
-      "n": "5",
-      "name": "Obinna Nwobodo",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "CM-L",
-      "short": "O. Nwobodo",
-      "starter": true
-     },
-     {
-      "id": "279180",
-      "n": "20",
-      "name": "Pavel Bucha",
-      "off": true,
-      "on": false,
-      "place": 7,
-      "pos": "CM-R",
-      "short": "P. Bucha",
-      "starter": true
-     },
-     {
-      "id": "259863",
-      "n": "3",
-      "name": "Tyrell Malacia",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "LM",
-      "short": "T. Malacia",
-      "starter": true
-     },
-     {
-      "id": "343937",
-      "n": "23",
-      "name": "David Doudera",
-      "off": true,
-      "on": false,
-      "place": 2,
-      "pos": "RM",
-      "short": "D. Doudera",
-      "starter": true
-     },
-     {
-      "id": "251694",
-      "n": "9",
-      "name": "Kévin Denkey",
-      "off": false,
-      "on": false,
-      "place": 9,
-      "pos": "F",
-      "short": "K. Denkey",
-      "starter": true
-     },
-     {
-      "id": "86436",
-      "n": "10",
-      "name": "Evander",
-      "off": true,
-      "on": false,
-      "place": 11,
-      "pos": "CF-L",
-      "short": "Evander",
-      "starter": true
-     },
-     {
-      "id": "249926",
-      "n": "16",
-      "name": "Tom Barlow",
-      "off": true,
-      "on": false,
-      "place": 10,
-      "pos": "CF-R",
-      "short": "T. Barlow",
-      "starter": true
-     },
-     {
-      "id": "363908",
-      "n": "11",
-      "name": "Samuel Gidi",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "S. Gidi",
-      "starter": false
-     },
-     {
-      "id": "362895",
-      "n": "22",
-      "name": "Gerardo Valenzuela",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "G. Valenzuela",
-      "starter": false
-     },
-     {
-      "id": "361138",
-      "n": "66",
-      "name": "Ender Echenique",
-      "off": true,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "E. Echenique",
-      "starter": false
-     },
-     {
-      "id": "159296",
-      "n": "2",
-      "name": "Alvas Powell",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "A. Powell",
-      "starter": false
-     },
-     {
-      "id": "287014",
-      "n": "70",
-      "name": "José Andrés Martínez",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "J. Martínez",
-      "starter": false
-     },
-     {
-      "id": "399987",
-      "n": "88",
-      "name": "Andrei Chirila",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "A. Chirila",
-      "starter": false
-     },
-     {
-      "id": "305664",
-      "n": "99",
-      "name": "Ayoub Jabbari",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "A. Jabbari",
-      "starter": false
-     },
-     {
-      "id": "388854",
-      "n": "17",
-      "name": "Kenji Mboma Dem",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "K. Mboma Dem",
-      "starter": false
-     },
-     {
-      "id": "242975",
-      "n": "13",
-      "name": "Evan Louro",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "E. Louro",
-      "starter": false
-     }
-    ],
-    "team": "18267"
-   }
-  }
- },
  "401933725": {
   "final": true,
   "leaders": {
@@ -2304,467 +1843,6 @@
    }
   }
  },
- "401933737": {
-  "final": true,
-  "leaders": {
-   "182": [],
-   "21300": []
-  },
-  "lineups": {
-   "away": {
-    "formation": "4-2-3-1",
-    "players": [
-     {
-      "id": "303693",
-      "n": "1",
-      "name": "Chris Brady",
-      "off": false,
-      "on": false,
-      "place": 1,
-      "pos": "G",
-      "short": "C. Brady",
-      "starter": true
-     },
-     {
-      "id": "400594",
-      "n": "4",
-      "name": "Mbekezeli Mbokazi",
-      "off": true,
-      "on": false,
-      "place": 6,
-      "pos": "CD-L",
-      "short": "M. Mbokazi",
-      "starter": true
-     },
-     {
-      "id": "218646",
-      "n": "21",
-      "name": "Andreas Hanche-Olsen",
-      "off": false,
-      "on": false,
-      "place": 5,
-      "pos": "CD-R",
-      "short": "A. Hanche-Olsen",
-      "starter": true
-     },
-     {
-      "id": "245068",
-      "n": "15",
-      "name": "Andrew Gutman",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "LB",
-      "short": "A. Gutman",
-      "starter": true
-     },
-     {
-      "id": "293671",
-      "n": "24",
-      "name": "Jonathan Dean",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "RB",
-      "short": "J. Dean",
-      "starter": true
-     },
-     {
-      "id": "259951",
-      "n": "7",
-      "name": "Maren Haile-Selassie",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "AM",
-      "short": "M. Haile-Selassie",
-      "starter": true
-     },
-     {
-      "id": "335605",
-      "n": "42",
-      "name": "D'Avilla Dje Tah",
-      "off": true,
-      "on": false,
-      "place": 4,
-      "pos": "LM",
-      "short": "D. Dje Tah",
-      "starter": true
-     },
-     {
-      "id": "193105",
-      "n": "6",
-      "name": "Anton Saletros",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "RM",
-      "short": "A. Saletros",
-      "starter": true
-     },
-     {
-      "id": "125824",
-      "n": "9",
-      "name": "Robert Lewandowski",
-      "off": false,
-      "on": false,
-      "place": 9,
-      "pos": "F",
-      "short": "R. Lewandowski",
-      "starter": true
-     },
-     {
-      "id": "210538",
-      "n": "19",
-      "name": "Jonathan Bamba",
-      "off": true,
-      "on": false,
-      "place": 11,
-      "pos": "AM-L",
-      "short": "J. Bamba",
-      "starter": true
-     },
-     {
-      "id": "186466",
-      "n": "11",
-      "name": "Philip Zinckernagel",
-      "off": true,
-      "on": false,
-      "place": 7,
-      "pos": "AM-R",
-      "short": "P. Zinckernagel",
-      "starter": true
-     },
-     {
-      "id": "195992",
-      "n": "17",
-      "name": "Robin Lod",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "R. Lod",
-      "starter": false
-     },
-     {
-      "id": "364592",
-      "n": "18",
-      "name": "Johan Gómez",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "J. Gómez",
-      "starter": false
-     },
-     {
-      "id": "233813",
-      "n": "3",
-      "name": "Jack Elliott",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "J. Elliott",
-      "starter": false
-     },
-     {
-      "id": "160971",
-      "n": "22",
-      "name": "Mauricio Pineda",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "M. Pineda",
-      "starter": false
-     },
-     {
-      "id": "399516",
-      "n": "2",
-      "name": "Leonardo Barroso",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "L. Barroso",
-      "starter": false
-     },
-     {
-      "id": "254291",
-      "n": "44",
-      "name": "Josh Cohen",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "J. Cohen",
-      "starter": false
-     },
-     {
-      "id": "254300",
-      "n": "5",
-      "name": "Samual Rogers",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "S. Rogers",
-      "starter": false
-     },
-     {
-      "id": "321363",
-      "n": "10",
-      "name": "André Franco",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "A. Franco",
-      "starter": false
-     },
-     {
-      "id": "305447",
-      "n": "23",
-      "name": "Anzor Mekvabishvili",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "A. Mekvabishvili",
-      "starter": false
-     }
-    ],
-    "team": "182"
-   },
-   "home": {
-    "formation": "4-2-3-1",
-    "players": [
-     {
-      "id": "221408",
-      "n": "1",
-      "name": "Kristijan Kahlina",
-      "off": false,
-      "on": false,
-      "place": 1,
-      "pos": "G",
-      "short": "K. Kahlina",
-      "starter": true
-     },
-     {
-      "id": "294222",
-      "n": "22",
-      "name": "Henry Kessler",
-      "off": true,
-      "on": false,
-      "place": 6,
-      "pos": "CD-L",
-      "short": "H. Kessler",
-      "starter": true
-     },
-     {
-      "id": "419242",
-      "n": "44",
-      "name": "Morrison Agyemang",
-      "off": false,
-      "on": false,
-      "place": 5,
-      "pos": "CD-R",
-      "short": "M. Agyemang",
-      "starter": true
-     },
-     {
-      "id": "172833",
-      "n": "15",
-      "name": "Harry Toffolo",
-      "off": true,
-      "on": false,
-      "place": 3,
-      "pos": "LB",
-      "short": "H. Toffolo",
-      "starter": true
-     },
-     {
-      "id": "156506",
-      "n": "14",
-      "name": "Nathan Byrne",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "RB",
-      "short": "N. Byrne",
-      "starter": true
-     },
-     {
-      "id": "268604",
-      "n": "16",
-      "name": "Pep Biel",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "AM",
-      "short": "P. Biel",
-      "starter": true
-     },
-     {
-      "id": "282755",
-      "n": "28",
-      "name": "Djibril Diani",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "LM",
-      "short": "D. Diani",
-      "starter": true
-     },
-     {
-      "id": "7567",
-      "n": "8",
-      "name": "Ashley Westwood",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "RM",
-      "short": "A. Westwood",
-      "starter": true
-     },
-     {
-      "id": "340698",
-      "n": "9",
-      "name": "Idan Toklomati",
-      "off": false,
-      "on": false,
-      "place": 9,
-      "pos": "F",
-      "short": "I. Toklomati",
-      "starter": true
-     },
-     {
-      "id": "193281",
-      "n": "10",
-      "name": "Allan Saint-Maximin",
-      "off": true,
-      "on": false,
-      "place": 11,
-      "pos": "AM-L",
-      "short": "A. Saint-Maximin",
-      "starter": true
-     },
-     {
-      "id": "312976",
-      "n": "11",
-      "name": "Liel Abada",
-      "off": true,
-      "on": false,
-      "place": 7,
-      "pos": "AM-R",
-      "short": "L. Abada",
-      "starter": true
-     },
-     {
-      "id": "405394",
-      "n": "37",
-      "name": "Rodolfo Aloko",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "R. Aloko",
-      "starter": false
-     },
-     {
-      "id": "419194",
-      "n": "35",
-      "name": "Will Cleary",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "W. Cleary",
-      "starter": false
-     },
-     {
-      "id": "176562",
-      "n": "6",
-      "name": "Abdoulaye Doucouré",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "A. Doucouré",
-      "starter": false
-     },
-     {
-      "id": "319014",
-      "n": "4",
-      "name": "Andrew Privett",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "A. Privett",
-      "starter": false
-     },
-     {
-      "id": "219661",
-      "n": "21",
-      "name": "Tyler Miller",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "T. Miller",
-      "starter": false
-     },
-     {
-      "id": "225609",
-      "n": "17",
-      "name": "Luca de la Torre",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "L. de la Torre",
-      "starter": false
-     },
-     {
-      "id": "246371",
-      "n": "13",
-      "name": "Brandt Bronico",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "B. Bronico",
-      "starter": false
-     },
-     {
-      "id": "383890",
-      "n": "25",
-      "name": "Tyger Smalls",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "T. Smalls",
-      "starter": false
-     },
-     {
-      "id": "271242",
-      "n": "23",
-      "name": "David Schnegg",
-      "off": false,
-      "on": true,
-      "place": 0,
-      "pos": "SUB",
-      "short": "D. Schnegg",
-      "starter": false
-     }
-    ],
-    "team": "21300"
-   }
-  }
- },
  "401937447": {
   "final": false,
   "leaders": {
@@ -2803,80 +1881,465 @@
   },
   "lineups": {}
  },
- "401937455": {
-  "final": false,
-  "leaders": {
-   "18267": [
-    {
-     "assists": 5,
-     "cat": "goalsLeaders",
-     "goals": 17,
-     "matches": 34,
-     "name": "Kévin Denkey"
-    },
-    {
-     "assists": 18,
-     "cat": "assistsLeaders",
-     "goals": 16,
-     "matches": 34,
-     "name": "Evander"
-    }
-   ],
-   "21300": [
-    {
-     "assists": 5,
-     "cat": "goalsLeaders",
-     "goals": 16,
-     "matches": 35,
-     "name": "Idan Toklomati"
-    },
-    {
-     "assists": 15,
-     "cat": "assistsLeaders",
-     "goals": 14,
-     "matches": 36,
-     "name": "Pep Biel"
-    }
-   ]
-  },
-  "lineups": {}
- },
  "401937600": {
   "final": false,
   "leaders": {
-   "185": [
-    {
-     "assists": 6,
-     "cat": "goalsLeaders",
-     "goals": 23,
-     "matches": 32,
-     "name": "Petar Musa"
-    },
-    {
-     "assists": 13,
-     "cat": "assistsLeaders",
-     "goals": 5,
-     "matches": 34,
-     "name": "Joaquín Valiente"
-    }
-   ],
-   "21812": [
-    {
-     "assists": 5,
-     "cat": "goalsLeaders",
-     "goals": 10,
-     "matches": 37,
-     "name": "Simon Becher"
-    },
-    {
-     "assists": 8,
-     "cat": "assistsLeaders",
-     "goals": 1,
-     "matches": 32,
-     "name": "Conrad Wallem"
-    }
-   ]
+   "185": [],
+   "21812": []
   },
-  "lineups": {}
+  "lineups": {
+   "away": {
+    "formation": "3-4-3",
+    "players": [
+     {
+      "id": "175906",
+      "n": "1",
+      "name": "Roman Bürki",
+      "off": false,
+      "on": false,
+      "place": 1,
+      "pos": "G",
+      "short": "R. Bürki",
+      "starter": true
+     },
+     {
+      "id": "198189",
+      "n": "32",
+      "name": "Timo Baumgartl",
+      "off": false,
+      "on": false,
+      "place": 5,
+      "pos": "CD",
+      "short": "T. Baumgartl",
+      "starter": true
+     },
+     {
+      "id": "296222",
+      "n": "21",
+      "name": "Dante Polvara",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "CD-L",
+      "short": "D. Polvara",
+      "starter": true
+     },
+     {
+      "id": "334716",
+      "n": "5",
+      "name": "Lukas MacNaughton",
+      "off": false,
+      "on": false,
+      "place": 6,
+      "pos": "CD-R",
+      "short": "L. MacNaughton",
+      "starter": true
+     },
+     {
+      "id": "304164",
+      "n": "24",
+      "name": "Daniel Edelman",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "CM-L",
+      "short": "D. Edelman",
+      "starter": true
+     },
+     {
+      "id": "220478",
+      "n": "8",
+      "name": "Christopher Durkin",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "CM-R",
+      "short": "C. Durkin",
+      "starter": true
+     },
+     {
+      "id": "252749",
+      "n": "14",
+      "name": "Tomas Totland",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LM",
+      "short": "T. Totland",
+      "starter": true
+     },
+     {
+      "id": "312934",
+      "n": "6",
+      "name": "Conrad Wallem",
+      "off": false,
+      "on": false,
+      "place": 2,
+      "pos": "RM",
+      "short": "C. Wallem",
+      "starter": true
+     },
+     {
+      "id": "288791",
+      "n": "9",
+      "name": "Rafael Navarro",
+      "off": false,
+      "on": false,
+      "place": 9,
+      "pos": "F",
+      "short": "R. Navarro",
+      "starter": true
+     },
+     {
+      "id": "239736",
+      "n": "23",
+      "name": "Alexandru Matan",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "CF-L",
+      "short": "A. Matan",
+      "starter": true
+     },
+     {
+      "id": "208341",
+      "n": "11",
+      "name": "Simon Becher",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "CF-R",
+      "short": "S. Becher",
+      "starter": true
+     },
+     {
+      "id": "359707",
+      "n": "42",
+      "name": "Damion Downs",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "D. Downs",
+      "starter": false
+     },
+     {
+      "id": "419163",
+      "n": "18",
+      "name": "Charles-Emile Brunet",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "C. Brunet",
+      "starter": false
+     },
+     {
+      "id": "387925",
+      "n": "4",
+      "name": "Mamadou Fall",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "M. Fall",
+      "starter": false
+     },
+     {
+      "id": "178054",
+      "n": "39",
+      "name": "Benjamin Lundt",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "B. Lundt",
+      "starter": false
+     },
+     {
+      "id": "381750",
+      "n": "91",
+      "name": "Zach Zengue",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "Z. Zengue",
+      "starter": false
+     },
+     {
+      "id": "355253",
+      "n": "27",
+      "name": "Fallou Fall",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "F. Fall",
+      "starter": false
+     },
+     {
+      "id": "308481",
+      "n": "99",
+      "name": "Jaziel Orozco",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "J. Orozco",
+      "starter": false
+     },
+     {
+      "id": "297256",
+      "n": "77",
+      "name": "Jeong Sang-Bin",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "J. Sang-Bin",
+      "starter": false
+     },
+     {
+      "id": "289938",
+      "n": "7",
+      "name": "Tomas Ostrak",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "T. Ostrak",
+      "starter": false
+     }
+    ],
+    "team": "21812"
+   },
+   "home": {
+    "formation": "3-4-2-1",
+    "players": [
+     {
+      "id": "243832",
+      "n": "42",
+      "name": "Daniel",
+      "off": false,
+      "on": false,
+      "place": 1,
+      "pos": "G",
+      "short": "Daniel",
+      "starter": true
+     },
+     {
+      "id": "268731",
+      "n": "3",
+      "name": "Osaze Urhoghide",
+      "off": false,
+      "on": false,
+      "place": 5,
+      "pos": "CD",
+      "short": "O. Urhoghide",
+      "starter": true
+     },
+     {
+      "id": "356357",
+      "n": "32",
+      "name": "Nolan Norris",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "CD-L",
+      "short": "N. Norris",
+      "starter": true
+     },
+     {
+      "id": "219275",
+      "n": "18",
+      "name": "Shaq Moore",
+      "off": false,
+      "on": false,
+      "place": 6,
+      "pos": "CD-R",
+      "short": "S. Moore",
+      "starter": true
+     },
+     {
+      "id": "157285",
+      "n": "17",
+      "name": "Ramiro",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "CM-L",
+      "short": "Ramiro",
+      "starter": true
+     },
+     {
+      "id": "380441",
+      "n": "55",
+      "name": "Kaick",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "CM-R",
+      "short": "Kaick",
+      "starter": true
+     },
+     {
+      "id": "362657",
+      "n": "6",
+      "name": "Ran Binyamin",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LM",
+      "short": "R. Binyamin",
+      "starter": true
+     },
+     {
+      "id": "312876",
+      "n": "14",
+      "name": "Herman Johansson",
+      "off": false,
+      "on": false,
+      "place": 2,
+      "pos": "RM",
+      "short": "H. Johansson",
+      "starter": true
+     },
+     {
+      "id": "277128",
+      "n": "9",
+      "name": "Petar Musa",
+      "off": false,
+      "on": false,
+      "place": 9,
+      "pos": "F",
+      "short": "P. Musa",
+      "starter": true
+     },
+     {
+      "id": "381038",
+      "n": "7",
+      "name": "Daniel Job",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "CF-L",
+      "short": "D. Job",
+      "starter": true
+     },
+     {
+      "id": "359922",
+      "n": "21",
+      "name": "Joaquín Valiente",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "CF-R",
+      "short": "J. Valiente",
+      "starter": true
+     },
+     {
+      "id": "318373",
+      "n": "77",
+      "name": "Bernard Kamungo",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "B. Kamungo",
+      "starter": false
+     },
+     {
+      "id": "348870",
+      "n": "23",
+      "name": "Logan Farrington",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "L. Farrington",
+      "starter": false
+     },
+     {
+      "id": "285201",
+      "n": "10",
+      "name": "Santiago Moreno",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "S. Moreno",
+      "starter": false
+     },
+     {
+      "id": "251801",
+      "n": "5",
+      "name": "Lalas Abubakar",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "L. Abubakar",
+      "starter": false
+     },
+     {
+      "id": "297142",
+      "n": "8",
+      "name": "Patrickson Delgado",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "P. Delgado",
+      "starter": false
+     },
+     {
+      "id": "233460",
+      "n": "25",
+      "name": "Sebastien Ibeagha",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "S. Ibeagha",
+      "starter": false
+     },
+     {
+      "id": "283864",
+      "n": "12",
+      "name": "Christian Cappis",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "C. Cappis",
+      "starter": false
+     },
+     {
+      "id": "303555",
+      "n": "40",
+      "name": "Jonathan Sirois",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "J. Sirois",
+      "starter": false
+     },
+     {
+      "id": "348652",
+      "n": "28",
+      "name": "Samuel Sarver",
+      "off": false,
+      "on": false,
+      "place": 0,
+      "pos": "SUB",
+      "short": "S. Sarver",
+      "starter": false
+     }
+    ],
+    "team": "185"
+   }
+  }
  }
 }

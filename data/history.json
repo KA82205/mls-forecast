@@ -1,4 +1,35 @@
 {
+ "401937455": {
+  "adv": [
+   0.6305,
+   0.3695
+  ],
+  "away": "CIN",
+  "date": "2026-12-06",
+  "et": false,
+  "home": "CLT",
+  "id": "401937455",
+  "knockout": true,
+  "made": "2026-12-06T13:40+00:00",
+  "p": [
+   0.5127,
+   0.2117,
+   0.2756
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "East Conference Semifinal",
+  "score": [
+   3,
+   1
+  ],
+  "season": "2026",
+  "winner": "CLT",
+  "xg": [
+   2.21,
+   1.6
+  ]
+ },
  "401937601": {
   "adv": [
    0.5033,

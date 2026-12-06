@@ -996,14 +996,14 @@
   },
   "20261205": {
    "complete": true,
-   "fetched": "2026-12-06T13:40+00:00",
+   "fetched": "2026-12-06T21:20+00:00",
    "ids": [
     "401937601"
    ]
   },
   "20261206": {
    "complete": false,
-   "fetched": "2026-12-06T13:40+00:00",
+   "fetched": "2026-12-06T21:20+00:00",
    "ids": [
     "401937447",
     "401937455",
@@ -2346,31 +2346,104 @@
   "401937455": {
    "away": {
     "abbr": "CIN",
-    "advance": null,
+    "advance": false,
     "id": "18267",
     "pens": null,
-    "score": null,
+    "score": 1,
     "winner": false
    },
    "city": "Charlotte, North Carolina",
-   "clock": "0'",
+   "clock": "90'+5'",
    "conference": "East",
    "date": "2026-12-06T17:00Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "12'",
+     "player": "J. Malatini",
+     "player_id": "309487",
+     "sec": 674.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "yellow",
+     "min": "42'",
+     "player": "N. Byrne",
+     "player_id": "156506",
+     "sec": 2511.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "yellow",
+     "min": "59'",
+     "player": "J. Martínez",
+     "player_id": "287014",
+     "sec": 3490.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "goal",
+     "min": "64'",
+     "player": "A. Saint-Maximin",
+     "player_id": "193281",
+     "sec": 3786.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "red",
+     "min": "72'",
+     "player": "J. Malatini",
+     "player_id": "309487",
+     "sec": 4320.0,
+     "shootout": false,
+     "team": "18267"
+    },
+    {
+     "kind": "goal",
+     "min": "74'",
+     "player": "R. Aloko",
+     "player_id": "405394",
+     "sec": 4409.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "goal",
+     "min": "89'",
+     "player": "P. Biel",
+     "player_id": "268604",
+     "sec": 5317.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+4'",
+     "player": "K. Denkey",
+     "player_id": "251694",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "18267"
+    }
+   ],
    "home": {
     "abbr": "CLT",
-    "advance": null,
+    "advance": true,
     "id": "21300",
     "pens": null,
-    "score": null,
-    "winner": false
+    "score": 3,
+    "winner": true
    },
    "id": "401937455",
-   "period": null,
+   "period": 2,
    "round": "SF",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Bank of America Stadium"
   },
   "401937600": {
@@ -2379,28 +2452,47 @@
     "advance": null,
     "id": "21812",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Toyota Stadium",
-   "clock": "0'",
+   "clock": "25'",
    "conference": "West",
    "date": "2026-12-06T20:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "11'",
+     "player": "C. Wallem",
+     "player_id": "312934",
+     "sec": 607.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "24'",
+     "player": "D. Job",
+     "player_id": "381038",
+     "sec": 1387.0,
+     "shootout": false,
+     "team": "185"
+    }
+   ],
    "home": {
     "abbr": "DAL",
     "advance": null,
     "id": "185",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401937600",
-   "period": null,
+   "period": 1,
    "round": "SF",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Toyota Stadium"
   },
   "401937601": {
