@@ -996,14 +996,14 @@
   },
   "20261205": {
    "complete": true,
-   "fetched": "2026-12-06T21:20+00:00",
+   "fetched": "2026-12-06T23:01+00:00",
    "ids": [
     "401937601"
    ]
   },
   "20261206": {
    "complete": false,
-   "fetched": "2026-12-06T21:20+00:00",
+   "fetched": "2026-12-06T23:01+00:00",
    "ids": [
     "401937447",
     "401937455",
@@ -2449,14 +2449,14 @@
   "401937600": {
    "away": {
     "abbr": "STL",
-    "advance": null,
+    "advance": true,
     "id": "21812",
     "pens": null,
-    "score": 0,
-    "winner": false
+    "score": 2,
+    "winner": true
    },
    "city": "Toyota Stadium",
-   "clock": "25'",
+   "clock": "90'+11'",
    "conference": "West",
    "date": "2026-12-06T20:30Z",
    "details": [
@@ -2477,22 +2477,85 @@
      "sec": 1387.0,
      "shootout": false,
      "team": "185"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'",
+     "player": "R. Navarro",
+     "player_id": "288791",
+     "sec": 2641.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "48'",
+     "player": "R. Binyamin",
+     "player_id": "362657",
+     "sec": 2836.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "red",
+     "min": "65'",
+     "player": "O. Urhoghide",
+     "player_id": "268731",
+     "sec": 3860.0,
+     "shootout": false,
+     "team": "185"
+    },
+    {
+     "kind": "goal",
+     "min": "68'",
+     "player": "D. Polvara",
+     "player_id": "296222",
+     "sec": 4025.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "goal",
+     "min": "77'",
+     "player": "S. Becher",
+     "player_id": "208341",
+     "sec": 4583.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "89'",
+     "player": "T. Baumgartl",
+     "player_id": "198189",
+     "sec": 5297.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+2'",
+     "player": "C. Cappis",
+     "player_id": "283864",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "185"
     }
    ],
    "home": {
     "abbr": "DAL",
-    "advance": null,
+    "advance": false,
     "id": "185",
     "pens": null,
     "score": 0,
     "winner": false
    },
    "id": "401937600",
-   "period": 1,
+   "period": 2,
    "round": "SF",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Toyota Stadium"
   },
   "401937601": {
