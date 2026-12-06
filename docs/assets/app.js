@@ -9,7 +9,7 @@
   const extra = {};             // event id -> lineups, stats and event feed from the match feed
   let roundTab = null;
   let sort = { key: 'power', desc: false };
-  let H = null, hLoading = false;                       // history.json, loaded when the tab opens
+  let H = null, hLoading = false, hStale = false;      // history.json, loaded when the tab opens
   const hist = { src: null, team: 'all', month: null };
   let timers = [];
   let lastRender = '';
@@ -18,6 +18,10 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const pct = x => (x == null ? '' : x > 0 && x < 0.005 ? '<1' : x < 1 && x >= 0.995 ? '>99' : String(Math.round(x * 100)));
+  /* One side of a two-way split (who advances): whole numbers, unless both sides would read the
+     same. Then one decimal, so a 50.3–49.7 lean does not read as a dead heat. */
+  const pct2 = (x, other) => (x != null && other != null && pct(x) === pct(other) && Math.abs(x - other) >= 0.0005
+    ? (x * 100).toFixed(1) : pct(x));
   const T = abbr => D.teams[abbr] || { abbr, short: abbr, name: abbr };
   const fDay = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
   const fDow = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
@@ -212,12 +216,13 @@
     const ko = isKO(v);
     const side = (t, away) => {
       const adv = v.fc ? (ko ? (away ? v.fc.away_advance : v.fc.home_advance) : (away ? v.fc.away_win : v.fc.home_win)) : null;
+      const shown = ko && v.fc ? pct2(adv, away ? v.fc.home_advance : v.fc.away_advance) : pct(adv);
       let line = '';
       if (ph === 'post') {
         if (v.winner === t.abbr) line = !ko ? '<b>Won</b>' : v.round === FMT().final.key ? '<b>Champions</b>' : '<b>Through</b>';
         else if (!ko && !v.winner && v.score[0] != null) line = '<b>Draw</b>';
-        else if (adv != null) line = `<b>${pct(adv)}%</b> pre-match`;
-      } else if (adv != null) line = `<b>${pct(adv)}%</b> ${isLive(v) ? 'pre-match' : ko ? 'to advance' : 'to win'}`;
+        else if (adv != null) line = `<b>${shown}%</b> pre-match`;
+      } else if (adv != null) line = `<b>${shown}%</b> ${isLive(v) ? 'pre-match' : ko ? 'to advance' : 'to win'}`;
       return `<div class="scarf__end${away ? ' scarf__end--away' : ''}">
         <span class="patch">${crest(t.abbr)}</span>
         <strong class="scarf__abbr">${esc(t.abbr)}</strong>
@@ -251,12 +256,12 @@
     if (!fc) return '';
     const ko = isKO(v);
     const hp = ko ? fc.home_advance : fc.home_win, ap = ko ? fc.away_advance : fc.away_win;
-    const fav = hp >= ap ? [v.home, hp] : [v.away, ap];
+    const fav = hp >= ap ? [v.home, hp, ap] : [v.away, ap, hp];
     const s = fc.scores && fc.scores[0];
     const pre = v.state === 'pre';
     return `<div class="lockbox">
       <div class="lockbox__top"><span class="tag tag--accent stamp">${ICON.lock} Pre-match forecast</span><span class="tag tag--muted">${pre ? 'Locks at kickoff' : 'Locked · ' + esc(fClock.format(new Date(v.date)))}</span></div>
-      <div class="lockbox__line"><span>${esc(v.home)} <b>${fc.home_xg.toFixed(1)}</b> : <b>${fc.away_xg.toFixed(1)}</b> ${esc(v.away)} <span class="cap">expected goals</span></span><span><b>${esc(fav[0])} ${pct(fav[1])}%</b> ${ko ? 'to advance' : `to win · draw ${pct(fc.draw)}%`}</span></div>
+      <div class="lockbox__line"><span>${esc(v.home)} <b>${fc.home_xg.toFixed(1)}</b> : <b>${fc.away_xg.toFixed(1)}</b> ${esc(v.away)} <span class="cap">expected goals</span></span><span><b>${esc(fav[0])} ${ko ? pct2(fav[1], fav[2]) : pct(fav[1])}%</b> ${ko ? 'to advance' : `to win · draw ${pct(fc.draw)}%`}</span></div>
       ${pre && s ? `<div class="cap">Most likely score ${s.h}–${s.a} (${pct(s.p)}%)</div>` : ''}
     </div>`;
   }
@@ -267,10 +272,10 @@
       const lost = v.state === 'post' && v.winner && v.winner !== t.abbr;
       const val = scored
         ? `${v.score[i] ?? 0}${v.pens[i] != null ? `<small>(${v.pens[i]})</small>` : ''}`
-        : (v.fc ? `${pct(isKO(v) ? (i ? v.fc.away_advance : v.fc.home_advance) : (i ? v.fc.away_win : v.fc.home_win))}<small>%</small>` : '');
+        : (v.fc ? `${isKO(v) ? pct2(i ? v.fc.away_advance : v.fc.home_advance, i ? v.fc.home_advance : v.fc.away_advance) : pct(i ? v.fc.away_win : v.fc.home_win)}<small>%</small>` : '');
       return `<div class="fx__row${lost ? ' is-out' : ''}">${crest(t.abbr)}<span class="fx__team">${esc(t.abbr)}${i === 0 ? ' <span class="pill">Home</span>' : ''}</span><span class="fx__val">${val}</span></div>`;
     };
-    const pb = v.fc && v.state === 'pre' ? (isKO(v) ? twoBar(v.fc.home_advance, `Chance to advance: ${v.h.short} ${pct(v.fc.home_advance)}%, ${v.a.short} ${pct(v.fc.away_advance)}%`, v.id + ':fx')
+    const pb = v.fc && v.state === 'pre' ? (isKO(v) ? twoBar(v.fc.home_advance, `Chance to advance: ${v.h.short} ${pct2(v.fc.home_advance, v.fc.away_advance)}%, ${v.a.short} ${pct2(v.fc.away_advance, v.fc.home_advance)}%`, v.id + ':fx')
       : `<div class="bar bar--thin" role="img" aria-label="${esc(v.h.short)} ${pct(v.fc.home_win)}%, draw ${pct(v.fc.draw)}%, ${esc(v.a.short)} ${pct(v.fc.away_win)}%"><i class="b-home" style="flex:${v.fc.home_win} 1 0"></i><i class="b-draw" style="flex:${v.fc.draw} 1 0"></i><i class="b-away" style="flex:${v.fc.away_win} 1 0"></i></div>`) : '';
     return `<article class="fx" style="${tv(v.home, v.away)}">
       <div class="fx__meta"><span class="tag ${isLive(v) ? 'tag--live' : 'tag--muted'}">${isLive(v) ? '<span class="dot"></span>' : ''}${esc(statusLabel(v))}</span><span class="tag tag--muted">${scored ? 'Score' : isKO(v) ? 'To advance' : 'To win'}</span></div>
@@ -363,9 +368,12 @@
       } else if (done || (s.best_of > 1 && (s.wins[0] + s.wins[1]) > 0)) {
         if (s.best_of > 1) val = String(s.wins[i]);
         else if (g) val = `${g.score[i] ?? ''}${g.pens[i] != null ? ` <small>(${g.pens[i]})</small>` : ''}`;
-      } else if (s.prob) val = `${pct(s.prob[i])}<small>%</small>`;
+      } else if (s.prob) {                     // a decimal, when there is one, takes the place of the % sign
+        const [whole, dec] = pct2(s.prob[i], s.prob[1 - i]).split('.');
+        val = `${whole}<small>${dec ? '.' + dec : '%'}</small>`;
+      }
       const out = done && winner !== ab;
-      return `<div class="slot__row${out ? ' is-out' : ''}">${crest(ab)}<span class="slot__abbr">${esc(ab)}<small>${s.seeds[i] ?? ''}</small></span><span class="slot__val">${val}</span></div>`;
+      return `<div class="slot__row${out ? ' is-out' : ''}">${crest(ab)}<span class="slot__abbr">${esc(ab)}<small>${s.seeds[i] ?? ''}</small></span><span class="slot__val${val.includes('<small>.') ? ' is-dec' : ''}">${val}</span></div>`;
     };
     let meta = '';
     if (inPlay) meta = `Live · ${esc(L.clock || '')}`;
@@ -556,14 +564,15 @@
   const viewStandings = () => standingsSection(true);
 
   /* ------------------------------------------------------------- history */
+  /* Loaded when the tab opens, and again in the background after each data update. */
   async function loadHistory() {
-    if (H || hLoading) return;
+    if ((H && !hStale) || hLoading) return;
     hLoading = true;
     try {
-      const r = await fetch('data/history.json?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
+      const r = await fetch('data/history.json?t=' + encodeURIComponent(D.updated || Date.now()), { cache: 'no-store' });
       if (r.ok) H = await r.json();
-    } catch (err) { /* shown as unavailable */ }
-    hLoading = false;
+    } catch (err) { /* keep what is shown */ }
+    hLoading = false; hStale = false;
     if (!H) H = { published: [], failed: true };
     rerender();
   }
@@ -581,10 +590,12 @@
         res: et ? 1 : r[8] > r[9] ? 0 : r[8] === r[9] ? 1 : 2, ko: r[10].includes('k') };
     });
   }
+  /* The outcome the forecast favoured, or null when two outcomes shared the top: a toss-up. */
+  const topPick = p => { const mx = Math.max(...p); return p.filter(x => x === mx).length > 1 ? null : p.indexOf(mx); };
   function score(rows, base) {
     const n = rows.length;
     if (!n) return null;
-    let brier = 0, ll = 0, rps = 0, top = 0, onres = 0, bb = 0, bl = 0, gErr = 0, gN = 0, advN = 0, advOk = 0;
+    let brier = 0, ll = 0, rps = 0, top = 0, even = 0, onres = 0, bb = 0, bl = 0, gErr = 0, gN = 0, advN = 0, advOk = 0;
     const one = (p, r) => {
       const y = [0, 0, 0]; y[r] = 1;
       const b = p.reduce((s, v, k) => s + (v - y[k]) ** 2, 0);
@@ -594,12 +605,13 @@
     rows.forEach(r => {
       const [b, l, q] = one(r.p, r.res);
       brier += b; ll += l; rps += q; onres += r.p[r.res];
-      if (r.p.indexOf(Math.max(...r.p)) === r.res) top++;
+      const pick = topPick(r.p);
+      if (pick == null) even++; else if (pick === r.res) top++;
       if (base) { const [b2, l2] = one(base, r.res); bb += b2; bl += l2; }
       if (!r.et && r.xg) { gErr += Math.abs(r.xg[0] - r.g[0]) + Math.abs(r.xg[1] - r.g[1]); gN += 2; }
-      if (r.ko && r.adv && r.winner) { advN++; if ((r.winner === r.home ? r.adv[0] : r.adv[1]) > 0.5) advOk++; }
+      if (r.ko && r.adv && r.winner && r.adv[0] !== r.adv[1]) { advN++; if ((r.winner === r.home) === (r.adv[0] > r.adv[1])) advOk++; }
     });
-    return { n, top, brier: brier / n, ll: ll / n, rps: rps / n, onres: onres / n, bb: base ? bb / n : null, bl: base ? bl / n : null,
+    return { n, top, even, brier: brier / n, ll: ll / n, rps: rps / n, onres: onres / n, bb: base ? bb / n : null, bl: base ? bl / n : null,
       goals: gN ? gErr / gN : null, advN, advOk };
   }
   function calibRows(rows) {
@@ -618,6 +630,7 @@
   function viewHistory() {
     const head = `<div class="section__head"><h1 class="h2" id="hi-h">History</h1><p class="cap">What the model said before each match, against what happened.</p></div>`;
     if (!H) { loadHistory(); return `<section class="section" style="margin-top:36px" aria-labelledby="hi-h">${head}<p class="loading">Loading the record…</p></section>`; }
+    if (hStale) loadHistory();
     if (H.failed) return `<section class="section" style="margin-top:36px" aria-labelledby="hi-h">${head}<p class="empty">The record could not be loaded. Reload the page to try again.</p></section>`;
     const seasons = ((H.replay || {}).seasons || []).slice().reverse();
     const srcs = ['published', ...seasons];
@@ -641,12 +654,12 @@
     const f3 = x => (x == null ? '–' : x.toFixed(3));
     const tiles = sc ? `<div class="tiles">
       ${tile('Matches graded', sc.n.toLocaleString(), rows.length ? `${esc(shortDate(rows[0].date))} to ${esc(shortDate(rows[rows.length - 1].date))}` : '')}
-      ${tile('Top pick right', pct(sc.top / sc.n) + '%', `${sc.top} of ${sc.n}. Draws are rarely the top pick.`)}
+      ${tile('Top pick right', sc.n > sc.even ? pct(sc.top / (sc.n - sc.even)) + '%' : '–', `${sc.top} of ${sc.n - sc.even}.${sc.even ? ` ${sc.even} toss-up${sc.even > 1 ? 's' : ''} not counted.` : ''} Draws are rarely the top pick.`)}
       ${tile('Chance on the result', pct(sc.onres) + '%', 'Average probability given to what happened.')}
       ${tile('Brier score', f3(sc.brier), sc.bb != null ? `Base rates alone: ${f3(sc.bb)}` : 'Lower is better.')}
       ${tile('Log loss', f3(sc.ll), sc.bl != null ? `Base rates alone: ${f3(sc.bl)}` : 'Lower is better.')}
       ${tile('Goals error', sc.goals != null ? sc.goals.toFixed(2) : '–', 'Expected goals against goals scored, per team.')}
-      ${sc.advN ? tile('Advance calls', `${sc.advOk} of ${sc.advN}`, 'Playoff ties where the side over 50% went through.') : ''}
+      ${sc.advN ? tile('Advance calls', `${sc.advOk} of ${sc.advN}`, 'Playoff ties where the side favoured to advance went through.') : ''}
     </div>` : `<p class="empty">${pub ? 'No published forecast has been graded yet. Forecasts are archived from kickoff and graded when each match is final, so the first ones arrive after the next full time.' : 'No matches for this selection.'}</p>`;
     // match list, month by month
     const months = [...new Set(rows.map(r => r.date.slice(0, 7)))];
@@ -657,16 +670,17 @@
     const list = rows.filter(r => r.date.slice(0, 7) === hist.month).slice().reverse();
     const resName = r => (r.res === 0 ? `${r.home} win` : r.res === 2 ? `${r.away} win` : 'Draw');
     const trs = list.map(r => {
-      const top = r.p.indexOf(Math.max(...r.p)) === r.res;
+      const pick = topPick(r.p);
       const extra = r.pens ? ` <small>(${r.pens[0]}–${r.pens[1]} pens)</small>` : r.et ? ' <small>(aet)</small>' : '';
-      const adv = r.ko && r.adv && r.winner ? `<small class="hadv">${esc(r.winner)} through · had ${pct(r.winner === r.home ? r.adv[0] : r.adv[1])}%</small>` : '';
+      const won = r.winner === r.home ? 0 : 1;
+      const adv = r.ko && r.adv && r.winner ? `<small class="hadv">${esc(r.winner)} through · had ${pct2(r.adv[won], r.adv[1 - won])}%</small>` : '';
       return `<tr style="${tv(r.home, r.away)}">
         <td>${esc(shortDate(r.date))}</td>
         <td style="text-align:left"><span class="hmatch">${crest(r.home)}<b>${esc(r.home)}</b><span class="hscore">${r.g[0]}–${r.g[1]}${extra}</span><b>${esc(r.away)}</b>${crest(r.away)}</span>${adv}</td>
         <td><span class="hfc"><span>${pct(r.p[0])}</span><span class="bar bar--mini" role="img" aria-label="Forecast: ${esc(r.home)} ${pct(r.p[0])}%, draw ${pct(r.p[1])}%, ${esc(r.away)} ${pct(r.p[2])}%"><i class="b-home" style="flex:${r.p[0]} 1 0"></i><i class="b-draw" style="flex:${r.p[1]} 1 0"></i><i class="b-away" style="flex:${r.p[2]} 1 0"></i></span><span>${pct(r.p[2])}</span></span><small class="hdraw">draw ${pct(r.p[1])}%</small></td>
         <td style="text-align:left">${esc(resName(r))}${r.ko ? ' <span class="pill">Playoff</span>' : ''}</td>
         <td>${pct(r.p[r.res])}%</td>
-        <td><span class="hpick ${top ? 'is-ok' : 'is-miss'}">${top ? 'Right' : 'Wrong'}</span></td>
+        <td><span class="hpick ${pick == null ? 'is-even' : pick === r.res ? 'is-ok' : 'is-miss'}">${pick == null ? 'Toss-up' : pick === r.res ? 'Right' : 'Wrong'}</span></td>
       </tr>`;
     }).join('');
     const nav = months.length ? `<div class="hist-nav">
@@ -695,9 +709,10 @@
     <section class="section" aria-labelledby="hs-h">
       <h2 class="h3" id="hs-h" style="margin-bottom:10px">How the record is scored</h2>
       <div class="prose">
-        <p>Every match is graded on its result after 90 minutes: home win, draw or away win. A playoff match that went to extra time or penalties was level after 90, so it counts as a draw here; who went through is graded separately in the advance calls.</p>
+        <p>Every match is graded on its result after 90 minutes: home win, draw or away win. A playoff match that went to extra time or penalties was level after 90, so it counts as a draw here; who went through is graded separately in the advance calls: right when the side the model favoured to advance went through, however slight the lean. A tie the model split exactly evenly is a toss-up and is not counted either way.</p>
         <ul>
-          <li><b>Top pick right:</b> the outcome with the highest probability happened. A model can be well calibrated and still miss often, because the favourite in soccer usually has well under a 60% chance.</li>
+          <li><b>Top pick right:</b> the outcome with the highest probability happened. A model can be well calibrated and still miss often, because the favourite in soccer usually has well under a 60% chance. When two outcomes share the highest probability, the match is a toss-up and is left out of this count.</li>
+          <li><b>Close calls:</b> a 50.3% favourite that goes through counts as a right call, but the Brier score and log loss give it almost no credit, the same as a coin flip. That is why the record leans on those scores rather than on calls.</li>
           <li><b>Chance on the result:</b> the average probability the forecast gave to what actually happened.</li>
           <li><b>Brier score:</b> the squared gap between the three probabilities and what happened (1 for the result, 0 for the others), summed and averaged. 0 is perfect; lower is better.</li>
           <li><b>Log loss:</b> minus the log of the probability given to the result, averaged. It punishes confident misses hardest. Lower is better.</li>
@@ -1011,7 +1026,9 @@
     else {
       note = Date.now() - q.at > 60e3 ? `Prices paused. Last read at ${esc(fClock.format(new Date(q.at)))}.` : 'Prices update every few seconds.';
       if (q.kind === 'advance') {
-        const t = q.p.home + q.p.away, [h, a] = wholeShares([q.p.home, q.p.away]);
+        const t = q.p.home + q.p.away;
+        let [h, a] = wholeShares([q.p.home, q.p.away]);
+        if (h === a && Math.abs(q.p.home - q.p.away) / t >= 0.001) [h, a] = [(q.p.home / t * 100).toFixed(1), (q.p.away / t * 100).toFixed(1)];
         body = `<div class="advance">${side(h, q.p.home / t, `${v.h.short} to advance`)}<span></span>${side(a, q.p.away / t, `${v.a.short} to advance`)}</div>
           ${twoBar(q.p.home / t, `Market odds to advance: ${v.h.short} ${h}%, ${v.a.short} ${a}%`, v.id + ':pm')}`;
       } else {
@@ -1106,8 +1123,8 @@
     }
     return `<section class="card block" aria-labelledby="fc-h" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="fc-h">Pre-match forecast</h2><span class="tag ${pre ? 'tag--muted' : 'tag--accent'} stamp">${ICON.lock} ${pre ? 'Locks at kickoff' : 'Locked at kickoff · ' + esc(fClock.format(new Date(v.date)))}</span></div>
-      <div class="advance"><div class="advance__side"><span class="advance__pct">${pct(fc.home_advance)}%</span><span class="advance__lab">${esc(v.h.short)} to advance</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct(fc.away_advance)}%</span><span class="advance__lab">${esc(v.a.short)} to advance</span></div></div>
-      ${twoBar(fc.home_advance, `Chance to advance: ${v.h.short} ${pct(fc.home_advance)}%, ${v.a.short} ${pct(fc.away_advance)}%`, v.id + ':pre')}
+      <div class="advance"><div class="advance__side"><span class="advance__pct">${pct2(fc.home_advance, fc.away_advance)}%</span><span class="advance__lab">${esc(v.h.short)} to advance</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct2(fc.away_advance, fc.home_advance)}%</span><span class="advance__lab">${esc(v.a.short)} to advance</span></div></div>
+      ${twoBar(fc.home_advance, `Chance to advance: ${v.h.short} ${pct2(fc.home_advance, fc.away_advance)}%, ${v.a.short} ${pct2(fc.away_advance, fc.home_advance)}%`, v.id + ':pre')}
       <div><p class="cap" style="margin-bottom:8px">After 90 minutes${fc.extra_time ? ', before extra time and penalties' : ', before penalties'}</p>${wdlBar(fc.home_win, fc.draw, fc.away_win, v.home, v.away)}</div>
       <dl class="kv" style="margin:0">
         <div><dt>Expected goals</dt><dd>${fc.home_xg.toFixed(2)} – ${fc.away_xg.toFixed(2)}</dd></div>
@@ -1494,7 +1511,7 @@
   async function refreshData() {
     try {
       const next = await loadData();
-      if (next.updated !== D.updated) { D = next; setStamp(); setNav(); rerender(); }
+      if (next.updated !== D.updated) { D = next; hStale = !!H && !H.failed; if (H && H.failed) H = null; setStamp(); setNav(); rerender(); }
     } catch (err) { /* keep the current data */ }
     timers.push(setTimeout(refreshData, matches().some(isLive) ? 180e3 : 900e3));
   }
@@ -1507,7 +1524,7 @@
     const el = document.getElementById('stamp');
     if (el) el.textContent = `Updated ${fDay.format(new Date(D.updated))}, ${fClock.format(new Date(D.updated))}`;
   }
-  window.MLSForecast = { lines, fieldPair, shirtPair, phase, wholeShares };   // for tests
+  window.MLSForecast = { lines, fieldPair, shirtPair, phase, wholeShares, pct2, topPick };   // for tests
   loadData().then(d => {
     D = d; setStamp(); setNav(); route(); pollScoreboard();
     timers.push(setTimeout(refreshData, 180e3));

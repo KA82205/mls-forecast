@@ -238,6 +238,7 @@ h1, h2, h3, p { margin: 0; }
 .hpick { font-size: 11px; font-weight: 700; font-stretch: 85%; letter-spacing: .08em; text-transform: uppercase; }
 .hpick.is-ok { color: #5fd08b; }
 .hpick.is-miss { color: #ff7a6e; }
+.hpick.is-even { color: var(--muted); }
 
 /* ---------- model notes ---------- */
 .notes-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -282,6 +283,7 @@ a.slot:hover { border-color: var(--mustard); }
 .slot__abbr small { font: 600 10px/1 var(--body); color: var(--muted); margin-left: 4px; }
 .slot__val { font: 400 18px/1 var(--display); }
 .slot__val small { font: 700 11px/1 var(--body); color: var(--muted); margin-left: 1px; }
+.slot__val.is-dec small { margin-left: 0; }
 .slot__row.is-out { color: var(--muted); }
 .slot__row.is-out .slot__abbr { text-decoration: line-through; text-decoration-thickness: 1px; }
 .slot__row.is-out .crest { filter: grayscale(1); opacity: .5; }
