@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from mls import backtest as bt  # noqa: E402
 from mls import explain  # noqa: E402
+from mls import ext as EXT  # noqa: E402
 from mls import market as MK  # noqa: E402
 from mls.data import load_all  # noqa: E402
 from mls.dixon_coles import wdl  # noqa: E402
@@ -179,6 +180,23 @@ def test_breakdown():
     b = explain.breakdown(mixed, p, "X", "Y", knockout=True)
     assert b["parts"]["attack"][0] > 0 and abs(b["parts"]["attack"][0] + b["parts"]["defence"][0]) < 1e-4
 
+def test_watch():
+    """How soon the data should be refreshed: often while a match is on or near, not at all otherwise."""
+    from datetime import datetime, timedelta, timezone
+    now = datetime(2026, 12, 6, 0, 0, tzinfo=timezone.utc)
+    ev = lambda mins, state: {"date": (now + timedelta(minutes=mins)).strftime("%Y-%m-%dT%H:%MZ"), "state": state}
+    w = lambda *evs: EXT.watch_wait({"events": {str(i): e for i, e in enumerate(evs)}}, now)
+    assert w(ev(-30, "in")) == 10                                   # a match on
+    assert w(ev(-60, "pre")) == 10                                  # past kickoff, not started yet: a late start
+    assert w(ev(-300, "pre")) is None                               # long past and never started: postponed
+    assert w(ev(60, "pre")) == 10 and w(ev(100, "pre")) == 10       # 90 minutes before kickoff, and just outside
+    assert w(ev(110, "pre")) == 20 and w(ev(300, "pre")) == 30      # coming up: up to 30 minutes apart
+    assert w(ev(9 * 60, "pre")) is None                             # nothing within 8 hours
+    assert w(ev(-120, "post"), ev(-200, "post")) is None            # all done
+    assert w(ev(-120, "post"), ev(-20, "in"), ev(600, "pre")) == 10
+    assert w() is None
+
+
 def test_market():
     """Polymarket market names: home side first, the Eastern-time match day, the club codes;
     and the identifiers of each match's prices: the Yes side of the three result markets, and
@@ -213,6 +231,7 @@ def test_market():
 
 def main():
     test_playoff_formulas()
+    test_watch()
     test_market()
     test_breakdown()
     test_seasons()

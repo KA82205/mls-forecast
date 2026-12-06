@@ -36,6 +36,9 @@ LINEUP_DAYS = 8         # lineups and leaders are fetched for matches this close
 MARKET_DAYS = 10        # markets are looked up for matches this close
 MARKET_RECHECK_H = 6    # a market not found yet is looked for again after this long
 TOKENS_RECHECK_H = 1    # price identifiers not found yet are looked for again after this long
+WATCH_LIVE_MIN = 10     # minutes between runs while a match is on or about to start
+WATCH_MAX_MIN = 30      # longest wait between runs while a match is coming up
+WATCH_AHEAD_H = 8       # runs keep going while a kickoff is this close
 
 
 def get(url: str, params: dict | None = None):
@@ -424,6 +427,32 @@ def update_markets(cache: dict, now: datetime | None = None) -> dict:
     if stale.exists():
         stale.unlink()
     return store
+
+
+def watch_wait(cache: dict | None = None, now: datetime | None = None) -> int | None:
+    """Minutes until the data should be refreshed again, or None when no match is on or near.
+
+    Every WATCH_LIVE_MIN minutes from 90 minutes before a kickoff until the match is
+    final (lineups, the locked forecast, the result); at most WATCH_MAX_MIN apart
+    while a match is due within WATCH_AHEAD_H hours.
+    """
+    now = now or datetime.now(timezone.utc)
+    if cache is None:
+        cache = load("espn_events.json", {}) or {}
+    nxt = None
+    for ev in (cache.get("events") or {}).values():
+        kick = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+        if ev.get("state") == "in":
+            return WATCH_LIVE_MIN
+        if ev.get("state") == "pre":
+            if now - timedelta(hours=4) <= kick <= now:      # due to have started: a late kickoff
+                return WATCH_LIVE_MIN
+            if kick > now and (nxt is None or kick < nxt):
+                nxt = kick
+    if nxt is None or nxt - now > timedelta(hours=WATCH_AHEAD_H):
+        return None
+    left = (nxt - now).total_seconds() / 60
+    return int(max(WATCH_LIVE_MIN, min(WATCH_MAX_MIN, left - 90)))
 
 
 def snapshot() -> None:

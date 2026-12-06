@@ -9,6 +9,7 @@
   python run.py refit-if-due          validate and refit once a season has been completed
   python run.py ext                   refresh schedule, results, standings and lineups
   python run.py site                  rebuild docs/data/forecast.json for the website
+  python run.py watch                 minutes until the next refresh while matches are on (blank if none)
 
 Seasons are named the way the data source names them ("2026", or "2027-28" for a
 season that spans two years). Nothing here assumes a particular year.
@@ -161,6 +162,12 @@ def cmd_site(args):
         print(f"  {o['team']:5s} champion {o['champion']:.3f}")
 
 
+def cmd_watch(args):
+    from mls import ext
+    wait = ext.watch_wait()
+    print("" if wait is None else wait)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -178,9 +185,10 @@ def main():
     sub.add_parser("ext")
     s = sub.add_parser("site")
     s.add_argument("--sims", type=int, default=20000)
+    sub.add_parser("watch")
     a = ap.parse_args()
     {"fetch": cmd_fetch, "names": cmd_names, "fit": cmd_fit, "backtest": cmd_backtest,
-     "refit-if-due": cmd_refit_if_due, "ext": cmd_ext, "site": cmd_site}[a.cmd.replace("_", "-")](a)
+     "refit-if-due": cmd_refit_if_due, "ext": cmd_ext, "site": cmd_site, "watch": cmd_watch}[a.cmd.replace("_", "-")](a)
 
 
 if __name__ == "__main__":
