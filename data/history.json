@@ -1,0 +1,33 @@
+{
+ "401937601": {
+  "adv": [
+   0.5033,
+   0.4967
+  ],
+  "away": "CLB",
+  "date": "2026-12-05",
+  "et": false,
+  "home": "NE",
+  "id": "401937601",
+  "knockout": true,
+  "made": "2026-12-05T18:54+00:00",
+  "p": [
+   0.3681,
+   0.2697,
+   0.3622
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "East Conference Semifinal",
+  "score": [
+   2,
+   1
+  ],
+  "season": "2026",
+  "winner": "NE",
+  "xg": [
+   1.37,
+   1.35
+  ]
+ }
+}

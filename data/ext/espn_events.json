@@ -995,15 +995,15 @@
    ]
   },
   "20261205": {
-   "complete": false,
-   "fetched": "2026-12-06T01:50+00:00",
+   "complete": true,
+   "fetched": "2026-12-06T03:23+00:00",
    "ids": [
     "401937601"
    ]
   },
   "20261206": {
    "complete": false,
-   "fetched": "2026-12-06T01:50+00:00",
+   "fetched": "2026-12-06T03:23+00:00",
    "ids": [
     "401937447",
     "401937455",
@@ -2406,14 +2406,14 @@
   "401937601": {
    "away": {
     "abbr": "CLB",
-    "advance": null,
+    "advance": false,
     "id": "183",
     "pens": null,
     "score": 1,
     "winner": false
    },
    "city": "Foxborough, Massachusetts",
-   "clock": "45'+4'",
+   "clock": "90'+9'",
    "conference": "East",
    "date": "2026-12-06T00:30Z",
    "details": [
@@ -2443,22 +2443,76 @@
      "sec": 2400.0,
      "shootout": false,
      "team": "183"
+    },
+    {
+     "kind": "yellow",
+     "min": "61'",
+     "player": "J. Wynder",
+     "player_id": "318374",
+     "sec": 3638.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "64'",
+     "player": "J. Harrison",
+     "player_id": "199850",
+     "sec": 3814.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "65'",
+     "player": "T. Habroune",
+     "player_id": "362812",
+     "sec": 3845.0,
+     "shootout": false,
+     "team": "183"
+    },
+    {
+     "kind": "yellow",
+     "min": "76'",
+     "player": "D. Gazdag",
+     "player_id": "257844",
+     "sec": 4544.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "pen_goal",
+     "min": "89'",
+     "player": "C. Gil",
+     "player_id": "152168",
+     "sec": 5297.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+6'",
+     "player": "B. Raines",
+     "player_id": "329364",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "189"
     }
    ],
    "home": {
     "abbr": "NE",
-    "advance": null,
+    "advance": true,
     "id": "189",
     "pens": null,
-    "score": 1,
-    "winner": false
+    "score": 2,
+    "winner": true
    },
    "id": "401937601",
-   "period": 1,
+   "period": 2,
    "round": "SF",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_HALFTIME",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Gillette Stadium"
   },
   "761439": {
