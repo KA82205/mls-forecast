@@ -27,8 +27,8 @@
   --mustard-deep: #c2932c;
   /* jobs */
   --live: #ff4f5e;
-  --market: #3bd49b;
-  --market-soft: rgba(59, 212, 155, .07);
+  --market: #6f9bff;
+  --market-soft: rgba(111, 155, 255, .07);
   --res-w: #2b7f4e;
   --res-d: #6b6570;
   --res-l: #c4392f;
@@ -201,7 +201,7 @@ h1, h2, h3, p { margin: 0; }
 .bar.bar--mini { height: 10px; gap: 2px; }
 .bar.bar--mini i { padding: 0; border-radius: 2px; font-size: 0; }
 /* the stitch only reads at scarf and band size; thin bars stay plain yarn */
-.bar--thin, .bar--mini, .cellbar, .div, .stat__bar { --knit: none; }
+.bar--thin, .bar--mini, .cellbar, .div, .stat__track { --knit: none; }
 .legend { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
@@ -401,15 +401,22 @@ th.wrapok { white-space: normal; }
 .feed .who { color: var(--muted); }
 .card-y { color: #f2c230; }
 .card-r { color: #f0525f; }
-.stats { display: grid; gap: 10px; }
-.stat { display: grid; grid-template-columns: 4ch 1fr 4ch; gap: 10px; align-items: center; font-size: 13px; }
-.stat b { font: 400 22px/1 var(--display); }
-.stat b:last-child { text-align: right; }
-.stat__mid { display: grid; gap: 4px; }
-.stat__mid span { text-align: center; font-size: 11.5px; color: var(--muted); }
-.stat__bar { display: flex; gap: 2px; height: 8px; }
-.stat__bar i { border-radius: 2px; background: var(--knit), var(--h, var(--home)); transition: flex-grow .7s var(--ease); }
-.stat__bar i:last-child { background: var(--knit), var(--a, var(--away)); }
+/* match stats: the label between the two numbers, each club's bar growing out from the middle */
+.stats { display: grid; gap: 16px; padding-top: 4px; }
+.stat { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; column-gap: 12px; row-gap: 7px; }
+.stat__val { font: 400 24px/.9 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; transition: color .3s; }
+.stat__val--a { text-align: right; }
+.stat__val.is-behind, .stat.is-zero .stat__val { color: var(--muted); }
+.stat__lab { font-size: 11px; font-weight: 700; font-stretch: 85%; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; white-space: nowrap; }
+.stat__bars { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.stat__track { display: flex; justify-content: flex-end; height: 6px; border-radius: 3px; background: rgba(243, 239, 231, .08); overflow: hidden; }
+.stat__track--away { justify-content: flex-start; }
+.stat__track i { display: block; width: calc(var(--w, 0) * 100%); height: 100%; border-radius: 3px; background: var(--h, var(--home)); transition: width .7s var(--ease); }
+.stat__track--away i { background: var(--a, var(--away)); }
+/* market odds from Polymarket, in the live panel from the 30th minute or the first goal */
+.pm { display: grid; gap: 10px; }
+.pm__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.pm__frame { display: block; width: 100%; height: 300px; border: 0; border-radius: var(--r-sm); background: var(--deep); color-scheme: dark; }
 .empty { border: 1px dashed var(--line-2); border-radius: var(--r-sm); padding: 14px; color: var(--muted); font-size: 13.5px; }
 
 /* lineups */

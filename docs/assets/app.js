@@ -838,7 +838,7 @@
           <li><b>Chances over many matches.</b> Advancing in a playoff tie, making the playoffs, winning the Supporters' Shield or MLS Cup. These come from simulating what is left, ${M.sims.toLocaleString()} times.</li>
           <li><b>Live probability.</b> During a match, the pre-match scoring rates applied to the time left and the current score. It is shown next to the locked pre-match forecast, never in place of it.</li>
         </ul>
-        <p>Prediction-market prices, injuries and lineups are shown on match pages but are not model inputs.</p>`],
+        <p>Market odds from Polymarket, injuries and lineups are shown on match pages but are not model inputs. During a match the live panel hands over from the model's live chance to Polymarket's market odds at the 30th minute or the first goal, whichever comes first.</p>`],
       ['mn-ev', 'The evidence', `
         <div class="card tscroll"><table class="wraptable"><thead><tr><th scope="col" style="text-align:left">Input</th><th scope="col" style="text-align:left">Source</th><th scope="col" style="text-align:left">How it is used</th><th scope="col">Weight</th></tr></thead><tbody>
           <tr><td style="text-align:left">Expected goals while level</td><td style="text-align:left">American Soccer Analysis</td><td style="text-align:left">The base of every performance score</td><td>1</td></tr>
@@ -1005,77 +1005,88 @@
     const ic = { goal: ICON.goal, pen_goal: ICON.goal, own_goal: ICON.goal, yellow: `<span class="card-y">${ICON.card}</span>`, red: `<span class="card-r">${ICON.card}</span>`, sub: ICON.swap, mark: ICON.time };
     return `<ol class="feed">${items.slice().reverse().map(e => `<li><time>${esc(e.min || '')}</time>${ic[e.kind] || ICON.time}<span><b>${esc(e.kind === 'mark' ? e.who : label[e.kind] || '')}</b>${e.kind !== 'mark' && e.who ? ' ' + esc(e.who) : ''}${e.note ? ` <span class="who">${esc(e.note)}</span>` : ''}${e.team ? ` <span class="who">· ${esc(e.team)}</span>` : ''}</span></li>`).join('')}</ol>`;
   }
+  /* Match stats: each club's bar grows out from the middle of its own half. Counts are measured
+     against the larger of the two, shares (possession) against the whole; a zero draws no bar. */
   function statsHTML(v) {
     const ex = extra[v.id];
     if (!ex || !ex.stats) return '';
-    const rows = [['possessionPct', 'Possession', '%'], ['totalShots', 'Shots', ''], ['shotsOnTarget', 'On target', ''], ['wonCorners', 'Corners', ''], ['foulsCommitted', 'Fouls', '']];
-    return `<div class="stats">${rows.filter(r => ex.stats.home[r[0]] != null && ex.stats.away[r[0]] != null).map(([k, lab, unit]) => {
-      const h = +ex.stats.home[k], a = +ex.stats.away[k], tot = h + a || 1;
-      return `<div class="stat"><b>${Math.round(h)}${unit}</b><div class="stat__mid"><span>${lab}</span><div class="stat__bar"><i data-k="${v.id}:${k}:h" style="flex:${Math.max(h / tot, 0.02).toFixed(4)} 1 0"></i><i data-k="${v.id}:${k}:a" style="flex:${Math.max(a / tot, 0.02).toFixed(4)} 1 0"></i></div></div><b>${Math.round(a)}${unit}</b></div>`;
-    }).join('')}</div>`;
+    const rows = [['possessionPct', 'Possession', '%'], ['totalShots', 'Shots', ''], ['shotsOnTarget', 'Shots on target', ''], ['wonCorners', 'Corners', ''], ['foulsCommitted', 'Fouls', '']];
+    const num = x => { const n = Number(x); return Number.isFinite(n) && n > 0 ? n : 0; };
+    const body = rows.filter(r => ex.stats.home[r[0]] != null && ex.stats.away[r[0]] != null).map(([k, lab, unit]) => {
+      const h = num(ex.stats.home[k]), a = num(ex.stats.away[k]);
+      const scale = unit === '%' ? 100 : Math.max(h, a);
+      const w = x => (scale ? Math.min(x / scale, 1) : 0).toFixed(4);
+      const lead = h > a ? 'h' : a > h ? 'a' : '';
+      const behind = side => (lead && lead !== side ? ' is-behind' : '');
+      const val = (x, side) => `<span class="stat__val stat__val--${side}${behind(side)}">${Math.round(x)}${unit}</span>`;
+      return `<div class="stat${h || a ? '' : ' is-zero'}" role="group" aria-label="${esc(lab)}: ${esc(v.h.short)} ${Math.round(h)}${unit}, ${esc(v.a.short)} ${Math.round(a)}${unit}">
+        ${val(h, 'h')}<span class="stat__lab" aria-hidden="true">${lab}</span>${val(a, 'a')}
+        <span class="stat__bars" aria-hidden="true"><span class="stat__track"><i style="--w:${w(h)}"></i></span><span class="stat__track stat__track--away"><i style="--w:${w(a)}"></i></span></span>
+      </div>`;
+    }).join('');
+    return body ? `<div class="stats">${body}</div>` : '';
+  }
+  /* Market odds take over from the model's live chance at the first goal or the 30th minute. */
+  function marketTime(v) {
+    const goals = (v.score[0] || 0) + (v.score[1] || 0);
+    const min = parseInt(String(v.clock || ''), 10) || 0;
+    return goals > 0 || (v.period || 0) >= 2 || min >= 30;
+  }
+  const MARKET_SOON = 'Market odds powered by Polymarket will be available at the 30th minute or when the first goal is scored.';
+  function marketBlock(v) {
+    const mk = v.market;
+    return `<div class="pm">
+        <div class="pm__head"><span class="tag tag--market">Market odds</span><span class="cap">Powered by Polymarket</span></div>
+        <iframe class="pm__frame" src="${esc(mk.embed)}" title="Live market odds for ${esc(v.h.short)} v ${esc(v.a.short)}, from Polymarket" height="300" frameborder="0" allowtransparency="true"></iframe>
+        <a class="link link--market" href="${esc(mk.url)}" target="_blank" rel="noopener">Open on Polymarket ${ICON.arrow}</a>
+      </div>`;
   }
   function livePanel(v) {
     const ph = phase(v);
     if (ph === 'pre') {
       return `<section class="card block livepanel on-panel" aria-labelledby="live-h">
         <div class="block__head"><h2 class="h3" id="live-h">Live</h2><span class="tag" style="color:var(--on-panel-muted)">Opens at kickoff · ${esc(kick(v.date))}</span></div>
-        <p class="empty">From kickoff this panel shows the clock, the score, goals and cards as they happen, match stats, and a live win probability. The pre-match forecast stays locked above it.</p>
+        <p class="empty">From kickoff this panel shows the clock, the score, goals and cards as they happen, match stats, and a live win probability. ${v.market && v.market.embed ? MARKET_SOON + ' ' : ''}The pre-match forecast stays locked above it.</p>
       </section>`;
     }
     const lp = v.live;
+    const embed = !!(v.market && v.market.embed);
     let prob = '';
     if (ph === 'post') prob = '';
+    else if (embed && marketTime(v)) prob = marketBlock(v);
     else if (lp && lp.shootout) prob = '<p class="empty">Penalty shootout. The model treats a shootout as even.</p>';
     else if (lp && lp.league) {
       prob = `<div>
         <div class="advance advance--three"><div class="advance__side"><span class="advance__pct">${pct(lp.home)}%</span><span class="advance__lab">${esc(v.h.short)} win</span></div><div class="advance__side advance__side--mid"><span class="advance__pct">${pct(lp.draw)}%</span><span class="advance__lab">Draw</span></div><div class="advance__side"><span class="advance__pct">${pct(lp.away)}%</span><span class="advance__lab">${esc(v.a.short)} win</span></div></div>
         <div style="margin-top:12px">${wdlBar(lp.home, lp.draw, lp.away, v.home, v.away)}</div>
-        <p class="cap" style="margin-top:8px">Live probabilities from the score, the time left${lp.reds ? ' and the red card' : ''}. Before kickoff: ${esc(v.home)} ${pct(v.fc.home_win)}%, draw ${pct(v.fc.draw)}%, ${esc(v.away)} ${pct(v.fc.away_win)}%.</p>
+        <p class="cap" style="margin-top:8px">${embed ? MARKET_SOON : `Live probabilities from the score, the time left${lp.reds ? ' and the red card' : ''}. Before kickoff: ${esc(v.home)} ${pct(v.fc.home_win)}%, draw ${pct(v.fc.draw)}%, ${esc(v.away)} ${pct(v.fc.away_win)}%.`}</p>
       </div>`;
     } else if (lp) {
       prob = `<div>
         <div class="advance"><div class="advance__side"><span class="advance__pct">${pct(lp.home)}%</span><span class="advance__lab">${esc(v.h.short)} to advance</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct(lp.away)}%</span><span class="advance__lab">${esc(v.a.short)} to advance</span></div></div>
         <div style="margin-top:12px">${twoBar(lp.home, `Live win probability: ${v.h.short} ${pct(lp.home)}%, ${v.a.short} ${pct(lp.away)}%`, v.id + ':live')}</div>
-        <p class="cap" style="margin-top:8px">Live win probability from the score, the time left${lp.reds ? ' and the red card' : ''}. Before kickoff: ${esc(v.home)} ${pct(v.fc.home_advance)}%, ${esc(v.away)} ${pct(v.fc.away_advance)}%.</p>
+        <p class="cap" style="margin-top:8px">${embed ? MARKET_SOON : `Live win probability from the score, the time left${lp.reds ? ' and the red card' : ''}. Before kickoff: ${esc(v.home)} ${pct(v.fc.home_advance)}%, ${esc(v.away)} ${pct(v.fc.away_advance)}%.`}</p>
       </div>`;
     }
-    const mk = v.market && (v.market.advance || v.market.game) && (ph === 'h2' || ph === 'et' || ph === 'break') ? marketLine(v) : '';
     return `<section class="card block livepanel on-panel" aria-labelledby="live-h" aria-live="polite" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="live-h">${ph === 'post' ? 'Full time' : 'Live'}</h2><span class="tag ${ph === 'post' ? '' : 'tag--live'}" style="${ph === 'post' ? 'color:var(--on-panel-muted)' : 'color:#ff8a93'}">${ph === 'post' ? '' : '<span class="dot"></span>'}${esc(statusLabel(v))}</span></div>
       ${v.preview ? `<p class="empty">Preview with made-up events, to show how this panel works during a match. Not a real match state. <a href="#match/${v.id}" style="color:#ffb596">Exit the preview</a></p>` : ''}
       <div class="scoreline"><span class="scoreline__team"><span class="disc">${crest(v.home)}</span>${esc(v.home)}</span>
         <span class="scoreline__score">${v.score[0] ?? 0}<span aria-hidden="true"> – </span>${v.score[1] ?? 0}${v.pens[0] != null ? ` <span class="cap">(${v.pens[0]}–${v.pens[1]} pens)</span>` : ''}</span>
         <span class="scoreline__team">${esc(v.away)}<span class="disc">${crest(v.away)}</span></span></div>
-      ${prob}${mk}
+      ${prob}
       ${statsHTML(v)}
       ${feedHTML(v)}
     </section>`;
   }
-  /* Market quote -> {home abbr, away abbr, TIE: share}. */
-  function implied(q) {
-    if (!q) return null;
-    const mid = x => (x.bid > 0 && x.ask > 0 && x.ask - x.bid <= 0.1 ? (x.bid + x.ask) / 2 : x.last || (x.bid + x.ask) / 2);
-    const keys = Object.keys(q);
-    const tot = keys.reduce((s, k) => s + mid(q[k]), 0) || 1;
-    return Object.fromEntries(keys.map(k => [k, mid(q[k]) / tot]));
-  }
-  function marketLine(v) {
-    const im = implied(isKO(v) ? v.market.advance : v.market.game);
-    if (!im || im[v.home] == null) return '';
-    return `<div class="lockbox" style="border-color:var(--panel-line)"><div class="lockbox__line"><span class="tag" style="color:#49d5b1">${esc(v.market.provider)} market</span><span style="color:#49d5b1"><b>${esc(v.home)} ${pct(im[v.home])}%</b>${im.TIE != null ? ` · draw ${pct(im.TIE)}%` : ''} · <b>${esc(v.away)} ${pct(im[v.away])}%</b></span></div></div>`;
-  }
   function marketCard(v) {
     const mk = v.market || {};
-    if (!mk.provider || v.state === 'post') return '';
-    const ko = isKO(v);
-    const im = implied(ko ? mk.advance : mk.game);
-    const what = ko ? 'to advance' : 'to win';
+    if (!mk.url || v.state === 'post') return '';
     return `<section class="card block market" aria-labelledby="mk-h">
       <div class="block__head"><h2 class="h3" id="mk-h">Market odds</h2><span class="tag tag--market">${esc(mk.provider)}</span></div>
-      ${im && im[v.home] != null ? `<div class="mrow"><span>${esc(v.h.short)} ${what}</span><b>${pct(im[v.home])}%</b></div>${im.TIE != null ? `<div class="mrow"><span>Draw</span><b>${pct(im.TIE)}%</b></div>` : ''}<div class="mrow"><span>${esc(v.a.short)} ${what}</span><b>${pct(im[v.away])}%</b></div>
-        ${mk.fetched ? `<p class="cap">Prices as of ${esc(fClock.format(new Date(mk.fetched)))}.</p>` : ''}` : `<p>See what traders are paying on ${ko ? 'each side of this tie' : 'this match'}.</p>`}
-      ${mk.url ? `<a class="link link--market" href="${esc(mk.url)}" target="_blank" rel="noopener">Open the ${esc(mk.provider)} market ${ICON.arrow}</a>` : ''}
-      <p class="cap">${esc(im && im[v.home] != null ? mk.note || '' : 'Market prices are not an input to the model.')}</p>
+      <p>See what traders are paying on ${isKO(v) ? 'this tie' : 'this match'}. During the match, the live panel shows market odds powered by Polymarket from the 30th minute or the first goal.</p>
+      <a class="link link--market" href="${esc(mk.url)}" target="_blank" rel="noopener">Open the Polymarket market ${ICON.arrow}</a>
+      <p class="cap">Market odds are not an input to the model.</p>
     </section>`;
   }
   function forecastCard(v) {
@@ -1248,6 +1259,25 @@
   }
 
   /* ------------------------------------------------------------- routing */
+  /* Patch `el` to match `html`, keeping nodes that did not change (an embedded iframe keeps
+     running) and any <details> the reader opened. */
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
+    if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.isEqualNode(b)) return;
+    if (a.nodeName === 'IFRAME') { if (a.getAttribute('src') !== b.getAttribute('src')) a.replaceWith(b); return; }
+    for (const { name } of [...a.attributes]) if (!b.hasAttribute(name) && !(name === 'open' && a.nodeName === 'DETAILS')) a.removeAttribute(name);
+    for (const { name, value } of [...b.attributes]) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+    morphChildren(a, b);
+  }
+  function morphChildren(a, b) {
+    const ac = [...a.childNodes], bc = [...b.childNodes];
+    for (let i = 0; i < Math.max(ac.length, bc.length); i++) {
+      if (!ac[i]) a.appendChild(bc[i]);
+      else if (!bc[i]) ac[i].remove();
+      else morph(ac[i], bc[i]);
+    }
+  }
   function route() {
     const h = location.hash.replace(/^#/, '') || 'home';
     const [name, arg, flag] = h.split('/');
@@ -1271,7 +1301,9 @@
     if (key !== lastRender) {
       const before = {};
       view.querySelectorAll('[data-k]').forEach(el => { before[el.dataset.k] = el.style.flexGrow; });
-      view.innerHTML = html; lastRender = key; drawWires();
+      if (!changedRoute && name === 'match') { const t = document.createElement(view.nodeName); t.innerHTML = html; morphChildren(view, t); }
+      else view.innerHTML = html;
+      lastRender = key; drawWires();
       if (changedRoute) view.querySelectorAll('.scarf').forEach(el => el.classList.add('is-arriving'));
       // bars that carried over ease from their previous value to the new one
       view.querySelectorAll('[data-k]').forEach(el => {

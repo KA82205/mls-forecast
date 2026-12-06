@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from mls import backtest as bt  # noqa: E402
 from mls import explain  # noqa: E402
+from mls import market as MK  # noqa: E402
 from mls.data import load_all  # noqa: E402
 from mls.dixon_coles import wdl  # noqa: E402
 from mls import league as L  # noqa: E402
@@ -177,8 +178,24 @@ def test_breakdown():
     b = explain.breakdown(mixed, p, "X", "Y", knockout=True)
     assert b["parts"]["attack"][0] > 0 and abs(b["parts"]["attack"][0] + b["parts"]["defence"][0]) < 1e-4
 
+def test_market():
+    """Polymarket market names: home side first, the Eastern-time match day, the club codes."""
+    cfg = MK.config()
+    assert cfg.get("provider") == "Polymarket" and len(set(cfg["codes"].values())) == len(cfg["codes"]) == 30
+    assert MK.match_slug(cfg, "2026-12-06T00:30Z", "NE", "CLB") == "mls-ner-clb-2026-12-05"
+    assert MK.match_slug(cfg, "2026-12-07T03:30Z", "VAN", "SJ") == "mls-vwh-sje-2026-12-06"
+    assert MK.match_slug(cfg, "2026-12-06T00:30Z", "NE", "XXX") is None
+    assert MK.cup_slug(cfg, 2026) == "mls-cup-winner-2026"
+    found = {"mls-ner-clb-2026-12-05": {"ok": True}, "mls-dal-stl-2026-12-06": {"ok": False}}
+    link = MK.links(cfg, found, "mls-ner-clb-2026-12-05")
+    assert link["url"] == "https://polymarket.com/event/mls-ner-clb-2026-12-05"
+    assert link["embed"].startswith("https://embed.polymarket.com/sports?market=mls-ner-clb-2026-12-05")
+    assert MK.links(cfg, found, "mls-dal-stl-2026-12-06") is None and MK.links(cfg, {}, None) is None
+
+
 def main():
     test_playoff_formulas()
+    test_market()
     test_breakdown()
     test_seasons()
     test_bracket_resolution()

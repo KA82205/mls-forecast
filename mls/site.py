@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 
 from . import explain as EXPLAIN
+from . import market as MK
 from . import history as HIST
 from . import league as L
 from .data import load_all
@@ -88,10 +89,6 @@ def still_to_play(e: dict) -> bool:
     if played(e):
         return False
     return not re.search(r"CANCEL|ABANDON", e.get("status") or "")
-
-
-def market_code(dt_local: datetime, home: str, away: str, codes: dict) -> str:
-    return f"{dt_local:%y}{dt_local:%b}{dt_local:%d}".upper() + codes.get(home, home) + codes.get(away, away)
 
 
 # -------------------------------------------------------------------- history
@@ -348,8 +345,8 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
 
     # ---- matches: recent results and what is coming up
     avail = read_json(CONFIG / "availability.json", {}) or {}
-    market = read_json(CONFIG / "market.json", {}) or {}
-    prices = (read_json(EXT / "market.json", {}) or {}) if market.get("enabled") else {}
+    market = MK.config()
+    found = (read_json(EXT / "polymarket.json", {}) or {}).get("events", {})
     locked = read_json(LOCKED, {}) or {}
     slot_of = {}
     if bracket is not None:
@@ -424,17 +421,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
                    "away": (sinfo.get("leaders") or {}).get(e["away"]["id"], [])}
         day = local.strftime("%Y-%m-%d")
         covered = day in (avail.get("covers") or [])
-        series = (market.get("series") or {}).get("advance" if knockout else "game", "")
-        code = market_code(local, hab, aab, market.get("codes") or {})
-        links = market.get("links") or {}
-        mk = {"provider": market.get("provider"), "note": market.get("display_note")}
-        if links.get("event") and series:
-            mk["url"] = links["event"].format(series=series, suffix=code)
-        if prices:
-            quote = (prices.get("series", {}).get("advance" if knockout else "game") or {}).get(f"{series}-{code}")
-            if quote:
-                mk["advance" if knockout else "game"] = quote
-                mk["fetched"] = prices.get("fetched")
+        mk = MK.links(market, found, MK.match_slug(market, e["date"], hab, aab))
         conf = s["conference"] if s else (conf_of.get(H) if knockout else "")
         matches.append({
             "id": e["id"], "date": e["date"], "day": day, "round": s["round"] if s else e["round"],
@@ -473,9 +460,9 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
     if write:
         build_history(m, archive, mid_of, known, asa_teams)
     if market.get("provider"):
-        cup = (market.get("series") or {}).get("cup")
+        cup = MK.links(market, found, MK.cup_slug(market, (cache.get("season") or {}).get("year")))
         out["market"] = {"provider": market["provider"], "note": market.get("display_note"),
-                         "cup_url": (market.get("links") or {}).get("series", "").format(series=cup.lower()) if cup else None}
+                         "cup_url": cup["url"] if cup else None}
 
     for name, key in (("calibration_validation", "calibration"), ("ablation_validation", "ablation")):
         f = OUT / f"{name}.csv"

@@ -1,17 +1,45 @@
 {
-  "_note": "Prediction-market reference. Links are always shown and are built from the match date and club codes (KXMLSGAME-27MAR01NECLB). Prices are fetched and displayed only when 'enabled' is true; turn it on only with the provider's permission to republish its data.",
-  "provider": "Kalshi",
-  "enabled": false,
-  "display_note": "Market prices are shown for comparison only and are not an input to the model.",
-  "series": {
-    "advance": "KXMLSADVANCE",
-    "game": "KXMLSGAME",
-    "cup": "KXMLSCUP"
-  },
-  "codes": {},
-  "_codes_note": "Club codes that differ from ESPN's abbreviation, e.g. {\"RBNY\": \"NY\"}.",
+  "_note": "Prediction market: Polymarket, MLS's official prediction market partner. Match pages link to each match's market, and the live panel shows Polymarket's own embed from the 30th minute or the first goal. The build only checks which markets exist; it never copies prices.",
+  "provider": "Polymarket",
+  "display_note": "Market odds are not an input to the model.",
+  "api": "https://gamma-api.polymarket.com/",
+  "event_slug": "mls-{home}-{away}-{date}",
+  "cup_slug": "mls-cup-winner-{season}",
   "links": {
-    "event": "https://kalshi.com/events/{series}-{suffix}",
-    "series": "https://kalshi.com/markets/{series}"
+    "event": "https://polymarket.com/event/{slug}",
+    "embed": "https://embed.polymarket.com/sports?market={slug}&theme=dark&height=300"
+  },
+  "_codes_note": "Site (ESPN) abbreviation -> Polymarket club code, from gamma-api.polymarket.com/teams?league=mls.",
+  "codes": {
+    "ATL": "atl",
+    "ATX": "aus",
+    "CHI": "chi",
+    "CIN": "fcc",
+    "CLB": "clb",
+    "CLT": "clt",
+    "COL": "col",
+    "DAL": "dal",
+    "DC": "dcu",
+    "HOU": "hou",
+    "LA": "lag",
+    "LAFC": "laf",
+    "MIA": "mia",
+    "MIN": "min",
+    "MTL": "mim",
+    "NE": "ner",
+    "NSH": "nas",
+    "NYC": "nyc",
+    "ORL": "orl",
+    "PHI": "phi",
+    "POR": "por",
+    "RBNY": "nyr",
+    "RSL": "rsl",
+    "SD": "sdg",
+    "SEA": "sea",
+    "SJ": "sje",
+    "SKC": "skc",
+    "STL": "stl",
+    "TOR": "tor",
+    "VAN": "vwh"
   }
 }

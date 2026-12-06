@@ -9,7 +9,7 @@ commentary text) and saved under data/ext/, so the site build runs offline.
                        ESPN lists), with goals and cards for recent matches
   espn_matches.json    per match: lineups, formation, season leaders
 
-Market prices are optional and off by default; see config/market.json.
+  polymarket.json      which Polymarket match markets exist (names only, no prices)
 """
 from __future__ import annotations
 
@@ -21,9 +21,10 @@ from pathlib import Path
 
 import requests
 
+from . import market as MK
+
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/"
 ESPN_V2 = "https://site.api.espn.com/apis/v2/sports/soccer/usa.1/"
-KALSHI = "https://api.elections.kalshi.com/trade-api/v2/"
 ROOT = Path(__file__).resolve().parent.parent
 EXT_DIR = ROOT / "data" / "ext"
 HEADERS = {"User-Agent": "mls-forecast (+https://github.com/KA82205/mls-forecast)",
@@ -32,6 +33,8 @@ HORIZON_DAYS = 21       # match days this close are refreshed on every run
 DETAIL_DAYS = 10        # goals and cards are kept for matches this recent
 FAR_REFRESH_H = 72      # further-off match days are re-checked this often
 LINEUP_DAYS = 8         # lineups and leaders are fetched for matches this close
+MARKET_DAYS = 10        # markets are looked up for matches this close
+MARKET_RECHECK_H = 6    # a market not found yet is looked for again after this long
 
 
 def get(url: str, params: dict | None = None):
@@ -338,38 +341,49 @@ def update_matches(cache: dict, now: datetime | None = None) -> dict:
 
 # --------------------------------------------------------------------- market
 
-def compact_market(events_json: dict | None) -> dict:
-    """Active markets of one series: {event ticker: {outcome code: bid, ask, last}}."""
-    events = {}
-    for ev in (events_json or {}).get("events", []):
-        mk = {}
-        for m in ev.get("markets", []):
-            if m.get("status") != "active":
-                continue
-            code = m["ticker"].rsplit("-", 1)[-1]
-            mk[code] = {"bid": float(m.get("yes_bid_dollars") or 0),
-                        "ask": float(m.get("yes_ask_dollars") or 0),
-                        "last": float(m.get("last_price_dollars") or 0)}
-        if mk:
-            events[ev["event_ticker"]] = mk
-    return events
-
-
-def update_market() -> dict | None:
-    """Optional market prices. Off unless config/market.json sets "enabled": true."""
-    cfg_path = ROOT / "config" / "market.json"
-    cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
-    stale = EXT_DIR / "market.json"
-    if not cfg.get("enabled"):
-        if stale.exists():
-            stale.unlink()
+def market_exists(api: str, slug: str) -> bool | None:
+    """True if Polymarket lists the event; None if the feed could not be reached."""
+    data = get(api + "events", {"slug": slug})
+    if data is None:
         return None
-    out = {"fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"), "series": {}}
-    for key, ticker in (cfg.get("series") or {}).items():
-        out["series"][key] = compact_market(get(KALSHI + "events", {
-            "series_ticker": ticker, "status": "open", "with_nested_markets": "true", "limit": 100}))
-    save("market.json", out)
-    return out
+    return any(isinstance(e, dict) and e.get("slug") == slug for e in (data if isinstance(data, list) else []))
+
+
+def update_markets(cache: dict, now: datetime | None = None) -> dict:
+    """Which Polymarket markets exist for matches around today and for the Cup winner.
+
+    Only the names are kept. A market that is found stays found; one that is not is
+    looked for again every few hours, since markets open a few days before a match.
+    """
+    cfg = MK.config()
+    if not cfg.get("api"):
+        return {}
+    now = now or datetime.now(timezone.utc)
+    store = load("polymarket.json", {}) or {}
+    seen = store.get("events", {})
+    wanted = []
+    for ev in (cache.get("events") or {}).values():
+        kick = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
+        if now - timedelta(days=1) <= kick <= now + timedelta(days=MARKET_DAYS):
+            wanted.append(MK.match_slug(cfg, ev["date"], ev["home"].get("abbr"), ev["away"].get("abbr")))
+    wanted.append(MK.cup_slug(cfg, (cache.get("season") or {}).get("year")))
+    for slug in filter(None, wanted):
+        prev = seen.get(slug) or {}
+        if prev.get("ok"):
+            continue
+        if prev.get("at") and now - datetime.fromisoformat(prev["at"]) < timedelta(hours=MARKET_RECHECK_H):
+            continue
+        ok = market_exists(cfg["api"], slug)
+        if ok is not None:
+            seen[slug] = {"ok": ok, "at": now.isoformat(timespec="seconds")}
+    keep = {s for s in wanted if s} | {k for k, v in seen.items()
+                                        if now - datetime.fromisoformat(v["at"]) < timedelta(days=45)}
+    store = {"events": {k: v for k, v in sorted(seen.items()) if k in keep}}
+    save("polymarket.json", store)
+    stale = EXT_DIR / "market.json"
+    if stale.exists():
+        stale.unlink()
+    return store
 
 
 def snapshot() -> None:
@@ -377,7 +391,7 @@ def snapshot() -> None:
     update_standings()
     cache = update_events()
     update_matches(cache)
-    update_market()
+    update_markets(cache)
 
 
 if __name__ == "__main__":
