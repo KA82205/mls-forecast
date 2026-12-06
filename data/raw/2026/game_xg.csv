@@ -1,5 +1,6 @@
 game_id,date_time_utc,home_team_id,home_goals,home_team_xgoals,home_player_xgoals,away_team_id,away_goals,away_team_xgoals,away_player_xgoals,goal_difference,team_xgoal_difference,player_xgoal_difference,final_score_difference,home_xpoints,away_xpoints
-xW5p44JB5g,2026-12-06 00:30:00 UTC,19vQ2095K6,2,2.4063,2.4269,mvzqoLZQap,1,2.1431,2.1544,1,0.2633,0.2725,1,0.0,0.0
+0x5g44yRq7,2026-12-06 17:00:00 UTC,NPqxKXZ59d,3,1.5397,1.5397,NWMWlBK5lz,1,0.7087,0.7099,2,0.831,0.8298,2,0.0,0.0
+xW5p44JB5g,2026-12-06 00:30:00 UTC,19vQ2095K6,2,2.1678,2.1884,mvzqoLZQap,1,2.287,2.3058,1,-0.1192,-0.1173,1,0.0,0.0
 p6qb4Y2bM0,2026-12-03 03:00:00 UTC,0KPqjA456v,3,1.0435,1.0435,YgOMngl5wN,1,1.6377,1.6636,2,-0.5942,-0.6201,2,0.0,0.0
 zeQZ8LDZ5K,2026-12-03 01:30:00 UTC,wvq9B9wQWn,1,1.8804,1.9893,eVq3ya6MWO,0,0.6093,0.6191,1,1.2711,1.3702,1,0.0,0.0
 Vj5819rEq8,2026-12-03 00:00:00 UTC,19vQ2095K6,2,1.0194,1.0615,9z5k7Yg5A3,1,1.1265,1.1308,1,-0.107,-0.0693,1,0.0,0.0

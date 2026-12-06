@@ -1,5 +1,6 @@
 game_id,date_time_utc,home_score,away_score,home_team_id,away_team_id,referee_id,stadium_id,home_manager_id,away_manager_id,expanded_minutes,season_name,matchday,knockout_game,status,last_updated_utc,attendance,penalties,home_penalties,away_penalties
-xW5p44JB5g,2026-12-06 00:30:00 UTC,2,1,19vQ2095K6,mvzqoLZQap,odMX96a5YL,wvq9p775Wn,KPqjAYE56v,9z5kj1aMA3,104,2026,40,True,FullTime,2026-12-06 02:44:52 UTC,,,,
+0x5g44yRq7,2026-12-06 17:00:00 UTC,3,1,NPqxKXZ59d,NWMWlBK5lz,9vQ2mPaqK6,KXMeOR2q64,wvq9NPNQWn,vzqozWB5ap,100,2026,40,True,FullTime,2026-12-06 19:12:46 UTC,,,,
+xW5p44JB5g,2026-12-06 00:30:00 UTC,2,1,19vQ2095K6,mvzqoLZQap,odMX96a5YL,wvq9p775Wn,KPqjAYE56v,9z5kj1aMA3,103,2026,40,True,FullTime,2026-12-06 17:19:59 UTC,19302.0,,,
 p6qb4Y2bM0,2026-12-03 03:00:00 UTC,3,1,0KPqjA456v,YgOMngl5wN,aDQ0mkPMEv,Vj58W84M8n,LeVq3j5WOJ,vzqoAjJMap,109,2026,39,True,FullTime,2026-12-03 16:25:35 UTC,15547.0,,,
 zeQZ8LDZ5K,2026-12-03 01:30:00 UTC,1,0,wvq9B9wQWn,eVq3ya6MWO,vzqoWjkqap,4wM4ez45jB,BLMvDGBqxe,odMXxmAMYL,98,2026,39,True,FullTime,2026-12-03 14:32:17 UTC,22423.0,,,
 Vj5819rEq8,2026-12-03 00:00:00 UTC,2,1,19vQ2095K6,9z5k7Yg5A3,wvq9vKlQWn,wvq9p775Wn,KPqjAYE56v,zeQZnD1QKw,99,2026,39,True,FullTime,2026-12-04 17:22:56 UTC,14320.0,,,
