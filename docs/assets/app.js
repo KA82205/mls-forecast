@@ -595,7 +595,7 @@
   function score(rows, base) {
     const n = rows.length;
     if (!n) return null;
-    let brier = 0, ll = 0, rps = 0, top = 0, even = 0, onres = 0, bb = 0, bl = 0, gErr = 0, gN = 0, advN = 0, advOk = 0;
+    let brier = 0, ll = 0, rps = 0, top = 0, even = 0, onres = 0, bb = 0, bl = 0, gErr = 0, gN = 0, advN = 0, advOk = 0, advEven = 0;
     const one = (p, r) => {
       const y = [0, 0, 0]; y[r] = 1;
       const b = p.reduce((s, v, k) => s + (v - y[k]) ** 2, 0);
@@ -609,10 +609,13 @@
       if (pick == null) even++; else if (pick === r.res) top++;
       if (base) { const [b2, l2] = one(base, r.res); bb += b2; bl += l2; }
       if (!r.et && r.xg) { gErr += Math.abs(r.xg[0] - r.g[0]) + Math.abs(r.xg[1] - r.g[1]); gN += 2; }
-      if (r.ko && r.adv && r.winner && r.adv[0] !== r.adv[1]) { advN++; if ((r.winner === r.home) === (r.adv[0] > r.adv[1])) advOk++; }
+      if (r.ko && r.adv && r.winner) {
+        if (r.adv[0] === r.adv[1]) advEven++;                       // called exactly 50-50: neither right nor wrong
+        else { advN++; if ((r.winner === r.home) === (r.adv[0] > r.adv[1])) advOk++; }
+      }
     });
     return { n, top, even, brier: brier / n, ll: ll / n, rps: rps / n, onres: onres / n, bb: base ? bb / n : null, bl: base ? bl / n : null,
-      goals: gN ? gErr / gN : null, advN, advOk };
+      goals: gN ? gErr / gN : null, advN, advOk, advEven };
   }
   function calibRows(rows) {
     const out = [];
@@ -659,7 +662,7 @@
       ${tile('Brier score', f3(sc.brier), sc.bb != null ? `Base rates alone: ${f3(sc.bb)}` : 'Lower is better.')}
       ${tile('Log loss', f3(sc.ll), sc.bl != null ? `Base rates alone: ${f3(sc.bl)}` : 'Lower is better.')}
       ${tile('Goals error', sc.goals != null ? sc.goals.toFixed(2) : '–', 'Expected goals against goals scored, per team.')}
-      ${sc.advN ? tile('Advance calls', `${sc.advOk} of ${sc.advN}`, 'Playoff ties where the side favoured to advance went through.') : ''}
+      ${sc.advN || sc.advEven ? tile('Advance calls', `${sc.advOk} of ${sc.advN}`, `Playoff ties where the side favoured to advance went through.${sc.advEven ? ` ${sc.advEven} called 50–50, not counted.` : ''}`) : ''}
     </div>` : `<p class="empty">${pub ? 'No published forecast has been graded yet. Forecasts are archived from kickoff and graded when each match is final, so the first ones arrive after the next full time.' : 'No matches for this selection.'}</p>`;
     // match list, month by month
     const months = [...new Set(rows.map(r => r.date.slice(0, 7)))];
@@ -673,7 +676,7 @@
       const pick = topPick(r.p);
       const extra = r.pens ? ` <small>(${r.pens[0]}–${r.pens[1]} pens)</small>` : r.et ? ' <small>(aet)</small>' : '';
       const won = r.winner === r.home ? 0 : 1;
-      const adv = r.ko && r.adv && r.winner ? `<small class="hadv">${esc(r.winner)} through · had ${pct2(r.adv[won], r.adv[1 - won])}%</small>` : '';
+      const adv = r.ko && r.adv && r.winner ? `<small class="hadv">${esc(r.winner)} through · ${r.adv[0] === r.adv[1] ? 'called 50–50, not counted' : `had ${pct2(r.adv[won], r.adv[1 - won])}%`}</small>` : '';
       return `<tr style="${tv(r.home, r.away)}">
         <td>${esc(shortDate(r.date))}</td>
         <td style="text-align:left"><span class="hmatch">${crest(r.home)}<b>${esc(r.home)}</b><span class="hscore">${r.g[0]}–${r.g[1]}${extra}</span><b>${esc(r.away)}</b>${crest(r.away)}</span>${adv}</td>
