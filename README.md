@@ -50,9 +50,10 @@ resolved by each round's rule in `config/league.json`. In the current format:
 
 Shootouts are treated as 50/50.
 
-**6. Live win probability** (in the browser). During a match the pre-match scoring rates are
-scaled to the time left and applied from the current score. A red card lowers the short-handed
-side's rate by about a third and raises the opponent's by about a quarter.
+**6. During a match.** The model makes no live forecast: each match forecast locks at kickoff.
+From the 30th minute or the first goal, whichever comes first, the match page shows Polymarket's
+prices instead (who advances in a knockout game; win, draw and loss in a league match), read in
+the browser every 5 seconds. They are not an input to the model.
 
 ## Data
 
@@ -61,6 +62,7 @@ side's rate by about a third and raises the opponent's by about a quarter.
 | [American Soccer Analysis](https://www.americansocceranalysis.com/) API | Results, xG (all shots and level-score shots), passing, goals added, 2013 onward | `data/raw/` |
 | ESPN public feed | The season's schedule and results, standings, club names, colours and crest addresses, lineups, live match state | `data/ext/`, and read directly by the site during matches |
 | League player status report | Injuries and suspensions, entered by hand | `config/availability.json` |
+| Polymarket public API | Which match and MLS Cup markets exist, and the identifiers their prices are published under. The prices themselves are read by the site during matches and never stored | `data/ext/polymarket.json` |
 
 ## Pipeline
 
@@ -96,7 +98,7 @@ the site did not publish it at the time.
 
 **Locked forecasts.** While a match is still to be played, its forecast is rewritten on every
 build and stored in `data/locked.json`. Once the match kicks off the stored forecast is never
-touched again; the site shows it as the pre-match forecast next to the live numbers.
+touched again; the site shows it as the pre-match forecast during and after the match.
 
 ### Automation
 
@@ -119,9 +121,9 @@ touched again; the site shows it as the pre-match forecast next to the live numb
   conference, single elimination, better record hosts); the pairings and extra-time rule are
   assumed until MLS confirms them, and the site says so. When MLS announces the 2027-28 playoff
   format, add it here and point a date range at it.
-- **`config/market.json`**: links to prediction markets, built from the match date and club codes.
-  `enabled` is `false`, so no market prices are fetched or shown. Turn it on only with the
-  provider's permission to republish its prices.
+- **`config/market.json`**: Polymarket, the prediction market the match pages link to. A match's
+  market is named from the match date (US Eastern) and the two clubs' codes; `codes` maps each
+  club's site abbreviation to Polymarket's. A new club needs a code here.
 
 ## Checking the model
 

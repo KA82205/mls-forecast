@@ -35,6 +35,7 @@ FAR_REFRESH_H = 72      # further-off match days are re-checked this often
 LINEUP_DAYS = 8         # lineups and leaders are fetched for matches this close
 MARKET_DAYS = 10        # markets are looked up for matches this close
 MARKET_RECHECK_H = 6    # a market not found yet is looked for again after this long
+TOKENS_RECHECK_H = 1    # price identifiers not found yet are looked for again after this long
 
 
 def get(url: str, params: dict | None = None):
@@ -349,11 +350,32 @@ def market_exists(api: str, slug: str) -> bool | None:
     return any(isinstance(e, dict) and e.get("slug") == slug for e in (data if isinstance(data, list) else []))
 
 
+def market_tokens(cfg: dict, slug: str, info: dict) -> dict:
+    """Price identifiers for one match: the three results, and who advances in a knockout game."""
+    result = get(cfg["api"] + "markets", {"slug": [f"{slug}-{info['home']}", f"{slug}-draw", f"{slug}-{info['away']}"]})
+    if not isinstance(result, list):
+        return {}
+    out = {}
+    res = MK.tokens_from(result, slug, info["home"], info["away"])
+    if res:
+        out["result"] = res
+    if info["knockout"]:
+        names = {m.get("slug"): m.get("groupItemTitle") for m in result if isinstance(m, dict)}
+        adv = get(cfg["api"] + "markets", {"slug": f"{slug}-{cfg.get('advance_suffix', 'team-to-advance')}"})
+        adv = MK.advance_tokens(adv[0] if isinstance(adv, list) and adv else None,
+                                names.get(f"{slug}-{info['home']}"), names.get(f"{slug}-{info['away']}"))
+        if adv:
+            out["advance"] = adv
+    return out
+
+
 def update_markets(cache: dict, now: datetime | None = None) -> dict:
     """Which Polymarket markets exist for matches around today and for the Cup winner.
 
-    Only the names are kept. A market that is found stays found; one that is not is
-    looked for again every few hours, since markets open a few days before a match.
+    Kept: whether each market exists and, for a match, the identifiers its prices are
+    published under (the site reads the prices themselves in the browser, during the
+    match). A market that is found stays found; one that is not is looked for again
+    every few hours, since markets open a few days before a match.
     """
     cfg = MK.config()
     if not cfg.get("api"):
@@ -361,21 +383,39 @@ def update_markets(cache: dict, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     store = load("polymarket.json", {}) or {}
     seen = store.get("events", {})
-    wanted = []
+    wanted, match_info = [], {}
     for ev in (cache.get("events") or {}).values():
         kick = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
         if now - timedelta(days=1) <= kick <= now + timedelta(days=MARKET_DAYS):
-            wanted.append(MK.match_slug(cfg, ev["date"], ev["home"].get("abbr"), ev["away"].get("abbr")))
+            home, away = ev["home"].get("abbr"), ev["away"].get("abbr")
+            slug = MK.match_slug(cfg, ev["date"], home, away)
+            wanted.append(slug)
+            if slug:
+                codes = cfg.get("codes") or {}
+                match_info[slug] = {"home": codes.get(home), "away": codes.get(away),
+                                    "knockout": (ev.get("round") or "RS") != "RS"}
     wanted.append(MK.cup_slug(cfg, (cache.get("season") or {}).get("year")))
     for slug in filter(None, wanted):
         prev = seen.get(slug) or {}
-        if prev.get("ok"):
-            continue
-        if prev.get("at") and now - datetime.fromisoformat(prev["at"]) < timedelta(hours=MARKET_RECHECK_H):
-            continue
-        ok = market_exists(cfg["api"], slug)
-        if ok is not None:
-            seen[slug] = {"ok": ok, "at": now.isoformat(timespec="seconds")}
+        due = not prev.get("at") or now - datetime.fromisoformat(prev["at"]) >= timedelta(hours=MARKET_RECHECK_H)
+        if not prev.get("ok"):
+            if not due:
+                continue
+            ok = market_exists(cfg["api"], slug)
+            if ok is None:
+                continue
+            prev = seen[slug] = {"ok": ok, "at": now.isoformat(timespec="seconds")}
+            if not ok:
+                continue
+        info = match_info.get(slug)
+        toks = prev.get("tokens") or {}
+        missing = "result" not in toks or (info and info["knockout"] and "advance" not in toks)
+        tried = prev.get("tried")
+        if info and missing and (not tried or now - datetime.fromisoformat(tried) >= timedelta(hours=TOKENS_RECHECK_H)):
+            fresh = market_tokens(cfg, slug, info)
+            seen[slug] = {**prev, "tokens": {**toks, **fresh}, "tried": now.isoformat(timespec="seconds")}
+            if not seen[slug]["tokens"]:
+                del seen[slug]["tokens"]
     keep = {s for s in wanted if s} | {k for k, v in seen.items()
                                         if now - datetime.fromisoformat(v["at"]) < timedelta(days=45)}
     store = {"events": {k: v for k, v in sorted(seen.items()) if k in keep}}

@@ -414,9 +414,11 @@ th.wrapok { white-space: normal; }
 .stat__track i { display: block; width: calc(var(--w, 0) * 100%); height: 100%; border-radius: 3px; background: var(--h, var(--home)); transition: width .7s var(--ease); }
 .stat__track--away i { background: var(--a, var(--away)); }
 /* market odds from Polymarket, in the live panel from the 30th minute or the first goal */
-.pm { display: grid; gap: 10px; }
-.pm__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.pm__frame { display: block; width: 100%; height: 300px; border: 0; border-radius: var(--r-sm); background: var(--deep); color-scheme: dark; }
+.pm { display: grid; gap: 12px; padding: 16px 0; border-block: 1px solid var(--line); }
+.pm__head, .pm__foot { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; }
+.pm .advance__pct { font-size: 48px; font-variant-numeric: tabular-nums; }
+.pm .advance--three .advance__pct { font-size: 44px; }
+.pm__wait { margin: 0; color: var(--muted); font-size: 13.5px; }
 .empty { border: 1px dashed var(--line-2); border-radius: var(--r-sm); padding: 14px; color: var(--muted); font-size: 13.5px; }
 
 /* lineups */
@@ -533,6 +535,8 @@ footer.foot { margin-top: 80px; border-top: 1px solid var(--line); padding: 28px
   .scarf--sm .patch .crest { --s: 40px; }
   .advance__pct { font-size: 50px; }
   .advance--three .advance__pct { font-size: 40px; }
+  .pm .advance__pct { font-size: 40px; }
+  .pm .advance--three .advance__pct { font-size: 34px; }
   .tile { padding: 12px; }
   .tile__value { font-size: 36px; }
   .fr { grid-template-columns: 50px minmax(0, 1fr) minmax(112px, 1.5fr) minmax(0, 1fr); gap: 6px; }

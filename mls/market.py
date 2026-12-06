@@ -1,12 +1,15 @@
 """Prediction market links: which Polymarket market belongs to which match.
 
 Polymarket names an MLS match market after the two clubs and the day it is played
-(Eastern time), home side first: mls-ner-clb-2026-12-05. The site only links to
-markets and shows Polymarket's own embed; it never copies prices.
+(Eastern time), home side first: mls-ner-clb-2026-12-05. Inside it sit three yes/no
+markets, one per result (mls-ner-clb-2026-12-05-ner, -draw, -clb), and in a knockout
+game a "team to advance" market. The build keeps only the identifiers those prices
+are published under; match pages read the prices in the browser during the match.
 """
 from __future__ import annotations
 
 import json
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -40,11 +43,39 @@ def cup_slug(cfg: dict, season_year) -> str | None:
 
 
 def links(cfg: dict, found: dict, slug: str | None) -> dict | None:
-    """Link and embed for a market the fetcher has seen; None for one it has not."""
-    if not slug or not (found.get(slug) or {}).get("ok"):
+    """Link and price identifiers for a market the fetcher has seen; None for one it has not."""
+    seen = found.get(slug) or {} if slug else {}
+    if not seen.get("ok"):
         return None
-    tpl = cfg.get("links") or {}
-    out = {"provider": cfg.get("provider"), "url": tpl.get("event", "").format(slug=slug)}
-    if tpl.get("embed"):
-        out["embed"] = tpl["embed"].format(slug=slug)
+    out = {"provider": cfg.get("provider"), "url": (cfg.get("links") or {}).get("event", "").format(slug=slug)}
+    if seen.get("tokens"):
+        out["tokens"] = seen["tokens"]
     return out
+
+
+def tokens_from(markets: list, slug: str, home_code: str, away_code: str) -> dict:
+    """Price identifiers of the three result markets: {"home", "draw", "away"} -> the Yes token."""
+    by_slug = {m.get("slug"): m for m in markets if isinstance(m, dict)}
+    out = {}
+    for key, suffix in (("home", home_code), ("draw", "draw"), ("away", away_code)):
+        m = by_slug.get(f"{slug}-{suffix}")
+        ids = json.loads(m["clobTokenIds"]) if m and m.get("clobTokenIds") else []
+        if ids:
+            out[key] = ids[0]
+    return out if len(out) == 3 else {}
+
+
+def _name(s: str | None) -> str:
+    """A club name reduced for matching: no accents, case or punctuation."""
+    plain = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode()
+    return "".join(c for c in plain.lower() if c.isalnum())
+
+
+def advance_tokens(market: dict | None, home_name: str | None, away_name: str | None) -> dict:
+    """Price identifiers of a "team to advance" market: {"home", "away"}, matched on the clubs' names."""
+    if not market or not market.get("clobTokenIds") or not home_name or not away_name:
+        return {}
+    names, ids = json.loads(market.get("outcomes") or "[]"), json.loads(market["clobTokenIds"])
+    pick = {_name(n): i for n, i in zip(names, ids)}
+    h, a = _name(home_name), _name(away_name)
+    return {"home": pick[h], "away": pick[a]} if h in pick and a in pick and h != a else {}

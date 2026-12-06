@@ -7,6 +7,7 @@ playoff maths matches the closed-form formulas.
 """
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -179,17 +180,34 @@ def test_breakdown():
     assert b["parts"]["attack"][0] > 0 and abs(b["parts"]["attack"][0] + b["parts"]["defence"][0]) < 1e-4
 
 def test_market():
-    """Polymarket market names: home side first, the Eastern-time match day, the club codes."""
+    """Polymarket market names: home side first, the Eastern-time match day, the club codes;
+    and the identifiers of each match's prices: the Yes side of the three result markets, and
+    who advances, matched to home and away by the clubs' names."""
     cfg = MK.config()
     assert cfg.get("provider") == "Polymarket" and len(set(cfg["codes"].values())) == len(cfg["codes"]) == 30
+    assert cfg["prices"].startswith("https://clob.polymarket.com/") and "embed" not in json.dumps(cfg)
     assert MK.match_slug(cfg, "2026-12-06T00:30Z", "NE", "CLB") == "mls-ner-clb-2026-12-05"
     assert MK.match_slug(cfg, "2026-12-07T03:30Z", "VAN", "SJ") == "mls-vwh-sje-2026-12-06"
     assert MK.match_slug(cfg, "2026-12-06T00:30Z", "NE", "XXX") is None
     assert MK.cup_slug(cfg, 2026) == "mls-cup-winner-2026"
-    found = {"mls-ner-clb-2026-12-05": {"ok": True}, "mls-dal-stl-2026-12-06": {"ok": False}}
-    link = MK.links(cfg, found, "mls-ner-clb-2026-12-05")
-    assert link["url"] == "https://polymarket.com/event/mls-ner-clb-2026-12-05"
-    assert link["embed"].startswith("https://embed.polymarket.com/sports?market=mls-ner-clb-2026-12-05")
+    slug = "mls-ner-clb-2026-12-05"
+    mk = lambda suffix, title, ids, outcomes='["Yes", "No"]': {
+        "slug": f"{slug}-{suffix}", "groupItemTitle": title, "outcomes": outcomes, "clobTokenIds": json.dumps(ids)}
+    result = [mk("clb", "Columbus Crew", ["31", "30"]), mk("ner", "New England Revolution", ["11", "10"]),
+              mk("draw", "Draw (New England Revolution vs. Columbus Crew)", ["21", "20"])]
+    assert MK.tokens_from(result, slug, "ner", "clb") == {"home": "11", "draw": "21", "away": "31"}
+    assert MK.tokens_from(result[:2], slug, "ner", "clb") == {}
+    adv = {"outcomes": '["Columbus Crew", "New England Revolution"]', "clobTokenIds": '["41", "42"]'}
+    assert MK.advance_tokens(adv, "New England Revolution", "Columbus Crew") == {"home": "42", "away": "41"}
+    assert MK.advance_tokens({"outcomes": '["CF Montreal", "Toronto FC"]', "clobTokenIds": '["1", "2"]'},
+                             "CF Montréal", "Toronto FC") == {"home": "1", "away": "2"}
+    assert MK.advance_tokens(adv, "New England Revolution", "Nashville SC") == {}
+    assert MK.advance_tokens(None, "New England Revolution", "Columbus Crew") == {}
+    toks = {"result": {"home": "11", "draw": "21", "away": "31"}}
+    found = {slug: {"ok": True, "tokens": toks}, "mls-dal-stl-2026-12-06": {"ok": False}, "mls-cup-winner-2026": {"ok": True}}
+    link = MK.links(cfg, found, slug)
+    assert link == {"provider": "Polymarket", "url": f"https://polymarket.com/event/{slug}", "tokens": toks}
+    assert "tokens" not in MK.links(cfg, found, "mls-cup-winner-2026")
     assert MK.links(cfg, found, "mls-dal-stl-2026-12-06") is None and MK.links(cfg, {}, None) is None
 
 

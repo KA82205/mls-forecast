@@ -150,7 +150,6 @@
   const teamYarn = abbr => yarn(T(abbr))[0] || '#c2932c';
 
   /* --------------------------------------------------------- match state */
-  const clockParts = c => { const m = /(\d+)'?(?:\+(\d+))?/.exec(c || ''); return { min: m ? +m[1] : 0, added: m && m[2] ? +m[2] : 0 }; };
   function phase(v) {
     const s = v.statusName || '';
     if (v.state === 'pre') return 'pre';
@@ -173,43 +172,6 @@
   }
   const isLive = v => v.state === 'in';
 
-  /* Live win probability: goals left to come scale with time left; a red card shifts both rates. */
-  const pois = (lam, n = 10) => { const o = [Math.exp(-lam)]; for (let k = 1; k <= n; k++) o.push(o[k - 1] * lam / k); return o; };
-  function spread(lh, la, lead) {
-    const ph = pois(lh), pa = pois(la);
-    let w = 0, d = 0, l = 0;
-    for (let i = 0; i < ph.length; i++) for (let j = 0; j < pa.length; j++) {
-      const p = ph[i] * pa[j], df = lead + i - j;
-      if (df > 0) w += p; else if (df === 0) d += p; else l += p;
-    }
-    const t = w + d + l;
-    return [w / t, d / t, l / t];
-  }
-  function liveProb(v) {
-    const fc = v.fc, M = D.model, ph = phase(v);
-    if (!fc || ph === 'pre' || ph === 'post') return null;
-    if (ph === 'pens') return { shootout: true };
-    const reds = ab => v.details.filter(x => x.kind === 'red' && x.team === ab).length;
-    const rh = reds(v.home), ra = reds(v.away);
-    const lh = fc.home_xg * Math.pow(0.67, rh) * Math.pow(1.25, ra);
-    const la = fc.away_xg * Math.pow(0.67, ra) * Math.pow(1.25, rh);
-    const lead = (v.score[0] || 0) - (v.score[1] || 0);
-    const t = clockParts(v.clock);
-    const k = M.et_share * M.et_fatigue;
-    const viaExtra = (ld, frac) => { const [w, d] = spread(lh * k * frac, la * k * frac, ld); return w + d * M.shootout_home; };
-    if (ph === 'et' && isKO(v)) { const p = viaExtra(lead, clamp((120 - Math.min(t.min, 120)) / 30, 0.03, 1)); return { home: p, away: 1 - p }; }
-    let frac;
-    if (ph === 'ht') frac = 0.5;
-    else if (ph === 'break') frac = 0;
-    else if (ph === 'h1') frac = (90 - Math.min(t.min, 45)) / 90;
-    else frac = t.min >= 90 ? Math.max(1, 5 - t.added) / 90 : (90 - t.min) / 90;
-    const [w, d, l] = spread(lh * frac, la * frac, lead);
-    if (!isKO(v)) return { home: w, draw: d, away: l, reg: [w, d, l], reds: rh + ra, league: true };
-    const level = fc.extra_time ? viaExtra(0, 1) : M.shootout_home;
-    const p = w + d * level;
-    return { home: p, away: 1 - p, reg: [w, d, l], reds: rh + ra };
-  }
-
   function vm(m) {
     const L = live[m.id] || {};
     const v = Object.assign({}, m, {
@@ -219,7 +181,6 @@
       preview: !!L.preview,
     });
     v.h = T(m.home); v.a = T(m.away); v.fc = m.forecast;
-    v.live = liveProb(v);
     return v;
   }
   const matches = () => D.matches.map(vm);
@@ -251,14 +212,12 @@
     const ko = isKO(v);
     const side = (t, away) => {
       const adv = v.fc ? (ko ? (away ? v.fc.away_advance : v.fc.home_advance) : (away ? v.fc.away_win : v.fc.home_win)) : null;
-      const lv = v.live && v.live.home != null ? (away ? v.live.away : v.live.home) : null;
       let line = '';
       if (ph === 'post') {
         if (v.winner === t.abbr) line = !ko ? '<b>Won</b>' : v.round === FMT().final.key ? '<b>Champions</b>' : '<b>Through</b>';
         else if (!ko && !v.winner && v.score[0] != null) line = '<b>Draw</b>';
         else if (adv != null) line = `<b>${pct(adv)}%</b> pre-match`;
-      } else if (lv != null) line = `<b>${pct(lv)}%</b> ${ko ? 'live' : 'to win, live'}`;
-      else if (adv != null) line = `<b>${pct(adv)}%</b> ${ko ? 'to advance' : 'to win'}`;
+      } else if (adv != null) line = `<b>${pct(adv)}%</b> ${isLive(v) ? 'pre-match' : ko ? 'to advance' : 'to win'}`;
       return `<div class="scarf__end${away ? ' scarf__end--away' : ''}">
         <span class="patch">${crest(t.abbr)}</span>
         <strong class="scarf__abbr">${esc(t.abbr)}</strong>
@@ -295,20 +254,11 @@
     const fav = hp >= ap ? [v.home, hp] : [v.away, ap];
     const s = fc.scores && fc.scores[0];
     const pre = v.state === 'pre';
-    let out = `<div class="lockbox">
+    return `<div class="lockbox">
       <div class="lockbox__top"><span class="tag tag--accent stamp">${ICON.lock} Pre-match forecast</span><span class="tag tag--muted">${pre ? 'Locks at kickoff' : 'Locked · ' + esc(fClock.format(new Date(v.date)))}</span></div>
       <div class="lockbox__line"><span>${esc(v.home)} <b>${fc.home_xg.toFixed(1)}</b> : <b>${fc.away_xg.toFixed(1)}</b> ${esc(v.away)} <span class="cap">expected goals</span></span><span><b>${esc(fav[0])} ${pct(fav[1])}%</b> ${ko ? 'to advance' : `to win · draw ${pct(fc.draw)}%`}</span></div>
       ${pre && s ? `<div class="cap">Most likely score ${s.h}–${s.a} (${pct(s.p)}%)</div>` : ''}
     </div>`;
-    if (v.live && v.live.home != null) {
-      const lf = v.live.home >= v.live.away ? [v.home, v.live.home] : [v.away, v.live.away];
-      if (v.live.league) {
-        out += `<div class="lockbox lockbox--live"><div class="lockbox__line"><span class="tag tag--live"><span class="dot"></span> Live</span><span><b>${esc(v.home)} ${pct(v.live.home)}%</b> · draw ${pct(v.live.draw)}% · <b>${esc(v.away)} ${pct(v.live.away)}%</b></span></div></div>`;
-        return out;
-      }
-      out += `<div class="lockbox lockbox--live"><div class="lockbox__line"><span class="tag tag--live"><span class="dot"></span> Live win probability</span><span><b>${esc(lf[0])} ${pct(lf[1])}%</b></span></div></div>`;
-    }
-    return out;
   }
 
   function fixture(v) {
@@ -336,8 +286,7 @@
   function fxRow(v) {
     const scored = v.state !== 'pre';
     const fc = v.fc;
-    const lp = v.live && v.live.league ? v.live : null;
-    const p = lp ? [lp.home, lp.draw, lp.away] : fc ? [fc.home_win, fc.draw, fc.away_win] : null;
+    const p = fc ? [fc.home_win, fc.draw, fc.away_win] : null;
     let mid;
     if (scored) {
       mid = `<span class="fr__score">${v.score[0] ?? 0}<span aria-hidden="true">–</span>${v.score[1] ?? 0}</span>`;
@@ -552,7 +501,7 @@
     return `<div class="home">
       <div class="home__intro">
         <h1 class="h1">${head}</h1>
-        <p class="lede">Match odds, a simulated bracket and live win probability for the ${esc(FMT().name || 'playoffs')}, from a model built on expected goals.</p>
+        <p class="lede">Match odds, a simulated bracket and live scores for the ${esc(FMT().name || 'playoffs')}, from a model built on expected goals.</p>
       </div>
       ${feat ? plate(feat, false, slate.includes(feat) ? `Featured game · ${roundTag(feat)}` : '') : ''}
       <section class="card slate" aria-labelledby="slate-h">
@@ -832,13 +781,12 @@
     const tb = ((D.rules || {}).tiebreakers || []).map(t => ({ points: 'points', wins: 'wins', goal_diff: 'goal difference', goals_for: 'goals scored' }[t] || t));
     const sections = [
       ['mn-out', 'What the site forecasts', `
-        <p>Three different numbers, each with its own job:</p>
+        <p>Two kinds of number, each with its own job:</p>
         <ul>
           <li><b>Win, draw, loss after 90 minutes.</b> The core forecast for every match, from both teams' expected goals.</li>
           <li><b>Chances over many matches.</b> Advancing in a playoff tie, making the playoffs, winning the Supporters' Shield or MLS Cup. These come from simulating what is left, ${M.sims.toLocaleString()} times.</li>
-          <li><b>Live probability.</b> During a match, the pre-match scoring rates applied to the time left and the current score. It is shown next to the locked pre-match forecast, never in place of it.</li>
         </ul>
-        <p>Market odds from Polymarket, injuries and lineups are shown on match pages but are not model inputs. During a match the live panel hands over from the model's live chance to Polymarket's market odds at the 30th minute or the first goal, whichever comes first.</p>`],
+        <p>Every match forecast is made before kickoff and locks there; the model makes no forecasts during a match. From the 30th minute or the first goal, whichever comes first, the live panel shows Polymarket's market odds instead, updated every few seconds. Market odds, injuries and lineups are shown on match pages but are not model inputs.</p>`],
       ['mn-ev', 'The evidence', `
         <div class="card tscroll"><table class="wraptable"><thead><tr><th scope="col" style="text-align:left">Input</th><th scope="col" style="text-align:left">Source</th><th scope="col" style="text-align:left">How it is used</th><th scope="col">Weight</th></tr></thead><tbody>
           <tr><td style="text-align:left">Expected goals while level</td><td style="text-align:left">American Soccer Analysis</td><td style="text-align:left">The base of every performance score</td><td>1</td></tr>
@@ -888,9 +836,6 @@
       ['mn-sim', 'The rest of the season', `
         <p>Each run plays every remaining league match by drawing a scoreline from its Dixon-Coles grid, so goal difference and goals scored move too. The table is ranked by ${tb.join(', then ')}, then a random draw. The top ${F.per_conference} in each conference are seeded into the bracket, which is played out with the knockout rules above. The Supporters' Shield goes to the best overall record.</p>
         <p>Ratings stay at today's values inside a run. Real ratings would move with results, so late-season chances are a little more certain than they should be. ${M.sims.toLocaleString()} runs keep the sampling noise under half a percentage point.</p>`],
-      ['mn-live', 'Live probability', `
-        <div class="eq">remaining = time left ÷ 90, at least one minute once stoppage time starts<br>λ<sub>left</sub> = λ<sub>pre-match</sub> · remaining · red-card factors</div>
-        <p>Goals still to come are Poisson with those rates, added to the current score. A red card multiplies the short side's rate by ${M.red_card.own} and the opponent's by ${M.red_card.opponent}, close to published estimates. In a knockout game a level score at full time goes to extra time or penalties, priced as above. It knows nothing else about the match: not injuries, substitutions or momentum.</p>`],
       ['mn-fit', 'Fitting and testing', `
         <p>The weights are fit by minimising log loss over walk-forward predictions: each match is predicted from ratings that only know earlier matches. The first season is a burn-in and is not scored.${V ? ` The held-out test fits on ${esc(V.train[0])} to ${esc(V.train[1])} and scores ${esc(V.test[0])} to ${esc(V.test[1])}.` : ''} The parameters used on the site are then refit on every season, and refit again automatically once a new season is complete.</p>
         ${full ? `<div class="card tscroll"><table><thead><tr><th scope="col" style="text-align:left">Held-out matches</th><th scope="col">Log loss</th><th scope="col">Brier</th><th scope="col">RPS</th></tr></thead><tbody>
@@ -907,7 +852,7 @@
         <ul>
           <li>The schedule, results, standings and lineups are refreshed every 20 minutes; the match history, with expected goals, four times a day.</li>
           <li>A match's forecast keeps updating until kickoff, then locks. The time it was last changed is saved with it.</li>
-          <li>During a match the page reads the score and clock straight from the live feed, every 20 seconds.</li>
+          <li>During a match the page reads the score and clock straight from the live feed, every 20 seconds, and, from the 30th minute or the first goal, Polymarket's prices every 5 seconds.</li>
           <li>Each refresh is a dated change in the project's public code history, so any number on the site can be traced to the data that made it.</li>
         </ul>`],
       ['mn-unc', 'What remains uncertain', `
@@ -1026,55 +971,108 @@
     }).join('');
     return body ? `<div class="stats">${body}</div>` : '';
   }
-  /* Market odds take over from the model's live chance at the first goal or the 30th minute. */
+  /* ------------------------------------------------------- market odds */
+  /* The model makes no live forecast. From the 30th minute or the first goal, whichever comes
+     first, the live panel shows Polymarket's prices instead, read every few seconds. */
   function marketTime(v) {
+    if (['h2', 'ht', 'break', 'et', 'pens'].includes(phase(v))) return true;
     const goals = (v.score[0] || 0) + (v.score[1] || 0);
-    const min = parseInt(String(v.clock || ''), 10) || 0;
-    return goals > 0 || (v.period || 0) >= 2 || min >= 30;
+    return goals > 0 || (parseInt(String(v.clock || ''), 10) || 0) >= 30;
   }
   const MARKET_SOON = 'Market odds powered by Polymarket will be available at the 30th minute or when the first goal is scored.';
-  function marketBlock(v) {
-    const mk = v.market;
-    return `<div class="pm">
+  const quotes = {};   // match id -> { kind, p: { home, draw, away }, at } or { err: true }
+  /* The prices to read: who advances in a knockout game, otherwise win, draw and loss. */
+  function marketTokens(v) {
+    const t = (v.market && v.market.tokens) || {};
+    if (isKO(v) && t.advance && t.advance.home && t.advance.away) return { kind: 'advance', ids: t.advance };
+    if (t.result && t.result.home && t.result.draw && t.result.away) return { kind: 'result', ids: t.result };
+    return null;
+  }
+  /* Whole percentages that add up to 100: the leftover points go to the largest remainders. */
+  function wholeShares(ps) {
+    const t = ps.reduce((a, b) => a + b, 0) || 1;
+    const raw = ps.map(x => x / t * 100), out = raw.map(Math.floor);
+    let left = 100 - out.reduce((a, b) => a + b, 0);
+    raw.map((x, i) => i).sort((i, j) => (raw[j] - out[j]) - (raw[i] - out[i]) || raw[j] - raw[i])
+      .forEach(i => { if (left > 0) { out[i]++; left--; } });
+    return out;
+  }
+  const shareLabel = (w, x) => (w === 0 && x > 0 ? '<1' : w === 100 && x < 1 ? '>99' : String(w));
+  const threeBar = (h, d, a, label, key) => {
+    const t = h + d + a || 1, f = x => Math.max(x / t, 0.001).toFixed(4);
+    return `<div class="bar bar--thin" role="img" aria-label="${esc(label)}"><i class="b-home" data-k="${key}:h" style="flex:${f(h)} 1 0"></i><i class="b-draw" data-k="${key}:d" style="flex:${f(d)} 1 0"></i><i class="b-away" data-k="${key}:a" style="flex:${f(a)} 1 0"></i></div>`;
+  };
+  function marketOdds(v) {
+    const mk = v.market, mt = marketTokens(v), q = quotes[v.id];
+    const side = (w, x, lab, cls) => `<div class="advance__side${cls || ''}"><span class="advance__pct">${shareLabel(w, x)}%</span><span class="advance__lab">${esc(lab)}</span></div>`;
+    let body = '', note = '';
+    if (!mt || !(D.market && D.market.prices)) note = `Prices for this ${isKO(v) ? 'tie' : 'match'} are on Polymarket.`;
+    else if (!q || q.err || q.kind !== mt.kind) body = `<p class="pm__wait">${q && q.err ? 'Prices are not available right now. Trying again.' : 'Loading the latest prices…'}</p>`;
+    else {
+      note = Date.now() - q.at > 60e3 ? `Prices paused. Last read at ${esc(fClock.format(new Date(q.at)))}.` : 'Prices update every few seconds.';
+      if (q.kind === 'advance') {
+        const t = q.p.home + q.p.away, [h, a] = wholeShares([q.p.home, q.p.away]);
+        body = `<div class="advance">${side(h, q.p.home / t, `${v.h.short} to advance`)}<span></span>${side(a, q.p.away / t, `${v.a.short} to advance`)}</div>
+          ${twoBar(q.p.home / t, `Market odds to advance: ${v.h.short} ${h}%, ${v.a.short} ${a}%`, v.id + ':pm')}`;
+      } else {
+        const t = q.p.home + q.p.draw + q.p.away, [h, d, a] = wholeShares([q.p.home, q.p.draw, q.p.away]);
+        body = `<div class="advance advance--three">${side(h, q.p.home / t, `${v.h.short} win`)}${side(d, q.p.draw / t, 'Draw', ' advance__side--mid')}${side(a, q.p.away / t, `${v.a.short} win`)}</div>
+          ${threeBar(q.p.home, q.p.draw, q.p.away, `Market odds${isKO(v) ? ' after 90 minutes' : ''}: ${v.h.short} ${h}%, draw ${d}%, ${v.a.short} ${a}%`, v.id + ':pm')}`;
+        if (isKO(v)) note = 'Result after 90 minutes. ' + note;
+      }
+    }
+    return `<div class="pm" aria-live="off">
         <div class="pm__head"><span class="tag tag--market">Market odds</span><span class="cap">Powered by Polymarket</span></div>
-        <iframe class="pm__frame" src="${esc(mk.embed)}" title="Live market odds for ${esc(v.h.short)} v ${esc(v.a.short)}, from Polymarket" height="300" frameborder="0" allowtransparency="true"></iframe>
-        <a class="link link--market" href="${esc(mk.url)}" target="_blank" rel="noopener">Open on Polymarket ${ICON.arrow}</a>
+        ${body}
+        <div class="pm__foot"><span class="cap">${note}</span><a class="link link--market" href="${esc(mk.url)}" target="_blank" rel="noopener">Open on Polymarket ${ICON.arrow}</a></div>
       </div>`;
+  }
+  /* Reads the prices for the match on screen while the live panel shows them. A plain-text body
+     keeps each read a simple request, with no preflight before it. */
+  let mqToken = 0, mqTimer = null;
+  async function pollMarket(id, token) {
+    if (token === undefined) { token = ++mqToken; clearTimeout(mqTimer); }
+    if (token !== mqToken || location.hash.indexOf('match/' + id) < 0) return;
+    const m = D.matches.find(x => x.id === id);
+    if (!m) return;
+    const v = vm(m);
+    if (v.state === 'post') return;
+    const mt = marketTokens(v), url = D.market && D.market.prices;
+    const on = !!(url && mt && v.market.url && isLive(v) && marketTime(v));
+    if (on && !document.hidden) {
+      let p = null;
+      try {
+        const keys = Object.keys(mt.ids);
+        const r = await fetch(url, { method: 'POST', body: JSON.stringify(keys.map(k => ({ token_id: String(mt.ids[k]) }))), cache: 'no-store' });
+        const js = r.ok ? await r.json() : {};
+        const got = {};
+        keys.forEach(k => { const x = parseFloat(js[mt.ids[k]]); if (Number.isFinite(x) && x >= 0 && x <= 1) got[k] = x; });
+        if (Object.keys(got).length === keys.length && Object.values(got).some(x => x > 0)) p = got;
+      } catch (err) { /* keep the last prices */ }
+      if (token !== mqToken) return;
+      if (p) quotes[id] = { kind: mt.kind, p, at: Date.now() };
+      else if (!quotes[id] || quotes[id].err) quotes[id] = { err: true };
+      rerender();
+    }
+    mqTimer = setTimeout(() => pollMarket(id, token), on ? 5e3 : 10e3);
   }
   function livePanel(v) {
     const ph = phase(v);
+    const mk = v.market && v.market.url ? v.market : null;
     if (ph === 'pre') {
       return `<section class="card block livepanel on-panel" aria-labelledby="live-h">
         <div class="block__head"><h2 class="h3" id="live-h">Live</h2><span class="tag" style="color:var(--on-panel-muted)">Opens at kickoff · ${esc(kick(v.date))}</span></div>
-        <p class="empty">From kickoff this panel shows the clock, the score, goals and cards as they happen, match stats, and a live win probability. ${v.market && v.market.embed ? MARKET_SOON + ' ' : ''}The pre-match forecast stays locked above it.</p>
+        <p class="empty">From kickoff this panel shows the clock, the score, goals and cards as they happen, and match stats.${mk ? ' ' + MARKET_SOON : ''} The pre-match forecast stays locked above it.</p>
       </section>`;
     }
-    const lp = v.live;
-    const embed = !!(v.market && v.market.embed);
-    let prob = '';
-    if (ph === 'post') prob = '';
-    else if (embed && marketTime(v)) prob = marketBlock(v);
-    else if (lp && lp.shootout) prob = '<p class="empty">Penalty shootout. The model treats a shootout as even.</p>';
-    else if (lp && lp.league) {
-      prob = `<div>
-        <div class="advance advance--three"><div class="advance__side"><span class="advance__pct">${pct(lp.home)}%</span><span class="advance__lab">${esc(v.h.short)} win</span></div><div class="advance__side advance__side--mid"><span class="advance__pct">${pct(lp.draw)}%</span><span class="advance__lab">Draw</span></div><div class="advance__side"><span class="advance__pct">${pct(lp.away)}%</span><span class="advance__lab">${esc(v.a.short)} win</span></div></div>
-        <div style="margin-top:12px">${wdlBar(lp.home, lp.draw, lp.away, v.home, v.away)}</div>
-        <p class="cap" style="margin-top:8px">${embed ? MARKET_SOON : `Live probabilities from the score, the time left${lp.reds ? ' and the red card' : ''}. Before kickoff: ${esc(v.home)} ${pct(v.fc.home_win)}%, draw ${pct(v.fc.draw)}%, ${esc(v.away)} ${pct(v.fc.away_win)}%.`}</p>
-      </div>`;
-    } else if (lp) {
-      prob = `<div>
-        <div class="advance"><div class="advance__side"><span class="advance__pct">${pct(lp.home)}%</span><span class="advance__lab">${esc(v.h.short)} to advance</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct(lp.away)}%</span><span class="advance__lab">${esc(v.a.short)} to advance</span></div></div>
-        <div style="margin-top:12px">${twoBar(lp.home, `Live win probability: ${v.h.short} ${pct(lp.home)}%, ${v.a.short} ${pct(lp.away)}%`, v.id + ':live')}</div>
-        <p class="cap" style="margin-top:8px">${embed ? MARKET_SOON : `Live win probability from the score, the time left${lp.reds ? ' and the red card' : ''}. Before kickoff: ${esc(v.home)} ${pct(v.fc.home_advance)}%, ${esc(v.away)} ${pct(v.fc.away_advance)}%.`}</p>
-      </div>`;
-    }
+    const odds = ph === 'post' || !mk ? '' : marketTime(v) ? marketOdds(v) : `<p class="empty">${MARKET_SOON}</p>`;
     return `<section class="card block livepanel on-panel" aria-labelledby="live-h" aria-live="polite" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="live-h">${ph === 'post' ? 'Full time' : 'Live'}</h2><span class="tag ${ph === 'post' ? '' : 'tag--live'}" style="${ph === 'post' ? 'color:var(--on-panel-muted)' : 'color:#ff8a93'}">${ph === 'post' ? '' : '<span class="dot"></span>'}${esc(statusLabel(v))}</span></div>
       ${v.preview ? `<p class="empty">Preview with made-up events, to show how this panel works during a match. Not a real match state. <a href="#match/${v.id}" style="color:#ffb596">Exit the preview</a></p>` : ''}
       <div class="scoreline"><span class="scoreline__team"><span class="disc">${crest(v.home)}</span>${esc(v.home)}</span>
         <span class="scoreline__score">${v.score[0] ?? 0}<span aria-hidden="true"> – </span>${v.score[1] ?? 0}${v.pens[0] != null ? ` <span class="cap">(${v.pens[0]}–${v.pens[1]} pens)</span>` : ''}</span>
         <span class="scoreline__team">${esc(v.away)}<span class="disc">${crest(v.away)}</span></span></div>
-      ${prob}
+      ${odds}
       ${statsHTML(v)}
       ${feedHTML(v)}
     </section>`;
@@ -1084,7 +1082,7 @@
     if (!mk.url || v.state === 'post') return '';
     return `<section class="card block market" aria-labelledby="mk-h">
       <div class="block__head"><h2 class="h3" id="mk-h">Market odds</h2><span class="tag tag--market">${esc(mk.provider)}</span></div>
-      <p>See what traders are paying on ${isKO(v) ? 'this tie' : 'this match'}. During the match, the live panel shows market odds powered by Polymarket from the 30th minute or the first goal.</p>
+      <p>See what traders are paying on ${isKO(v) ? 'this tie' : 'this match'}. During the match, the live panel shows Polymarket's prices from the 30th minute or the first goal, updated every few seconds.</p>
       <a class="link link--market" href="${esc(mk.url)}" target="_blank" rel="noopener">Open the Polymarket market ${ICON.arrow}</a>
       <p class="cap">Market odds are not an input to the model.</p>
     </section>`;
@@ -1259,13 +1257,12 @@
   }
 
   /* ------------------------------------------------------------- routing */
-  /* Patch `el` to match `html`, keeping nodes that did not change (an embedded iframe keeps
-     running) and any <details> the reader opened. */
+  /* Patch `el` to match `html`, keeping nodes that did not change (so bars ease from their old
+     values instead of redrawing) and any <details> the reader opened. */
   function morph(a, b) {
     if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.replaceWith(b); return; }
     if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
     if (a.isEqualNode(b)) return;
-    if (a.nodeName === 'IFRAME') { if (a.getAttribute('src') !== b.getAttribute('src')) a.replaceWith(b); return; }
     for (const { name } of [...a.attributes]) if (!b.hasAttribute(name) && !(name === 'open' && a.nodeName === 'DETAILS')) a.removeAttribute(name);
     for (const { name, value } of [...b.attributes]) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
     morphChildren(a, b);
@@ -1317,7 +1314,7 @@
     if (changedRoute) {
       if (anchor) { const el = document.getElementById(anchor); if (el) el.scrollIntoView(); }
       else window.scrollTo(0, 0);
-      if (name === 'match') loadSummary(arg);
+      if (name === 'match') { loadSummary(arg); pollMarket(arg); }
     }
   }
   const rerender = () => route();
@@ -1510,7 +1507,7 @@
     const el = document.getElementById('stamp');
     if (el) el.textContent = `Updated ${fDay.format(new Date(D.updated))}, ${fClock.format(new Date(D.updated))}`;
   }
-  window.MLSForecast = { liveProb, lines, fieldPair, shirtPair, phase };   // for tests
+  window.MLSForecast = { lines, fieldPair, shirtPair, phase, wholeShares };   // for tests
   loadData().then(d => {
     D = d; setStamp(); setNav(); route(); pollScoreboard();
     timers.push(setTimeout(refreshData, 180e3));
@@ -1518,8 +1515,8 @@
       if (document.hidden) return;
       timers.forEach(clearTimeout); timers = [];
       pollScoreboard(); refreshData();
-      const open = /^#match\/(\d+)$/.exec(location.hash);
-      if (open) loadSummary(open[1]);
+      const open = /^#match\/(\d+)/.exec(location.hash);
+      if (open) { loadSummary(open[1]); pollMarket(open[1]); }
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWires);
   }).catch(() => {

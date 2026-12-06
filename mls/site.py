@@ -300,8 +300,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
                   "et_fatigue": ET_FATIGUE, "shootout_home": SHOOTOUT_HOME, "sims": sims,
                   "first_season": labels[0] if labels else None, "seasons": len(labels), "matches": int(m["played"].sum()),
                   "params": {k: rnd(v, 4) for k, v in p.to_dict().items()},
-                  "fit": read_json(CONFIG / "fit.json"),
-                  "red_card": {"own": 0.67, "opponent": 1.25}},
+                  "fit": read_json(CONFIG / "fit.json")},
         "format": fmt.to_json(),
         "rules": {"tiebreakers": cfg["tiebreakers"], "points": cfg["points"]},
         "teams": teams,
@@ -462,7 +461,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
     if market.get("provider"):
         cup = MK.links(market, found, MK.cup_slug(market, (cache.get("season") or {}).get("year")))
         out["market"] = {"provider": market["provider"], "note": market.get("display_note"),
-                         "cup_url": cup["url"] if cup else None}
+                         "cup_url": cup["url"] if cup else None, "prices": market.get("prices")}
 
     for name, key in (("calibration_validation", "calibration"), ("ablation_validation", "ablation")):
         f = OUT / f"{name}.csv"

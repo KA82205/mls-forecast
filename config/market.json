@@ -1,13 +1,12 @@
 {
-  "_note": "Prediction market: Polymarket, MLS's official prediction market partner. Match pages link to each match's market, and the live panel shows Polymarket's own embed from the 30th minute or the first goal. The build only checks which markets exist; it never copies prices.",
+  "_note": "Prediction market: Polymarket, MLS's official prediction market partner. Match pages link to each match's market. During a match the live panel shows Polymarket's prices from the 30th minute or the first goal, read in the browser from Polymarket's public price feed every few seconds. The build only stores which markets exist and their identifiers; it never stores prices.",
   "provider": "Polymarket",
   "display_note": "Market odds are not an input to the model.",
   "api": "https://gamma-api.polymarket.com/",
   "event_slug": "mls-{home}-{away}-{date}",
   "cup_slug": "mls-cup-winner-{season}",
   "links": {
-    "event": "https://polymarket.com/event/{slug}",
-    "embed": "https://embed.polymarket.com/sports?market={slug}&theme=dark&height=300"
+    "event": "https://polymarket.com/event/{slug}"
   },
   "_codes_note": "Site (ESPN) abbreviation -> Polymarket club code, from gamma-api.polymarket.com/teams?league=mls.",
   "codes": {
@@ -41,5 +40,7 @@
     "STL": "stl",
     "TOR": "tor",
     "VAN": "vwh"
-  }
+  },
+  "prices": "https://clob.polymarket.com/midpoints",
+  "advance_suffix": "team-to-advance"
 }
