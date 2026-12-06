@@ -996,14 +996,14 @@
   },
   "20261205": {
    "complete": false,
-   "fetched": "2026-12-05T22:13+00:00",
+   "fetched": "2026-12-06T01:32+00:00",
    "ids": [
     "401937601"
    ]
   },
   "20261206": {
    "complete": false,
-   "fetched": "2026-12-05T22:13+00:00",
+   "fetched": "2026-12-06T01:32+00:00",
    "ids": [
     "401937447",
     "401937455",
@@ -2409,28 +2409,56 @@
     "advance": null,
     "id": "183",
     "pens": null,
-    "score": null,
+    "score": 1,
     "winner": false
    },
    "city": "Foxborough, Massachusetts",
-   "clock": "0'",
+   "clock": "45'+3'",
    "conference": "East",
    "date": "2026-12-06T00:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "8'",
+     "player": "J. Harrison",
+     "player_id": "199850",
+     "sec": 437.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "26'",
+     "player": "I. Feingold",
+     "player_id": "343191",
+     "sec": 1555.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "pen_goal",
+     "min": "40'",
+     "player": "G. Tapia",
+     "player_id": "297128",
+     "sec": 2400.0,
+     "shootout": false,
+     "team": "183"
+    }
+   ],
    "home": {
     "abbr": "NE",
     "advance": null,
     "id": "189",
     "pens": null,
-    "score": null,
+    "score": 1,
     "winner": false
    },
    "id": "401937601",
-   "period": null,
+   "period": 1,
    "round": "SF",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Gillette Stadium"
   },
   "761439": {
