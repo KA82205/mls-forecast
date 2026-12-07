@@ -996,18 +996,33 @@
   },
   "20261205": {
    "complete": true,
-   "fetched": "2026-12-07T02:22+00:00",
+   "fetched": "2026-12-07T12:06+00:00",
    "ids": [
     "401937601"
    ]
   },
   "20261206": {
    "complete": true,
-   "fetched": "2026-12-07T02:22+00:00",
+   "fetched": "2026-12-07T12:06+00:00",
    "ids": [
     "401937447",
     "401937455",
     "401937600"
+   ]
+  },
+  "20261212": {
+   "complete": false,
+   "fetched": "2026-12-07T12:06+00:00",
+   "ids": [
+    "401938766",
+    "401938810"
+   ]
+  },
+  "20261218": {
+   "complete": false,
+   "fetched": "2026-12-07T12:06+00:00",
+   "ids": [
+    "401938809"
    ]
   }
  },
@@ -2778,6 +2793,96 @@
    "state": "post",
    "status": "STATUS_FULL_TIME",
    "venue": "Gillette Stadium"
+  },
+  "401938766": {
+   "away": {
+    "abbr": "CLT",
+    "advance": null,
+    "id": "21300",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "city": "Foxborough, Massachusetts",
+   "clock": "0'",
+   "conference": "East",
+   "date": "2026-12-12T23:30Z",
+   "details": [],
+   "home": {
+    "abbr": "NE",
+    "advance": null,
+    "id": "189",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "id": "401938766",
+   "period": null,
+   "round": "CF",
+   "series_note": null,
+   "state": "pre",
+   "status": "STATUS_SCHEDULED",
+   "venue": "Gillette Stadium"
+  },
+  "401938809": {
+   "away": {
+    "abbr": "TBD Away",
+    "advance": null,
+    "id": "131554",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "city": null,
+   "clock": "0'",
+   "conference": "",
+   "date": "2026-12-18T20:00Z",
+   "details": [],
+   "home": {
+    "abbr": "TBD Home",
+    "advance": null,
+    "id": "131556",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "id": "401938809",
+   "period": null,
+   "round": "Final",
+   "series_note": null,
+   "state": "pre",
+   "status": "STATUS_SCHEDULED",
+   "venue": null
+  },
+  "401938810": {
+   "away": {
+    "abbr": "STL",
+    "advance": null,
+    "id": "21812",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "city": "Vancouver",
+   "clock": "0'",
+   "conference": "West",
+   "date": "2026-12-13T02:00Z",
+   "details": [],
+   "home": {
+    "abbr": "VAN",
+    "advance": null,
+    "id": "9727",
+    "pens": null,
+    "score": null,
+    "winner": false
+   },
+   "id": "401938810",
+   "period": null,
+   "round": "CF",
+   "series_note": null,
+   "state": "pre",
+   "status": "STATUS_SCHEDULED",
+   "venue": "BC Place"
   },
   "761439": {
    "away": {
