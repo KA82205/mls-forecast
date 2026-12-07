@@ -924,38 +924,8 @@
  "401937447": {
   "final": false,
   "leaders": {
-   "191": [
-    {
-     "assists": 4,
-     "cat": "goalsLeaders",
-     "goals": 19,
-     "matches": 35,
-     "name": "Preston Judd"
-    },
-    {
-     "assists": 15,
-     "cat": "assistsLeaders",
-     "goals": 3,
-     "matches": 26,
-     "name": "Niko Tsakiris"
-    }
-   ],
-   "9727": [
-    {
-     "assists": 2,
-     "cat": "goalsLeaders",
-     "goals": 20,
-     "matches": 32,
-     "name": "Brian White"
-    },
-    {
-     "assists": 9,
-     "cat": "assistsLeaders",
-     "goals": 3,
-     "matches": 34,
-     "name": "Édier Ocampo"
-    }
-   ]
+   "191": [],
+   "9727": []
   },
   "lineups": {
    "away": {
@@ -979,19 +949,8 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "R. Roberts",
-      "starter": true
-     },
-     {
-      "id": "380800",
-      "n": "2",
-      "name": "Jamar Ricketts",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "D",
-      "short": "J. Ricketts",
       "starter": true
      },
      {
@@ -1001,8 +960,19 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "D. Munie",
+      "starter": true
+     },
+     {
+      "id": "380800",
+      "n": "2",
+      "name": "Jamar Ricketts",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LB",
+      "short": "J. Ricketts",
       "starter": true
      },
      {
@@ -1012,30 +982,8 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "D",
+      "pos": "RB",
       "short": "B. Kikanovic",
-      "starter": true
-     },
-     {
-      "id": "333752",
-      "n": "10",
-      "name": "Niko Tsakiris",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "N. Tsakiris",
-      "starter": true
-     },
-     {
-      "id": "382638",
-      "n": "34",
-      "name": "Beau Leroux",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "B. Leroux",
       "starter": true
      },
      {
@@ -1045,8 +993,30 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "CM",
       "short": "R. Vieira",
+      "starter": true
+     },
+     {
+      "id": "382638",
+      "n": "34",
+      "name": "Beau Leroux",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "LM",
+      "short": "B. Leroux",
+      "starter": true
+     },
+     {
+      "id": "333752",
+      "n": "10",
+      "name": "Niko Tsakiris",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "RM",
+      "short": "N. Tsakiris",
       "starter": true
      },
      {
@@ -1067,7 +1037,7 @@
       "off": false,
       "on": false,
       "place": 11,
-      "pos": "F",
+      "pos": "LF",
       "short": "T. Werner",
       "starter": true
      },
@@ -1078,7 +1048,7 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "F",
+      "pos": "RF",
       "short": "O. Bouda",
       "starter": true
      },

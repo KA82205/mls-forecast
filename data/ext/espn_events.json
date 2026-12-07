@@ -996,14 +996,14 @@
   },
   "20261205": {
    "complete": true,
-   "fetched": "2026-12-06T23:01+00:00",
+   "fetched": "2026-12-07T00:50+00:00",
    "ids": [
     "401937601"
    ]
   },
   "20261206": {
    "complete": false,
-   "fetched": "2026-12-06T23:01+00:00",
+   "fetched": "2026-12-07T00:50+00:00",
    "ids": [
     "401937447",
     "401937455",
@@ -2319,28 +2319,65 @@
     "advance": null,
     "id": "191",
     "pens": null,
-    "score": null,
+    "score": 2,
     "winner": false
    },
    "city": "Vancouver",
-   "clock": "0'",
+   "clock": "48'",
    "conference": "West",
    "date": "2026-12-06T23:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "2'",
+     "player": "R. Vieira",
+     "player_id": "235593",
+     "sec": 66.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "goal",
+     "min": "12'",
+     "player": "T. Müller",
+     "player_id": "123465",
+     "sec": 702.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "goal",
+     "min": "18'",
+     "player": "P. Judd",
+     "player_id": "295339",
+     "sec": 1025.0,
+     "shootout": false,
+     "team": "191"
+    },
+    {
+     "kind": "goal",
+     "min": "39'",
+     "player": "B. Leroux",
+     "player_id": "382638",
+     "sec": 2295.0,
+     "shootout": false,
+     "team": "191"
+    }
+   ],
    "home": {
     "abbr": "VAN",
     "advance": null,
     "id": "9727",
     "pens": null,
-    "score": null,
+    "score": 1,
     "winner": false
    },
    "id": "401937447",
-   "period": null,
+   "period": 2,
    "round": "SF",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_SECOND_HALF",
    "venue": "BC Place"
   },
   "401937455": {
@@ -2455,7 +2492,7 @@
     "score": 2,
     "winner": true
    },
-   "city": "Toyota Stadium",
+   "city": "Frisco, Texas",
    "clock": "90'+11'",
    "conference": "West",
    "date": "2026-12-06T20:30Z",
