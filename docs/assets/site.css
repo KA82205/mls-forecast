@@ -357,7 +357,7 @@ th.wrapok { white-space: normal; }
 
 /* How the forecast adds up: a ledger of the model's parts, each one a pull toward one club */
 .why__rows { list-style: none; margin: 0; padding: 0; }
-.why__row { display: grid; grid-template-columns: 124px minmax(0, 1fr) repeat(var(--cols), 44px); column-gap: 14px; row-gap: 3px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.why__row { display: grid; grid-template-columns: 124px minmax(0, 1fr) repeat(var(--cols), var(--nw, 44px)); column-gap: 14px; row-gap: 3px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
 .why__row--head { border-top: 0; padding: 0 0 8px; }
 .why__label { grid-column: 1; grid-row: 1; font-size: 14.5px; font-weight: 700; color: var(--ink); }
 .why__lane { grid-column: 2; grid-row: 1; position: relative; height: 22px; background: linear-gradient(var(--line-2), var(--line-2)) center / 100% 1px no-repeat; }
@@ -379,6 +379,8 @@ th.wrapok { white-space: normal; }
 .why__row--total .why__n { font: 400 30px/1 var(--display); }
 .why__row--total .why__n small { font: inherit; font-size: .6em; color: var(--muted); }
 .why__note { max-width: 72ch; }
+.nowrap { white-space: nowrap; }
+.why__grid.is-fine { --nw: 58px; }   /* numbers in tenths need wider columns */
 .stamp { display: inline-flex; align-items: center; gap: 6px; }
 .stamp svg { width: 13px; height: 13px; }
 .market { background: var(--market-soft); border-color: color-mix(in srgb, var(--market) 30%, var(--line)); }
@@ -547,7 +549,8 @@ footer.foot { margin-top: 80px; border-top: 1px solid var(--line); padding: 28px
   .fr__team .crest { --s: 18px; }
   .fr__odds { gap: 5px; font-size: 12px; }
   .two, .bench { grid-template-columns: minmax(0, 1fr); }
-  .why__row { grid-template-columns: minmax(0, 1fr) repeat(var(--cols), 42px); column-gap: 10px; row-gap: 6px; }
+  .why__row { grid-template-columns: minmax(0, 1fr) repeat(var(--cols), var(--nw, 42px)); column-gap: 10px; row-gap: 6px; }
+  .why__grid.is-fine { --nw: 50px; }
   .why__lane { grid-column: 1 / -1; grid-row: 2; }
   .why__text { grid-column: 1 / -1; grid-row: 3; }
   .why__row--head { row-gap: 2px; }

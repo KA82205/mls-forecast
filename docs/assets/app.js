@@ -845,7 +845,7 @@
         <div class="eq">log λ<sub>home</sub> = μ + h + s + G<br>log λ<sub>away</sub> = μ + s − G<br>G = ½(a<sub>home</sub> − a<sub>away</sub>) + ½(d<sub>home</sub> − d<sub>away</sub>) · s = ½(a<sub>home</sub> + a<sub>away</sub>) − ½(d<sub>home</sub> + d<sub>away</sub>)</div>
         <p>G is the balance between the sides and s the scoring level of the match-up: how far the two attacks together sit above the two defences together, which raises or lowers both sides' goals by the same factor. The forecast is built up in a fixed order, each step a real state of the model:</p>
         <ul>
-          <li><b>Starting point:</b> two average sides on neutral ground.</li>
+          <li><b>Starting point:</b> two average sides on neutral ground. In a one-game tie, or a series that is level, that is an even 50–50, so the page counts from 50 instead of showing it as a row.</li>
           <li><b>Home advantage:</b> h switched on. It depends on nothing about the two clubs, so it is worth the same on every page of the same kind: every league match, every one-game playoff tie, every best of three at the same series score.</li>
           <li><b>Attack and defence:</b> G switched on. A unit of attack gap and a unit of defence gap move the expected goals in exactly the same way, so their effect is split in proportion to the two gaps.</li>
           <li><b>Scoring level:</b> s switched on. More goals mean fewer level games, so the side already ahead gets more from its edge; fewer goals pull the chances together.</li>
@@ -1138,10 +1138,11 @@
     </section>`;
   }
   /* ------------------------------------------- how the forecast adds up */
-  /* Whole-number shares that land on the rounded totals, so every column adds up on screen. */
-  function ledger(base, shares, total) {
-    const b = Math.round(base * 100), t = Math.round(total * 100);
-    const raw = shares.map(x => x * 100), out = raw.map(x => Math.round(x));
+  /* Rounded shares that land on the rounded totals, so every column adds up on screen. `unit`
+     is 100 for whole percentage points, 1000 for tenths. */
+  function ledger(base, shares, total, unit = 100) {
+    const b = Math.round(base * unit), t = Math.round(total * unit);
+    const raw = shares.map(x => x * unit), out = raw.map(x => Math.round(x));
     let diff = t - b - out.reduce((s, x) => s + x, 0);
     for (let guard = 0; diff !== 0 && guard < 20; guard++) {
       const step = Math.sign(diff);
@@ -1152,14 +1153,17 @@
     return { b, out, t };
   }
   const WHY_PARTS = [['home', 'Home advantage'], ['attack', 'Attack'], ['defence', 'Defence'], ['scoring', 'Scoring level']];
-  const signed = n => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
   function whyCard(v) {
     const w = v.fc && v.fc.why;
     if (!w) return '';
     const fc = v.fc, ko = isKO(v), ser = w.series;
     const totals = ko ? [fc.home_advance, fc.away_advance] : [fc.home_win, fc.draw, fc.away_win];
     const parts = WHY_PARTS.filter(([k]) => w.parts[k]);
-    const cols = totals.map((t, c) => ledger(w.base[c], parts.map(([k]) => w.parts[k][c]), t));
+    // a tie that would read 50–50 in whole numbers is counted in tenths, like the forecast above it
+    const fine = ko && pct2(totals[0], totals[1]).includes('.');
+    const unit = fine ? 1000 : 100, num = n => (fine ? (n / 10).toFixed(1) : String(n));
+    const step = n => (n > 0 ? `+${num(n)}` : n < 0 ? `−${num(-n)}` : '0');
+    const cols = totals.map((t, c) => ledger(w.base[c], parts.map(([k]) => w.parts[k][c]), t, unit));
     const heads = ko ? [v.h.abbr, v.a.abbr] : [v.h.abbr, 'Draw', v.a.abbr];
     const hx = Math.round((w.home_x - 1) * 100);
     const host = ser && ser.first === 'away' ? v.a : v.h;
@@ -1184,10 +1188,13 @@
     }
     // how far a row leans toward the home side (+) or the away side (−); `even` is no lean
     const lean = (d, even) => (ko ? d[0] - even : (d[0] - d[2]) / 2);
+    // An even 50–50 start (a one-game tie, or a series that is level) goes without saying: the
+    // caption counts from it. A league game's average match and a series lead get a row.
+    const evenStart = ko && Math.abs(w.base[0] - w.base[1]) < 0.001;
     const rows = [
-      { label: 'Starting point', text: start, p: lean(w.base, 0.5), nums: cols.map(c => `${c.b}<small>%</small>`) },
-      ...parts.map(([k, label], i) => ({ label, text: detail[k], p: lean(w.parts[k], 0), nums: cols.map(c => signed(c.out[i])) })),
-      { label: 'Forecast', p: lean(totals, 0.5), nums: totals.map(t => `${pct(t)}<small>%</small>`), total: true },
+      ...(evenStart ? [] : [{ label: 'Starting point', text: start, p: lean(w.base, 0.5), nums: cols.map(c => `${num(c.b)}<small>%</small>`) }]),
+      ...parts.map(([k, label], i) => ({ label, text: detail[k], p: lean(w.parts[k], 0), nums: cols.map(c => step(c.out[i])) })),
+      { label: 'Forecast', p: lean(totals, 0.5), nums: totals.map((t, c) => `${fine ? num(cols[c].t) : pct(t)}<small>%</small>`), total: true },
     ];
     const scale = Math.max(0.2, ...rows.map(r => Math.abs(r.p)));
     const arrow = p => (Math.abs(p) < 0.005 ? ''
@@ -1202,8 +1209,8 @@
     const what = (ser ? 'chance to win the series' : ko ? 'chance to advance' : 'result after 90 minutes');
     const cap = v.state === 'pre' ? what[0].toUpperCase() + what.slice(1) : `Pre-match ${what}`;
     return `<section class="card block why" aria-labelledby="why-h" style="${tv(v.home, v.away)}">
-      <div class="block__head"><h2 class="h3" id="why-h">How the forecast adds up</h2><span class="cap">${cap}, in percentage points</span></div>
-      <div class="why__grid" style="--cols:${heads.length}">
+      <div class="block__head"><h2 class="h3" id="why-h">How the forecast adds up</h2><span class="cap">${cap}, in percentage points${evenStart ? ' from an even <span class="nowrap">50–50</span>' : ''}</span></div>
+      <div class="why__grid${fine ? ' is-fine' : ''}" style="--cols:${heads.length}">
         <div class="why__row why__row--head" aria-hidden="true">
           <span class="why__label"></span>
           <span class="why__lane why__ends">${crest(v.home)}${crest(v.away)}</span>
@@ -1211,7 +1218,7 @@
         </div>
         <ol class="why__rows">${rows.map(row).join('')}</ol>
       </div>
-      <p class="cap why__note">Attack and defence ratings come from every MLS match since ${esc(D.model.first_season || '')}: expected goals, actual goals and buildup play, with recent matches counting most. Injuries, suspensions and lineups are not in the model.</p>
+      <p class="cap why__note">${evenStart ? `The count starts from two average sides on neutral ground, ${w.avg.toFixed(2)} goals each. ` : ''}Attack and defence ratings come from every MLS match since ${esc(D.model.first_season || '')}: expected goals, actual goals and buildup play, with recent matches counting most. Injuries, suspensions and lineups are not in the model.</p>
       <a class="link" href="#method">How the model works ${ICON.arrow}</a>
     </section>`;
   }
