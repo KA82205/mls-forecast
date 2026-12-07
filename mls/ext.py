@@ -189,12 +189,24 @@ def compact_event(e: dict) -> dict:
         "state": state, "status": st["type"]["name"], "clock": st.get("displayClock"),
         "period": st.get("period"),
         "venue": (c.get("venue") or {}).get("fullName"),
-        "city": ((c.get("venue") or {}).get("address") or {}).get("city"),
+        "city": venue_city((c.get("venue") or {}).get("fullName"),
+                           ((c.get("venue") or {}).get("address") or {}).get("city")),
         "home": side(comp["home"]), "away": side(comp["away"]),
         "series_note": notes[0].get("headline") if notes else None,
         "details": [x for x in (compact_detail(d) for d in c.get("details") or [])
                     if x["kind"] != "other" and not x["shootout"]],
     }
+
+
+# The feed lists some grounds with the stadium's name where the city should be.
+CITY_FIX = {"Toyota Stadium": "Frisco, Texas"}
+
+
+def venue_city(venue: str | None, city: str | None) -> str | None:
+    """The city a venue is in; None when the feed only repeats the venue's name."""
+    if city and venue and city.strip().casefold() == venue.strip().casefold():
+        return CITY_FIX.get(venue.strip())
+    return city
 
 
 def season_info(league: dict) -> dict:

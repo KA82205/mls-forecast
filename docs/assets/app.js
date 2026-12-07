@@ -233,7 +233,7 @@
     const mid = scored
       ? `<div class="scarf__mid scarf__mid--score"><div aria-label="Score">${v.score[0] ?? 0}<span aria-hidden="true">–</span>${v.score[1] ?? 0}</div></div>`
       : `<div class="scarf__mid" aria-hidden="true"><div>VS${!ko && v.fc ? `<small>Draw ${pct(v.fc.draw)}%</small>` : ''}</div></div>`;
-    const where = [v.venue, v.city].filter(Boolean).map(esc).join(' · ');
+    const where = [v.venue, v.city].filter((x, i, all) => x && all.indexOf(x) === i).map(esc).join(' · ');   // never the same name twice
     return `<article class="scarf${small ? ' scarf--sm' : ''}" style="--h:${c.hc};--a:${c.ac};--th:${c.th};--ta:${c.ta}">
       <div class="scarf__top">
         <span class="chip${tag ? ' chip--feature' : ''}">${esc(tag || roundTag(v))}</span>

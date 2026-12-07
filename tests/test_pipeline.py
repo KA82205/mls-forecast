@@ -197,6 +197,13 @@ def test_workflows():
         assert "checkout@v4" not in text and "setup-python@v5" not in text   # Node 20 is retired
 
 
+def test_venue_city():
+    """The feed gives FC Dallas's ground as its own city; the site shows the real one."""
+    assert EXT.venue_city("Toyota Stadium", "Toyota Stadium") == "Frisco, Texas"
+    assert EXT.venue_city("BC Place", "Vancouver") == "Vancouver"
+    assert EXT.venue_city("New Park", "new park ") is None and EXT.venue_city("New Park", None) is None
+
+
 def test_watch():
     """How soon the data should be refreshed: often while a match is on or near, not at all otherwise."""
     from datetime import datetime, timedelta, timezone
@@ -249,6 +256,7 @@ def test_market():
 def main():
     test_playoff_formulas()
     test_workflows()
+    test_venue_city()
     test_watch()
     test_market()
     test_breakdown()

@@ -29,6 +29,7 @@ from . import history as HIST
 from . import league as L
 from .data import load_all
 from .dixon_coles import score_matrix, wdl
+from .ext import venue_city
 from .fetch import DATA_DIR
 from .insights import form, match_insights, record, team_log
 from .playoffs import ET_FATIGUE, ET_SHARE, SHOOTOUT_HOME, match_advance
@@ -426,7 +427,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
             "id": e["id"], "date": e["date"], "day": day, "round": s["round"] if s else e["round"],
             "round_name": rd.name if rd else ("Regular season" if not knockout else "Playoffs"),
             "knockout": knockout, "conference": conf or "",
-            "venue": e["venue"], "city": e["city"], "home": hab, "away": aab,
+            "venue": e["venue"], "city": venue_city(e["venue"], e["city"]), "home": hab, "away": aab,
             "state": e["state"], "status": e["status"],
             "score": [e["home"]["score"], e["away"]["score"]], "pens": [e["home"]["pens"], e["away"]["pens"]],
             "winner": hab if e["home"]["winner"] else aab if e["away"]["winner"] else None,
