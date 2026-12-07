@@ -442,7 +442,8 @@
   }
 
   /* ---------------------------------------------------------------- home */
-  const NUMWORD = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten' };
+  const NUMWORD = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten',
+    11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen', 16: 'Sixteen', 17: 'Seventeen', 18: 'Eighteen' };
   function titleRace(limit) {
     const F = FMT(), last = F.rounds[F.rounds.length - 1];
     const rows = (D.odds || []).filter(o => (knockoutPhase() ? o.alive : true)).slice(0, limit || 99);
@@ -473,8 +474,10 @@
       const feat = featuredOf(slate) || ms[ms.length - 1];
       const later = ms.filter(v => v.state !== 'post' && day && v.day > day);
       const recent = ms.filter(v => v.state === 'post' && (!day || v.day < day)).slice(-12);
+      // "2027" reads "The 2027 season"; a name that already says season ("2027 Sprint Season") keeps its own
+      const named = /\bseason$/i.test(label.trim()) ? esc(label.trim()) : `${esc(label)} season`;
       const head = ph === 'offseason' ? 'Between seasons. <em>Back soon.</em>'
-        : ph === 'preseason' ? `The ${esc(label)} season. <em>Every match.</em>` : `${esc(label)} season. <em>Every match.</em>`;
+        : ph === 'preseason' ? `The ${named}. <em>Every match.</em>` : `${named}. <em>Every match.</em>`;
       const left = D.season ? D.season.league_left : 0;
       return `<div class="home">
         <div class="home__intro">

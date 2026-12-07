@@ -197,6 +197,17 @@ def test_workflows():
         assert "checkout@v4" not in text and "setup-python@v5" not in text   # Node 20 is retired
 
 
+def test_table_matches():
+    """A new season never starts from last season's table, even if ESPN still serves it."""
+    from mls import site
+    ids = ["a", "b"]
+    now = {"a": {"played": 0}, "b": {"played": 0}}
+    assert not site.table_matches({"a": {"played": 34}, "b": {"played": 34}}, now, ids)     # last season's
+    assert site.table_matches({"a": {"played": 0}, "b": {"played": 0}}, now, ids)
+    assert not site.table_matches({"a": {"played": 3}, "b": {"played": 4}}, {"a": {"played": 4}, "b": {"played": 4}}, ids)
+    assert not site.table_matches({}, now, ids) and not site.table_matches({"a": {"played": 0}}, now, ids)
+
+
 def test_venue_city():
     """The feed gives FC Dallas's ground as its own city; the site shows the real one."""
     assert EXT.venue_city("Toyota Stadium", "Toyota Stadium") == "Frisco, Texas"
@@ -256,6 +267,7 @@ def test_market():
 def main():
     test_playoff_formulas()
     test_workflows()
+    test_table_matches()
     test_venue_city()
     test_watch()
     test_market()

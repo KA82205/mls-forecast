@@ -117,6 +117,13 @@ def build_history(m: pd.DataFrame, archive: dict, mid_of: dict, known: dict, asa
 
 # ---------------------------------------------------------------------- build
 
+def table_matches(official: dict, computed: dict, ids) -> bool:
+    """Whether to use the league's own table (official tiebreakers, any deductions): only when
+    every club's games played agree with the results on hand. Early in a new season ESPN can
+    still serve last season's final table, and a table that lags the results is out of date."""
+    return bool(official) and all(t in official and official[t]["played"] == computed[t]["played"] for t in ids)
+
+
 def build(now: datetime | None = None, sims: int = 20000, write: bool = True) -> dict:
     now = now or datetime.now(timezone.utc)
     cfg = L.load_config(CONFIG / "league.json")
@@ -187,9 +194,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
             official[mid_of[s["id"]]] = {"played": s["played"], "w": s["wins"], "d": s["draws"], "l": s["losses"],
                                          "gf": s["gf"], "ga": s["ga"], "gd": s["gf"] - s["ga"], "pts": s["points"],
                                          "rank": s["rank"]}
-    # the league's own table (official tiebreakers, any deductions) unless it lags the results
-    use_official = bool(official) and all(t in official and official[t]["played"] >= computed[t]["played"]
-                                          for t in ids)
+    use_official = table_matches(official, computed, ids)
     table = {t: (official.get(t) if use_official and t in official else computed[t]) for t in ids}
     tb = cfg["tiebreakers"]
     order = {}
