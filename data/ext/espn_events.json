@@ -1003,7 +1003,7 @@
   },
   "20261206": {
    "complete": true,
-   "fetched": "2026-12-08T02:19+00:00",
+   "fetched": "2026-12-08T05:06+00:00",
    "ids": [
     "401937447",
     "401937455",
@@ -1012,7 +1012,7 @@
   },
   "20261212": {
    "complete": false,
-   "fetched": "2026-12-08T02:19+00:00",
+   "fetched": "2026-12-08T05:06+00:00",
    "ids": [
     "401938766",
     "401938810"
@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-08T02:19+00:00",
+   "fetched": "2026-12-08T05:06+00:00",
    "ids": [
     "401938809"
    ]
@@ -1649,71 +1649,7 @@
    "clock": "90'+6'",
    "conference": "West",
    "date": "2026-11-28T03:00Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "16'",
-     "player": "P. Quinton",
-     "player_id": "294874",
-     "sec": 913.0,
-     "shootout": false,
-     "team": "4771"
-    },
-    {
-     "kind": "goal",
-     "min": "58'",
-     "player": "E. Sabbi",
-     "player_id": "256209",
-     "sec": 3429.0,
-     "shootout": false,
-     "team": "9727"
-    },
-    {
-     "kind": "yellow",
-     "min": "69'",
-     "player": "A. Cubas",
-     "player_id": "202501",
-     "sec": 4135.0,
-     "shootout": false,
-     "team": "9727"
-    },
-    {
-     "kind": "yellow",
-     "min": "77'",
-     "player": "M. Guilavogui",
-     "player_id": "305777",
-     "sec": 4615.0,
-     "shootout": false,
-     "team": "4771"
-    },
-    {
-     "kind": "yellow",
-     "min": "84'",
-     "player": "B. Caicedo",
-     "player_id": "365154",
-     "sec": 5025.0,
-     "shootout": false,
-     "team": "9727"
-    },
-    {
-     "kind": "yellow",
-     "min": "87'",
-     "player": "J. Sanabria",
-     "player_id": "287497",
-     "sec": 5219.0,
-     "shootout": false,
-     "team": "4771"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+5'",
-     "player": "Y. Diaby",
-     "player_id": "331644",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "9727"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "RSL",
     "advance": null,
