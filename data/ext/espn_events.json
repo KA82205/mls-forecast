@@ -1003,7 +1003,7 @@
   },
   "20261206": {
    "complete": true,
-   "fetched": "2026-12-08T13:29+00:00",
+   "fetched": "2026-12-08T22:03+00:00",
    "ids": [
     "401937447",
     "401937455",
@@ -1012,7 +1012,7 @@
   },
   "20261212": {
    "complete": false,
-   "fetched": "2026-12-08T13:29+00:00",
+   "fetched": "2026-12-08T22:03+00:00",
    "ids": [
     "401938766",
     "401938810"
@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-08T13:29+00:00",
+   "fetched": "2026-12-08T22:03+00:00",
    "ids": [
     "401938809"
    ]
@@ -1506,26 +1506,7 @@
    "clock": "90'+7'",
    "conference": "East",
    "date": "2026-11-28T21:30Z",
-   "details": [
-    {
-     "kind": "pen_goal",
-     "min": "86'",
-     "player": "M. Iloski",
-     "player_id": "263585",
-     "sec": 5139.0,
-     "shootout": false,
-     "team": "10739"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+3'",
-     "player": "M. Turner",
-     "player_id": "303794",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "189"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "PHI",
     "advance": null,
@@ -1555,71 +1536,7 @@
    "clock": "90'+6'",
    "conference": "West",
    "date": "2026-11-28T19:30Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "6'",
-     "player": "M. Bogusz",
-     "player_id": "287841",
-     "sec": 348.0,
-     "shootout": false,
-     "team": "6077"
-    },
-    {
-     "kind": "goal",
-     "min": "13'",
-     "player": "L. Halter",
-     "player_id": "266281",
-     "sec": 762.0,
-     "shootout": false,
-     "team": "6077"
-    },
-    {
-     "kind": "goal",
-     "min": "58'",
-     "player": "O. Bouda",
-     "player_id": "300420",
-     "sec": 3470.0,
-     "shootout": false,
-     "team": "191"
-    },
-    {
-     "kind": "yellow",
-     "min": "64'",
-     "player": "J. Jasinski",
-     "player_id": "304134",
-     "sec": 3790.0,
-     "shootout": false,
-     "team": "191"
-    },
-    {
-     "kind": "goal",
-     "min": "68'",
-     "player": "P. Marie",
-     "player_id": "229876",
-     "sec": 4065.0,
-     "shootout": false,
-     "team": "191"
-    },
-    {
-     "kind": "yellow",
-     "min": "74'",
-     "player": "Artur",
-     "player_id": "236342",
-     "sec": 4422.0,
-     "shootout": false,
-     "team": "6077"
-    },
-    {
-     "kind": "goal",
-     "min": "90'+4'",
-     "player": "L. Foster",
-     "player_id": "264751",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "6077"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "HOU",
     "advance": null,
@@ -2068,71 +1985,7 @@
    "clock": "90'+8'",
    "conference": "East",
    "date": "2026-11-28T17:30Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "8'",
-     "player": "A. Saint-Maximin",
-     "player_id": "193281",
-     "sec": 476.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "yellow",
-     "min": "43'",
-     "player": "A. Privett",
-     "player_id": "319014",
-     "sec": 2529.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "goal",
-     "min": "54'",
-     "player": "M. Haile-Selassie",
-     "player_id": "259951",
-     "sec": 3187.0,
-     "shootout": false,
-     "team": "182"
-    },
-    {
-     "kind": "yellow",
-     "min": "81'",
-     "player": "M. Haile-Selassie",
-     "player_id": "259951",
-     "sec": 4843.0,
-     "shootout": false,
-     "team": "182"
-    },
-    {
-     "kind": "yellow",
-     "min": "85'",
-     "player": "D. Schnegg",
-     "player_id": "271242",
-     "sec": 5062.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "goal",
-     "min": "90'+5'",
-     "player": "I. Toklomati",
-     "player_id": "340698",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+6'",
-     "player": "I. Toklomati",
-     "player_id": "340698",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "21300"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "CLT",
     "advance": null,
