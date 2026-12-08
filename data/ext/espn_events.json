@@ -1003,7 +1003,7 @@
   },
   "20261206": {
    "complete": true,
-   "fetched": "2026-12-07T15:42+00:00",
+   "fetched": "2026-12-08T02:19+00:00",
    "ids": [
     "401937447",
     "401937455",
@@ -1012,7 +1012,7 @@
   },
   "20261212": {
    "complete": false,
-   "fetched": "2026-12-07T15:42+00:00",
+   "fetched": "2026-12-08T02:19+00:00",
    "ids": [
     "401938766",
     "401938810"
@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-07T15:42+00:00",
+   "fetched": "2026-12-08T02:19+00:00",
    "ids": [
     "401938809"
    ]
@@ -1873,62 +1873,7 @@
    "clock": "90'+5'",
    "conference": "East",
    "date": "2026-11-28T01:00Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "18'",
-     "player": "F. Caicedo",
-     "player_id": "402696",
-     "sec": 1061.0,
-     "shootout": false,
-     "team": "20232"
-    },
-    {
-     "kind": "yellow",
-     "min": "45'",
-     "player": "S. Rodríguez",
-     "player_id": "83178",
-     "sec": 2660.0,
-     "shootout": false,
-     "team": "183"
-    },
-    {
-     "kind": "yellow",
-     "min": "65'",
-     "player": "G. Tapia",
-     "player_id": "297128",
-     "sec": 3853.0,
-     "shootout": false,
-     "team": "183"
-    },
-    {
-     "kind": "yellow",
-     "min": "79'",
-     "player": "M. Galarza",
-     "player_id": "297328",
-     "sec": 4702.0,
-     "shootout": false,
-     "team": "20232"
-    },
-    {
-     "kind": "yellow",
-     "min": "83'",
-     "player": "S. Zawadzki",
-     "player_id": "296221",
-     "sec": 4945.0,
-     "shootout": false,
-     "team": "183"
-    },
-    {
-     "kind": "goal",
-     "min": "90'+2'",
-     "player": "S. Rodríguez",
-     "player_id": "83178",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "183"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "CLB",
     "advance": null,
