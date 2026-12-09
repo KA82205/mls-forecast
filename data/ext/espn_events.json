@@ -1012,7 +1012,7 @@
   },
   "20261212": {
    "complete": false,
-   "fetched": "2026-12-08T22:03+00:00",
+   "fetched": "2026-12-09T00:19+00:00",
    "ids": [
     "401938766",
     "401938810"
@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-08T22:03+00:00",
+   "fetched": "2026-12-09T00:19+00:00",
    "ids": [
     "401938809"
    ]
@@ -1448,35 +1448,7 @@
    "clock": "90'+12'",
    "conference": "East",
    "date": "2026-11-28T23:30Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "41'",
-     "player": "M. Robinson",
-     "player_id": "249768",
-     "sec": 2427.0,
-     "shootout": false,
-     "team": "18267"
-    },
-    {
-     "kind": "goal",
-     "min": "88'",
-     "player": "S. Gidi",
-     "player_id": "363908",
-     "sec": 5248.0,
-     "shootout": false,
-     "team": "18267"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+10'",
-     "player": "J. Malatini",
-     "player_id": "309487",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "18267"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "CIN",
     "advance": null,
