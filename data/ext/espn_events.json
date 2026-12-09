@@ -1012,7 +1012,7 @@
   },
   "20261212": {
    "complete": false,
-   "fetched": "2026-12-09T00:19+00:00",
+   "fetched": "2026-12-09T06:50+00:00",
    "ids": [
     "401938766",
     "401938810"
@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-09T00:19+00:00",
+   "fetched": "2026-12-09T06:50+00:00",
    "ids": [
     "401938809"
    ]
@@ -1327,98 +1327,7 @@
    "clock": "101'",
    "conference": "West",
    "date": "2026-11-29T04:00Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "12'",
-     "player": "P. Musa",
-     "player_id": "277128",
-     "sec": 690.0,
-     "shootout": false,
-     "team": "185"
-    },
-    {
-     "kind": "yellow",
-     "min": "25'",
-     "player": "O. Urhoghide",
-     "player_id": "268731",
-     "sec": 1496.0,
-     "shootout": false,
-     "team": "185"
-    },
-    {
-     "kind": "yellow",
-     "min": "44'",
-     "player": "H. Johansson",
-     "player_id": "312876",
-     "sec": 2639.0,
-     "shootout": false,
-     "team": "185"
-    },
-    {
-     "kind": "yellow",
-     "min": "65'",
-     "player": "K. Velde",
-     "player_id": "255418",
-     "sec": 3866.0,
-     "shootout": false,
-     "team": "9723"
-    },
-    {
-     "kind": "goal",
-     "min": "76'",
-     "player": "R. Binyamin",
-     "player_id": "362657",
-     "sec": 4514.0,
-     "shootout": false,
-     "team": "185"
-    },
-    {
-     "kind": "goal",
-     "min": "79'",
-     "player": "J. Caicedo",
-     "player_id": "199782",
-     "sec": 4715.0,
-     "shootout": false,
-     "team": "9723"
-    },
-    {
-     "kind": "goal",
-     "min": "85'",
-     "player": "G. Guerra",
-     "player_id": "391712",
-     "sec": 5091.0,
-     "shootout": false,
-     "team": "9723"
-    },
-    {
-     "kind": "yellow",
-     "min": "89'",
-     "player": "C. Cappis",
-     "player_id": "283864",
-     "sec": 5334.0,
-     "shootout": false,
-     "team": "185"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+2'",
-     "player": "G. Guerra",
-     "player_id": "391712",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "9723"
-    },
-    {
-     "kind": "yellow",
-     "min": "92'",
-     "player": "J. Pantemis",
-     "player_id": "257619",
-     "sec": 5473.0,
-     "shootout": false,
-     "team": "9723"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "POR",
     "advance": null,
@@ -1568,107 +1477,7 @@
    "clock": "90'+5'",
    "conference": "West",
    "date": "2026-11-29T01:30Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "7'",
-     "player": "S. Heung-Min",
-     "player_id": "149945",
-     "sec": 380.0,
-     "shootout": false,
-     "team": "18966"
-    },
-    {
-     "kind": "goal",
-     "min": "20'",
-     "player": "D. Bouanga",
-     "player_id": "213304",
-     "sec": 1181.0,
-     "shootout": false,
-     "team": "18966"
-    },
-    {
-     "kind": "goal",
-     "min": "22'",
-     "player": "S. Heung-Min",
-     "player_id": "149945",
-     "sec": 1279.0,
-     "shootout": false,
-     "team": "18966"
-    },
-    {
-     "kind": "yellow",
-     "min": "30'",
-     "player": "F. Fall",
-     "player_id": "355253",
-     "sec": 1751.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "yellow",
-     "min": "47'",
-     "player": "T. Baumgartl",
-     "player_id": "198189",
-     "sec": 2795.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "yellow",
-     "min": "52'",
-     "player": "S. Vásquez",
-     "player_id": "359716",
-     "sec": 3119.0,
-     "shootout": false,
-     "team": "18966"
-    },
-    {
-     "kind": "yellow",
-     "min": "66'",
-     "player": "C. Durkin",
-     "player_id": "220478",
-     "sec": 3952.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "yellow",
-     "min": "72'",
-     "player": null,
-     "player_id": null,
-     "sec": 4267.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "goal",
-     "min": "80'",
-     "player": "D. Downs",
-     "player_id": "359707",
-     "sec": 4773.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "goal",
-     "min": "85'",
-     "player": "L. Walta",
-     "player_id": "323176",
-     "sec": 5079.0,
-     "shootout": false,
-     "team": "18966"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+3'",
-     "player": "C. Brunet",
-     "player_id": "419163",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "21812"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "LAFC",
     "advance": null,
