@@ -16,15 +16,16 @@ on:
 
 permissions:
   contents: write
+  actions: write        # while a match is on, each run starts the next one
 
 concurrency:
-  group: update
+  group: live           # one live run at a time; the history update has its own group
   cancel-in-progress: false
 
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50   # includes the wait before starting the next run
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,3 +46,9 @@ jobs:
         # all of data/: the schedule cache, the locked forecasts and the graded
         # record (data/history.json), plus the site's data files
         run: bash .github/scripts/publish.sh "Update live data" "python run.py ext && python run.py site" data docs/data
+      - name: Keep going while a match is on
+        # every 10 minutes from 90 minutes before kickoff until the result is in;
+        # see .github/scripts/next-run.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/next-run.sh

@@ -38,7 +38,7 @@ MARKET_RECHECK_H = 6    # a market not found yet is looked for again after this 
 TOKENS_RECHECK_H = 1    # price identifiers not found yet are looked for again after this long
 WATCH_LIVE_MIN = 10     # minutes between runs while a match is on or about to start
 WATCH_MAX_MIN = 30      # longest wait between runs while a match is coming up
-WATCH_AHEAD_H = 8       # runs keep going while a kickoff is this close
+WATCH_AHEAD_H = 12      # runs keep going while a kickoff is this close
 
 
 def get(url: str, params: dict | None = None):

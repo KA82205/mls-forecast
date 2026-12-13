@@ -190,8 +190,12 @@ def test_workflows():
     wf = ROOT / ".github" / "workflows"
     live, upd = (wf / "live.yml").read_text(), (wf / "update.yml").read_text()
     assert (ROOT / ".github" / "scripts" / "publish.sh").exists()
-    assert 'publish.sh "Update live data"' in live and live.rstrip().endswith("data docs/data")
-    assert upd.rstrip().endswith("data config output docs/data")
+    assert 'publish.sh "Update live data"' in live and "data docs/data\n" in live
+    assert "data config output docs/data\n" in upd
+    # while a match is on, live runs start each other; the update can start them too
+    assert (ROOT / ".github" / "scripts" / "next-run.sh").exists()
+    assert "next-run.sh" in live and "next-run.sh --now" in upd
+    assert "actions: write" in live and "group: live" in live and "group: update" in upd
     for text in (live, upd):
         assert "ref: main" in text and "pull --rebase" not in text
         assert "checkout@v4" not in text and "setup-python@v5" not in text   # Node 20 is retired
@@ -226,7 +230,7 @@ def test_watch():
     assert w(ev(-300, "pre")) is None                               # long past and never started: postponed
     assert w(ev(60, "pre")) == 10 and w(ev(100, "pre")) == 10       # 90 minutes before kickoff, and just outside
     assert w(ev(110, "pre")) == 20 and w(ev(300, "pre")) == 30      # coming up: up to 30 minutes apart
-    assert w(ev(9 * 60, "pre")) is None                             # nothing within 8 hours
+    assert w(ev(11 * 60, "pre")) == 30 and w(ev(13 * 60, "pre")) is None   # nothing within 12 hours
     assert w(ev(-120, "post"), ev(-200, "post")) is None            # all done
     assert w(ev(-120, "post"), ev(-20, "in"), ev(600, "pre")) == 10
     assert w() is None

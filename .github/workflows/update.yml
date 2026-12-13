@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write        # starts the live runs when a match is on or coming up
 
 concurrency:
   group: update
@@ -54,3 +55,8 @@ jobs:
 
       - name: Publish
         run: bash .github/scripts/publish.sh "Update MLS forecast" "python run.py refit-if-due $REFIT && python run.py ext && python run.py site" data config output docs/data
+
+      - name: Start the live runs if a match is on or coming up
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/next-run.sh --now
