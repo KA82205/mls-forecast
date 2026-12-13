@@ -1012,7 +1012,7 @@
   },
   "20261212": {
    "complete": false,
-   "fetched": "2026-12-12T17:22+00:00",
+   "fetched": "2026-12-13T02:06+00:00",
    "ids": [
     "401938766",
     "401938810"
@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-12T17:22+00:00",
+   "fetched": "2026-12-13T02:06+00:00",
    "ids": [
     "401938809"
    ]
@@ -1215,89 +1215,7 @@
    "clock": "90'+5'",
    "conference": "East",
    "date": "2026-12-03T00:00Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "6'",
-     "player": "J. Harrison",
-     "player_id": "199850",
-     "sec": 310.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "yellow",
-     "min": "14'",
-     "player": "M. Polster",
-     "player_id": "216609",
-     "sec": 788.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "goal",
-     "min": "22'",
-     "player": "J. Harrison",
-     "player_id": "199850",
-     "sec": 1282.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "goal",
-     "min": "33'",
-     "player": "D. Jean Jacques",
-     "player_id": "333939",
-     "sec": 1941.0,
-     "shootout": false,
-     "team": "10739"
-    },
-    {
-     "kind": "yellow",
-     "min": "68'",
-     "player": "D. Jean Jacques",
-     "player_id": "333939",
-     "sec": 4071.0,
-     "shootout": false,
-     "team": "10739"
-    },
-    {
-     "kind": "yellow",
-     "min": "72'",
-     "player": "B. Raines",
-     "player_id": "329364",
-     "sec": 4271.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "yellow",
-     "min": "85'",
-     "player": "B. Damiani",
-     "player_id": "322680",
-     "sec": 5090.0,
-     "shootout": false,
-     "team": "10739"
-    },
-    {
-     "kind": "yellow",
-     "min": "87'",
-     "player": "N. Harriel",
-     "player_id": "286778",
-     "sec": 5188.0,
-     "shootout": false,
-     "team": "10739"
-    },
-    {
-     "kind": "goal",
-     "min": "89'",
-     "player": "C. Gil",
-     "player_id": "152168",
-     "sec": 5323.0,
-     "shootout": false,
-     "team": "189"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "NE",
     "advance": true,
@@ -1717,26 +1635,7 @@
    "clock": "90'+7'",
    "conference": "West",
    "date": "2026-12-03T01:30Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "57'",
-     "player": "A. Matan",
-     "player_id": "239736",
-     "sec": 3376.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "yellow",
-     "min": "64'",
-     "player": "S. Vásquez",
-     "player_id": "359716",
-     "sec": 3825.0,
-     "shootout": false,
-     "team": "18966"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "STL",
     "advance": true,
@@ -2315,33 +2214,70 @@
     "advance": null,
     "id": "21300",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Foxborough, Massachusetts",
-   "clock": "0'",
+   "clock": "90'+7'",
    "conference": "East",
    "date": "2026-12-12T23:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "13'",
+     "player": "A. Yusuf",
+     "player_id": "276684",
+     "sec": 728.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "goal",
+     "min": "35'",
+     "player": "P. Miller",
+     "player_id": "376513",
+     "sec": 2061.0,
+     "shootout": false,
+     "team": "189"
+    },
+    {
+     "kind": "yellow",
+     "min": "62'",
+     "player": "D. Schnegg",
+     "player_id": "271242",
+     "sec": 3682.0,
+     "shootout": false,
+     "team": "21300"
+    },
+    {
+     "kind": "yellow",
+     "min": "86'",
+     "player": "M. Fofana",
+     "player_id": "164551",
+     "sec": 5140.0,
+     "shootout": false,
+     "team": "189"
+    }
+   ],
    "home": {
     "abbr": "NE",
     "advance": null,
     "id": "189",
     "pens": null,
-    "score": null,
-    "winner": false
+    "score": 2,
+    "winner": true
    },
    "id": "401938766",
-   "period": null,
+   "period": 2,
    "round": "CF",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Gillette Stadium"
   },
   "401938809": {
    "away": {
-    "abbr": "TBD Away",
+    "abbr": "TBD",
     "advance": null,
     "id": "131554",
     "pens": null,
@@ -2354,7 +2290,7 @@
    "date": "2026-12-18T20:00Z",
    "details": [],
    "home": {
-    "abbr": "TBD Home",
+    "abbr": "TBD",
     "advance": null,
     "id": "131556",
     "pens": null,
