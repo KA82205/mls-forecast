@@ -1011,8 +1011,8 @@
    ]
   },
   "20261212": {
-   "complete": false,
-   "fetched": "2026-12-13T02:06+00:00",
+   "complete": true,
+   "fetched": "2026-12-13T05:08+00:00",
    "ids": [
     "401938766",
     "401938810"
@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-13T02:06+00:00",
+   "fetched": "2026-12-13T05:08+00:00",
    "ids": [
     "401938809"
    ]
@@ -1130,62 +1130,7 @@
    "clock": "90'+14'",
    "conference": "West",
    "date": "2026-12-03T03:00Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "3'",
-     "player": "P. Judd",
-     "player_id": "295339",
-     "sec": 139.0,
-     "shootout": false,
-     "team": "191"
-    },
-    {
-     "kind": "goal",
-     "min": "25'",
-     "player": "L. Halter",
-     "player_id": "266281",
-     "sec": 1465.0,
-     "shootout": false,
-     "team": "6077"
-    },
-    {
-     "kind": "goal",
-     "min": "51'",
-     "player": "O. Bouda",
-     "player_id": "300420",
-     "sec": 3050.0,
-     "shootout": false,
-     "team": "191"
-    },
-    {
-     "kind": "yellow",
-     "min": "62'",
-     "player": "L. Halter",
-     "player_id": "266281",
-     "sec": 3706.0,
-     "shootout": false,
-     "team": "6077"
-    },
-    {
-     "kind": "yellow",
-     "min": "81'",
-     "player": "A. Bouzat",
-     "player_id": "233725",
-     "sec": 4845.0,
-     "shootout": false,
-     "team": "6077"
-    },
-    {
-     "kind": "goal",
-     "min": "82'",
-     "player": "P. Judd",
-     "player_id": "295339",
-     "sec": 4889.0,
-     "shootout": false,
-     "team": "191"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "SJ",
     "advance": true,
@@ -2277,22 +2222,22 @@
   },
   "401938809": {
    "away": {
-    "abbr": "TBD",
+    "abbr": "NE",
     "advance": null,
-    "id": "131554",
+    "id": "189",
     "pens": null,
     "score": null,
     "winner": false
    },
-   "city": null,
+   "city": "Vancouver",
    "clock": "0'",
    "conference": "",
-   "date": "2026-12-18T20:00Z",
+   "date": "2026-12-19T02:00Z",
    "details": [],
    "home": {
-    "abbr": "TBD",
+    "abbr": "VAN",
     "advance": null,
-    "id": "131556",
+    "id": "9727",
     "pens": null,
     "score": null,
     "winner": false
@@ -2303,7 +2248,7 @@
    "series_note": null,
    "state": "pre",
    "status": "STATUS_SCHEDULED",
-   "venue": null
+   "venue": "BC Place"
   },
   "401938810": {
    "away": {
@@ -2311,28 +2256,83 @@
     "advance": null,
     "id": "21812",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Vancouver",
-   "clock": "0'",
+   "clock": "90'+7'",
    "conference": "West",
    "date": "2026-12-13T02:00Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "7'",
+     "player": "B. White",
+     "player_id": "249490",
+     "sec": 390.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "goal",
+     "min": "62'",
+     "player": "B. White",
+     "player_id": "249490",
+     "sec": 3690.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "70'",
+     "player": "D. Polvara",
+     "player_id": "296222",
+     "sec": 4174.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "yellow",
+     "min": "86'",
+     "player": "O. Larraz",
+     "player_id": "315920",
+     "sec": 5110.0,
+     "shootout": false,
+     "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+5'",
+     "player": "J. Sang-Bin",
+     "player_id": "297256",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "21812"
+    },
+    {
+     "kind": "red",
+     "min": "90'+5'",
+     "player": "C. Durkin",
+     "player_id": "220478",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "21812"
+    }
+   ],
    "home": {
     "abbr": "VAN",
     "advance": null,
     "id": "9727",
     "pens": null,
-    "score": null,
-    "winner": false
+    "score": 2,
+    "winner": true
    },
    "id": "401938810",
-   "period": null,
+   "period": 2,
    "round": "CF",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "BC Place"
   },
   "761439": {
