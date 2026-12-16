@@ -1,0 +1,202 @@
+[
+ {
+  "abbr": "BOU",
+  "alt": "B57EDC",
+  "color": "f42727",
+  "id": "349",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/349.png",
+  "name": "AFC Bournemouth",
+  "short": "Bournemouth"
+ },
+ {
+  "abbr": "ARS",
+  "alt": "003399",
+  "color": "e20520",
+  "id": "359",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/359.png",
+  "name": "Arsenal",
+  "short": "Arsenal"
+ },
+ {
+  "abbr": "AVL",
+  "alt": "000000",
+  "color": "660e36",
+  "id": "362",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/362.png",
+  "name": "Aston Villa",
+  "short": "Aston Villa"
+ },
+ {
+  "abbr": "BRE",
+  "alt": "0f1c3f",
+  "color": "f42727",
+  "id": "337",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/337.png",
+  "name": "Brentford",
+  "short": "Brentford"
+ },
+ {
+  "abbr": "BHA",
+  "alt": "005F60",
+  "color": "0606fa",
+  "id": "331",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/331.png",
+  "name": "Brighton & Hove Albion",
+  "short": "Brighton"
+ },
+ {
+  "abbr": "CHE",
+  "alt": "FFFFFF",
+  "color": "144992",
+  "id": "363",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/363.png",
+  "name": "Chelsea",
+  "short": "Chelsea"
+ },
+ {
+  "abbr": "COV",
+  "alt": "ffffff",
+  "color": "87cced",
+  "id": "388",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+  "logo_dark": null,
+  "name": "Coventry City",
+  "short": "Coventry"
+ },
+ {
+  "abbr": "CRY",
+  "alt": "000000",
+  "color": "0202fb",
+  "id": "384",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/384.png",
+  "name": "Crystal Palace",
+  "short": "C Palace"
+ },
+ {
+  "abbr": "EVE",
+  "alt": "ffffff",
+  "color": "0606fa",
+  "id": "368",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/368.png",
+  "name": "Everton",
+  "short": "Everton"
+ },
+ {
+  "abbr": "FUL",
+  "alt": "CC0000",
+  "color": "ffffff",
+  "id": "370",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/370.png",
+  "name": "Fulham",
+  "short": "Fulham"
+ },
+ {
+  "abbr": "HUL",
+  "alt": "ffffff",
+  "color": "f28800",
+  "id": "306",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/306.png",
+  "name": "Hull City",
+  "short": "Hull"
+ },
+ {
+  "abbr": "IPS",
+  "alt": "F5F2DC",
+  "color": "0000fa",
+  "id": "373",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/373.png",
+  "name": "Ipswich Town",
+  "short": "Ipswich"
+ },
+ {
+  "abbr": "LEE",
+  "alt": "FFCD00",
+  "color": "ffffff",
+  "id": "357",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/357.png",
+  "name": "Leeds United",
+  "short": "Leeds"
+ },
+ {
+  "abbr": "LIV",
+  "alt": "FFFFFF",
+  "color": "d11317",
+  "id": "364",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/364.png",
+  "name": "Liverpool",
+  "short": "Liverpool"
+ },
+ {
+  "abbr": "MNC",
+  "alt": "000000",
+  "color": "99c5ea",
+  "id": "382",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/382.png",
+  "name": "Manchester City",
+  "short": "Man City"
+ },
+ {
+  "abbr": "MAN",
+  "alt": "4169E1",
+  "color": "da020e",
+  "id": "360",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/360.png",
+  "name": "Manchester United",
+  "short": "Man Utd"
+ },
+ {
+  "abbr": "NEW",
+  "alt": "0B1B3D",
+  "color": "000000",
+  "id": "361",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/361.png",
+  "name": "Newcastle United",
+  "short": "Newcastle"
+ },
+ {
+  "abbr": "NFO",
+  "alt": "1B3624",
+  "color": "c8102e",
+  "id": "393",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/393.png",
+  "name": "Nottingham Forest",
+  "short": "Nottm Forest"
+ },
+ {
+  "abbr": "SUN",
+  "alt": "FFB6C1",
+  "color": "EB172B",
+  "id": "366",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/366.png",
+  "name": "Sunderland",
+  "short": "Sunderland"
+ },
+ {
+  "abbr": "TOT",
+  "alt": "0B1426",
+  "color": "ffffff",
+  "id": "367",
+  "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+  "logo_dark": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/367.png",
+  "name": "Tottenham Hotspur",
+  "short": "Spurs"
+ }
+]
