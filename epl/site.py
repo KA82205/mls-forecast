@@ -31,6 +31,7 @@ from mls.league import rank, rank_key, table_from_results
 from mls.site import top_scores
 
 from . import fetch as F
+from . import xg as XG
 from .backtest import champ_priors, league_cfg
 from .data import championship_gd, load_all
 from .ext import load as load_ext
@@ -82,10 +83,35 @@ def insight_table(m: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
+XG_EXAMPLES = [
+    ("Penalty", "pen", "right", "none"),
+    ("Shot from very close range", "vcr", "right", "pass"),
+    ("Shot from the centre of the box, through ball", "cb", "right", "through"),
+    ("Shot from the centre of the box", "cb", "right", "pass"),
+    ("Header from very close range, from a cross", "vcr", "head", "cross"),
+    ("Header from the centre of the box, from a corner", "cb", "head", "corner"),
+    ("Shot from the side of the box", "side", "right", "pass"),
+    ("Shot from outside the box", "out", "right", "pass"),
+]
+
+
+def xg_summary(model: dict | None) -> dict | None:
+    """What the expected-goals model says about some everyday attempts, for the model notes."""
+    if not model:
+        return None
+    rows = pd.DataFrame([{"zone": z, "body": b, "assist": a} for _, z, b, a in XG_EXAMPLES])
+    p = XG.predict(rows, model)
+    return {"attempts": model.get("attempts"), "goals": model.get("goals"), "seasons": model.get("seasons"),
+            "examples": [{"label": lab, "xg": round(float(x), 3)} for (lab, *_), x in zip(XG_EXAMPLES, p)]}
+
+
 def build_history(m: pd.DataFrame, archive: dict, abbr: dict, ctx_champ: dict, closed: list) -> None:
     """docs/premier-league/data/history.json: the published record and the held-out replay."""
     meta = read_json(OUT / "backtest_validation.json") or {}
     pv = read_json(CONFIG / "params_validation.json")
+    xv = XG.load_model("xg_validation.json")
+    if xv:                                   # the replay uses expected goals fit only on its training seasons
+        m = XG.attach(m.drop(columns=[c for c in ("home_xg", "away_xg", "home_xg_even", "away_xg_even") if c in m]), xv)
     labels = sorted(m["season"].unique())
     out = {"published": sorted(archive.values(), key=lambda r: (r["date"], r["id"]))}
     if pv and meta:
@@ -102,7 +128,7 @@ def build_history(m: pd.DataFrame, archive: dict, abbr: dict, ctx_champ: dict, c
             rows.append([r["date"].tz_convert(EASTERN).strftime("%Y-%m-%d"), abbr.get(r["home_id"], r["home_id"]),
                          abbr.get(r["away_id"], r["away_id"]), round(float(P[i, 0]), 3), round(float(P[i, 1]), 3),
                          round(float(P[i, 2]), 3), round(float(lh[i]), 2), round(float(la[i]), 2),
-                         int(r["hg"]), int(r["ag"]), ""])
+                         int(r["hg"]), int(r["ag"]), "", r["season"]])
         out["replay"] = {"seasons": test, "train": [train[0], train[-1]] if train else None, "rows": rows}
         g = m[m["played"] & m["season"].isin(train)]
         n = len(g) or 1
@@ -120,7 +146,8 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
     closed = cfg.get("no_crowds", [])
     p = Params(**read_json(CONFIG / "params.json", {}))
     sigma = float((read_json(CONFIG / "season.json", {}) or {}).get("sigma", 0.0))
-    m = load_all()
+    xgm = XG.load_model("xg.json")
+    m = XG.attach(load_all(), xgm)
     labels = sorted(m["season"].unique())
     champ = champ_priors(labels)
     st, _, _ = walk(m, p, champ=champ, closed=closed)
@@ -150,7 +177,8 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
     all_abbr.update(abbr)
 
     # ---- a season ESPN has started that the history has not reached: seat it now
-    label = info.get("label") or (labels[-1] if labels else "")
+    # the season ESPN is on: its year is the year the season starts (2026 for 2026-27)
+    label = F.label(int(info["year"])) if info.get("year") else (info.get("label") or (labels[-1] if labels else ""))
     if events and label and label not in labels:
         st = copy.deepcopy(st)
         st.new_season(label, ids, p, championship_gd(F.label(F.start_year(label) - 1)))
@@ -211,7 +239,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
         "model": {"mu": rnd(st.mu), "home": rnd(st.home), "rho": rnd(p.rho), "sims": sims, "sigma": rnd(sigma, 3),
                   "first_season": labels[0] if labels else None, "seasons": len(labels),
                   "matches": int(m["played"].sum()), "params": {k: rnd(v, 4) for k, v in p.to_dict().items()},
-                  "fit": read_json(CONFIG / "fit.json")},
+                  "fit": read_json(CONFIG / "fit.json"), "xg": xg_summary(xgm)},
         "rules": {"tiebreakers": cfg["tiebreakers"], "points": cfg["points"], "places": cfg.get("places", []),
                   "tiebreak_note": cfg.get("tiebreak_note")},
         "teams": teams,

@@ -1,15 +1,25 @@
 name: Premier League update
 
+# Match history (football-data.co.uk), shot-by-shot data (ESPN), a refit once a
+# season is complete, then the same snapshot and site build as the live job.
 on:
+  schedule:
+    - cron: "47 5,11,17,23 * * *"   # four times a day
   push:
     branches: [main]
     paths:
       - "epl/**"
       - ".github/workflows/epl-update.yml"
   workflow_dispatch:
+    inputs:
+      refit:
+        description: "Refit now, even if no new season has been completed"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write        # starts the live runs when a match is on or coming up
 
 concurrency:
   group: epl-update
@@ -18,7 +28,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180   # a refit can take a while; this only stops a hung run
+    env:
+      REFIT: ${{ inputs.refit && '--force' || '' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -34,11 +46,26 @@ jobs:
 
       - name: Shot-by-shot data from ESPN
         # the season in progress, and any season from 2010-11 not downloaded yet
-        # (the first run takes about an hour; it stops starting new work after 95 minutes)
-        run: python -m epl espn current --minutes 95
+        run: python -m epl espn current --minutes 60
+
+      - name: Save the data
+        run: bash .github/scripts/publish.sh "Update Premier League data" "python -m epl fetch current && python -m epl espn current --minutes 10" data/epl/raw
+
+      - name: Refit once a season is complete
+        # expected-goals model, ratings and the season simulation's spread: validated on
+        # the four most recent seasons, then fit on everything; does nothing mid-season
+        run: python -m epl refit-if-due $REFIT
 
       - name: Schedule, results, table and lineups
         run: python -m epl ext
 
+      - name: Build site data
+        run: python -m epl site
+
       - name: Publish
-        run: bash .github/scripts/publish.sh "Update Premier League data" "python -m epl fetch current && python -m epl espn current --minutes 10 && python -m epl ext" data/epl
+        run: bash .github/scripts/publish.sh "Update Premier League forecast" "python -m epl refit-if-due $REFIT && python -m epl ext && python -m epl site" data/epl config/epl output/epl docs/premier-league/data
+
+      - name: Start the live runs if a match is on or coming up
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/next-run-epl.sh --now

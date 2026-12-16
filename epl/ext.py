@@ -113,8 +113,9 @@ def season_info(league: dict) -> dict:
     se = league.get("season") or {}
     name = (se.get("displayName") or "").replace("English Premier League", "").strip() or str(se.get("year") or "")
     start = (se.get("startDate") or "")[:10]
-    return {"year": se.get("year"), "name": name, "label": F.season_of(datetime.fromisoformat(start).date())
-            if start else None, "start": start, "end": (se.get("endDate") or "")[:10]}
+    year = se.get("year")                    # the year the season starts: 2026 for 2026-27
+    lbl = F.label(int(year)) if year else (F.season_of(datetime.fromisoformat(start).date()) if start else None)
+    return {"year": year, "name": name, "label": lbl, "start": start, "end": (se.get("endDate") or "")[:10]}
 
 
 def update_events(now: datetime | None = None) -> dict:

@@ -39,6 +39,11 @@ k * (1 + k_early * exp(-games / 10)) for a club's games so far that season. Betw
 (carry), and a promoted club starts from where promoted clubs usually start,
 moved by how strong it was in the Championship (goal difference per game).
 With no crowds (most of 2020-21) the home edge shrinks to a share `nofans`.
+
+The home edge drifts with results at `home_rate`. That rate is set rather than
+fit: the fit could not tell a slow drift from one with about two seasons of
+memory (training loss within 0.0001), and the home edge has been shrinking
+since 2020, so it follows the last two seasons or so.
 """
 from __future__ import annotations
 
@@ -70,13 +75,14 @@ class Params:
     nofans: float = 0.2
     rho: float = -0.05
     mu_rate: float = 0.002
-    home_rate: float = 0.001
+    home_rate: float = 0.0015  # set, not fit: about two seasons of memory (see below)
+    use_xg: bool = True        # False: shot counts everywhere (for the comparison in the back-test)
 
     def to_dict(self):
         return asdict(self)
 
 
-FIT_KEYS = ["home", "home_rate", "k", "k_early", "carry", "prom_pen", "prom_slope", "w_goals", "w_goals_old",
+FIT_KEYS = ["home", "k", "k_early", "carry", "prom_pen", "prom_slope", "w_goals", "w_goals_old",
             "beta", "r_off", "r_corner", "red_w", "nofans", "rho"]
 BOUNDS = {"home": (0.0, 0.6), "home_rate": (0.0, 0.01), "k": (0.005, 0.15), "k_early": (0.0, 3.0), "carry": (0.2, 1.0),
           "prom_pen": (0.0, 0.6), "prom_slope": (0.0, 0.5), "w_goals": (0.0, 1.0), "w_goals_old": (0.0, 1.0),
@@ -196,7 +202,7 @@ def walk(m: pd.DataFrame, p: Params, state: State | None = None, champ: dict | N
                 oa = (1 - p.w_goals_old) * sa * scale + p.w_goals_old * r.ag
             st.goals = st.goals * decay + r.hg + r.ag
             st.shots = st.shots * decay + sh + sa
-        if not np.isnan(r.home_xg) and not np.isnan(r.away_xg):
+        if p.use_xg and not np.isnan(r.home_xg) and not np.isnan(r.away_xg):
             xh = r.home_xg_even + p.beta * (r.home_xg - r.home_xg_even)
             xa = r.away_xg_even + p.beta * (r.away_xg - r.away_xg_even)
             sx = st.scale_xg

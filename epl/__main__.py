@@ -7,7 +7,9 @@
   python -m epl fit                  fit parameters, holding out the four most recent seasons
   python -m epl fit --train-end latest   fit on every season
   python -m epl backtest             scores, calibration, ablation and the market benchmark on held-out seasons
-  python -m epl refit-if-due         validate and refit once a season has been completed
+  python -m epl refit-if-due         validate and refit once a season has been completed (expected-goals
+                                     model, ratings, and the spread of the season simulation)
+  python -m epl calibrate            set the season simulation's spread from past seasons
   python -m epl ext                  refresh schedule, results, table, lineups and market names
   python -m epl site                 rebuild docs/premier-league/data/ for the website
   python -m epl watch                minutes until the next refresh while matches are on (blank if none)
@@ -34,33 +36,37 @@ def split(labels, train_end):
 
 
 def cmd_fit(a):
+    from . import xg as XG
     from .backtest import Context, fit
     from .data import load_all
     from .paths import CONFIG
     from .ratings import Params
     m = load_all()
-    ctx = Context(m)
+    ctx = Context(m, XG.load_model(getattr(a, "xg", "xg.json")))
     train, _ = split(ctx.labels, a.train_end)
     path = CONFIG / "params.json"
     p0 = Params(**json.loads(path.read_text())) if path.exists() else Params()
     p = fit(ctx, train, p0=p0, maxiter=a.maxiter)
     CONFIG.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(p.to_dict(), indent=2) + "\n")
-    (CONFIG / "fit.json").write_text(json.dumps({"train": [train[0], train[-1]],
+    # the last complete season in the fit: a refit is due once a newer one is complete
+    full = [s for s in train if (m["season"] == s).sum() >= 380 and m.loc[m["season"] == s, "played"].all()]
+    (CONFIG / "fit.json").write_text(json.dumps({"train": [train[0], train[-1]], "complete": full[-1] if full else None,
                                                  "fitted": datetime.now(timezone.utc).strftime("%Y-%m-%d")}, indent=2) + "\n")
     print(f"fit on {train[0]} to {train[-1]}")
     print(json.dumps(p.to_dict(), indent=2))
 
 
 def cmd_backtest(a):
+    from . import xg as XG
     from .backtest import Context, ablation, calibration, metrics
     from .data import load_all
     from .paths import CONFIG, OUT
     from .ratings import Params
     m = load_all()
-    ctx = Context(m)
+    ctx = Context(m, XG.load_model(getattr(a, "xg", "xg_validation.json")))
     train, test = split(ctx.labels, a.train_end)
-    p = Params(**json.loads((CONFIG / "params.json").read_text()))
+    p = Params(**json.loads((CONFIG / getattr(a, "params", "params.json")).read_text()))
     OUT.mkdir(parents=True, exist_ok=True)
     P = ctx.predict(p)
     k = ctx.mask(test)
@@ -94,23 +100,45 @@ def due() -> bool:
         return True
     if len(labels) < 2:
         return False
-    meta = CONFIG / "fit.json"
-    last = json.loads(meta.read_text())["train"][1] if meta.exists() else None
+    meta = json.loads((CONFIG / "fit.json").read_text()) if (CONFIG / "fit.json").exists() else {}
+    last = meta.get("complete") or (meta.get("train") or [None, None])[1]
     return last is None or labels[-2] > last
 
 
+def cmd_calibrate(a):
+    from . import calibrate, xg as XG
+    from .backtest import Context
+    from .data import load_all
+    from .paths import CONFIG
+    from .ratings import Params
+    m = load_all()
+    ctx = Context(m, XG.load_model("xg.json"))
+    p = Params(**json.loads((CONFIG / "params.json").read_text()))
+    done = [s for s in ctx.labels if (m["season"] == s).sum() >= 380 and m.loc[m["season"] == s, "played"].all()]
+    out = calibrate.run(p, ctx, done[-a.seasons:])
+    print(f"season simulation spread: sigma = {out['sigma']}")
+
+
 def cmd_refit_if_due(a):
+    from . import fetch as F, xg as XG
     from .paths import CONFIG, OUT
     if not (a.force or due()):
         print("parameters are up to date")
         return
-    cmd_fit(argparse.Namespace(train_end="auto", maxiter=a.maxiter))
-    cmd_backtest(argparse.Namespace(train_end="auto"))
+    train, _ = split(F.saved("E0"), "auto")
+    # 1. validate: the expected-goals model and the ratings fit without the most recent
+    #    seasons, scored on them; those numbers are kept for the site
+    XG.refit(train[-1], name="xg_validation.json")
+    cmd_fit(argparse.Namespace(train_end="auto", maxiter=a.maxiter, xg="xg_validation.json"))
+    cmd_backtest(argparse.Namespace(train_end="auto", xg="xg_validation.json"))
     shutil.copy(CONFIG / "params.json", CONFIG / "params_validation.json")
     for name in ("calibration.csv", "ablation.csv", "backtest.json", "benchmark.json"):
         stem, ext = name.rsplit(".", 1)
         shutil.copy(OUT / name, OUT / f"{stem}_validation.{ext}")
-    cmd_fit(argparse.Namespace(train_end="latest", maxiter=a.maxiter))
+    # 2. production: everything, then how uncertain the season simulation should be
+    XG.refit(None, name="xg.json")
+    cmd_fit(argparse.Namespace(train_end="latest", maxiter=a.maxiter, xg="xg.json"))
+    cmd_calibrate(argparse.Namespace(seasons=12))
 
 
 def main() -> None:
@@ -126,9 +154,12 @@ def main() -> None:
     ft.add_argument("--maxiter", type=int, default=2000)
     b = sub.add_parser("backtest")
     b.add_argument("--train-end", default="auto")
+    b.add_argument("--params", default="params.json", help="parameter file in config/epl/")
     r = sub.add_parser("refit-if-due")
     r.add_argument("--force", action="store_true")
     r.add_argument("--maxiter", type=int, default=2000)
+    c = sub.add_parser("calibrate")
+    c.add_argument("--seasons", type=int, default=12)
     sub.add_parser("ext")
     s = sub.add_parser("site")
     s.add_argument("--sims", type=int, default=20000)
@@ -147,6 +178,8 @@ def main() -> None:
         cmd_backtest(a)
     elif a.cmd == "refit-if-due":
         cmd_refit_if_due(a)
+    elif a.cmd == "calibrate":
+        cmd_calibrate(a)
     elif a.cmd == "ext":
         from . import ext
         ext.snapshot()

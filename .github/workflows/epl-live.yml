@@ -1,0 +1,47 @@
+name: Premier League live data
+
+# Schedule, results, table, lineups, shot data for matches just finished, and the
+# site data file. Light and frequent; the history refresh runs in epl-update.yml.
+on:
+  schedule:
+    - cron: "7-59/20 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "config/epl/**"
+      - ".github/workflows/epl-live.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write        # while a match is on, each run starts the next one
+
+concurrency:
+  group: epl-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Schedule, results, table and lineups
+        run: python -m epl ext
+      - name: Shot data for matches just finished
+        run: python -m epl espn current --minutes 5
+      - name: Build site data
+        run: python -m epl site
+      - name: Publish
+        run: bash .github/scripts/publish.sh "Update Premier League live data" "python -m epl ext && python -m epl espn current --minutes 5 && python -m epl site" data/epl docs/premier-league/data
+      - name: Keep going while a match is on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/next-run-epl.sh

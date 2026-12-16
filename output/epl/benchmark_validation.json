@@ -1,0 +1,18 @@
+{
+  "games": 1290,
+  "model": {
+    "log_loss": 0.9839,
+    "brier": 0.5865,
+    "rps": 0.2001
+  },
+  "market": {
+    "log_loss": 0.9695,
+    "brier": 0.5766,
+    "rps": 0.1955
+  },
+  "source": "Bookmakers' closing odds (football-data.co.uk), overround removed",
+  "seasons": [
+    "2023-24",
+    "2026-27"
+  ]
+}

@@ -11,7 +11,7 @@ Columns:
                          (Pinnacle where available, else the market average, else
                          Bet365); only to compare the model with the market
   source                 "fd" (football-data.co.uk) or "espn" (a recent match the
-                         football-data file has not reached yet)
+                         football-data file has not reached yet, from ESPN's box score)
 """
 from __future__ import annotations
 
@@ -23,7 +23,6 @@ import numpy as np
 import pandas as pd
 
 from . import fetch as F
-from .paths import EXT
 
 LONDON = ZoneInfo("Europe/London")
 NUM = ["FTHG", "FTAG", "HS", "AS", "HST", "AST", "HC", "AC", "HR", "AR"]
@@ -81,37 +80,36 @@ def load_season(lbl: str, div: str = "E0") -> pd.DataFrame:
 
 
 def recent_from_espn(m: pd.DataFrame) -> pd.DataFrame:
-    """Finished matches of the current season that the football-data file has not
-    reached yet, from ESPN's match stats (data/epl/ext/espn_stats.json)."""
-    p = EXT / "espn_stats.json"
-    if not p.exists():
+    """Finished matches that the football-data file has not reached yet, from ESPN's
+    box scores (data/epl/raw/espn/<season>-matches.csv): the result, shots, shots on
+    target, corners and red cards. Their expected goals are added with the rest."""
+    from .espn import paths as espn_paths, read_csv
+    from .teams import link
+    if m.empty:
         return pd.DataFrame()
-    try:
-        rows = json.loads(p.read_text()).get("matches", {})
-    except json.JSONDecodeError:
-        return pd.DataFrame()
-    if not rows:
-        return pd.DataFrame()
-    have = set(zip(m["date"].dt.strftime("%Y-%m-%d"), m["home_id"], m["away_id"]))
-    have_pairs = set(zip(m["season"], m["home_id"], m["away_id"]))
+    last = sorted(m["season"].unique())[-1]
+    seasons = [last, F.label(F.start_year(last) + 1)]
+    have = set(zip(m["season"], m["home_id"], m["away_id"]))
     out = []
-    for r in rows.values():
-        if not r.get("fd_home") or not r.get("fd_away") or r.get("hg") is None:
+    for s in seasons:
+        rows = read_csv(espn_paths(s)[0])
+        if not rows:
             continue
-        day = pd.Timestamp(r["date"]).tz_convert(LONDON).strftime("%Y-%m-%d")
-        if (day, r["fd_home"], r["fd_away"]) in have or (r["season"], r["fd_home"], r["fd_away"]) in have_pairs:
-            continue
-        out.append({"date": pd.Timestamp(r["date"]), "season": r["season"], "home_id": r["fd_home"],
-                    "away_id": r["fd_away"], "hg": r["hg"], "ag": r["ag"], "hs": r.get("hs"), "as_": r.get("as"),
-                    "hst": r.get("hst"), "ast": r.get("ast"), "hc": r.get("hc"), "ac": r.get("ac"),
-                    "hr": r.get("hr"), "ar": r.get("ar"), "p_home": np.nan, "p_draw": np.nan, "p_away": np.nan,
-                    "played": True, "source": "espn", "game_id": f"espn:{r['id']}"})
-    if not out:
-        return pd.DataFrame()
-    df = pd.DataFrame(out)
-    for c in ("hs", "as_", "hst", "ast", "hc", "ac", "hr", "ar", "hg", "ag"):
-        df[c] = pd.to_numeric(df[c], errors="coerce")
-    return df
+        known = sorted(set(m.loc[m["season"] == s, "home_id"]) | set(m.loc[m["season"] == s, "away_id"]))
+        pool = known or sorted(set(m["home_id"]) | set(m["away_id"]))
+        names = sorted({r["home"] for r in rows} | {r["away"] for r in rows})
+        to_fd = link(names, pool)
+        for r in rows:
+            h, a = to_fd.get(r["home"]), to_fd.get(r["away"])
+            if not h or not a or (s, h, a) in have or r.get("hg", "") == "":
+                continue
+            num = lambda k: pd.to_numeric(r.get(k, ""), errors="coerce")
+            out.append({"date": pd.Timestamp(r["date"]), "season": s, "home_id": h, "away_id": a,
+                        "hg": num("hg"), "ag": num("ag"), "hs": num("hs"), "as_": num("as"), "hst": num("hst"),
+                        "ast": num("ast"), "hc": num("hc"), "ac": num("ac"), "hr": num("hr"), "ar": num("ar"),
+                        "p_home": np.nan, "p_draw": np.nan, "p_away": np.nan, "played": True, "source": "espn",
+                        "game_id": f"espn:{r['id']}"})
+    return pd.DataFrame(out)
 
 
 def load_all(seasons=None, with_recent: bool = True) -> pd.DataFrame:

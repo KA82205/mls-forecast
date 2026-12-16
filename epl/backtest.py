@@ -116,6 +116,7 @@ def ablation(ctx: Context, p: Params, test) -> pd.DataFrame:
     """Does each input earn its place? The fitted model with pieces removed."""
     variants = {
         "full model": p,
+        "shot counts instead of our xG": replace(p, use_xg=False, w_goals_old=p.w_goals),
         "goals only (no xG or shots)": replace(p, w_goals=1.0, w_goals_old=1.0),
         "no game-state discount": replace(p, beta=1.0),
         "no off-target shots": replace(p, r_off=0.0),

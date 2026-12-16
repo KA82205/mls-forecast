@@ -3,8 +3,9 @@
 Each attempt is described by where it was taken from (very close range, the six
 yard box, the centre of the box, the side of the box, a difficult angle, outside
 the box, long range, the penalty spot), the body part (foot or head) and how it
-came about (a cross, a through ball, a corner, another set piece, a fast break,
-a direct free kick). A logistic regression on those codes gives each attempt's
+came about (a cross, a through ball, a corner, another set piece). Direct free
+kicks and fast breaks are not used: the commentary words those goals
+differently from the misses, so they would give the result away. A logistic regression on those codes gives each attempt's
 chance of being scored; a team's expected goals in a match are the sum.
 
 The commentary has no shot co-ordinates, so this is coarser than the xG of a
@@ -32,7 +33,11 @@ DIR = RAW / "espn"
 FIRST = "2013-14"                 # the first season with complete commentary
 GOAL = {"goal", "pen_goal"}
 ZONES = ["vcr", "six", "cb", "side", "angle", "out", "long", "pen"]   # no location given: counted as "cb"
-ASSISTS = ["none", "pass", "through", "cross", "headpass", "corner", "setpiece", "fastbreak", "dfk"]
+ASSISTS = ["none", "pass", "through", "cross", "headpass", "corner", "setpiece"]
+# Goals from a direct free kick or a fast break are described in other words than the
+# misses (not one direct free kick in the commentary is recorded as a goal), so those two
+# codes would leak the result. They are counted as an ordinary attempt instead.
+NOT_USED = {"dfk": "none", "fastbreak": "pass"}
 BOX = ["vcr", "six", "cb", "side"]
 L2 = 1.0                          # light ridge penalty on every weight but the intercept
 
@@ -71,7 +76,7 @@ def design(sh: pd.DataFrame) -> tuple[np.ndarray, list[str]]:
     # an attempt with no location (mostly goals described only by where the ball went in)
     # is counted as an ordinary shot from the centre of the box, so the result cannot leak in
     z = sh["zone"].fillna("unk").replace({"unk": "cb", "": "cb"}).to_numpy()
-    a = sh["assist"].fillna("none").to_numpy()
+    a = sh["assist"].fillna("none").replace(NOT_USED).to_numpy()
     head = (sh["body"] == "head").to_numpy()
     other = (sh["body"] == "other").to_numpy()
     for x in ZONES[1:]:

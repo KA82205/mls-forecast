@@ -143,8 +143,63 @@ The backtest's ablation table shows whether each input earns its place: the mode
 without the pressure index, with goals only, and so on. The site's Model notes page shows the
 held-out calibration.
 
+## Premier League
+
+The site's second league, at https://ka82205.github.io/mls-forecast/premier-league/. It shares the
+site's look and page script (`docs/assets/site.js`, which reads the league from the page's
+`<html data-league>`), and has its own code (`epl/`), data (`data/epl/`), settings (`config/epl/`),
+back-test results (`output/epl/`) and workflows (`epl-update.yml`, `epl-live.yml`).
+
+**Data.** No free source has published expected goals for the Premier League since FBref lost its
+Opta data in January 2026 (and Understat is down), so the model makes its own:
+
+| Source | Used for | Where it lands |
+|---|---|---|
+| [football-data.co.uk](https://www.football-data.co.uk/) | Every Premier League match from 2000-01 (results, shots, shots on target, corners, cards, bookmakers' odds) and every Championship season from 1999-00 (for promoted clubs) | `data/epl/raw/E0/`, `data/epl/raw/E1/` |
+| ESPN match commentary | Every attempt since 2010-11, reduced to codes: result, foot or header, where it was taken from, how it was set up, the minute and the score before it; plus each match's box score | `data/epl/raw/espn/` |
+| ESPN public feed | Schedule, results, the table (with any points deduction), lineups, live match state | `data/epl/ext/`, and read by the site during matches |
+| Polymarket public API | Which match markets exist and their price identifiers; club codes are matched by name | `data/epl/ext/polymarket.json` |
+
+**Model.** The MLS model's structure with Premier League inputs:
+
+1. *Our expected goals* (`epl/xg.py`): a logistic regression on the commentary codes, from
+   2013-14 on, when ESPN's commentary covers every match in one style. Direct free kicks and fast
+   breaks are left out because the commentary words those goals differently from the misses.
+2. *Performance*: expected goals (or, before 2013-14, shots on target and corners) turned into
+   goals with a running ratio, blended with real goals. A match with a red card counts for less.
+3. *Ratings*: attack and defence, updated after every match; faster early in a season; promoted
+   clubs start from where promoted clubs usually start, moved by their Championship goal
+   difference. The home edge follows about the last two seasons of results (set, not fit: the fit
+   could not tell a slow drift from that one, and home advantage has shrunk since 2020).
+4. *Match odds*: Dixon-Coles, as for MLS.
+5. *The season*: the rest of the season played out 20,000 times from the league's own table, each
+   run first giving every club a random shift in strength. The size of that shift
+   (`config/epl/season.json`) is set by `python -m epl calibrate`: replaying past seasons from
+   three points each, it is the spread that made those projections as uncertain as they turned out.
+
+**Testing.** Fit on 2000-01 to 2022-23 (the expected-goals model too), scored on 2023-24 onward,
+and compared with the bookmakers' closing odds on the same matches (never an input):
+`output/epl/benchmark_validation.json`, `output/epl/ablation_validation.csv`. Our expected goals
+score about the same as plain shot counts; both clearly beat goals alone.
+
+```
+python -m epl fetch current        # football-data.co.uk: the season in progress (all of it on a first run)
+python -m epl espn current         # ESPN shot data for the season in progress
+python -m epl refit-if-due         # once a season is complete: xG model, ratings, simulation spread
+python -m epl ext                  # schedule, results, table, lineups, market names
+python -m epl site                 # docs/premier-league/data/
+python tests/test_epl.py           # checks on synthetic data
+```
+
+`epl-live.yml` runs every 20 minutes (every 10 while a match is on, each run starting the next);
+`epl-update.yml` four times a day. Nothing needs maintaining by hand: promoted clubs are matched
+to ESPN and Polymarket by name, and a new season is picked up from the feeds. To change the
+European places (England earning a fifth Champions League place), edit `places` in
+`config/epl/league.json`.
+
 ## Credits
 
 Fonts: Jersey 15 and Archivo, both under the SIL Open Font License (`docs/assets/fonts`).
 Club names and crests belong to their owners and are used only to identify the teams. This
-project is not affiliated with Major League Soccer, its clubs, ESPN or any prediction market.
+project is not affiliated with Major League Soccer, the Premier League, their clubs, ESPN or any
+prediction market.
