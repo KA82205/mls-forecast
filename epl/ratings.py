@@ -13,19 +13,29 @@ likelihood, as in the MLS model):
     a[team]     += k * w * (perf - lam)
     d[opponent] -= k * w * (perf - lam)
 
-Performance blends a shot measure with real goals:
+Performance blends a measure of the chances a side created with real goals.
+From 2013-14 on the measure is our own expected goals (epl/xg.py, built from
+ESPN's shot-by-shot commentary), with attempts taken while the score was level
+counted fully and the rest at `beta` (trailing sides pile on weak shots, leading
+sides sit back):
+
+    xg'    = xG level + beta * (xG - xG level)
+    perf   = (1 - w_goals) * xg' * scale_xg + w_goals * goals
+
+For older matches (and the odd match whose commentary misses a goal) it is a
+shot count:
 
     shots  = on target + r_off * off target + r_corner * corners
-    perf   = (1 - w_goals) * shots * scale + w_goals * goals
+    perf   = (1 - w_goals_old) * shots * scale + w_goals_old * goals
 
-`scale` turns the shot measure into goals: goals per unit of it across recent
-matches (a running ratio, so a change in how shots are counted is absorbed).
-No free source publishes expected goals for the Premier League since FBref lost
-its Opta data in January 2026, so shots on and off target and corners stand in;
-every weight is fit to past seasons.
+Each `scale` turns its measure into goals: goals per unit of it across recent
+matches (a running ratio, so a change in how shots are counted, or a drift in
+the xG model's level, is absorbed). Every weight is fit to past seasons.
 
 A match with a red card counts for less (w = red_w): a side down to ten men
-plays a different game. Between seasons ratings are pulled toward the average
+plays a different game. Early in a season ratings move faster (k_early), since
+summer transfers make them least certain then: the step is
+k * (1 + k_early * exp(-games / 10)) for a club's games so far that season. Between seasons ratings are pulled toward the average
 (carry), and a promoted club starts from where promoted clubs usually start,
 moved by how strong it was in the Championship (goal difference per game).
 With no crowds (most of 2020-21) the home edge shrinks to a share `nofans`.
@@ -37,8 +47,9 @@ from dataclasses import asdict, dataclass, field
 import numpy as np
 import pandas as pd
 
-X0 = 0.5          # a typical promoted club's Championship goal difference per game
-SCALE_MEMORY = 760  # matches: the shot-to-goal ratio looks back about two seasons
+X0 = 0.7          # a typical promoted club's Championship goal difference per game
+SCALE_MEMORY = 300  # matches: the shot-to-goal ratio looks back most of a season
+EARLY_GAMES = 10.0  # how quickly the early-season boost fades
 
 
 @dataclass
@@ -46,10 +57,13 @@ class Params:
     mu: float = 0.30
     home: float = 0.25
     k: float = 0.035
+    k_early: float = 0.0
     carry: float = 0.75
     prom_pen: float = 0.25
     prom_slope: float = 0.12
     w_goals: float = 0.35
+    w_goals_old: float = 0.6
+    beta: float = 0.6
     r_off: float = 0.25
     r_corner: float = 0.10
     red_w: float = 0.6
@@ -62,10 +76,11 @@ class Params:
         return asdict(self)
 
 
-FIT_KEYS = ["home", "home_rate", "k", "carry", "prom_pen", "prom_slope", "w_goals", "r_off", "r_corner",
-            "red_w", "nofans", "rho"]
-BOUNDS = {"home": (0.0, 0.6), "home_rate": (0.0, 0.01), "k": (0.005, 0.15), "carry": (0.2, 1.0),
-          "prom_pen": (0.0, 0.6), "prom_slope": (0.0, 0.5), "w_goals": (0.0, 1.0), "r_off": (0.0, 1.0),
+FIT_KEYS = ["home", "home_rate", "k", "k_early", "carry", "prom_pen", "prom_slope", "w_goals", "w_goals_old",
+            "beta", "r_off", "r_corner", "red_w", "nofans", "rho"]
+BOUNDS = {"home": (0.0, 0.6), "home_rate": (0.0, 0.01), "k": (0.005, 0.15), "k_early": (0.0, 3.0), "carry": (0.2, 1.0),
+          "prom_pen": (0.0, 0.6), "prom_slope": (0.0, 0.5), "w_goals": (0.0, 1.0), "w_goals_old": (0.0, 1.0),
+          "beta": (0.0, 1.0), "r_off": (0.0, 1.0),
           "r_corner": (0.0, 0.6), "red_w": (0.0, 1.0), "nofans": (0.0, 1.0), "rho": (-0.25, 0.1),
           "mu_rate": (0.0, 0.01)}
 
@@ -78,8 +93,11 @@ class State:
     home: float = 0.25
     season: str | None = None
     teams: set = field(default_factory=set)       # clubs in the season under way
+    games: dict = field(default_factory=dict)     # each club's games so far this season
     goals: float = 0.0                            # running totals for the shot-to-goal scale
     shots: float = 0.0
+    xgoals: float = 0.0                           # ... and for the expected-goals scale
+    xg: float = 0.0
 
     def lambdas(self, h: str, a: str, p: Params, crowd: bool = True, neutral: bool = False):
         edge = 0.0 if neutral else self.home * (1.0 if crowd else p.nofans)
@@ -90,6 +108,10 @@ class State:
     @property
     def scale(self) -> float | None:
         return self.goals / self.shots if self.shots > 50 else None
+
+    @property
+    def scale_xg(self) -> float | None:
+        return self.xgoals / self.xg if self.xg > 50 else None
 
     def new_season(self, season: str, teams, p: Params, champ: dict | None = None):
         """Pull last season's ratings toward the average and seat the promoted clubs."""
@@ -113,6 +135,7 @@ class State:
             self.d[t] -= cd
         self.season = season
         self.teams = set(teams)
+        self.games = {t: 0 for t in teams}
 
 
 def shot_measure(shots, sot, corners, p: Params):
@@ -148,7 +171,11 @@ def walk(m: pd.DataFrame, p: Params, state: State | None = None, champ: dict | N
     season_teams = {s: sorted(set(g["home_id"]) | set(g["away_id"])) for s, g in m.groupby("season")}
     crowd = crowds(m["date"], closed or [])
     decay = 1.0 - 1.0 / SCALE_MEMORY
-    cols = ["home_id", "away_id", "hg", "ag", "hs", "as_", "hst", "ast", "hc", "ac", "hr", "ar", "played"]
+    for c in ("home_xg", "away_xg", "home_xg_even", "away_xg_even"):
+        if c not in m:
+            m = m.assign(**{c: np.nan})
+    cols = ["home_id", "away_id", "hg", "ag", "hs", "as_", "hst", "ast", "hc", "ac", "hr", "ar", "played",
+            "home_xg", "away_xg", "home_xg_even", "away_xg_even"]
     for i, r in enumerate(m[cols].itertuples(index=False)):
         s = seasons[i]
         if st.season != s:
@@ -159,26 +186,37 @@ def walk(m: pd.DataFrame, p: Params, state: State | None = None, champ: dict | N
         lam_h[i], lam_a[i] = lh, la
         if not r.played:
             continue
+        oh, oa = float(r.hg), float(r.ag)
         sh = shot_measure(r.hs, r.hst, r.hc, p)
         sa = shot_measure(r.as_, r.ast, r.ac, p)
-        scale = st.scale
         if sh is not None and sa is not None:
+            scale = st.scale
             if scale is not None:
-                oh = (1 - p.w_goals) * sh * scale + p.w_goals * r.hg
-                oa = (1 - p.w_goals) * sa * scale + p.w_goals * r.ag
-            else:
-                oh, oa = float(r.hg), float(r.ag)
+                oh = (1 - p.w_goals_old) * sh * scale + p.w_goals_old * r.hg
+                oa = (1 - p.w_goals_old) * sa * scale + p.w_goals_old * r.ag
             st.goals = st.goals * decay + r.hg + r.ag
             st.shots = st.shots * decay + sh + sa
-        else:
-            oh, oa = float(r.hg), float(r.ag)
+        if not np.isnan(r.home_xg) and not np.isnan(r.away_xg):
+            xh = r.home_xg_even + p.beta * (r.home_xg - r.home_xg_even)
+            xa = r.away_xg_even + p.beta * (r.away_xg - r.away_xg_even)
+            sx = st.scale_xg
+            if sx is not None:
+                oh = (1 - p.w_goals) * xh * sx + p.w_goals * r.hg
+                oa = (1 - p.w_goals) * xa * sx + p.w_goals * r.ag
+            st.xgoals = st.xgoals * decay + r.hg + r.ag
+            st.xg = st.xg * decay + xh + xa
         red = (r.hr or 0) + (r.ar or 0) if not (np.isnan(r.hr) or np.isnan(r.ar)) else 0
         w = p.red_w if red > 0 else 1.0
+        gh, ga = st.games.get(r.home_id, 0), st.games.get(r.away_id, 0)
+        kh = p.k * w * (1 + p.k_early * np.exp(-gh / EARLY_GAMES))   # step for the home side's ratings
+        ka = p.k * w * (1 + p.k_early * np.exp(-ga / EARLY_GAMES))
         eh, ea = oh - lh, oa - la
-        st.a[r.home_id] += p.k * w * eh
-        st.d[r.away_id] -= p.k * w * eh
-        st.a[r.away_id] += p.k * w * ea
-        st.d[r.home_id] -= p.k * w * ea
+        st.a[r.home_id] += kh * eh
+        st.d[r.away_id] -= ka * eh
+        st.a[r.away_id] += ka * ea
+        st.d[r.home_id] -= kh * ea
+        st.games[r.home_id] = gh + 1
+        st.games[r.away_id] = ga + 1
         st.mu += p.mu_rate * (eh + ea) / 2
         if crowd[i]:
             st.home += p.home_rate * ((r.hg - lh) - (r.ag - la)) / 2

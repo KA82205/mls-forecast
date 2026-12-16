@@ -1,0 +1,20 @@
+{
+  "_note": "Premier League rules the model and site follow. Nothing here names a season's clubs or dates except 'no_crowds' (matches played without fans, which shrink the home edge). The places are counted from the top or bottom of the final table; when England earns a fifth Champions League place, set 'to' of 'top4' to 5 and rename it.",
+
+  "name": "Premier League",
+  "points": {"win": 3, "draw": 1},
+  "tiebreakers": ["points", "goal_diff", "goals_for"],
+  "tiebreak_note": "Level on points, goal difference and goals scored: head-to-head points, then head-to-head away goals, then a play-off. The simulation settles those rare ties at random.",
+
+  "places": [
+    {"key": "champion", "name": "Win the league", "short": "Title", "from": 1, "to": 1},
+    {"key": "top4", "name": "Finish in the top four", "short": "Top 4", "from": 1, "to": 4,
+     "note": "The top four qualify for the Champions League."},
+    {"key": "relegated", "name": "Relegated", "short": "Down", "from": 18, "to": 20,
+     "note": "The bottom three go down to the Championship."}
+  ],
+
+  "no_crowds": [["2020-06-17", "2021-05-23"]],
+
+  "name_aliases": {}
+}

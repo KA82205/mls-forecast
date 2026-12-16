@@ -37,5 +37,8 @@ jobs:
         # (the first run takes about an hour; it stops starting new work after 95 minutes)
         run: python -m epl espn current --minutes 95
 
+      - name: Schedule, results, table and lineups
+        run: python -m epl ext
+
       - name: Publish
-        run: bash .github/scripts/publish.sh "Update Premier League data" "python -m epl fetch current && python -m epl espn current --minutes 10" data/epl
+        run: bash .github/scripts/publish.sh "Update Premier League data" "python -m epl fetch current && python -m epl espn current --minutes 10 && python -m epl ext" data/epl
