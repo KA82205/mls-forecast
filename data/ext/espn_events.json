@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-16T14:54+00:00",
+   "fetched": "2026-12-16T17:10+00:00",
    "ids": [
     "401938809"
    ]
@@ -1839,80 +1839,7 @@
    "clock": "90'+5'",
    "conference": "East",
    "date": "2026-12-06T17:00Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "12'",
-     "player": "J. Malatini",
-     "player_id": "309487",
-     "sec": 674.0,
-     "shootout": false,
-     "team": "18267"
-    },
-    {
-     "kind": "yellow",
-     "min": "42'",
-     "player": "N. Byrne",
-     "player_id": "156506",
-     "sec": 2511.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "yellow",
-     "min": "59'",
-     "player": "J. Martínez",
-     "player_id": "287014",
-     "sec": 3490.0,
-     "shootout": false,
-     "team": "18267"
-    },
-    {
-     "kind": "goal",
-     "min": "64'",
-     "player": "A. Saint-Maximin",
-     "player_id": "193281",
-     "sec": 3786.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "red",
-     "min": "72'",
-     "player": "J. Malatini",
-     "player_id": "309487",
-     "sec": 4320.0,
-     "shootout": false,
-     "team": "18267"
-    },
-    {
-     "kind": "goal",
-     "min": "74'",
-     "player": "R. Aloko",
-     "player_id": "405394",
-     "sec": 4409.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "goal",
-     "min": "89'",
-     "player": "P. Biel",
-     "player_id": "268604",
-     "sec": 5317.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "goal",
-     "min": "90'+4'",
-     "player": "K. Denkey",
-     "player_id": "251694",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "18267"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "CLT",
     "advance": true,
