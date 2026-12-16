@@ -1,0 +1,39 @@
+name: Premier League update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "epl/**"
+      - ".github/workflows/epl-update.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epl-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Download match history
+        run: python -m epl fetch current
+
+      - name: Look at the outside feeds
+        run: python -m epl probe
+
+      - name: Publish
+        run: bash .github/scripts/publish.sh "Update Premier League data" "python -m epl fetch current && python -m epl probe" data/epl
