@@ -1,13 +1,27 @@
 # Odds & Ends
 
-Every MLS match, end to end.
+Every match, end to end.
 
 
-Match-by-match win/draw/loss probabilities for Major League Soccer, projected standings with
-playoff and title odds, the playoff bracket, team power ratings, and a live match view.
+Match-by-match win/draw/loss probabilities for Major League Soccer and the Premier League,
+projected standings with playoff, title and relegation odds, the playoff bracket, team power
+ratings, and a live match view.
+
 Site: https://ka82205.github.io/mls-forecast/
 
-The site follows the season by itself. Before and during the regular season it shows every
+- The front page shows both leagues at a glance: the next matches, the latest results, the Premier
+  League table and where MLS stands. The MLS and Premier League tabs at the top right open each
+  league's full site.
+- MLS: https://ka82205.github.io/mls-forecast/mls/ (older links to the front page with a page
+  address after `#` are sent there)
+- Premier League: https://ka82205.github.io/mls-forecast/premier-league/
+
+The front page's script is `docs/assets/hub.js`. Both league pages run `docs/assets/site.js`,
+which reads the league and where its data lives from the page's `<html>` tag.
+
+## MLS
+
+The MLS site follows the season by itself. Before and during the regular season it shows every
 upcoming match, projected standings and playoff, Supporters' Shield and MLS Cup chances. Once the
 regular season ends it switches to the bracket. Nothing in the code names a year: seasons, the
 schedule and the standings come from the data, and the playoff format comes from
@@ -146,9 +160,9 @@ held-out calibration.
 ## Premier League
 
 The site's second league, at https://ka82205.github.io/mls-forecast/premier-league/. It shares the
-site's look and page script (`docs/assets/site.js`, which reads the league from the page's
-`<html data-league>`), and has its own code (`epl/`), data (`data/epl/`), settings (`config/epl/`),
-back-test results (`output/epl/`) and workflows (`epl-update.yml`, `epl-live.yml`).
+site's look and page script (`docs/assets/site.js`), and has its own code (`epl/`), data
+(`data/epl/`), settings (`config/epl/`), back-test results (`output/epl/`) and workflows
+(`epl-update.yml`, `epl-live.yml`).
 
 **Data.** No free source has published expected goals for the Premier League since FBref lost its
 Opta data in January 2026 (and Understat is down), so the model makes its own:

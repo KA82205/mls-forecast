@@ -8,6 +8,7 @@
   const EPL = LEAGUE === 'epl';
   const LNAME = EPL ? 'Premier League' : 'MLS';
   const ESPN = `https://site.api.espn.com/apis/site/v2/sports/soccer/${DOC.dataset.espn || 'usa.1'}/`;
+  const DATA = DOC.dataset.data || 'data/';            // where this league's forecast files are
   const view = document.getElementById('view');
   const tip = document.getElementById('tip');
   let D = null;                 // forecast.json
@@ -659,7 +660,7 @@
     if ((H && !hStale) || hLoading) return;
     hLoading = true;
     try {
-      const r = await fetch('data/history.json?t=' + encodeURIComponent(D.updated || Date.now()), { cache: 'no-store' });
+      const r = await fetch(DATA + 'history.json?t=' + encodeURIComponent(D.updated || Date.now()), { cache: 'no-store' });
       if (r.ok) H = await r.json();
     } catch (err) { /* keep what is shown */ }
     hLoading = false; hStale = false;
@@ -1719,7 +1720,7 @@
 
   /* ---------------------------------------------------------------- boot */
   async function loadData() {
-    const r = await fetch('data/forecast.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+    const r = await fetch(DATA + 'forecast.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
     if (!r.ok) throw new Error('forecast ' + r.status);
     return r.json();
   }
