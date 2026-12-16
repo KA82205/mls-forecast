@@ -1,0 +1,553 @@
+Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,HS,AS,HST,AST
+05/08/11,,Hull,Blackpool,0,1,12,10,4,3
+06/08/11,,Brighton,Doncaster,2,1,18,9,10,5
+06/08/11,,Bristol City,Ipswich,0,3,11,8,5,4
+06/08/11,,Burnley,Watford,2,2,20,13,11,8
+06/08/11,,Coventry,Leicester,0,1,11,7,7,3
+06/08/11,,Derby,Birmingham,2,1,7,20,4,8
+06/08/11,,Middlesbrough,Portsmouth,2,2,11,9,6,4
+06/08/11,,Nott'm Forest,Barnsley,0,0,11,7,5,1
+06/08/11,,Peterboro,Crystal Palace,2,1,18,9,12,5
+06/08/11,,Reading,Millwall,2,2,9,12,3,5
+06/08/11,,Southampton,Leeds,3,1,12,6,6,4
+07/08/11,,West Ham,Cardiff,0,1,15,13,9,4
+13/08/11,,Barnsley,Southampton,0,1,4,10,3,5
+13/08/11,,Birmingham,Coventry,1,0,11,6,5,2
+13/08/11,,Crystal Palace,Burnley,2,0,7,7,3,1
+13/08/11,,Doncaster,West Ham,0,1,7,5,3,1
+13/08/11,,Ipswich,Hull,0,1,14,9,5,8
+13/08/11,,Leeds,Middlesbrough,0,1,7,17,4,13
+13/08/11,,Leicester,Reading,0,2,14,11,5,7
+13/08/11,,Millwall,Nott'm Forest,2,0,13,4,5,0
+13/08/11,,Portsmouth,Brighton,0,1,11,4,3,4
+13/08/11,,Watford,Derby,0,1,18,4,11,3
+14/08/11,,Blackpool,Peterboro,2,1,17,18,10,13
+14/08/11,,Cardiff,Bristol City,3,1,17,13,10,6
+16/08/11,,Barnsley,Middlesbrough,1,3,6,10,2,8
+16/08/11,,Crystal Palace,Coventry,2,1,14,8,8,4
+16/08/11,,Doncaster,Nott'm Forest,0,1,10,6,5,2
+16/08/11,,Ipswich,Southampton,2,5,10,12,7,9
+16/08/11,,Leeds,Hull,4,1,15,18,9,7
+16/08/11,,Portsmouth,Reading,1,0,16,8,8,3
+16/08/11,,Watford,West Ham,0,4,12,11,9,6
+17/08/11,,Blackpool,Derby,0,1,16,8,6,3
+17/08/11,,Cardiff,Brighton,1,3,12,8,7,3
+17/08/11,,Leicester,Bristol City,1,2,16,10,5,4
+17/08/11,,Millwall,Peterboro,2,2,28,17,19,11
+20/08/11,,Brighton,Blackpool,2,2,5,5,3,3
+20/08/11,,Bristol City,Portsmouth,0,0,9,13,5,5
+20/08/11,,Burnley,Cardiff,1,1,18,10,8,5
+20/08/11,,Coventry,Watford,0,0,10,14,5,11
+20/08/11,,Derby,Doncaster,3,0,10,12,6,4
+20/08/11,,Hull,Crystal Palace,0,1,14,6,8,4
+20/08/11,,Nott'm Forest,Leicester,2,2,7,4,5,4
+20/08/11,,Peterboro,Ipswich,7,1,24,4,14,3
+20/08/11,,Reading,Barnsley,1,2,15,10,10,8
+20/08/11,,Southampton,Millwall,1,0,14,11,7,5
+21/08/11,,Middlesbrough,Birmingham,3,1,15,11,10,6
+21/08/11,,West Ham,Leeds,2,2,18,17,10,11
+27/08/11,,Brighton,Peterboro,2,0,9,12,3,9
+27/08/11,,Crystal Palace,Blackpool,1,1,18,16,7,11
+27/08/11,,Derby,Burnley,1,2,21,22,12,12
+27/08/11,,Doncaster,Bristol City,1,1,12,4,7,1
+27/08/11,,Hull,Reading,1,0,12,6,8,3
+27/08/11,,Ipswich,Leeds,2,1,15,13,9,7
+27/08/11,,Leicester,Southampton,3,2,13,17,6,11
+27/08/11,,Middlesbrough,Coventry,1,1,16,10,9,6
+27/08/11,,Millwall,Barnsley,0,0,15,4,10,1
+27/08/11,,Portsmouth,Cardiff,1,1,12,15,7,9
+28/08/11,,Nott'm Forest,West Ham,1,4,14,10,8,6
+28/08/11,,Watford,Birmingham,2,2,10,9,4,2
+10/09/11,,Barnsley,Leicester,1,1,12,9,6,6
+10/09/11,,Blackpool,Ipswich,2,0,10,9,4,2
+10/09/11,,Bristol City,Brighton,0,1,15,14,9,8
+10/09/11,,Burnley,Middlesbrough,0,2,13,9,4,6
+10/09/11,,Cardiff,Doncaster,2,0,13,8,6,3
+10/09/11,,Coventry,Derby,2,0,11,13,8,7
+10/09/11,,Leeds,Crystal Palace,3,2,10,10,8,6
+10/09/11,,Peterboro,Hull,0,1,13,10,8,7
+10/09/11,,Reading,Watford,0,2,8,11,0,7
+10/09/11,,Southampton,Nott'm Forest,3,2,16,10,12,7
+10/09/11,,West Ham,Portsmouth,4,3,11,12,6,7
+11/09/11,,Birmingham,Millwall,3,0,15,13,7,8
+17/09/11,,Barnsley,Watford,1,1,16,9,7,3
+17/09/11,,Blackpool,Cardiff,1,1,11,25,9,15
+17/09/11,,Crystal Palace,Middlesbrough,0,1,11,9,4,5
+17/09/11,,Hull,Portsmouth,1,0,17,5,7,0
+17/09/11,,Leeds,Bristol City,2,1,10,10,6,5
+17/09/11,,Leicester,Brighton,1,0,22,7,11,5
+17/09/11,,Millwall,West Ham,0,0,10,10,5,5
+17/09/11,,Nott'm Forest,Derby,1,2,11,5,5,3
+17/09/11,,Peterboro,Burnley,2,1,17,14,7,9
+17/09/11,,Reading,Doncaster,2,0,17,7,11,3
+18/09/11,,Southampton,Birmingham,4,1,9,11,3,5
+19/09/11,,Ipswich,Coventry,3,0,19,9,6,3
+23/09/11,,Brighton,Leeds,3,3,9,10,7,7
+24/09/11,,Birmingham,Barnsley,1,1,10,11,4,4
+24/09/11,,Bristol City,Hull,1,1,14,12,8,5
+24/09/11,,Burnley,Southampton,1,1,13,11,6,5
+24/09/11,,Coventry,Reading,1,1,15,14,9,6
+24/09/11,,Derby,Millwall,3,0,12,15,5,7
+24/09/11,,Doncaster,Crystal Palace,1,0,9,8,2,3
+24/09/11,,Middlesbrough,Ipswich,0,0,13,11,7,6
+24/09/11,,Portsmouth,Blackpool,1,0,11,7,2,4
+24/09/11,,Watford,Nott'm Forest,0,1,12,7,5,4
+24/09/11,,West Ham,Peterboro,1,0,16,11,9,6
+25/09/11,,Cardiff,Leicester,0,0,11,14,7,8
+27/09/11,,Brighton,Crystal Palace,1,3,5,10,2,5
+27/09/11,,Bristol City,Reading,2,3,13,9,10,6
+27/09/11,,Burnley,Nott'm Forest,5,1,17,15,12,8
+27/09/11,,Coventry,Blackpool,2,2,17,12,6,5
+27/09/11,,Derby,Barnsley,1,1,26,14,14,8
+27/09/11,,Doncaster,Hull,1,1,5,6,4,3
+27/09/11,,Portsmouth,Peterboro,2,3,10,7,6,4
+27/09/11,,Watford,Millwall,2,1,13,5,7,3
+27/09/11,,West Ham,Ipswich,0,1,10,14,7,7
+28/09/11,,Cardiff,Southampton,2,1,9,13,5,6
+28/09/11,,Middlesbrough,Leicester,0,0,10,9,6,3
+01/10/11,,Barnsley,Coventry,2,0,10,7,6,2
+01/10/11,,Blackpool,Bristol City,5,0,14,9,7,6
+01/10/11,,Crystal Palace,West Ham,2,2,7,15,2,4
+01/10/11,,Hull,Cardiff,2,1,14,10,6,6
+01/10/11,,Ipswich,Brighton,3,1,18,9,11,6
+01/10/11,,Leeds,Portsmouth,1,0,11,8,8,4
+01/10/11,,Leicester,Derby,4,0,20,11,13,4
+01/10/11,,Millwall,Burnley,0,1,10,6,6,2
+01/10/11,,Peterboro,Doncaster,1,2,17,8,5,5
+01/10/11,,Reading,Middlesbrough,0,0,5,11,1,6
+01/10/11,,Southampton,Watford,4,0,14,9,5,3
+02/10/11,,Nott'm Forest,Birmingham,1,3,12,6,6,3
+14/10/11,,Doncaster,Leeds,0,3,6,9,3,5
+15/10/11,,Brighton,Hull,0,0,9,15,4,9
+15/10/11,,Bristol City,Peterboro,1,2,21,10,11,6
+15/10/11,,Burnley,Reading,0,1,15,13,7,7
+15/10/11,,Cardiff,Ipswich,2,2,12,17,8,8
+15/10/11,,Coventry,Nott'm Forest,1,0,11,9,5,5
+15/10/11,,Derby,Southampton,1,1,11,15,7,9
+15/10/11,,Middlesbrough,Millwall,1,1,10,8,5,4
+15/10/11,,Portsmouth,Barnsley,2,0,16,10,6,6
+15/10/11,,Watford,Crystal Palace,0,2,8,9,4,3
+15/10/11,,West Ham,Blackpool,4,0,15,9,10,3
+16/10/11,,Birmingham,Leicester,2,0,10,5,7,2
+18/10/11,,Barnsley,Burnley,2,0,11,13,8,7
+18/10/11,,Blackpool,Doncaster,2,1,16,12,10,6
+18/10/11,,Crystal Palace,Bristol City,1,0,7,8,2,5
+18/10/11,,Ipswich,Portsmouth,1,0,7,16,5,9
+18/10/11,,Leeds,Coventry,1,1,10,9,6,4
+18/10/11,,Millwall,Brighton,1,1,9,8,3,3
+18/10/11,,Nott'm Forest,Middlesbrough,2,0,8,2,4,1
+18/10/11,,Peterboro,Cardiff,4,3,12,17,8,10
+18/10/11,,Reading,Derby,2,2,10,4,6,1
+18/10/11,,Southampton,West Ham,1,0,18,10,9,4
+19/10/11,,Leicester,Watford,2,0,9,9,5,6
+22/10/11,,Blackpool,Nott'm Forest,1,2,10,10,5,7
+22/10/11,,Cardiff,Barnsley,5,3,17,8,13,6
+22/10/11,,Coventry,Burnley,1,2,12,20,5,13
+22/10/11,,Hull,Watford,3,2,10,7,5,4
+22/10/11,,Ipswich,Crystal Palace,0,1,7,14,4,9
+22/10/11,,Leicester,Millwall,0,3,12,7,4,5
+22/10/11,,Middlesbrough,Derby,2,0,21,12,14,5
+22/10/11,,Peterboro,Leeds,2,3,6,13,4,7
+22/10/11,,Portsmouth,Doncaster,3,1,10,3,4,2
+22/10/11,,Reading,Southampton,1,1,12,6,10,5
+23/10/11,,Bristol City,Birmingham,0,2,8,10,1,7
+24/10/11,,Brighton,West Ham,0,1,12,7,4,3
+26/10/11,,Birmingham,Leeds,1,0,8,11,4,6
+29/10/11,,Barnsley,Bristol City,1,2,11,11,4,6
+29/10/11,,Birmingham,Brighton,0,0,11,6,0,3
+29/10/11,,Burnley,Blackpool,3,1,12,7,5,6
+29/10/11,,Crystal Palace,Reading,0,0,11,11,9,7
+29/10/11,,Derby,Portsmouth,3,1,16,9,13,3
+29/10/11,,Doncaster,Coventry,1,1,11,5,7,4
+29/10/11,,Millwall,Ipswich,4,1,10,10,6,3
+29/10/11,,Nott'm Forest,Hull,0,1,11,5,3,4
+29/10/11,,Southampton,Middlesbrough,3,0,13,7,7,3
+29/10/11,,Watford,Peterboro,3,2,14,12,6,7
+29/10/11,,West Ham,Leicester,3,2,15,16,10,7
+30/10/11,,Leeds,Cardiff,1,1,20,6,12,3
+01/11/11,,Barnsley,Hull,2,1,14,17,9,8
+01/11/11,,Burnley,Leicester,1,3,15,11,9,8
+01/11/11,,Crystal Palace,Portsmouth,0,0,4,9,4,4
+01/11/11,,Doncaster,Middlesbrough,1,3,13,12,3,7
+01/11/11,,Millwall,Coventry,3,0,8,9,7,1
+01/11/11,,Nott'm Forest,Reading,1,0,11,3,6,1
+01/11/11,,Southampton,Peterboro,2,1,13,6,8,3
+01/11/11,,Watford,Brighton,1,0,15,5,7,0
+01/11/11,,West Ham,Bristol City,0,0,19,14,8,7
+02/11/11,,Derby,Cardiff,0,3,11,12,4,7
+02/11/11,,Leeds,Blackpool,0,5,5,15,2,9
+05/11/11,,Blackpool,Millwall,1,0,13,7,6,2
+05/11/11,,Bristol City,Burnley,3,1,15,11,9,7
+05/11/11,,Cardiff,Crystal Palace,2,0,11,9,5,6
+05/11/11,,Coventry,Southampton,2,4,12,16,5,9
+05/11/11,,Hull,West Ham,0,2,19,6,14,2
+05/11/11,,Ipswich,Doncaster,2,3,15,7,8,3
+05/11/11,,Middlesbrough,Watford,1,0,12,9,7,5
+05/11/11,,Peterboro,Derby,3,2,18,13,7,8
+05/11/11,,Portsmouth,Nott'm Forest,3,0,12,12,6,5
+06/11/11,,Brighton,Barnsley,2,0,13,17,7,9
+06/11/11,,Leicester,Leeds,0,1,13,10,5,6
+06/11/11,,Reading,Birmingham,1,0,7,7,3,2
+19/11/11,,Barnsley,Doncaster,2,0,17,2,9,1
+19/11/11,,Birmingham,Peterboro,1,1,9,1,5,1
+19/11/11,,Burnley,Leeds,1,2,14,11,7,6
+19/11/11,,Coventry,West Ham,1,2,11,9,6,4
+19/11/11,,Derby,Hull,0,2,5,13,4,6
+19/11/11,,Middlesbrough,Blackpool,2,2,15,10,9,5
+19/11/11,,Nott'm Forest,Ipswich,3,2,11,4,8,1
+19/11/11,,Reading,Cardiff,1,2,12,10,11,6
+19/11/11,,Southampton,Brighton,3,0,11,4,5,0
+19/11/11,,Watford,Portsmouth,2,0,13,8,6,3
+20/11/11,,Leicester,Crystal Palace,3,0,14,11,10,3
+20/11/11,,Millwall,Bristol City,1,2,11,12,5,5
+22/11/11,,Birmingham,Burnley,2,1,15,8,5,3
+22/11/11,,Coventry,Cardiff,1,1,11,16,2,5
+26/11/11,,Blackpool,Birmingham,2,2,11,11,3,5
+26/11/11,,Brighton,Coventry,2,1,6,9,3,3
+26/11/11,,Bristol City,Southampton,2,0,13,5,5,2
+26/11/11,,Cardiff,Nott'm Forest,1,0,9,7,4,1
+26/11/11,,Crystal Palace,Millwall,0,0,14,8,6,4
+26/11/11,,Doncaster,Watford,0,0,6,5,3,2
+26/11/11,,Hull,Burnley,2,3,11,12,4,6
+26/11/11,,Ipswich,Reading,2,3,10,10,7,7
+26/11/11,,Leeds,Barnsley,1,2,6,8,3,3
+26/11/11,,Peterboro,Middlesbrough,1,1,11,14,5,3
+26/11/11,,Portsmouth,Leicester,1,1,9,6,3,2
+26/11/11,,West Ham,Derby,3,1,10,3,5,2
+29/11/11,,Burnley,Ipswich,4,0,24,2,12,2
+29/11/11,,Derby,Brighton,0,1,14,9,7,4
+29/11/11,,Leicester,Blackpool,2,0,21,11,10,6
+29/11/11,,Middlesbrough,West Ham,0,2,13,11,6,5
+29/11/11,,Millwall,Doncaster,3,2,16,13,11,5
+29/11/11,,Nott'm Forest,Leeds,0,4,5,12,3,8
+29/11/11,,Reading,Peterboro,3,2,8,15,4,6
+29/11/11,,Southampton,Hull,2,1,14,5,6,2
+29/11/11,,Watford,Bristol City,2,2,10,10,5,5
+02/12/11,,Crystal Palace,Derby,1,1,9,18,6,10
+03/12/11,,Blackpool,Reading,1,0,7,8,2,2
+03/12/11,,Brighton,Nott'm Forest,1,0,2,11,1,2
+03/12/11,,Bristol City,Middlesbrough,0,1,10,14,6,7
+03/12/11,,Doncaster,Southampton,1,0,10,6,5,3
+03/12/11,,Hull,Leicester,2,1,14,10,8,5
+03/12/11,,Ipswich,Watford,1,2,17,14,10,9
+03/12/11,,Leeds,Millwall,2,0,16,7,10,4
+03/12/11,,Peterboro,Barnsley,3,4,23,11,14,7
+03/12/11,,Portsmouth,Coventry,2,1,12,7,8,4
+03/12/11,,West Ham,Burnley,1,2,15,6,5,4
+04/12/11,,Cardiff,Birmingham,1,0,11,4,4,1
+06/12/11,,Barnsley,Crystal Palace,2,1,13,10,9,4
+07/12/11,,Hull,Birmingham,2,1,12,11,4,8
+10/12/11,,Barnsley,Ipswich,3,5,15,16,10,12
+10/12/11,,Birmingham,Doncaster,2,1,21,6,14,2
+10/12/11,,Burnley,Portsmouth,0,1,12,13,3,6
+10/12/11,,Coventry,Hull,0,1,12,13,4,8
+10/12/11,,Derby,Bristol City,2,1,9,12,4,5
+10/12/11,,Leicester,Peterboro,1,1,9,5,3,3
+10/12/11,,Middlesbrough,Brighton,1,0,13,6,3,1
+10/12/11,,Millwall,Cardiff,0,0,6,8,1,4
+10/12/11,,Nott'm Forest,Crystal Palace,0,1,12,6,7,2
+10/12/11,,Reading,West Ham,3,0,10,3,5,1
+10/12/11,,Southampton,Blackpool,2,2,20,8,9,4
+10/12/11,,Watford,Leeds,1,1,7,10,4,2
+17/12/11,,Blackpool,Watford,0,0,18,8,9,4
+17/12/11,,Brighton,Burnley,0,1,9,19,4,15
+17/12/11,,Bristol City,Nott'm Forest,0,0,10,10,4,6
+17/12/11,,Cardiff,Middlesbrough,2,3,16,13,8,10
+17/12/11,,Doncaster,Leicester,2,1,8,13,5,3
+17/12/11,,Hull,Millwall,2,0,11,11,6,5
+17/12/11,,Ipswich,Derby,1,0,11,11,6,6
+17/12/11,,Leeds,Reading,0,1,5,6,4,3
+17/12/11,,Peterboro,Coventry,1,0,8,13,3,6
+17/12/11,,West Ham,Barnsley,1,0,13,11,7,4
+18/12/11,,Portsmouth,Southampton,1,1,7,14,4,9
+19/12/11,,Crystal Palace,Birmingham,1,0,16,17,9,9
+26/12/11,,Barnsley,Blackpool,1,3,14,14,7,8
+26/12/11,,Birmingham,West Ham,1,1,16,8,10,5
+26/12/11,,Burnley,Doncaster,3,0,23,13,13,5
+26/12/11,,Coventry,Bristol City,1,0,13,26,5,19
+26/12/11,,Derby,Leeds,1,0,12,15,5,9
+26/12/11,,Leicester,Ipswich,1,1,8,5,3,3
+26/12/11,,Middlesbrough,Hull,1,0,8,6,4,1
+26/12/11,,Millwall,Portsmouth,1,0,8,6,4,1
+26/12/11,,Nott'm Forest,Peterboro,0,1,9,9,6,7
+26/12/11,,Reading,Brighton,3,0,11,10,5,4
+26/12/11,,Southampton,Crystal Palace,2,0,8,5,6,2
+26/12/11,,Watford,Cardiff,1,1,13,12,10,5
+30/12/11,,Southampton,Bristol City,0,1,11,8,4,5
+31/12/11,,Barnsley,Leeds,4,1,15,13,10,7
+31/12/11,,Birmingham,Blackpool,3,0,17,4,10,2
+31/12/11,,Burnley,Hull,1,0,8,14,4,1
+31/12/11,,Coventry,Brighton,2,0,10,12,4,10
+31/12/11,,Derby,West Ham,2,1,11,14,4,6
+31/12/11,,Leicester,Portsmouth,1,1,15,14,12,7
+31/12/11,,Middlesbrough,Peterboro,1,1,21,9,7,5
+31/12/11,,Millwall,Crystal Palace,0,1,8,7,3,5
+31/12/11,,Nott'm Forest,Cardiff,0,1,8,5,3,2
+31/12/11,,Reading,Ipswich,1,0,5,11,4,3
+31/12/11,,Watford,Doncaster,4,1,11,6,8,2
+02/01/12,,Blackpool,Middlesbrough,3,0,15,8,8,4
+02/01/12,,Brighton,Southampton,3,0,10,8,5,5
+02/01/12,,Cardiff,Reading,3,1,14,10,11,4
+02/01/12,,Crystal Palace,Leicester,1,2,14,10,9,4
+02/01/12,,Doncaster,Barnsley,2,0,12,8,10,5
+02/01/12,,Hull,Derby,0,1,16,4,13,3
+02/01/12,,Ipswich,Nott'm Forest,1,3,19,15,10,8
+02/01/12,,Leeds,Burnley,2,1,17,7,7,4
+02/01/12,,Peterboro,Birmingham,1,1,5,20,4,9
+02/01/12,,Portsmouth,Watford,2,0,14,3,7,2
+02/01/12,,West Ham,Coventry,1,0,22,7,14,3
+03/01/12,,Bristol City,Millwall,1,0,18,14,13,9
+11/01/12,,Birmingham,Ipswich,2,1,8,8,5,7
+14/01/12,,Brighton,Bristol City,2,0,9,4,3,1
+14/01/12,,Crystal Palace,Leeds,1,1,6,18,4,9
+14/01/12,,Derby,Coventry,1,0,18,8,12,3
+14/01/12,,Doncaster,Cardiff,0,0,11,6,3,3
+14/01/12,,Hull,Peterboro,1,0,18,9,7,5
+14/01/12,,Ipswich,Blackpool,2,2,17,11,9,4
+14/01/12,,Leicester,Barnsley,1,2,8,6,3,4
+14/01/12,,Middlesbrough,Burnley,0,2,9,9,1,3
+14/01/12,,Millwall,Birmingham,0,6,16,17,6,12
+14/01/12,,Nott'm Forest,Southampton,0,3,10,17,5,10
+14/01/12,,Portsmouth,West Ham,0,1,13,10,9,2
+14/01/12,,Watford,Reading,1,2,8,8,3,5
+21/01/12,,Barnsley,Millwall,1,3,11,13,3,7
+21/01/12,,Birmingham,Watford,3,0,10,3,8,1
+21/01/12,,Blackpool,Crystal Palace,2,1,14,6,9,1
+21/01/12,,Bristol City,Doncaster,2,1,19,8,9,5
+21/01/12,,Burnley,Derby,0,0,15,9,4,5
+21/01/12,,Cardiff,Portsmouth,3,2,16,7,9,4
+21/01/12,,Coventry,Middlesbrough,3,1,12,12,8,8
+21/01/12,,Leeds,Ipswich,3,1,7,7,5,4
+21/01/12,,Peterboro,Brighton,1,2,8,10,5,3
+21/01/12,,Reading,Hull,0,1,9,5,4,2
+21/01/12,,West Ham,Nott'm Forest,2,1,10,9,5,5
+23/01/12,,Southampton,Leicester,0,2,12,16,4,4
+28/01/12,,Peterboro,Portsmouth,0,3,14,15,4,5
+28/01/12,,Reading,Bristol City,1,0,17,11,7,6
+31/01/12,,Barnsley,Derby,3,2,7,8,5,4
+31/01/12,,Blackpool,Coventry,2,1,17,12,6,6
+31/01/12,,Crystal Palace,Brighton,1,1,5,10,2,5
+31/01/12,,Hull,Doncaster,0,0,20,6,11,3
+31/01/12,,Ipswich,West Ham,5,1,9,11,7,5
+31/01/12,,Leeds,Birmingham,1,4,11,10,7,6
+31/01/12,,Millwall,Watford,0,2,11,10,2,4
+31/01/12,,Nott'm Forest,Burnley,0,2,9,6,4,3
+31/01/12,,Southampton,Cardiff,1,1,8,7,3,2
+01/02/12,,Leicester,Middlesbrough,2,2,10,11,4,4
+04/02/12,,Birmingham,Southampton,0,0,9,4,4,3
+04/02/12,,Brighton,Leicester,1,0,9,5,2,2
+04/02/12,,Bristol City,Leeds,0,3,9,11,6,9
+04/02/12,,Burnley,Peterboro,1,1,23,11,13,1
+04/02/12,,Cardiff,Blackpool,1,3,10,16,5,9
+04/02/12,,Coventry,Ipswich,2,3,9,12,4,7
+04/02/12,,Middlesbrough,Crystal Palace,0,0,17,22,6,11
+04/02/12,,Watford,Barnsley,2,1,14,6,7,3
+04/02/12,,West Ham,Millwall,2,1,13,8,6,4
+07/02/12,,Birmingham,Portsmouth,1,0,15,10,6,3
+11/02/12,,Blackpool,Portsmouth,1,1,15,9,7,6
+11/02/12,,Hull,Bristol City,3,0,18,8,13,6
+11/02/12,,Leeds,Brighton,1,2,11,10,4,5
+11/02/12,,Leicester,Cardiff,2,1,12,2,5,0
+11/02/12,,Millwall,Derby,0,0,11,4,1,2
+11/02/12,,Nott'm Forest,Watford,1,1,13,6,8,3
+11/02/12,,Reading,Coventry,2,0,8,6,5,4
+11/02/12,,Southampton,Burnley,2,0,13,4,7,2
+14/02/12,,Birmingham,Hull,0,0,6,5,3,1
+14/02/12,,Brighton,Millwall,2,2,10,8,5,5
+14/02/12,,Bristol City,Crystal Palace,2,2,16,12,7,4
+14/02/12,,Burnley,Barnsley,2,0,21,6,8,2
+14/02/12,,Cardiff,Peterboro,3,1,25,16,10,7
+14/02/12,,Coventry,Leeds,2,1,15,9,7,3
+14/02/12,,Derby,Reading,0,1,11,8,7,5
+14/02/12,,Doncaster,Blackpool,1,3,6,11,4,9
+14/02/12,,Middlesbrough,Nott'm Forest,2,1,11,11,5,4
+14/02/12,,Portsmouth,Ipswich,0,1,8,17,3,6
+14/02/12,,Watford,Leicester,3,2,9,16,5,8
+14/02/12,,West Ham,Southampton,1,1,8,17,5,12
+17/02/12,,Reading,Burnley,1,0,8,14,6,4
+18/02/12,,Barnsley,Portsmouth,2,0,5,6,3,1
+18/02/12,,Crystal Palace,Watford,4,0,9,9,7,5
+18/02/12,,Ipswich,Cardiff,3,0,12,9,7,6
+18/02/12,,Leeds,Doncaster,3,2,11,13,7,5
+18/02/12,,Nott'm Forest,Coventry,2,0,11,9,5,4
+18/02/12,,Peterboro,Bristol City,3,0,19,13,10,6
+18/02/12,,Southampton,Derby,4,0,11,4,7,2
+21/02/12,,Barnsley,Birmingham,1,3,8,7,2,4
+21/02/12,,Blackpool,West Ham,1,4,14,15,7,7
+21/02/12,,Millwall,Middlesbrough,1,3,8,10,5,7
+22/02/12,,Hull,Brighton,0,0,16,12,9,6
+23/02/12,,Derby,Leicester,0,1,8,16,6,10
+25/02/12,,Birmingham,Nott'm Forest,1,2,9,8,4,4
+25/02/12,,Brighton,Ipswich,3,0,6,6,3,5
+25/02/12,,Bristol City,Blackpool,1,3,8,11,6,8
+25/02/12,,Burnley,Millwall,1,3,17,10,6,6
+25/02/12,,Coventry,Barnsley,1,0,19,3,5,1
+25/02/12,,Doncaster,Peterboro,1,1,10,14,5,10
+25/02/12,,Middlesbrough,Reading,0,2,12,10,7,6
+25/02/12,,Portsmouth,Leeds,0,0,13,9,8,6
+25/02/12,,Watford,Southampton,0,3,6,8,1,4
+25/02/12,,West Ham,Crystal Palace,0,0,11,13,5,8
+02/03/12,,Blackpool,Hull,1,1,20,9,11,7
+03/03/12,,Barnsley,Nott'm Forest,1,1,9,13,4,7
+03/03/12,,Birmingham,Derby,2,2,14,7,6,3
+03/03/12,,Crystal Palace,Peterboro,1,0,17,10,6,3
+03/03/12,,Doncaster,Brighton,1,1,6,3,0,1
+03/03/12,,Ipswich,Bristol City,3,0,22,6,9,5
+03/03/12,,Leeds,Southampton,0,1,22,7,12,4
+03/03/12,,Leicester,Coventry,2,0,7,5,4,2
+03/03/12,,Millwall,Reading,1,2,10,5,3,2
+03/03/12,,Portsmouth,Middlesbrough,1,3,9,11,3,9
+03/03/12,,Watford,Burnley,3,2,7,5,4,2
+04/03/12,,Cardiff,West Ham,0,2,12,11,4,4
+06/03/12,,Bristol City,Leicester,3,2,13,8,7,5
+06/03/12,,Coventry,Crystal Palace,1,1,15,8,9,3
+06/03/12,,Derby,Blackpool,2,1,13,13,8,9
+06/03/12,,Hull,Leeds,0,0,9,8,5,2
+06/03/12,,Middlesbrough,Barnsley,2,0,16,9,6,6
+06/03/12,,Nott'm Forest,Doncaster,1,2,10,5,5,4
+06/03/12,,Peterboro,Millwall,0,3,9,14,4,9
+06/03/12,,Reading,Portsmouth,1,0,8,4,2,0
+06/03/12,,Southampton,Ipswich,1,1,15,8,9,3
+07/03/12,,Brighton,Cardiff,2,2,15,6,7,3
+07/03/12,,West Ham,Watford,1,1,15,13,9,7
+10/03/12,,Brighton,Portsmouth,2,0,7,5,6,0
+10/03/12,,Bristol City,Cardiff,1,2,9,11,6,10
+10/03/12,,Burnley,Crystal Palace,1,1,11,11,3,6
+10/03/12,,Coventry,Birmingham,1,1,7,11,3,4
+10/03/12,,Derby,Watford,1,2,9,7,5,3
+10/03/12,,Hull,Ipswich,2,2,14,14,7,7
+10/03/12,,Nott'm Forest,Millwall,3,1,6,9,4,1
+10/03/12,,Peterboro,Blackpool,3,1,23,9,13,1
+10/03/12,,Reading,Leicester,3,1,11,18,9,8
+10/03/12,,Southampton,Barnsley,2,0,13,5,9,0
+10/03/12,,West Ham,Doncaster,1,1,15,10,6,5
+11/03/12,,Middlesbrough,Leeds,0,2,14,15,5,7
+13/03/12,,Cardiff,Hull,0,3,12,12,5,9
+13/03/12,,Derby,Nott'm Forest,1,0,12,9,5,2
+13/03/12,,Doncaster,Reading,1,1,12,15,4,9
+13/03/12,,Leicester,Birmingham,3,1,10,5,5,4
+17/03/12,,Barnsley,Reading,0,4,8,14,1,8
+17/03/12,,Birmingham,Middlesbrough,3,0,8,9,7,4
+17/03/12,,Blackpool,Brighton,3,1,19,8,11,6
+17/03/12,,Crystal Palace,Hull,0,0,10,11,4,5
+17/03/12,,Doncaster,Derby,1,2,8,8,4,8
+17/03/12,,Ipswich,Peterboro,3,2,15,12,10,7
+17/03/12,,Leeds,West Ham,1,1,10,7,3,3
+17/03/12,,Millwall,Southampton,2,3,7,7,6,5
+17/03/12,,Portsmouth,Bristol City,0,0,15,2,3,1
+17/03/12,,Watford,Coventry,0,0,8,6,5,4
+18/03/12,,Cardiff,Burnley,0,0,9,10,5,2
+20/03/12,,Brighton,Derby,2,0,9,11,8,4
+20/03/12,,Bristol City,Watford,0,2,11,7,5,5
+20/03/12,,Crystal Palace,Barnsley,1,0,8,13,4,6
+20/03/12,,Doncaster,Millwall,0,3,6,7,2,6
+20/03/12,,Hull,Southampton,0,2,13,7,6,4
+20/03/12,,Leeds,Nott'm Forest,3,7,8,15,4,11
+20/03/12,,Peterboro,Reading,3,1,11,12,8,6
+20/03/12,,Portsmouth,Birmingham,4,1,9,11,6,6
+20/03/12,,West Ham,Middlesbrough,1,1,17,18,9,10
+21/03/12,,Blackpool,Leicester,3,3,15,10,9,5
+21/03/12,,Cardiff,Coventry,2,2,16,13,4,5
+21/03/12,,Ipswich,Burnley,1,0,21,2,13,0
+24/03/12,,Barnsley,Peterboro,1,0,6,12,2,5
+24/03/12,,Burnley,West Ham,2,2,9,17,4,10
+24/03/12,,Coventry,Portsmouth,2,0,12,17,8,8
+24/03/12,,Derby,Crystal Palace,3,2,10,9,4,6
+24/03/12,,Leicester,Hull,2,1,8,7,4,3
+24/03/12,,Middlesbrough,Bristol City,1,1,18,9,8,3
+24/03/12,,Millwall,Leeds,0,1,7,9,4,8
+24/03/12,,Nott'm Forest,Brighton,1,1,13,3,5,2
+24/03/12,,Reading,Blackpool,3,1,11,7,4,3
+24/03/12,,Southampton,Doncaster,2,0,10,4,5,2
+24/03/12,,Watford,Ipswich,2,1,6,14,6,7
+25/03/12,,Birmingham,Cardiff,1,1,5,7,3,2
+27/03/12,,Crystal Palace,Doncaster,1,1,12,14,7,6
+27/03/12,,Ipswich,Middlesbrough,1,1,15,8,10,5
+27/03/12,,Leicester,Nott'm Forest,0,0,9,6,5,1
+27/03/12,,Peterboro,West Ham,0,2,12,18,7,10
+27/03/12,,Portsmouth,Hull,2,0,16,7,10,3
+30/03/12,,Doncaster,Birmingham,1,3,5,12,3,5
+31/03/12,,Blackpool,Southampton,3,0,17,7,11,4
+31/03/12,,Brighton,Middlesbrough,1,1,10,13,8,7
+31/03/12,,Bristol City,Derby,1,1,7,10,3,4
+31/03/12,,Cardiff,Millwall,0,0,16,8,9,2
+31/03/12,,Crystal Palace,Nott'm Forest,0,3,5,11,0,7
+31/03/12,,Hull,Coventry,0,2,15,13,6,6
+31/03/12,,Ipswich,Barnsley,1,0,19,9,6,4
+31/03/12,,Leeds,Watford,0,2,12,11,5,10
+31/03/12,,Peterboro,Leicester,1,0,14,23,7,11
+31/03/12,,Portsmouth,Burnley,1,5,10,14,3,11
+31/03/12,,West Ham,Reading,2,4,12,11,9,8
+03/04/12,,Burnley,Birmingham,1,3,14,11,8,5
+06/04/12,,Barnsley,West Ham,0,4,5,18,2,9
+06/04/12,,Burnley,Brighton,1,0,17,18,8,9
+06/04/12,,Reading,Leeds,2,0,15,7,6,4
+06/04/12,,Watford,Blackpool,0,2,12,7,5,3
+07/04/12,,Birmingham,Crystal Palace,3,1,17,5,12,3
+07/04/12,,Coventry,Peterboro,2,2,17,16,8,9
+07/04/12,,Derby,Ipswich,0,0,10,16,4,8
+07/04/12,,Leicester,Doncaster,4,0,14,7,8,0
+07/04/12,,Middlesbrough,Cardiff,0,2,22,8,9,4
+07/04/12,,Millwall,Hull,2,0,14,9,9,4
+07/04/12,,Nott'm Forest,Bristol City,0,1,19,3,8,1
+07/04/12,,Southampton,Portsmouth,2,2,14,8,7,3
+09/04/12,,Blackpool,Barnsley,1,1,15,8,6,6
+09/04/12,,Bristol City,Coventry,3,1,18,6,13,4
+09/04/12,,Cardiff,Watford,1,1,11,13,6,9
+09/04/12,,Crystal Palace,Southampton,0,2,6,8,4,3
+09/04/12,,Doncaster,Burnley,1,2,9,13,5,5
+09/04/12,,Hull,Middlesbrough,2,1,13,10,10,6
+09/04/12,,Ipswich,Leicester,1,2,17,12,7,7
+09/04/12,,Leeds,Derby,0,2,10,16,6,8
+09/04/12,,Peterboro,Nott'm Forest,0,1,13,21,7,14
+09/04/12,,West Ham,Birmingham,3,3,17,9,9,6
+10/04/12,,Brighton,Reading,0,1,13,7,7,2
+10/04/12,,Portsmouth,Millwall,0,1,14,13,7,7
+13/04/12,,Southampton,Reading,1,3,19,6,12,4
+14/04/12,,Barnsley,Cardiff,0,1,3,7,1,4
+14/04/12,,Birmingham,Bristol City,2,2,9,7,5,5
+14/04/12,,Burnley,Coventry,1,1,13,8,7,6
+14/04/12,,Crystal Palace,Ipswich,1,1,8,16,3,9
+14/04/12,,Derby,Middlesbrough,0,1,16,22,8,9
+14/04/12,,Doncaster,Portsmouth,3,4,11,13,5,7
+14/04/12,,Leeds,Peterboro,4,1,16,9,10,3
+14/04/12,,Millwall,Leicester,2,1,3,6,2,2
+14/04/12,,Nott'm Forest,Blackpool,0,0,13,3,9,2
+14/04/12,,Watford,Hull,1,1,10,11,3,7
+14/04/12,,West Ham,Brighton,6,0,18,8,12,5
+17/04/12,,Blackpool,Leeds,1,0,11,11,6,6
+17/04/12,,Brighton,Watford,2,2,16,8,8,4
+17/04/12,,Bristol City,West Ham,1,1,7,12,2,6
+17/04/12,,Cardiff,Derby,2,0,9,14,6,9
+17/04/12,,Coventry,Millwall,0,1,17,12,7,4
+17/04/12,,Hull,Barnsley,3,1,16,15,13,9
+17/04/12,,Ipswich,Birmingham,1,1,20,8,13,5
+17/04/12,,Leicester,Burnley,0,0,10,7,4,5
+17/04/12,,Middlesbrough,Doncaster,0,0,19,5,8,1
+17/04/12,,Peterboro,Southampton,1,3,13,10,8,6
+17/04/12,,Portsmouth,Crystal Palace,2,1,12,9,4,2
+17/04/12,,Reading,Nott'm Forest,1,0,7,15,4,8
+21/04/12,,Blackpool,Burnley,4,0,13,18,12,9
+21/04/12,,Brighton,Birmingham,1,1,8,7,4,3
+21/04/12,,Bristol City,Barnsley,2,0,11,8,8,2
+21/04/12,,Cardiff,Leeds,1,1,11,7,6,3
+21/04/12,,Coventry,Doncaster,0,2,13,10,4,5
+21/04/12,,Hull,Nott'm Forest,2,1,7,13,3,7
+21/04/12,,Ipswich,Millwall,0,3,18,11,9,6
+21/04/12,,Middlesbrough,Southampton,2,1,10,12,4,3
+21/04/12,,Peterboro,Watford,2,2,12,19,5,12
+21/04/12,,Portsmouth,Derby,1,2,16,10,9,6
+21/04/12,,Reading,Crystal Palace,2,2,11,7,6,4
+23/04/12,,Leicester,West Ham,1,2,6,16,3,8
+28/04/12,,Barnsley,Brighton,0,0,11,6,3,2
+28/04/12,,Birmingham,Reading,2,0,10,4,6,1
+28/04/12,,Burnley,Bristol City,1,1,16,9,8,7
+28/04/12,,Crystal Palace,Cardiff,1,2,5,18,2,11
+28/04/12,,Derby,Peterboro,1,1,23,17,13,9
+28/04/12,,Doncaster,Ipswich,2,3,8,15,4,9
+28/04/12,,Leeds,Leicester,1,2,8,14,5,10
+28/04/12,,Millwall,Blackpool,2,2,17,10,10,3
+28/04/12,,Nott'm Forest,Portsmouth,2,0,12,7,7,4
+28/04/12,,Southampton,Coventry,4,0,13,7,8,5
+28/04/12,,Watford,Middlesbrough,2,1,9,14,4,10
+28/04/12,,West Ham,Hull,2,1,13,9,6,4

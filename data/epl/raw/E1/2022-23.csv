@@ -1,0 +1,553 @@
+Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,HS,AS,HST,AST
+29/07/2022,20:00,Huddersfield,Burnley,0,1,2,16,0,7
+30/07/2022,15:00,Blackburn,QPR,1,0,9,4,4,0
+30/07/2022,15:00,Blackpool,Reading,1,0,10,12,5,3
+30/07/2022,15:00,Cardiff,Norwich,1,0,3,7,2,1
+30/07/2022,15:00,Hull,Bristol City,2,1,14,10,4,4
+30/07/2022,15:00,Luton,Birmingham,0,0,14,12,4,3
+30/07/2022,15:00,Millwall,Stoke,2,0,13,4,5,2
+30/07/2022,15:00,Rotherham,Swansea,1,1,9,14,8,5
+30/07/2022,15:00,Wigan,Preston,0,0,20,11,5,2
+30/07/2022,17:30,Middlesbrough,West Brom,1,1,16,12,2,5
+31/07/2022,12:00,Sunderland,Coventry,1,1,10,9,5,2
+01/08/2022,20:00,Watford,Sheffield United,1,0,10,6,4,3
+05/08/2022,19:45,Birmingham,Huddersfield,2,1,18,9,6,2
+06/08/2022,12:30,Norwich,Wigan,1,1,22,6,4,3
+06/08/2022,15:00,Bristol City,Sunderland,2,3,13,16,5,6
+06/08/2022,15:00,Burnley,Luton,1,1,13,13,1,2
+06/08/2022,15:00,Preston,Hull,0,0,20,6,6,1
+06/08/2022,15:00,QPR,Middlesbrough,3,2,10,12,5,3
+06/08/2022,15:00,Reading,Cardiff,2,1,8,6,2,2
+06/08/2022,15:00,Sheffield United,Millwall,2,0,19,11,6,1
+06/08/2022,15:00,Stoke,Blackpool,2,0,20,10,7,0
+06/08/2022,15:00,Swansea,Blackburn,0,3,8,5,5,4
+08/08/2022,20:00,West Brom,Watford,1,1,19,5,7,3
+12/08/2022,20:00,Watford,Burnley,1,0,5,11,1,4
+13/08/2022,12:30,Cardiff,Birmingham,1,0,16,4,7,0
+13/08/2022,15:00,Blackpool,Swansea,0,1,10,15,4,5
+13/08/2022,15:00,Huddersfield,Stoke,3,1,10,18,5,5
+13/08/2022,15:00,Hull,Norwich,2,1,13,18,4,12
+13/08/2022,15:00,Luton,Preston,0,1,18,7,2,5
+13/08/2022,15:00,Millwall,Coventry,3,2,13,17,6,7
+13/08/2022,15:00,Rotherham,Reading,4,0,11,12,4,6
+13/08/2022,15:00,Sunderland,QPR,2,2,16,20,8,4
+13/08/2022,15:00,Wigan,Bristol City,1,1,13,5,3,1
+14/08/2022,14:00,Middlesbrough,Sheffield United,2,2,7,4,4,4
+14/08/2022,15:00,Blackburn,West Brom,2,1,7,13,2,4
+16/08/2022,19:45,Birmingham,Watford,1,1,7,14,4,2
+16/08/2022,19:45,Bristol City,Luton,2,0,10,11,3,2
+16/08/2022,19:45,Burnley,Hull,1,1,15,4,5,3
+16/08/2022,19:45,Norwich,Huddersfield,2,1,22,11,9,5
+16/08/2022,19:45,Preston,Rotherham,0,0,21,5,6,1
+16/08/2022,19:45,Swansea,Millwall,2,2,17,15,9,1
+16/08/2022,20:00,QPR,Blackpool,0,1,12,14,6,4
+17/08/2022,19:45,Stoke,Middlesbrough,2,2,9,15,4,4
+17/08/2022,20:00,Reading,Blackburn,3,0,12,8,7,1
+17/08/2022,20:00,Sheffield United,Sunderland,2,1,22,4,7,2
+17/08/2022,20:00,West Brom,Cardiff,0,0,13,7,5,0
+19/08/2022,20:00,Norwich,Millwall,2,0,18,10,3,2
+20/08/2022,15:00,Birmingham,Wigan,0,1,14,5,4,2
+20/08/2022,15:00,Burnley,Blackpool,3,3,13,12,4,8
+20/08/2022,15:00,Preston,Watford,0,0,10,12,4,2
+20/08/2022,15:00,QPR,Rotherham,1,1,17,6,5,2
+20/08/2022,15:00,Reading,Middlesbrough,1,0,8,16,3,3
+20/08/2022,15:00,Sheffield United,Blackburn,3,0,22,3,11,0
+20/08/2022,15:00,Stoke,Sunderland,0,1,15,12,3,2
+20/08/2022,15:00,Swansea,Luton,0,2,14,7,2,5
+20/08/2022,15:00,West Brom,Hull,5,2,16,7,7,5
+21/08/2022,12:00,Bristol City,Cardiff,2,0,15,10,3,3
+26/08/2022,20:00,Luton,Sheffield United,1,1,12,12,4,3
+27/08/2022,12:30,Sunderland,Norwich,0,1,20,12,6,3
+27/08/2022,15:00,Blackburn,Stoke,0,1,18,8,2,3
+27/08/2022,15:00,Blackpool,Bristol City,3,3,19,13,4,4
+27/08/2022,15:00,Cardiff,Preston,0,0,22,5,2,0
+27/08/2022,15:00,Huddersfield,West Brom,2,2,11,16,3,6
+27/08/2022,15:00,Hull,Coventry,3,2,9,15,4,6
+27/08/2022,15:00,Middlesbrough,Swansea,2,1,7,9,3,4
+27/08/2022,15:00,Millwall,Reading,0,1,13,5,1,2
+27/08/2022,15:00,Rotherham,Birmingham,2,0,20,10,6,3
+27/08/2022,15:00,Watford,QPR,2,3,12,9,5,5
+27/08/2022,15:00,Wigan,Burnley,1,5,18,8,4,6
+30/08/2022,19:45,Birmingham,Norwich,1,2,9,14,2,5
+30/08/2022,19:45,Burnley,Millwall,2,0,22,12,10,5
+30/08/2022,19:45,Cardiff,Luton,1,2,17,14,2,4
+30/08/2022,19:45,QPR,Hull,3,1,11,7,7,3
+30/08/2022,19:45,Sheffield United,Reading,4,0,18,4,7,0
+30/08/2022,19:45,Wigan,West Brom,1,1,8,8,3,3
+30/08/2022,20:00,Watford,Middlesbrough,2,1,14,14,4,3
+31/08/2022,19:45,Bristol City,Huddersfield,2,0,12,12,7,4
+31/08/2022,19:45,Coventry,Preston,0,1,13,13,4,4
+31/08/2022,19:45,Stoke,Swansea,1,1,20,10,4,5
+31/08/2022,19:45,Sunderland,Rotherham,3,0,16,7,3,3
+31/08/2022,20:00,Blackpool,Blackburn,0,1,13,17,1,5
+02/09/2022,20:00,West Brom,Burnley,1,1,23,11,8,4
+03/09/2022,15:00,Blackburn,Bristol City,2,3,11,16,6,5
+03/09/2022,15:00,Luton,Wigan,1,2,13,9,4,1
+03/09/2022,15:00,Millwall,Cardiff,2,0,16,12,7,2
+03/09/2022,15:00,Norwich,Coventry,3,0,14,7,7,1
+03/09/2022,15:00,Preston,Birmingham,0,1,10,8,3,3
+03/09/2022,15:00,Rotherham,Watford,1,1,8,12,3,2
+03/09/2022,15:00,Swansea,QPR,1,0,13,8,4,3
+04/09/2022,12:00,Reading,Stoke,2,1,11,11,3,3
+04/09/2022,15:00,Huddersfield,Blackpool,0,1,15,7,6,2
+04/09/2022,15:00,Hull,Sheffield United,0,2,11,12,3,5
+05/09/2022,20:00,Middlesbrough,Sunderland,1,0,15,8,5,2
+13/09/2022,19:45,Blackburn,Watford,2,0,15,6,6,2
+13/09/2022,19:45,Huddersfield,Wigan,1,2,18,12,6,5
+13/09/2022,19:45,Hull,Stoke,0,3,15,20,4,7
+13/09/2022,19:45,Middlesbrough,Cardiff,2,3,10,6,2,4
+13/09/2022,19:45,Swansea,Sheffield United,0,1,12,12,2,3
+13/09/2022,20:00,Preston,Burnley,1,1,6,12,3,4
+14/09/2022,19:45,Luton,Coventry,2,2,11,12,4,4
+14/09/2022,19:45,Millwall,QPR,0,2,12,13,3,4
+14/09/2022,19:45,Norwich,Bristol City,3,2,11,11,6,4
+14/09/2022,19:45,Rotherham,Blackpool,3,0,11,6,4,1
+14/09/2022,20:00,Reading,Sunderland,0,3,6,13,2,6
+14/09/2022,20:00,West Brom,Birmingham,2,3,18,7,5,3
+17/09/2022,12:30,Swansea,Hull,3,0,17,6,5,1
+17/09/2022,15:00,Birmingham,Coventry,0,0,12,13,4,3
+17/09/2022,15:00,Burnley,Bristol City,2,1,13,9,6,5
+17/09/2022,15:00,Huddersfield,Cardiff,1,0,8,7,4,2
+17/09/2022,15:00,Luton,Blackburn,2,0,13,7,4,1
+17/09/2022,15:00,Millwall,Blackpool,2,1,16,8,6,2
+17/09/2022,15:00,Norwich,West Brom,1,1,11,11,3,2
+17/09/2022,15:00,Preston,Sheffield United,0,2,18,15,3,6
+17/09/2022,15:00,QPR,Stoke,0,0,20,8,5,1
+17/09/2022,15:00,Watford,Sunderland,2,2,13,12,4,5
+17/09/2022,15:00,Wigan,Reading,0,1,10,7,0,2
+17/09/2022,19:45,Middlesbrough,Rotherham,0,0,13,3,3,0
+30/09/2022,20:00,Hull,Luton,0,2,11,10,0,5
+01/10/2022,15:00,Blackburn,Millwall,2,1,10,10,4,2
+01/10/2022,15:00,Blackpool,Norwich,0,1,17,22,6,8
+01/10/2022,15:00,Bristol City,QPR,1,2,12,15,2,6
+01/10/2022,15:00,Cardiff,Burnley,1,1,12,8,4,2
+01/10/2022,15:00,Coventry,Middlesbrough,1,0,11,6,4,3
+01/10/2022,15:00,Reading,Huddersfield,3,1,11,10,3,3
+01/10/2022,15:00,Rotherham,Wigan,0,2,12,14,3,5
+01/10/2022,15:00,Sheffield United,Birmingham,1,1,13,8,3,2
+01/10/2022,15:00,Sunderland,Preston,0,0,16,8,2,5
+01/10/2022,15:00,West Brom,Swansea,2,3,13,7,5,4
+02/10/2022,12:00,Stoke,Watford,0,4,15,16,2,9
+04/10/2022,19:45,Bristol City,Coventry,0,0,9,10,3,3
+04/10/2022,19:45,Luton,Huddersfield,3,3,24,3,10,3
+04/10/2022,19:45,Sheffield United,QPR,0,1,21,10,5,3
+04/10/2022,19:45,Sunderland,Blackpool,0,0,15,13,4,4
+04/10/2022,20:00,Cardiff,Blackburn,1,0,14,5,5,2
+04/10/2022,20:00,Reading,Norwich,1,1,10,7,3,1
+05/10/2022,19:45,Burnley,Stoke,1,1,13,6,6,4
+05/10/2022,19:45,Hull,Wigan,2,1,11,12,5,4
+05/10/2022,19:45,Middlesbrough,Birmingham,1,0,13,13,3,4
+05/10/2022,19:45,Rotherham,Millwall,1,1,10,14,1,4
+05/10/2022,19:45,Watford,Swansea,1,2,9,12,4,4
+05/10/2022,20:00,Preston,West Brom,1,0,9,18,4,5
+07/10/2022,20:00,QPR,Reading,2,1,11,9,5,2
+08/10/2022,15:00,Birmingham,Bristol City,3,0,10,7,5,1
+08/10/2022,15:00,Blackburn,Rotherham,3,0,19,9,6,2
+08/10/2022,15:00,Blackpool,Watford,3,1,18,10,9,5
+08/10/2022,15:00,Coventry,Burnley,0,1,6,13,0,4
+08/10/2022,15:00,Millwall,Middlesbrough,2,0,9,7,7,1
+08/10/2022,15:00,Norwich,Preston,2,3,17,8,8,5
+08/10/2022,15:00,Stoke,Sheffield United,3,1,12,8,5,3
+08/10/2022,15:00,Swansea,Sunderland,2,1,10,11,6,3
+08/10/2022,15:00,West Brom,Luton,0,0,12,8,3,3
+08/10/2022,15:00,Wigan,Cardiff,1,3,10,10,1,6
+09/10/2022,12:00,Huddersfield,Hull,2,0,9,12,5,2
+11/10/2022,19:45,Wigan,Blackburn,1,0,13,3,6,0
+12/10/2022,19:45,Bristol City,Preston,2,1,13,8,4,2
+15/10/2022,12:30,Luton,QPR,3,1,17,12,4,4
+15/10/2022,12:30,Rotherham,Huddersfield,2,1,10,7,4,4
+15/10/2022,15:00,Bristol City,Millwall,1,2,9,16,1,7
+15/10/2022,15:00,Burnley,Swansea,4,0,10,6,5,2
+15/10/2022,15:00,Cardiff,Coventry,0,1,15,11,1,4
+15/10/2022,15:00,Middlesbrough,Blackburn,1,2,16,10,8,5
+15/10/2022,15:00,Preston,Stoke,0,2,7,18,0,6
+15/10/2022,15:00,Reading,West Brom,0,2,17,9,6,3
+15/10/2022,15:00,Sheffield United,Blackpool,3,3,20,10,9,3
+15/10/2022,15:00,Sunderland,Wigan,2,1,8,8,3,1
+15/10/2022,19:45,Watford,Norwich,2,1,16,11,9,2
+16/10/2022,15:00,Hull,Birmingham,0,2,12,9,2,3
+18/10/2022,19:45,Huddersfield,Preston,0,1,9,10,0,3
+18/10/2022,19:45,Norwich,Luton,0,1,14,6,1,2
+18/10/2022,19:45,Swansea,Reading,3,2,13,7,5,4
+18/10/2022,20:00,Blackburn,Sunderland,2,0,11,13,3,4
+18/10/2022,20:00,Stoke,Rotherham,0,1,29,4,12,1
+18/10/2022,20:00,West Brom,Bristol City,0,2,14,6,0,2
+19/10/2022,19:45,Birmingham,Burnley,1,1,14,9,2,1
+19/10/2022,19:45,Blackpool,Hull,1,3,8,11,1,3
+19/10/2022,19:45,Coventry,Sheffield United,1,0,7,18,2,3
+19/10/2022,19:45,QPR,Cardiff,3,0,22,4,10,0
+19/10/2022,19:45,Wigan,Middlesbrough,1,4,10,16,5,7
+19/10/2022,20:00,Millwall,Watford,3,0,12,13,4,2
+22/10/2022,12:30,Blackpool,Preston,4,2,11,18,5,6
+22/10/2022,15:00,Blackburn,Birmingham,2,1,5,17,3,6
+22/10/2022,15:00,Middlesbrough,Huddersfield,0,0,11,9,2,4
+22/10/2022,15:00,Millwall,West Brom,2,1,18,8,3,2
+22/10/2022,15:00,QPR,Wigan,2,1,9,11,4,2
+22/10/2022,15:00,Reading,Bristol City,2,0,15,5,4,0
+22/10/2022,15:00,Rotherham,Hull,2,4,11,19,3,13
+22/10/2022,15:00,Sheffield United,Norwich,2,2,22,10,8,6
+22/10/2022,15:00,Stoke,Coventry,0,2,11,8,2,3
+22/10/2022,15:00,Sunderland,Burnley,2,4,10,9,5,4
+23/10/2022,12:00,Swansea,Cardiff,2,0,13,3,6,1
+23/10/2022,12:00,Watford,Luton,4,0,13,9,8,3
+25/10/2022,19:45,Coventry,Rotherham,2,2,21,10,7,4
+25/10/2022,20:00,Burnley,Norwich,1,0,17,5,2,2
+28/10/2022,20:00,Birmingham,QPR,2,0,7,15,3,4
+29/10/2022,12:00,Bristol City,Swansea,1,1,10,14,4,3
+29/10/2022,12:30,West Brom,Sheffield United,0,2,15,11,4,2
+29/10/2022,15:00,Burnley,Reading,2,1,14,10,3,4
+29/10/2022,15:00,Cardiff,Rotherham,1,0,19,3,5,0
+29/10/2022,15:00,Coventry,Blackpool,1,2,16,17,5,4
+29/10/2022,15:00,Huddersfield,Millwall,1,0,14,4,5,1
+29/10/2022,15:00,Hull,Blackburn,0,1,7,14,0,6
+29/10/2022,15:00,Luton,Sunderland,1,1,15,16,3,4
+29/10/2022,15:00,Norwich,Stoke,3,1,16,17,9,4
+29/10/2022,15:00,Preston,Middlesbrough,2,1,13,9,4,1
+29/10/2022,15:00,Wigan,Watford,0,1,8,13,1,2
+01/11/2022,19:45,Coventry,Blackburn,1,0,15,9,7,2
+01/11/2022,19:45,Hull,Middlesbrough,1,3,10,6,2,3
+01/11/2022,19:45,Luton,Reading,0,0,9,17,2,3
+01/11/2022,19:45,Preston,Swansea,1,0,9,14,4,4
+01/11/2022,20:00,Bristol City,Sheffield United,0,1,16,4,3,3
+01/11/2022,20:00,West Brom,Blackpool,1,0,11,4,5,0
+02/11/2022,19:45,Birmingham,Millwall,0,0,5,10,0,3
+02/11/2022,19:45,Burnley,Rotherham,3,2,24,8,11,5
+02/11/2022,19:45,Cardiff,Watford,1,2,11,16,3,5
+02/11/2022,19:45,Huddersfield,Sunderland,0,2,16,9,3,3
+02/11/2022,19:45,Norwich,QPR,0,0,12,13,3,4
+02/11/2022,19:45,Wigan,Stoke,0,1,11,14,1,5
+04/11/2022,20:00,Reading,Preston,1,2,11,10,2,4
+05/11/2022,12:30,Sheffield United,Burnley,5,2,28,14,12,4
+05/11/2022,15:00,Blackburn,Huddersfield,1,0,12,8,4,3
+05/11/2022,15:00,Blackpool,Luton,0,1,19,11,8,3
+05/11/2022,15:00,Middlesbrough,Bristol City,1,1,23,6,9,2
+05/11/2022,15:00,Millwall,Hull,0,0,24,7,6,2
+05/11/2022,15:00,QPR,West Brom,0,1,9,10,2,2
+05/11/2022,15:00,Rotherham,Norwich,1,2,10,13,4,4
+05/11/2022,15:00,Stoke,Birmingham,1,2,11,8,7,3
+05/11/2022,15:00,Sunderland,Cardiff,0,1,11,13,2,4
+05/11/2022,15:00,Swansea,Wigan,2,2,13,5,3,4
+05/11/2022,15:00,Watford,Coventry,0,1,11,12,2,4
+08/11/2022,19:45,Birmingham,Swansea,2,2,15,8,2,3
+08/11/2022,19:45,Blackpool,Middlesbrough,0,3,7,19,1,5
+08/11/2022,19:45,Cardiff,Hull,2,3,12,10,2,4
+08/11/2022,19:45,Coventry,Wigan,2,0,14,6,2,0
+08/11/2022,19:45,QPR,Huddersfield,1,2,36,11,6,5
+08/11/2022,19:45,Sheffield United,Rotherham,0,1,14,4,5,2
+08/11/2022,19:45,Stoke,Luton,2,0,8,15,2,3
+08/11/2022,20:00,Watford,Reading,2,0,15,6,5,1
+11/11/2022,20:00,Birmingham,Sunderland,1,2,22,6,6,4
+12/11/2022,15:00,Bristol City,Watford,0,0,9,2,2,0
+12/11/2022,15:00,Cardiff,Sheffield United,0,1,12,10,2,5
+12/11/2022,15:00,Coventry,QPR,2,0,13,11,5,1
+12/11/2022,15:00,Huddersfield,Swansea,0,0,8,16,4,6
+12/11/2022,15:00,Hull,Reading,1,2,12,9,4,4
+12/11/2022,15:00,Luton,Rotherham,1,1,18,8,7,2
+12/11/2022,15:00,Norwich,Middlesbrough,1,2,14,11,6,3
+12/11/2022,15:00,Preston,Millwall,2,4,17,5,4,4
+12/11/2022,15:00,West Brom,Stoke,2,0,16,13,4,3
+12/11/2022,15:00,Wigan,Blackpool,2,1,18,4,3,1
+13/11/2022,12:30,Burnley,Blackburn,3,0,17,1,8,1
+03/12/2022,12:30,Sunderland,Millwall,3,0,11,19,5,5
+10/12/2022,12:00,Blackburn,Preston,1,4,7,13,2,6
+10/12/2022,12:30,Rotherham,Bristol City,1,3,16,9,5,4
+10/12/2022,14:00,Reading,Coventry,1,0,9,15,3,4
+10/12/2022,15:00,Blackpool,Birmingham,0,0,9,10,0,1
+10/12/2022,15:00,Middlesbrough,Luton,2,1,17,3,3,1
+10/12/2022,15:00,Millwall,Wigan,1,1,12,7,6,3
+10/12/2022,15:00,Sheffield United,Huddersfield,1,0,16,4,4,1
+10/12/2022,15:00,Stoke,Cardiff,2,2,11,8,3,5
+10/12/2022,15:00,Swansea,Norwich,0,1,17,5,7,2
+11/12/2022,13:00,QPR,Burnley,0,3,9,9,2,7
+11/12/2022,15:00,Watford,Hull,0,0,12,9,3,3
+12/12/2022,20:00,Sunderland,West Brom,1,2,11,10,3,4
+16/12/2022,20:00,Birmingham,Reading,3,2,9,20,6,7
+17/12/2022,15:00,Bristol City,Stoke,1,2,14,6,5,3
+17/12/2022,15:00,Burnley,Middlesbrough,3,1,11,4,4,4
+17/12/2022,15:00,Cardiff,Blackpool,1,1,22,9,8,2
+17/12/2022,15:00,Coventry,Swansea,3,3,17,17,9,7
+17/12/2022,15:00,Huddersfield,Watford,0,2,15,12,2,6
+17/12/2022,15:00,Hull,Sunderland,1,1,17,6,2,1
+17/12/2022,15:00,Preston,QPR,0,1,10,17,2,6
+17/12/2022,15:00,West Brom,Rotherham,3,0,16,2,9,1
+17/12/2022,17:30,Norwich,Blackburn,0,2,19,7,4,3
+19/12/2022,20:00,Wigan,Sheffield United,1,2,10,10,3,6
+21/12/2022,19:45,Coventry,West Brom,1,0,17,5,8,3
+26/12/2022,12:00,Watford,Millwall,0,2,7,23,2,8
+26/12/2022,12:30,Sunderland,Blackburn,2,1,11,5,5,2
+26/12/2022,15:00,Bristol City,West Brom,0,2,8,15,3,4
+26/12/2022,15:00,Hull,Blackpool,1,1,15,16,1,5
+26/12/2022,15:00,Middlesbrough,Wigan,4,1,14,17,7,5
+26/12/2022,15:00,Preston,Huddersfield,1,2,11,9,2,3
+26/12/2022,15:00,Rotherham,Stoke,2,2,5,12,1,5
+26/12/2022,15:00,Sheffield United,Coventry,3,1,8,11,3,4
+26/12/2022,17:15,Cardiff,QPR,0,0,11,10,0,1
+26/12/2022,19:45,Luton,Norwich,2,1,12,19,3,5
+27/12/2022,17:15,Reading,Swansea,2,1,9,12,4,7
+27/12/2022,20:00,Burnley,Birmingham,3,0,10,2,4,0
+29/12/2022,18:00,QPR,Luton,0,3,8,6,2,5
+29/12/2022,19:45,Blackburn,Middlesbrough,1,2,9,11,5,4
+29/12/2022,19:45,Coventry,Cardiff,0,0,15,6,4,2
+29/12/2022,19:45,Huddersfield,Rotherham,2,0,9,7,3,2
+29/12/2022,19:45,Millwall,Bristol City,0,0,9,6,0,2
+29/12/2022,19:45,Wigan,Sunderland,1,4,7,13,2,7
+29/12/2022,20:00,West Brom,Preston,2,0,17,8,8,2
+29/12/2022,20:15,Blackpool,Sheffield United,1,2,14,11,4,6
+30/12/2022,19:45,Birmingham,Hull,0,1,10,15,3,2
+30/12/2022,19:45,Norwich,Reading,1,1,11,11,5,4
+30/12/2022,19:45,Stoke,Burnley,0,1,6,7,3,2
+30/12/2022,19:45,Swansea,Watford,4,0,15,4,7,3
+01/01/2023,12:00,Blackburn,Cardiff,1,0,10,11,4,3
+01/01/2023,15:00,Blackpool,Sunderland,1,1,6,18,2,5
+01/01/2023,15:00,Coventry,Bristol City,1,1,16,9,6,2
+01/01/2023,15:00,Huddersfield,Luton,1,2,6,9,3,5
+01/01/2023,15:00,Millwall,Rotherham,3,0,26,5,12,1
+02/01/2023,15:00,Birmingham,Middlesbrough,1,3,9,18,1,8
+02/01/2023,15:00,Norwich,Watford,0,1,15,12,1,3
+02/01/2023,15:00,Stoke,Preston,0,1,15,9,3,2
+02/01/2023,15:00,Swansea,Burnley,1,2,10,8,3,3
+02/01/2023,15:00,West Brom,Reading,1,0,17,7,4,2
+02/01/2023,15:00,Wigan,Hull,1,4,6,9,1,4
+02/01/2023,20:00,QPR,Sheffield United,1,1,15,15,2,6
+14/01/2023,12:30,Rotherham,Blackburn,4,0,8,9,4,3
+14/01/2023,15:00,Bristol City,Birmingham,4,2,10,14,5,4
+14/01/2023,15:00,Burnley,Coventry,1,0,10,8,5,0
+14/01/2023,15:00,Cardiff,Wigan,1,1,11,16,2,4
+14/01/2023,15:00,Hull,Huddersfield,1,1,14,8,5,6
+14/01/2023,15:00,Luton,West Brom,2,3,10,18,4,7
+14/01/2023,15:00,Middlesbrough,Millwall,1,0,7,8,3,2
+14/01/2023,15:00,Preston,Norwich,0,4,9,22,2,8
+14/01/2023,15:00,Reading,QPR,2,2,10,17,3,4
+14/01/2023,15:00,Sheffield United,Stoke,3,1,8,9,3,5
+14/01/2023,15:00,Sunderland,Swansea,1,3,8,18,3,6
+14/01/2023,15:00,Watford,Blackpool,2,0,11,6,5,2
+20/01/2023,19:45,Sheffield United,Hull,1,0,13,10,5,2
+20/01/2023,20:00,Burnley,West Brom,2,1,17,8,2,2
+21/01/2023,12:30,Coventry,Norwich,2,4,11,18,4,7
+21/01/2023,15:00,Birmingham,Preston,1,2,10,8,4,4
+21/01/2023,15:00,Bristol City,Blackburn,1,1,11,6,3,2
+21/01/2023,15:00,Cardiff,Millwall,0,1,22,15,4,6
+21/01/2023,15:00,QPR,Swansea,1,1,15,14,4,2
+21/01/2023,15:00,Stoke,Reading,4,0,16,7,7,3
+21/01/2023,15:00,Watford,Rotherham,1,1,18,12,5,5
+21/01/2023,15:00,Wigan,Luton,0,2,9,8,1,2
+22/01/2023,12:00,Sunderland,Middlesbrough,2,0,17,14,6,6
+28/01/2023,15:00,Coventry,Huddersfield,2,0,9,6,5,4
+28/01/2023,15:00,Hull,QPR,3,0,7,5,3,2
+28/01/2023,15:00,Middlesbrough,Watford,2,0,14,11,6,4
+31/01/2023,19:45,Luton,Cardiff,1,0,15,11,4,4
+03/02/2023,20:00,West Brom,Coventry,1,0,16,10,3,1
+04/02/2023,12:30,Norwich,Burnley,0,3,8,13,1,6
+04/02/2023,12:30,Rotherham,Sheffield United,0,0,6,12,3,2
+04/02/2023,15:00,Huddersfield,QPR,1,1,6,11,4,2
+04/02/2023,15:00,Hull,Cardiff,1,0,12,14,4,3
+04/02/2023,15:00,Luton,Stoke,1,0,11,7,4,1
+04/02/2023,15:00,Middlesbrough,Blackpool,3,0,13,13,6,1
+04/02/2023,15:00,Millwall,Sunderland,1,1,14,5,2,1
+04/02/2023,15:00,Preston,Bristol City,1,2,17,6,6,3
+04/02/2023,15:00,Reading,Watford,2,2,14,12,6,4
+04/02/2023,15:00,Swansea,Birmingham,3,4,14,14,6,6
+06/02/2023,20:00,Blackburn,Wigan,0,0,9,11,3,1
+07/02/2023,19:45,Blackpool,Huddersfield,2,2,10,13,3,6
+10/02/2023,20:00,Birmingham,West Brom,2,0,12,5,4,1
+11/02/2023,15:00,Blackpool,Rotherham,0,0,10,10,3,2
+11/02/2023,15:00,Bristol City,Norwich,1,0,7,15,2,1
+11/02/2023,15:00,Burnley,Preston,3,0,13,5,6,2
+11/02/2023,15:00,Cardiff,Middlesbrough,1,3,15,11,4,3
+11/02/2023,15:00,Coventry,Luton,1,1,12,8,3,6
+11/02/2023,15:00,QPR,Millwall,1,2,10,11,2,5
+11/02/2023,15:00,Sheffield United,Swansea,3,0,18,12,9,3
+11/02/2023,15:00,Stoke,Hull,0,0,5,9,2,3
+11/02/2023,15:00,Sunderland,Reading,1,0,13,9,5,1
+11/02/2023,15:00,Watford,Blackburn,1,1,15,7,6,4
+11/02/2023,15:00,Wigan,Huddersfield,1,0,6,5,1,2
+14/02/2023,19:45,Birmingham,Cardiff,0,2,6,12,1,4
+14/02/2023,19:45,Coventry,Millwall,1,0,12,11,5,2
+14/02/2023,19:45,Norwich,Hull,3,1,21,3,6,1
+14/02/2023,19:45,QPR,Sunderland,0,3,7,12,2,8
+14/02/2023,20:00,Burnley,Watford,1,1,14,4,5,1
+14/02/2023,20:00,Reading,Rotherham,2,1,12,13,3,1
+15/02/2023,19:45,Bristol City,Wigan,1,1,5,10,1,2
+15/02/2023,19:45,Preston,Luton,1,1,7,18,2,3
+15/02/2023,19:45,Stoke,Huddersfield,3,0,16,3,6,1
+15/02/2023,19:45,Swansea,Blackpool,2,1,17,7,6,3
+15/02/2023,20:00,Sheffield United,Middlesbrough,1,3,18,17,10,5
+15/02/2023,20:00,West Brom,Blackburn,1,1,12,10,4,4
+17/02/2023,20:00,Cardiff,Reading,1,0,19,5,5,0
+18/02/2023,12:30,Millwall,Sheffield United,3,2,12,11,5,6
+18/02/2023,15:00,Blackburn,Swansea,1,0,8,10,3,2
+18/02/2023,15:00,Blackpool,Stoke,1,0,7,25,1,6
+18/02/2023,15:00,Huddersfield,Birmingham,2,1,12,19,7,5
+18/02/2023,15:00,Hull,Preston,0,0,15,7,4,0
+18/02/2023,15:00,Luton,Burnley,0,1,7,9,2,2
+18/02/2023,15:00,Middlesbrough,QPR,3,1,12,9,9,2
+18/02/2023,15:00,Rotherham,Coventry,0,2,11,8,1,6
+18/02/2023,15:00,Sunderland,Bristol City,1,1,11,9,3,2
+18/02/2023,15:00,Wigan,Norwich,0,0,11,9,6,1
+20/02/2023,20:00,Watford,West Brom,3,2,18,18,7,4
+21/02/2023,19:45,Blackburn,Blackpool,1,0,13,7,3,0
+21/02/2023,19:45,Millwall,Burnley,1,1,12,17,3,3
+21/02/2023,19:45,Norwich,Birmingham,3,1,15,10,7,2
+21/02/2023,19:45,Rotherham,Sunderland,2,1,7,13,3,5
+21/02/2023,19:45,Swansea,Stoke,1,3,12,15,6,8
+25/02/2023,12:30,Coventry,Sunderland,2,1,15,13,3,5
+25/02/2023,15:00,Birmingham,Luton,0,1,8,11,0,5
+25/02/2023,15:00,Bristol City,Hull,1,0,10,11,3,1
+25/02/2023,15:00,Burnley,Huddersfield,4,0,22,8,12,1
+25/02/2023,15:00,Norwich,Cardiff,2,0,13,9,4,2
+25/02/2023,15:00,Preston,Wigan,2,1,7,14,3,4
+25/02/2023,15:00,QPR,Blackburn,1,3,11,9,2,5
+25/02/2023,15:00,Reading,Blackpool,3,1,8,14,5,4
+25/02/2023,15:00,Sheffield United,Watford,1,0,17,8,4,2
+25/02/2023,15:00,Stoke,Millwall,0,1,15,7,3,1
+25/02/2023,15:00,West Brom,Middlesbrough,2,0,12,12,4,3
+27/02/2023,20:00,Swansea,Rotherham,1,1,7,14,4,5
+28/02/2023,19:45,Preston,Coventry,0,0,14,11,2,4
+28/02/2023,20:00,Luton,Millwall,2,2,15,9,4,3
+03/03/2023,20:00,Hull,West Brom,2,0,8,21,2,6
+04/03/2023,12:30,Blackburn,Sheffield United,1,0,11,14,2,4
+04/03/2023,12:30,Cardiff,Bristol City,2,0,11,12,4,4
+04/03/2023,15:00,Blackpool,Burnley,0,0,6,13,0,5
+04/03/2023,15:00,Huddersfield,Coventry,0,4,14,13,3,6
+04/03/2023,15:00,Luton,Swansea,1,0,16,10,4,3
+04/03/2023,15:00,Middlesbrough,Reading,5,0,13,3,6,0
+04/03/2023,15:00,Millwall,Norwich,2,3,21,9,8,5
+04/03/2023,15:00,Rotherham,QPR,3,1,16,14,9,3
+04/03/2023,15:00,Sunderland,Stoke,1,5,8,16,4,8
+04/03/2023,15:00,Watford,Preston,0,0,12,10,4,2
+04/03/2023,15:00,Wigan,Birmingham,1,1,7,13,3,2
+07/03/2023,19:45,Huddersfield,Bristol City,0,0,9,10,3,5
+07/03/2023,20:00,Reading,Sheffield United,0,1,12,8,3,4
+07/03/2023,20:00,West Brom,Wigan,1,0,17,10,4,3
+10/03/2023,20:00,Stoke,Blackburn,3,2,14,9,5,2
+11/03/2023,12:30,Bristol City,Blackpool,2,0,18,5,3,2
+11/03/2023,15:00,Birmingham,Rotherham,2,0,13,12,5,1
+11/03/2023,15:00,Burnley,Wigan,3,0,27,2,7,2
+11/03/2023,15:00,Coventry,Hull,1,1,25,11,6,3
+11/03/2023,15:00,Preston,Cardiff,2,0,12,13,5,4
+11/03/2023,15:00,QPR,Watford,1,0,11,9,4,2
+11/03/2023,15:00,Reading,Millwall,0,1,2,8,0,1
+11/03/2023,15:00,Sheffield United,Luton,0,1,9,6,5,1
+11/03/2023,15:00,Swansea,Middlesbrough,1,3,14,14,5,7
+11/03/2023,15:00,West Brom,Huddersfield,1,0,13,4,4,1
+12/03/2023,12:00,Norwich,Sunderland,0,1,17,11,5,5
+14/03/2023,19:45,Blackpool,QPR,6,1,16,7,8,2
+14/03/2023,19:45,Millwall,Swansea,2,1,9,19,3,11
+14/03/2023,19:45,Rotherham,Preston,1,2,6,7,1,3
+14/03/2023,19:45,Watford,Birmingham,3,0,11,8,5,6
+14/03/2023,19:45,Wigan,Coventry,1,1,10,18,5,7
+14/03/2023,20:00,Middlesbrough,Stoke,1,1,9,11,3,5
+15/03/2023,19:45,Blackburn,Reading,2,1,12,9,6,4
+15/03/2023,19:45,Cardiff,West Brom,1,1,11,8,2,3
+15/03/2023,19:45,Huddersfield,Norwich,1,1,11,12,0,3
+15/03/2023,19:45,Hull,Burnley,1,3,14,9,6,3
+15/03/2023,19:45,Luton,Bristol City,1,0,15,6,6,3
+15/03/2023,20:00,Sunderland,Sheffield United,1,2,7,11,3,4
+18/03/2023,15:00,Blackpool,Coventry,1,4,12,18,1,7
+18/03/2023,15:00,Middlesbrough,Preston,4,0,16,7,5,3
+18/03/2023,15:00,Millwall,Huddersfield,0,1,18,4,4,2
+18/03/2023,15:00,QPR,Birmingham,0,1,16,10,2,6
+18/03/2023,15:00,Reading,Hull,1,1,11,12,5,4
+18/03/2023,15:00,Stoke,Norwich,0,0,14,8,8,1
+18/03/2023,15:00,Sunderland,Luton,1,1,11,7,4,3
+18/03/2023,15:00,Watford,Wigan,1,1,17,6,3,2
+19/03/2023,12:30,Swansea,Bristol City,2,0,17,6,5,3
+31/03/2023,20:00,Burnley,Sunderland,0,0,13,7,3,3
+01/04/2023,12:30,Luton,Watford,2,0,13,2,6,1
+01/04/2023,12:30,Preston,Blackpool,3,1,9,12,7,5
+01/04/2023,15:00,Birmingham,Blackburn,1,0,10,17,3,8
+01/04/2023,15:00,Bristol City,Reading,1,1,18,7,8,2
+01/04/2023,15:00,Cardiff,Swansea,2,3,9,10,3,4
+01/04/2023,15:00,Coventry,Stoke,0,4,15,26,6,11
+01/04/2023,15:00,Huddersfield,Middlesbrough,4,2,13,20,5,6
+01/04/2023,15:00,Hull,Rotherham,0,0,14,4,1,0
+01/04/2023,15:00,Norwich,Sheffield United,0,1,7,7,1,1
+01/04/2023,15:00,West Brom,Millwall,0,0,16,14,1,4
+01/04/2023,15:00,Wigan,QPR,1,0,8,8,4,3
+07/04/2023,12:30,Millwall,Luton,0,0,14,6,4,2
+07/04/2023,13:00,Rotherham,West Brom,3,1,23,10,10,5
+07/04/2023,15:00,Blackburn,Norwich,0,2,16,13,4,5
+07/04/2023,15:00,Blackpool,Cardiff,1,3,13,13,4,5
+07/04/2023,15:00,QPR,Preston,0,2,10,12,1,6
+07/04/2023,15:00,Reading,Birmingham,1,1,12,10,3,4
+07/04/2023,15:00,Sheffield United,Wigan,1,0,22,9,4,1
+07/04/2023,15:00,Stoke,Bristol City,1,2,8,5,5,3
+07/04/2023,15:00,Swansea,Coventry,0,0,16,11,6,4
+07/04/2023,15:00,Watford,Huddersfield,2,3,14,8,5,4
+07/04/2023,17:30,Sunderland,Hull,4,4,18,9,7,7
+07/04/2023,20:00,Middlesbrough,Burnley,1,2,9,11,3,4
+10/04/2023,12:30,Huddersfield,Blackburn,2,2,9,21,2,11
+10/04/2023,15:00,Birmingham,Stoke,0,0,7,8,2,1
+10/04/2023,15:00,Cardiff,Sunderland,0,1,17,18,4,4
+10/04/2023,15:00,Coventry,Watford,2,2,23,7,6,4
+10/04/2023,15:00,Hull,Millwall,1,0,8,22,2,6
+10/04/2023,15:00,Luton,Blackpool,3,1,21,11,4,5
+10/04/2023,15:00,Norwich,Rotherham,0,0,21,6,4,2
+10/04/2023,15:00,Preston,Reading,2,1,23,8,7,3
+10/04/2023,15:00,West Brom,QPR,2,2,12,14,6,2
+10/04/2023,15:00,Wigan,Swansea,0,2,8,14,4,3
+10/04/2023,17:30,Bristol City,Middlesbrough,2,2,16,10,7,4
+10/04/2023,20:00,Burnley,Sheffield United,2,0,16,4,6,1
+14/04/2023,20:00,Middlesbrough,Norwich,5,1,8,11,6,3
+15/04/2023,12:30,Sheffield United,Cardiff,4,1,13,15,7,6
+15/04/2023,15:00,Blackpool,Wigan,1,0,5,14,2,2
+15/04/2023,15:00,Millwall,Preston,2,0,6,8,2,3
+15/04/2023,15:00,QPR,Coventry,0,3,6,14,2,5
+15/04/2023,15:00,Reading,Burnley,0,0,7,16,0,1
+15/04/2023,15:00,Rotherham,Luton,0,2,4,15,0,5
+15/04/2023,15:00,Stoke,West Brom,1,2,10,11,3,6
+15/04/2023,15:00,Sunderland,Birmingham,2,1,13,14,4,5
+15/04/2023,15:00,Swansea,Huddersfield,1,0,19,9,5,1
+15/04/2023,15:00,Watford,Bristol City,2,0,13,11,4,6
+15/04/2023,19:45,Blackburn,Hull,0,0,14,11,2,3
+18/04/2023,19:45,Blackpool,West Brom,0,2,13,11,3,3
+18/04/2023,19:45,Rotherham,Burnley,2,2,9,18,5,8
+18/04/2023,19:45,Sheffield United,Bristol City,1,0,12,4,3,1
+18/04/2023,19:45,Stoke,Wigan,0,1,9,7,3,2
+18/04/2023,19:45,Sunderland,Huddersfield,1,1,18,13,3,3
+18/04/2023,20:00,Millwall,Birmingham,0,1,21,7,7,4
+19/04/2023,19:45,Blackburn,Coventry,1,1,6,4,2,3
+19/04/2023,19:45,QPR,Norwich,1,1,7,18,2,6
+19/04/2023,19:45,Swansea,Preston,4,2,12,6,7,2
+19/04/2023,19:45,Watford,Cardiff,1,3,14,9,3,5
+19/04/2023,20:00,Middlesbrough,Hull,3,1,21,7,7,3
+19/04/2023,20:00,Reading,Luton,1,1,10,19,2,6
+22/04/2023,15:00,Birmingham,Blackpool,0,1,16,12,7,4
+22/04/2023,15:00,Bristol City,Rotherham,2,1,9,7,5,3
+22/04/2023,15:00,Burnley,QPR,1,2,21,6,6,5
+22/04/2023,15:00,Cardiff,Stoke,1,1,7,6,4,1
+22/04/2023,15:00,Coventry,Reading,2,1,19,11,5,3
+22/04/2023,15:00,Hull,Watford,1,0,2,10,1,2
+22/04/2023,15:00,Norwich,Swansea,0,3,8,14,2,6
+22/04/2023,15:00,Wigan,Millwall,2,1,16,9,2,3
+22/04/2023,17:30,Preston,Blackburn,1,1,13,9,4,3
+23/04/2023,12:00,West Brom,Sunderland,1,2,19,13,4,6
+24/04/2023,20:00,Luton,Middlesbrough,2,1,8,9,3,1
+25/04/2023,20:00,Blackburn,Burnley,0,1,8,8,5,1
+26/04/2023,20:00,Sheffield United,West Brom,2,0,13,6,4,4
+27/04/2023,20:00,Rotherham,Cardiff,1,2,8,13,3,6
+28/04/2023,20:00,Blackpool,Millwall,2,3,13,18,3,3
+29/04/2023,15:00,Bristol City,Burnley,1,2,8,14,1,7
+29/04/2023,15:00,Coventry,Birmingham,2,0,9,9,3,1
+29/04/2023,15:00,Hull,Swansea,1,1,7,10,1,2
+29/04/2023,15:00,Reading,Wigan,1,1,21,11,5,3
+29/04/2023,15:00,Sheffield United,Preston,4,1,18,10,10,4
+29/04/2023,15:00,Stoke,QPR,0,1,6,4,2,4
+29/04/2023,15:00,Sunderland,Watford,2,2,25,9,7,3
+29/04/2023,17:30,West Brom,Norwich,2,1,14,7,5,2
+30/04/2023,12:00,Cardiff,Huddersfield,1,2,8,20,2,4
+01/05/2023,13:00,Rotherham,Middlesbrough,1,0,4,7,1,1
+01/05/2023,17:30,Blackburn,Luton,1,1,15,13,3,4
+04/05/2023,19:45,Huddersfield,Sheffield United,1,0,7,5,2,2
+08/05/2023,15:00,Birmingham,Sheffield United,1,2,9,21,3,3
+08/05/2023,15:00,Burnley,Cardiff,3,0,18,10,7,4
+08/05/2023,15:00,Huddersfield,Reading,2,0,13,9,7,0
+08/05/2023,15:00,Luton,Hull,0,0,8,9,2,1
+08/05/2023,15:00,Middlesbrough,Coventry,1,1,8,9,3,2
+08/05/2023,15:00,Millwall,Blackburn,3,4,14,13,4,9
+08/05/2023,15:00,Norwich,Blackpool,0,1,28,12,5,6
+08/05/2023,15:00,Preston,Sunderland,0,3,10,16,2,7
+08/05/2023,15:00,QPR,Bristol City,0,2,16,8,0,2
+08/05/2023,15:00,Swansea,West Brom,3,2,16,10,4,4
+08/05/2023,15:00,Watford,Stoke,2,0,13,15,6,7
+08/05/2023,15:00,Wigan,Rotherham,0,0,10,7,6,2

@@ -1,0 +1,553 @@
+Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,HS,AS,HST,AST
+02/08/2019,19:45,Luton,Middlesbrough,3,3,12,17,4,8
+03/08/2019,15:00,Barnsley,Fulham,1,0,17,15,4,4
+03/08/2019,15:00,Blackburn,Charlton,1,2,14,9,2,5
+03/08/2019,15:00,Brentford,Birmingham,0,1,15,1,3,1
+03/08/2019,15:00,Millwall,Preston,1,0,8,5,3,0
+03/08/2019,15:00,Reading,Sheffield Weds,1,3,13,13,4,5
+03/08/2019,15:00,Stoke,QPR,1,2,13,5,1,3
+03/08/2019,15:00,Swansea,Hull,2,1,19,12,8,4
+03/08/2019,15:00,Wigan,Cardiff,3,2,12,13,4,4
+03/08/2019,17:30,Nott'm Forest,West Brom,1,2,15,12,4,3
+04/08/2019,16:30,Bristol City,Leeds,1,3,13,18,3,4
+05/08/2019,19:45,Huddersfield,Derby,1,2,14,11,2,3
+10/08/2019,12:30,Leeds,Nott'm Forest,1,1,14,6,4,1
+10/08/2019,15:00,Birmingham,Bristol City,1,1,12,8,3,5
+10/08/2019,15:00,Cardiff,Luton,2,1,16,8,4,2
+10/08/2019,15:00,Charlton,Stoke,3,1,5,12,3,3
+10/08/2019,15:00,Derby,Swansea,0,0,17,13,3,3
+10/08/2019,15:00,Fulham,Blackburn,2,0,12,9,2,0
+10/08/2019,15:00,Hull,Reading,2,1,14,13,5,4
+10/08/2019,15:00,Middlesbrough,Brentford,0,1,14,9,5,2
+10/08/2019,15:00,Preston,Wigan,3,0,16,11,5,6
+10/08/2019,15:00,QPR,Huddersfield,1,1,17,6,5,4
+10/08/2019,15:00,Sheffield Weds,Barnsley,2,0,16,11,7,3
+10/08/2019,15:00,West Brom,Millwall,1,1,10,9,4,2
+16/08/2019,19:45,Huddersfield,Fulham,1,2,6,17,1,8
+17/08/2019,15:00,Barnsley,Charlton,2,2,13,12,3,5
+17/08/2019,15:00,Blackburn,Middlesbrough,1,0,14,9,3,2
+17/08/2019,15:00,Brentford,Hull,1,1,15,20,4,4
+17/08/2019,15:00,Bristol City,QPR,2,0,9,15,3,2
+17/08/2019,15:00,Luton,West Brom,1,2,8,24,4,3
+17/08/2019,15:00,Millwall,Sheffield Weds,1,0,3,21,2,9
+17/08/2019,15:00,Nott'm Forest,Birmingham,3,0,14,9,5,2
+17/08/2019,15:00,Stoke,Derby,2,2,19,8,5,6
+17/08/2019,15:00,Swansea,Preston,3,2,13,17,4,5
+17/08/2019,15:00,Wigan,Leeds,0,2,6,20,2,6
+18/08/2019,12:00,Reading,Cardiff,3,0,14,14,6,7
+20/08/2019,19:45,Birmingham,Barnsley,2,0,14,6,6,1
+20/08/2019,19:45,Derby,Bristol City,1,2,18,8,4,3
+20/08/2019,19:45,Hull,Blackburn,0,1,12,13,1,5
+20/08/2019,19:45,Middlesbrough,Wigan,1,0,13,11,3,1
+20/08/2019,19:45,Sheffield Weds,Luton,1,0,9,10,3,2
+21/08/2019,19:45,Cardiff,Huddersfield,2,1,24,8,6,3
+21/08/2019,19:45,Charlton,Nott'm Forest,1,1,8,14,3,3
+21/08/2019,19:45,Fulham,Millwall,4,0,11,7,7,1
+21/08/2019,19:45,Leeds,Brentford,1,0,11,5,4,1
+21/08/2019,19:45,Preston,Stoke,3,1,8,8,5,2
+21/08/2019,19:45,QPR,Swansea,1,3,22,10,3,5
+21/08/2019,20:00,West Brom,Reading,1,1,20,10,4,5
+24/08/2019,12:30,Derby,West Brom,1,1,11,13,4,4
+24/08/2019,15:00,Barnsley,Luton,1,3,17,16,5,7
+24/08/2019,15:00,Blackburn,Cardiff,0,0,9,13,2,3
+24/08/2019,15:00,Charlton,Brentford,1,0,3,22,1,4
+24/08/2019,15:00,Fulham,Nott'm Forest,1,2,20,11,6,3
+24/08/2019,15:00,Huddersfield,Reading,0,2,10,11,2,4
+24/08/2019,15:00,Hull,Bristol City,1,3,16,10,6,4
+24/08/2019,15:00,Middlesbrough,Millwall,1,1,11,12,2,4
+24/08/2019,15:00,Preston,Sheffield Weds,2,1,8,11,4,3
+24/08/2019,15:00,QPR,Wigan,3,1,20,9,5,3
+24/08/2019,15:00,Stoke,Leeds,0,3,7,21,2,10
+25/08/2019,12:00,Swansea,Birmingham,3,0,12,4,6,0
+30/08/2019,19:45,Cardiff,Fulham,1,1,9,11,2,4
+31/08/2019,12:30,Bristol City,Middlesbrough,2,2,18,22,5,6
+31/08/2019,15:00,Birmingham,Stoke,2,1,12,7,4,3
+31/08/2019,15:00,Brentford,Derby,3,0,22,5,8,0
+31/08/2019,15:00,Leeds,Swansea,0,1,21,7,3,2
+31/08/2019,15:00,Luton,Huddersfield,2,1,13,13,4,3
+31/08/2019,15:00,Millwall,Hull,1,1,13,7,5,3
+31/08/2019,15:00,Nott'm Forest,Preston,1,1,10,12,2,5
+31/08/2019,15:00,Reading,Charlton,0,2,19,14,3,5
+31/08/2019,15:00,Sheffield Weds,QPR,1,2,7,11,2,5
+31/08/2019,15:00,West Brom,Blackburn,3,2,21,7,8,4
+31/08/2019,15:00,Wigan,Barnsley,0,0,12,13,4,3
+13/09/2019,19:45,Derby,Cardiff,1,1,13,13,5,4
+14/09/2019,12:30,Fulham,West Brom,1,1,17,9,6,3
+14/09/2019,15:00,Blackburn,Millwall,2,0,14,14,8,3
+14/09/2019,15:00,Charlton,Birmingham,0,1,12,11,3,6
+14/09/2019,15:00,Hull,Wigan,2,2,16,10,3,3
+14/09/2019,15:00,Middlesbrough,Reading,1,0,10,18,2,7
+14/09/2019,15:00,Preston,Brentford,2,0,4,8,2,2
+14/09/2019,15:00,QPR,Luton,3,2,18,14,3,3
+14/09/2019,15:00,Stoke,Bristol City,1,2,12,12,4,3
+14/09/2019,15:00,Swansea,Nott'm Forest,0,1,9,14,1,2
+15/09/2019,12:00,Huddersfield,Sheffield Weds,0,2,9,13,6,4
+15/09/2019,12:30,Barnsley,Leeds,0,2,17,21,6,7
+21/09/2019,12:30,Leeds,Derby,1,1,13,4,5,1
+21/09/2019,15:00,Birmingham,Preston,0,1,7,4,2,3
+21/09/2019,15:00,Brentford,Stoke,0,0,12,11,2,4
+21/09/2019,15:00,Bristol City,Swansea,0,0,11,15,2,2
+21/09/2019,15:00,Cardiff,Middlesbrough,1,0,9,11,1,0
+21/09/2019,15:00,Luton,Hull,0,3,6,14,2,4
+21/09/2019,15:00,Millwall,QPR,1,2,13,14,5,3
+21/09/2019,15:00,Nott'm Forest,Barnsley,1,0,11,13,1,5
+21/09/2019,15:00,Reading,Blackburn,1,2,16,9,3,5
+21/09/2019,15:00,Sheffield Weds,Fulham,1,1,12,9,5,2
+21/09/2019,15:00,Wigan,Charlton,2,0,17,13,4,3
+22/09/2019,12:00,West Brom,Huddersfield,4,2,17,5,7,2
+27/09/2019,19:45,Fulham,Wigan,2,0,21,5,6,0
+27/09/2019,20:00,Stoke,Nott'm Forest,2,3,23,6,8,4
+28/09/2019,12:30,QPR,West Brom,0,2,5,15,0,7
+28/09/2019,15:00,Blackburn,Luton,1,2,16,8,2,5
+28/09/2019,15:00,Charlton,Leeds,1,0,3,19,3,4
+28/09/2019,15:00,Derby,Birmingham,3,2,7,17,4,6
+28/09/2019,15:00,Huddersfield,Millwall,1,1,15,15,6,4
+28/09/2019,15:00,Hull,Cardiff,2,2,12,8,3,3
+28/09/2019,15:00,Middlesbrough,Sheffield Weds,1,4,9,12,2,6
+28/09/2019,15:00,Preston,Bristol City,3,3,9,15,3,7
+28/09/2019,15:00,Swansea,Reading,1,1,17,12,4,5
+29/09/2019,13:30,Barnsley,Brentford,1,3,10,13,3,5
+01/10/2019,19:45,Blackburn,Nott'm Forest,1,1,21,10,6,4
+01/10/2019,19:45,Hull,Sheffield Weds,1,0,8,12,2,3
+01/10/2019,19:45,Leeds,West Brom,1,0,19,10,9,4
+01/10/2019,19:45,Middlesbrough,Preston,1,1,14,9,3,1
+01/10/2019,19:45,Wigan,Birmingham,1,0,12,12,3,0
+01/10/2019,20:00,Reading,Fulham,1,4,8,16,2,7
+01/10/2019,20:00,Stoke,Huddersfield,0,1,18,4,0,1
+02/10/2019,19:45,Barnsley,Derby,2,2,12,12,7,6
+02/10/2019,19:45,Brentford,Bristol City,1,1,18,8,6,3
+02/10/2019,19:45,Cardiff,QPR,3,0,10,14,4,4
+02/10/2019,19:45,Charlton,Swansea,1,2,8,13,3,4
+02/10/2019,19:45,Luton,Millwall,1,1,13,13,4,4
+04/10/2019,19:45,Birmingham,Middlesbrough,2,1,26,5,8,3
+05/10/2019,12:30,Fulham,Charlton,2,2,20,14,7,5
+05/10/2019,15:00,Bristol City,Reading,1,0,15,16,3,3
+05/10/2019,15:00,Derby,Luton,2,0,10,7,2,1
+05/10/2019,15:00,Huddersfield,Hull,3,0,8,14,5,4
+05/10/2019,15:00,Millwall,Leeds,2,1,12,5,7,1
+05/10/2019,15:00,Nott'm Forest,Brentford,1,0,13,11,4,3
+05/10/2019,15:00,Preston,Barnsley,5,1,20,6,10,1
+05/10/2019,15:00,QPR,Blackburn,4,2,10,8,5,2
+05/10/2019,15:00,Sheffield Weds,Wigan,1,0,8,5,2,3
+05/10/2019,15:00,Swansea,Stoke,1,2,22,18,6,9
+05/10/2019,15:00,West Brom,Cardiff,4,2,15,18,8,8
+18/10/2019,19:45,Cardiff,Sheffield Weds,1,1,14,12,4,5
+19/10/2019,12:30,Blackburn,Huddersfield,2,2,13,12,3,2
+19/10/2019,15:00,Barnsley,Swansea,1,1,19,12,5,8
+19/10/2019,15:00,Brentford,Millwall,3,2,23,8,10,4
+19/10/2019,15:00,Charlton,Derby,3,0,10,4,7,2
+19/10/2019,15:00,Hull,QPR,2,3,11,15,3,8
+19/10/2019,15:00,Leeds,Birmingham,1,0,15,16,5,4
+19/10/2019,15:00,Luton,Bristol City,3,0,12,10,5,2
+19/10/2019,15:00,Middlesbrough,West Brom,0,1,17,19,7,4
+19/10/2019,15:00,Reading,Preston,1,0,12,12,6,4
+19/10/2019,15:00,Stoke,Fulham,2,0,9,10,5,4
+20/10/2019,14:00,Wigan,Nott'm Forest,1,0,16,18,6,2
+22/10/2019,19:45,Birmingham,Blackburn,1,0,12,13,6,1
+22/10/2019,19:45,Millwall,Cardiff,2,2,12,16,5,7
+22/10/2019,19:45,Preston,Leeds,1,1,10,22,2,3
+22/10/2019,19:45,QPR,Reading,2,2,13,11,6,5
+22/10/2019,19:45,Sheffield Weds,Stoke,1,0,11,12,4,1
+22/10/2019,19:45,Swansea,Brentford,0,3,17,14,5,7
+22/10/2019,20:00,West Brom,Barnsley,2,2,11,11,3,3
+23/10/2019,19:45,Bristol City,Charlton,2,1,23,10,8,5
+23/10/2019,19:45,Derby,Wigan,1,0,11,16,4,3
+23/10/2019,19:45,Fulham,Luton,3,2,20,13,8,3
+23/10/2019,19:45,Huddersfield,Middlesbrough,0,0,10,13,2,2
+23/10/2019,19:45,Nott'm Forest,Hull,1,2,16,18,2,6
+26/10/2019,12:30,Sheffield Weds,Leeds,0,0,11,9,4,3
+26/10/2019,15:00,Birmingham,Luton,2,1,20,9,6,4
+26/10/2019,15:00,Huddersfield,Barnsley,2,1,11,14,4,2
+26/10/2019,15:00,Hull,Derby,2,0,14,10,4,3
+26/10/2019,15:00,Middlesbrough,Fulham,0,0,14,7,1,1
+26/10/2019,15:00,Millwall,Stoke,2,0,8,4,4,1
+26/10/2019,15:00,Preston,Blackburn,3,2,12,8,8,1
+26/10/2019,15:00,West Brom,Charlton,2,2,13,13,5,5
+27/10/2019,12:00,Swansea,Cardiff,1,0,19,8,5,3
+27/10/2019,13:30,Bristol City,Wigan,2,2,9,19,4,7
+28/10/2019,19:45,QPR,Brentford,1,3,8,12,6,9
+01/11/2019,19:45,Barnsley,Bristol City,2,2,24,9,6,3
+02/11/2019,12:30,Wigan,Swansea,1,2,14,6,2,2
+02/11/2019,15:00,Blackburn,Sheffield Weds,2,1,15,17,6,5
+02/11/2019,15:00,Brentford,Huddersfield,0,1,10,4,3,2
+02/11/2019,15:00,Cardiff,Birmingham,4,2,12,25,6,6
+02/11/2019,15:00,Derby,Middlesbrough,2,0,23,10,10,1
+02/11/2019,15:00,Fulham,Hull,0,3,8,10,1,5
+02/11/2019,15:00,Leeds,QPR,2,0,18,6,6,1
+02/11/2019,15:00,Luton,Nott'm Forest,1,2,9,12,3,4
+02/11/2019,15:00,Reading,Millwall,2,1,12,14,6,2
+03/11/2019,12:00,Charlton,Preston,0,1,8,16,1,5
+04/11/2019,20:00,Stoke,West Brom,0,2,8,9,3,3
+09/11/2019,12:30,Nott'm Forest,Derby,1,0,19,11,4,7
+09/11/2019,15:00,Barnsley,Stoke,2,4,12,11,4,9
+09/11/2019,15:00,Birmingham,Fulham,0,1,16,10,4,3
+09/11/2019,15:00,Hull,West Brom,0,1,10,9,3,2
+09/11/2019,15:00,Leeds,Blackburn,2,1,15,4,4,1
+09/11/2019,15:00,Millwall,Charlton,2,1,8,6,5,5
+09/11/2019,15:00,Preston,Huddersfield,3,1,21,8,4,1
+09/11/2019,15:00,QPR,Middlesbrough,2,2,14,9,7,4
+09/11/2019,15:00,Reading,Luton,3,0,17,4,7,1
+09/11/2019,15:00,Sheffield Weds,Swansea,2,2,20,13,7,6
+09/11/2019,15:00,Wigan,Brentford,0,3,5,7,1,5
+10/11/2019,12:00,Cardiff,Bristol City,0,1,16,6,3,2
+22/11/2019,19:45,Fulham,QPR,2,1,11,19,4,7
+23/11/2019,12:30,Charlton,Cardiff,2,2,15,23,4,8
+23/11/2019,15:00,Blackburn,Barnsley,3,2,9,16,5,5
+23/11/2019,15:00,Brentford,Reading,1,0,11,6,4,1
+23/11/2019,15:00,Bristol City,Nott'm Forest,0,0,7,12,0,3
+23/11/2019,15:00,Derby,Preston,1,0,13,12,4,2
+23/11/2019,15:00,Huddersfield,Birmingham,1,1,17,10,6,2
+23/11/2019,15:00,Luton,Leeds,1,2,11,21,5,12
+23/11/2019,15:00,Stoke,Wigan,2,1,16,10,4,2
+23/11/2019,15:00,Swansea,Millwall,0,1,10,13,4,5
+23/11/2019,15:00,West Brom,Sheffield Weds,2,1,9,15,3,2
+24/11/2019,12:00,Middlesbrough,Hull,2,2,10,12,5,4
+26/11/2019,19:45,Cardiff,Stoke,1,0,7,12,3,1
+26/11/2019,19:45,Fulham,Derby,3,0,17,8,8,0
+26/11/2019,19:45,Huddersfield,Swansea,1,1,14,6,5,2
+26/11/2019,19:45,Luton,Charlton,2,1,16,10,4,2
+26/11/2019,19:45,Millwall,Wigan,2,2,9,14,5,7
+26/11/2019,20:00,Reading,Leeds,0,1,8,16,2,2
+27/11/2019,19:45,Blackburn,Brentford,1,0,7,16,4,4
+27/11/2019,19:45,Hull,Preston,4,0,21,13,10,4
+27/11/2019,19:45,Middlesbrough,Barnsley,1,0,12,14,5,2
+27/11/2019,19:45,QPR,Nott'm Forest,0,4,11,14,4,8
+27/11/2019,19:45,Sheffield Weds,Birmingham,1,1,24,7,5,2
+27/11/2019,20:00,West Brom,Bristol City,4,1,15,9,7,1
+29/11/2019,19:45,Swansea,Fulham,1,2,18,10,7,4
+30/11/2019,12:30,Charlton,Sheffield Weds,1,3,8,18,2,8
+30/11/2019,15:00,Barnsley,Hull,3,1,11,6,5,1
+30/11/2019,15:00,Birmingham,Millwall,1,1,10,11,3,5
+30/11/2019,15:00,Brentford,Luton,7,0,21,4,12,1
+30/11/2019,15:00,Bristol City,Huddersfield,5,2,12,11,8,5
+30/11/2019,15:00,Derby,QPR,1,1,13,13,4,2
+30/11/2019,15:00,Leeds,Middlesbrough,4,0,16,7,10,1
+30/11/2019,15:00,Nott'm Forest,Cardiff,0,1,32,10,2,4
+30/11/2019,15:00,Stoke,Blackburn,1,2,16,6,4,5
+30/11/2019,15:00,Wigan,Reading,1,3,9,21,7,5
+02/12/2019,19:45,Preston,West Brom,0,1,7,11,2,4
+06/12/2019,19:45,Millwall,Nott'm Forest,2,2,16,10,5,5
+07/12/2019,12:30,Huddersfield,Leeds,0,2,10,14,3,4
+07/12/2019,15:00,Blackburn,Derby,1,0,11,13,3,1
+07/12/2019,15:00,Cardiff,Barnsley,3,2,11,14,2,2
+07/12/2019,15:00,Fulham,Bristol City,1,2,21,12,5,3
+07/12/2019,15:00,Hull,Stoke,2,1,23,6,6,4
+07/12/2019,15:00,Luton,Wigan,2,1,18,11,5,1
+07/12/2019,15:00,Middlesbrough,Charlton,1,0,23,5,3,2
+07/12/2019,15:00,QPR,Preston,2,0,11,8,6,3
+07/12/2019,15:00,Reading,Birmingham,2,3,14,16,4,5
+07/12/2019,15:00,Sheffield Weds,Brentford,2,1,12,12,3,2
+08/12/2019,12:00,West Brom,Swansea,5,1,19,11,9,4
+10/12/2019,19:45,Bristol City,Millwall,1,2,10,14,5,3
+10/12/2019,19:45,Charlton,Huddersfield,0,1,6,15,0,5
+10/12/2019,19:45,Leeds,Hull,2,0,12,11,2,2
+10/12/2019,19:45,Nott'm Forest,Middlesbrough,1,1,9,9,3,3
+10/12/2019,19:45,Preston,Fulham,2,1,19,15,7,1
+10/12/2019,20:00,Stoke,Luton,3,0,15,4,8,1
+11/12/2019,19:45,Barnsley,Reading,1,1,21,14,8,6
+11/12/2019,19:45,Birmingham,QPR,0,2,16,6,2,2
+11/12/2019,19:45,Brentford,Cardiff,2,1,16,10,5,3
+11/12/2019,19:45,Derby,Sheffield Weds,1,1,11,12,2,3
+11/12/2019,19:45,Swansea,Blackburn,1,1,14,8,3,2
+11/12/2019,19:45,Wigan,West Brom,1,1,14,6,5,2
+13/12/2019,19:45,Charlton,Hull,2,2,5,15,2,5
+14/12/2019,12:30,Birmingham,West Brom,2,3,16,9,6,3
+14/12/2019,15:00,Barnsley,QPR,5,3,13,12,7,6
+14/12/2019,15:00,Brentford,Fulham,1,0,23,11,7,2
+14/12/2019,15:00,Bristol City,Blackburn,0,2,6,8,1,5
+14/12/2019,15:00,Derby,Millwall,0,1,11,7,1,2
+14/12/2019,15:00,Leeds,Cardiff,3,3,25,10,8,3
+14/12/2019,15:00,Nott'm Forest,Sheffield Weds,0,4,9,13,3,6
+14/12/2019,15:00,Preston,Luton,2,1,11,10,3,3
+14/12/2019,15:00,Stoke,Reading,0,0,11,3,0,0
+14/12/2019,15:00,Swansea,Middlesbrough,3,1,10,8,7,3
+14/12/2019,15:00,Wigan,Huddersfield,1,1,7,4,2,4
+20/12/2019,19:45,Middlesbrough,Stoke,2,1,7,12,4,3
+21/12/2019,12:30,Cardiff,Preston,0,0,3,16,1,3
+21/12/2019,15:00,Fulham,Leeds,2,1,7,15,3,7
+21/12/2019,15:00,Huddersfield,Nott'm Forest,2,1,13,15,5,5
+21/12/2019,15:00,Hull,Birmingham,3,0,14,12,6,2
+21/12/2019,15:00,Luton,Swansea,0,1,14,20,1,4
+21/12/2019,15:00,Millwall,Barnsley,1,2,16,13,1,6
+21/12/2019,15:00,QPR,Charlton,2,2,21,11,9,4
+21/12/2019,15:00,Reading,Derby,3,0,14,16,7,6
+21/12/2019,15:00,West Brom,Brentford,1,1,12,15,4,3
+22/12/2019,12:00,Sheffield Weds,Bristol City,1,0,15,3,6,1
+23/12/2019,19:45,Blackburn,Wigan,0,0,10,12,4,4
+26/12/2019,15:00,Barnsley,West Brom,1,1,22,7,8,2
+26/12/2019,15:00,Blackburn,Birmingham,1,1,11,13,3,3
+26/12/2019,15:00,Brentford,Swansea,3,1,19,16,4,4
+26/12/2019,15:00,Cardiff,Millwall,1,1,13,7,5,3
+26/12/2019,15:00,Charlton,Bristol City,3,2,14,12,6,4
+26/12/2019,15:00,Hull,Nott'm Forest,0,2,10,10,1,4
+26/12/2019,15:00,Luton,Fulham,3,3,10,19,3,12
+26/12/2019,15:00,Middlesbrough,Huddersfield,1,0,14,8,3,3
+26/12/2019,15:00,Stoke,Sheffield Weds,3,2,17,4,8,3
+26/12/2019,15:00,Wigan,Derby,1,1,11,7,4,3
+26/12/2019,17:15,Leeds,Preston,1,1,17,12,4,2
+26/12/2019,19:30,Reading,QPR,1,0,13,16,4,4
+29/12/2019,15:00,Birmingham,Leeds,4,5,15,11,4,5
+29/12/2019,15:00,Bristol City,Luton,3,0,14,9,8,1
+29/12/2019,15:00,Fulham,Stoke,1,0,10,11,5,6
+29/12/2019,15:00,Huddersfield,Blackburn,2,1,17,10,4,3
+29/12/2019,15:00,Millwall,Brentford,1,0,8,6,2,2
+29/12/2019,15:00,Nott'm Forest,Wigan,1,0,9,14,2,4
+29/12/2019,15:00,Preston,Reading,0,2,21,12,5,3
+29/12/2019,15:00,QPR,Hull,1,2,13,5,4,3
+29/12/2019,15:00,Sheffield Weds,Cardiff,1,2,18,9,3,3
+29/12/2019,15:00,Swansea,Barnsley,0,0,11,12,5,1
+29/12/2019,15:00,West Brom,Middlesbrough,0,2,11,15,5,10
+30/12/2019,19:45,Derby,Charlton,2,1,12,11,7,5
+01/01/2020,12:45,Millwall,Luton,3,1,20,6,7,4
+01/01/2020,15:00,Birmingham,Wigan,2,3,13,10,5,7
+01/01/2020,15:00,Bristol City,Brentford,0,4,6,16,2,8
+01/01/2020,15:00,Fulham,Reading,1,2,20,11,6,3
+01/01/2020,15:00,Huddersfield,Stoke,2,5,6,15,3,6
+01/01/2020,15:00,Nott'm Forest,Blackburn,3,2,10,11,5,3
+01/01/2020,15:00,Preston,Middlesbrough,0,2,11,18,2,5
+01/01/2020,15:00,QPR,Cardiff,6,1,14,12,7,2
+01/01/2020,15:00,Sheffield Weds,Hull,0,1,12,9,5,3
+01/01/2020,17:15,West Brom,Leeds,1,1,13,10,6,2
+02/01/2020,19:45,Derby,Barnsley,2,1,15,14,4,4
+02/01/2020,19:45,Swansea,Charlton,1,0,14,7,3,5
+11/01/2020,12:30,Brentford,QPR,3,1,14,4,6,2
+11/01/2020,15:00,Barnsley,Huddersfield,2,1,7,10,2,2
+11/01/2020,15:00,Blackburn,Preston,1,1,14,9,4,2
+11/01/2020,15:00,Charlton,West Brom,2,2,7,19,2,5
+11/01/2020,15:00,Hull,Fulham,0,1,9,4,2,1
+11/01/2020,15:00,Leeds,Sheffield Weds,0,2,14,10,5,2
+11/01/2020,15:00,Luton,Birmingham,1,2,9,10,2,7
+11/01/2020,15:00,Middlesbrough,Derby,2,2,15,7,5,3
+11/01/2020,15:00,Reading,Nott'm Forest,1,1,17,13,3,3
+11/01/2020,15:00,Stoke,Millwall,0,0,9,5,2,3
+11/01/2020,15:00,Wigan,Bristol City,0,2,17,6,7,3
+12/01/2020,12:00,Cardiff,Swansea,0,0,14,12,3,1
+17/01/2020,19:45,Fulham,Middlesbrough,1,0,17,8,6,0
+18/01/2020,12:30,QPR,Leeds,1,0,9,17,2,3
+18/01/2020,15:00,Birmingham,Cardiff,1,1,14,6,3,2
+18/01/2020,15:00,Bristol City,Barnsley,1,0,10,16,2,3
+18/01/2020,15:00,Derby,Hull,1,0,12,9,2,1
+18/01/2020,15:00,Huddersfield,Brentford,0,0,6,11,1,3
+18/01/2020,15:00,Millwall,Reading,2,0,22,8,8,0
+18/01/2020,15:00,Preston,Charlton,2,1,14,6,8,2
+18/01/2020,15:00,Sheffield Weds,Blackburn,0,5,4,15,1,9
+18/01/2020,15:00,Swansea,Wigan,2,1,13,12,3,2
+19/01/2020,12:00,Nott'm Forest,Luton,3,1,22,8,5,2
+20/01/2020,20:00,West Brom,Stoke,0,1,16,4,2,2
+21/01/2020,19:45,Barnsley,Preston,0,3,10,14,3,3
+21/01/2020,19:45,Middlesbrough,Birmingham,1,1,16,11,2,4
+22/01/2020,19:45,Charlton,Fulham,0,0,4,11,1,4
+22/01/2020,19:45,Nott'm Forest,Reading,1,1,15,12,4,4
+25/01/2020,15:00,Stoke,Swansea,2,0,16,11,5,3
+28/01/2020,19:45,Blackburn,QPR,2,1,12,9,6,4
+28/01/2020,19:45,Brentford,Nott'm Forest,0,1,13,8,3,2
+28/01/2020,19:45,Cardiff,West Brom,2,1,10,16,5,3
+28/01/2020,19:45,Hull,Huddersfield,1,2,20,14,5,4
+28/01/2020,19:45,Leeds,Millwall,3,2,28,11,11,5
+28/01/2020,19:45,Luton,Derby,3,2,8,15,5,4
+28/01/2020,19:45,Wigan,Sheffield Weds,2,1,17,9,5,4
+28/01/2020,20:00,Reading,Bristol City,0,1,16,11,5,3
+31/01/2020,19:45,Cardiff,Reading,1,1,18,8,4,2
+31/01/2020,19:45,Derby,Stoke,4,0,10,7,5,1
+01/02/2020,12:30,Hull,Brentford,1,5,9,15,1,11
+01/02/2020,15:00,Birmingham,Nott'm Forest,2,1,13,12,4,3
+01/02/2020,15:00,Charlton,Barnsley,2,1,8,16,4,6
+01/02/2020,15:00,Fulham,Huddersfield,3,2,10,12,3,8
+01/02/2020,15:00,Leeds,Wigan,0,1,18,5,5,2
+01/02/2020,15:00,Middlesbrough,Blackburn,1,1,18,7,6,2
+01/02/2020,15:00,Preston,Swansea,1,1,10,11,2,3
+01/02/2020,15:00,QPR,Bristol City,0,1,18,11,1,5
+01/02/2020,15:00,Sheffield Weds,Millwall,0,0,15,7,2,2
+01/02/2020,15:00,West Brom,Luton,2,0,16,6,6,0
+07/02/2020,19:45,Bristol City,Birmingham,1,3,13,9,2,3
+08/02/2020,12:30,Wigan,Preston,1,2,12,15,4,4
+08/02/2020,13:30,Barnsley,Sheffield Weds,1,1,12,6,4,2
+08/02/2020,15:00,Blackburn,Fulham,0,1,4,11,1,4
+08/02/2020,15:00,Brentford,Middlesbrough,3,2,14,10,5,5
+08/02/2020,15:00,Huddersfield,QPR,2,0,16,8,7,2
+08/02/2020,15:00,Luton,Cardiff,0,1,10,15,2,2
+08/02/2020,15:00,Reading,Hull,1,1,19,14,5,7
+08/02/2020,15:00,Stoke,Charlton,3,1,13,5,6,2
+08/02/2020,15:00,Swansea,Derby,2,3,16,8,7,4
+08/02/2020,17:30,Nott'm Forest,Leeds,2,0,14,13,6,1
+09/02/2020,13:30,Millwall,West Brom,0,2,7,29,3,6
+11/02/2020,19:45,Barnsley,Birmingham,0,1,9,11,4,2
+11/02/2020,19:45,Blackburn,Hull,3,0,26,10,11,0
+11/02/2020,19:45,Brentford,Leeds,1,1,7,13,2,6
+11/02/2020,19:45,Nott'm Forest,Charlton,0,1,17,11,2,3
+11/02/2020,19:45,Swansea,QPR,0,0,8,16,0,4
+11/02/2020,19:45,Wigan,Middlesbrough,2,2,6,9,4,2
+12/02/2020,19:45,Bristol City,Derby,3,2,16,11,5,4
+12/02/2020,19:45,Huddersfield,Cardiff,0,3,19,11,4,6
+12/02/2020,19:45,Luton,Sheffield Weds,1,0,10,14,4,2
+12/02/2020,19:45,Millwall,Fulham,1,1,9,9,2,2
+12/02/2020,20:00,Reading,West Brom,1,2,11,26,1,7
+12/02/2020,20:00,Stoke,Preston,0,2,14,4,5,3
+14/02/2020,19:45,Hull,Swansea,4,4,11,20,4,6
+15/02/2020,12:30,West Brom,Nott'm Forest,2,2,18,8,9,1
+15/02/2020,15:00,Birmingham,Brentford,1,1,11,12,4,4
+15/02/2020,15:00,Cardiff,Wigan,2,2,15,11,5,4
+15/02/2020,15:00,Charlton,Blackburn,0,2,9,14,7,5
+15/02/2020,15:00,Derby,Huddersfield,1,1,10,10,7,3
+15/02/2020,15:00,Fulham,Barnsley,0,3,21,14,8,6
+15/02/2020,15:00,Leeds,Bristol City,1,0,21,3,6,1
+15/02/2020,15:00,Middlesbrough,Luton,0,1,7,10,0,1
+15/02/2020,15:00,Preston,Millwall,0,1,10,16,3,6
+15/02/2020,15:00,QPR,Stoke,4,2,13,15,9,4
+15/02/2020,15:00,Sheffield Weds,Reading,0,3,10,9,3,5
+21/02/2020,19:45,Derby,Fulham,1,1,14,17,7,5
+22/02/2020,12:30,Brentford,Blackburn,2,2,20,11,9,6
+22/02/2020,15:00,Barnsley,Middlesbrough,1,0,18,5,4,0
+22/02/2020,15:00,Birmingham,Sheffield Weds,3,3,11,10,4,5
+22/02/2020,15:00,Bristol City,West Brom,0,3,7,17,1,8
+22/02/2020,15:00,Charlton,Luton,3,1,12,9,3,2
+22/02/2020,15:00,Leeds,Reading,1,0,18,8,5,2
+22/02/2020,15:00,Nott'm Forest,QPR,0,0,12,6,2,3
+22/02/2020,15:00,Preston,Hull,2,1,12,7,4,3
+22/02/2020,15:00,Stoke,Cardiff,2,0,10,10,5,2
+22/02/2020,15:00,Swansea,Huddersfield,3,1,15,7,6,4
+22/02/2020,15:00,Wigan,Millwall,1,0,16,11,2,1
+25/02/2020,19:45,Cardiff,Nott'm Forest,0,1,18,17,4,4
+25/02/2020,19:45,Huddersfield,Bristol City,2,1,20,8,6,3
+25/02/2020,19:45,Luton,Brentford,2,1,10,19,3,7
+25/02/2020,19:45,QPR,Derby,2,1,15,15,6,4
+25/02/2020,20:00,West Brom,Preston,2,0,21,5,9,0
+26/02/2020,19:45,Blackburn,Stoke,0,0,16,11,6,2
+26/02/2020,19:45,Fulham,Swansea,1,0,15,6,6,2
+26/02/2020,19:45,Hull,Barnsley,0,1,12,22,3,6
+26/02/2020,19:45,Middlesbrough,Leeds,0,1,14,12,2,8
+26/02/2020,19:45,Millwall,Birmingham,0,0,12,8,3,0
+26/02/2020,19:45,Sheffield Weds,Charlton,1,0,24,6,8,1
+26/02/2020,20:00,Reading,Wigan,0,3,10,17,4,10
+29/02/2020,12:30,Hull,Leeds,0,4,8,17,2,8
+29/02/2020,15:00,Blackburn,Swansea,2,2,16,9,5,3
+29/02/2020,15:00,Cardiff,Brentford,2,2,11,10,6,5
+29/02/2020,15:00,Fulham,Preston,2,0,15,8,4,2
+29/02/2020,15:00,Huddersfield,Charlton,4,0,20,10,8,2
+29/02/2020,15:00,Luton,Stoke,1,1,9,9,3,4
+29/02/2020,15:00,Millwall,Bristol City,1,1,12,3,4,1
+29/02/2020,15:00,QPR,Birmingham,2,2,14,13,6,4
+29/02/2020,15:00,Reading,Barnsley,2,0,7,23,4,6
+29/02/2020,15:00,Sheffield Weds,Derby,1,3,15,13,4,5
+29/02/2020,15:00,West Brom,Wigan,0,1,9,13,3,5
+02/03/2020,19:45,Middlesbrough,Nott'm Forest,2,2,14,16,4,2
+06/03/2020,19:45,Nott'm Forest,Millwall,0,3,18,13,4,4
+07/03/2020,12:30,Bristol City,Fulham,1,1,14,19,8,5
+07/03/2020,15:00,Barnsley,Cardiff,0,2,6,13,0,7
+07/03/2020,15:00,Birmingham,Reading,1,3,18,9,4,4
+07/03/2020,15:00,Brentford,Sheffield Weds,5,0,12,8,6,3
+07/03/2020,15:00,Charlton,Middlesbrough,0,1,13,23,3,4
+07/03/2020,15:00,Leeds,Huddersfield,2,0,16,6,5,2
+07/03/2020,15:00,Preston,QPR,1,3,10,10,2,3
+07/03/2020,15:00,Stoke,Hull,5,1,16,5,7,1
+07/03/2020,15:00,Swansea,West Brom,0,0,9,10,2,1
+07/03/2020,15:00,Wigan,Luton,0,0,12,3,2,1
+08/03/2020,15:00,Derby,Blackburn,3,0,16,11,11,3
+20/06/2020,12:30,Fulham,Brentford,0,2,9,13,4,5
+20/06/2020,12:30,Middlesbrough,Swansea,0,3,17,13,1,3
+20/06/2020,13:00,Millwall,Derby,2,3,12,12,4,5
+20/06/2020,15:00,Blackburn,Bristol City,3,1,9,7,4,1
+20/06/2020,15:00,Huddersfield,Wigan,0,2,9,9,1,5
+20/06/2020,15:00,Hull,Charlton,0,1,12,10,3,2
+20/06/2020,15:00,Luton,Preston,1,1,5,12,1,4
+20/06/2020,15:00,QPR,Barnsley,0,1,8,10,2,2
+20/06/2020,15:00,Reading,Stoke,1,1,7,10,3,3
+20/06/2020,15:00,Sheffield Weds,Nott'm Forest,1,1,13,10,3,3
+20/06/2020,15:00,West Brom,Birmingham,0,0,20,7,2,2
+21/06/2020,12:00,Cardiff,Leeds,2,0,7,13,2,3
+26/06/2020,19:45,Brentford,West Brom,1,0,9,12,2,2
+27/06/2020,12:30,Charlton,QPR,1,0,12,6,5,1
+27/06/2020,12:30,Preston,Cardiff,1,3,14,13,3,6
+27/06/2020,12:30,Swansea,Luton,0,1,10,7,3,2
+27/06/2020,13:00,Barnsley,Millwall,0,0,9,9,5,1
+27/06/2020,13:00,Derby,Reading,2,1,13,12,6,4
+27/06/2020,15:00,Birmingham,Hull,3,3,14,12,4,3
+27/06/2020,15:00,Leeds,Fulham,3,0,10,12,5,5
+27/06/2020,15:00,Stoke,Middlesbrough,0,2,22,8,6,3
+27/06/2020,15:00,Wigan,Blackburn,2,0,13,12,3,3
+28/06/2020,12:00,Bristol City,Sheffield Weds,1,2,7,12,3,4
+28/06/2020,14:15,Nott'm Forest,Huddersfield,3,1,14,14,6,4
+30/06/2020,17:00,Millwall,Swansea,1,1,16,9,2,4
+30/06/2020,18:00,Barnsley,Blackburn,2,0,12,10,5,5
+30/06/2020,18:00,Cardiff,Charlton,0,0,8,4,1,0
+30/06/2020,18:00,Reading,Brentford,0,3,5,19,1,9
+30/06/2020,18:30,QPR,Fulham,1,2,11,14,2,5
+30/06/2020,19:45,Leeds,Luton,1,1,23,3,9,2
+30/06/2020,19:45,Wigan,Stoke,3,0,16,7,7,1
+01/07/2020,17:00,Preston,Derby,0,1,9,8,1,3
+01/07/2020,18:00,Birmingham,Huddersfield,0,3,10,12,2,6
+01/07/2020,18:00,Nott'm Forest,Bristol City,1,0,11,8,3,2
+01/07/2020,19:45,Sheffield Weds,West Brom,0,3,14,9,2,4
+02/07/2020,17:00,Hull,Middlesbrough,2,1,8,14,3,3
+03/07/2020,20:15,Charlton,Millwall,0,1,14,12,3,4
+04/07/2020,12:30,Derby,Nott'm Forest,1,1,10,10,3,4
+04/07/2020,15:00,Blackburn,Leeds,1,3,11,17,3,5
+04/07/2020,15:00,Brentford,Wigan,3,0,18,3,6,0
+04/07/2020,15:00,Bristol City,Cardiff,0,1,11,13,2,3
+04/07/2020,15:00,Fulham,Birmingham,1,0,15,6,5,2
+04/07/2020,15:00,Huddersfield,Preston,0,0,2,9,1,0
+04/07/2020,15:00,Luton,Reading,0,5,5,16,1,10
+04/07/2020,15:00,Stoke,Barnsley,4,0,14,5,7,3
+05/07/2020,12:00,Swansea,Sheffield Weds,2,1,7,10,4,3
+05/07/2020,14:00,Middlesbrough,QPR,0,1,15,10,4,5
+05/07/2020,15:00,West Brom,Hull,4,2,22,15,10,4
+07/07/2020,17:00,Nott'm Forest,Fulham,0,1,10,9,4,2
+07/07/2020,18:00,Brentford,Charlton,2,1,21,6,8,2
+07/07/2020,18:00,Luton,Barnsley,1,1,10,21,5,7
+07/07/2020,18:00,Reading,Huddersfield,0,0,7,11,2,3
+07/07/2020,19:45,Cardiff,Blackburn,2,3,12,14,4,4
+08/07/2020,15:00,Millwall,Middlesbrough,0,2,10,7,4,3
+08/07/2020,17:00,West Brom,Derby,2,0,18,4,7,0
+08/07/2020,18:00,Birmingham,Swansea,1,3,20,10,5,4
+08/07/2020,18:00,Bristol City,Hull,2,1,9,18,5,4
+08/07/2020,18:00,Wigan,QPR,1,0,16,6,6,2
+08/07/2020,19:45,Sheffield Weds,Preston,1,3,13,14,2,5
+09/07/2020,17:00,Leeds,Stoke,5,0,19,5,11,0
+10/07/2020,18:00,Huddersfield,Luton,0,2,11,6,2,2
+10/07/2020,20:15,Fulham,Cardiff,2,0,14,13,7,1
+11/07/2020,12:30,Charlton,Reading,0,1,15,4,2,2
+11/07/2020,12:30,Derby,Brentford,1,3,9,17,3,6
+11/07/2020,15:00,Barnsley,Wigan,0,0,13,6,5,0
+11/07/2020,15:00,Blackburn,West Brom,1,1,7,18,4,8
+11/07/2020,15:00,Hull,Millwall,0,1,12,10,5,2
+11/07/2020,15:00,Middlesbrough,Bristol City,1,3,14,12,4,6
+11/07/2020,15:00,Preston,Nott'm Forest,1,1,15,8,2,1
+11/07/2020,15:00,QPR,Sheffield Weds,0,3,7,14,1,6
+12/07/2020,13:30,Stoke,Birmingham,2,0,15,7,5,1
+12/07/2020,13:30,Swansea,Leeds,0,1,6,12,3,4
+14/07/2020,17:00,West Brom,Fulham,0,0,12,6,3,2
+14/07/2020,18:00,Reading,Middlesbrough,1,2,10,13,1,6
+14/07/2020,18:00,Wigan,Hull,8,0,14,10,9,4
+14/07/2020,19:45,Cardiff,Derby,2,1,14,8,8,2
+14/07/2020,19:45,Luton,QPR,1,1,11,11,3,5
+14/07/2020,19:45,Millwall,Blackburn,1,0,11,10,4,2
+14/07/2020,19:45,Sheffield Weds,Huddersfield,0,0,13,12,4,1
+15/07/2020,17:00,Brentford,Preston,1,0,14,8,3,4
+15/07/2020,17:00,Bristol City,Stoke,1,1,8,10,1,3
+15/07/2020,18:00,Birmingham,Charlton,1,1,23,7,7,3
+15/07/2020,18:00,Nott'm Forest,Swansea,2,2,8,6,2,2
+16/07/2020,17:00,Leeds,Barnsley,1,0,7,12,3,3
+17/07/2020,17:30,Huddersfield,West Brom,2,1,7,13,4,4
+18/07/2020,12:30,Charlton,Wigan,2,2,15,16,4,6
+18/07/2020,12:30,Stoke,Brentford,1,0,6,14,2,3
+18/07/2020,15:00,Blackburn,Reading,4,3,17,13,5,3
+18/07/2020,15:00,Fulham,Sheffield Weds,5,3,12,14,8,6
+18/07/2020,15:00,Hull,Luton,0,1,8,16,2,4
+18/07/2020,15:00,Middlesbrough,Cardiff,1,3,12,13,5,4
+18/07/2020,15:00,Preston,Birmingham,2,0,14,12,7,2
+18/07/2020,15:00,QPR,Millwall,4,3,22,14,11,7
+18/07/2020,15:00,Swansea,Bristol City,1,0,17,14,7,1
+19/07/2020,14:00,Derby,Leeds,1,3,10,23,2,8
+19/07/2020,15:00,Barnsley,Nott'm Forest,1,0,20,10,6,2
+22/07/2020,19:30,Birmingham,Derby,1,3,13,7,4,5
+22/07/2020,19:30,Brentford,Barnsley,1,2,12,11,3,3
+22/07/2020,19:30,Bristol City,Preston,1,1,13,22,6,6
+22/07/2020,19:30,Cardiff,Hull,3,0,14,8,7,2
+22/07/2020,19:30,Leeds,Charlton,4,0,21,10,8,4
+22/07/2020,19:30,Luton,Blackburn,3,2,8,14,1,4
+22/07/2020,19:30,Millwall,Huddersfield,4,1,15,7,9,2
+22/07/2020,19:30,Nott'm Forest,Stoke,1,4,16,10,5,4
+22/07/2020,19:30,Reading,Swansea,1,4,19,20,6,8
+22/07/2020,19:30,Sheffield Weds,Middlesbrough,1,2,18,10,4,4
+22/07/2020,19:30,West Brom,QPR,2,2,16,7,6,3
+22/07/2020,19:30,Wigan,Fulham,1,1,13,19,7,4
