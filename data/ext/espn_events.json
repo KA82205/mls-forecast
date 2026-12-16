@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-16T20:04+00:00",
+   "fetched": "2026-12-16T22:33+00:00",
    "ids": [
     "401938809"
    ]
@@ -1869,89 +1869,7 @@
    "clock": "90'+11'",
    "conference": "West",
    "date": "2026-12-06T20:30Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "11'",
-     "player": "C. Wallem",
-     "player_id": "312934",
-     "sec": 607.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "yellow",
-     "min": "24'",
-     "player": "D. Job",
-     "player_id": "381038",
-     "sec": 1387.0,
-     "shootout": false,
-     "team": "185"
-    },
-    {
-     "kind": "yellow",
-     "min": "45'",
-     "player": "R. Navarro",
-     "player_id": "288791",
-     "sec": 2641.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "yellow",
-     "min": "48'",
-     "player": "R. Binyamin",
-     "player_id": "362657",
-     "sec": 2836.0,
-     "shootout": false,
-     "team": "185"
-    },
-    {
-     "kind": "red",
-     "min": "65'",
-     "player": "O. Urhoghide",
-     "player_id": "268731",
-     "sec": 3860.0,
-     "shootout": false,
-     "team": "185"
-    },
-    {
-     "kind": "goal",
-     "min": "68'",
-     "player": "D. Polvara",
-     "player_id": "296222",
-     "sec": 4025.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "goal",
-     "min": "77'",
-     "player": "S. Becher",
-     "player_id": "208341",
-     "sec": 4583.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "yellow",
-     "min": "89'",
-     "player": "T. Baumgartl",
-     "player_id": "198189",
-     "sec": 5297.0,
-     "shootout": false,
-     "team": "21812"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+2'",
-     "player": "C. Cappis",
-     "player_id": "283864",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "185"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "DAL",
     "advance": false,
