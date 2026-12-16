@@ -32,8 +32,10 @@ jobs:
       - name: Download match history
         run: python -m epl fetch current
 
-      - name: Look at the outside feeds
-        run: python -m epl probe
+      - name: Shot-by-shot data from ESPN
+        # the season in progress, and any season from 2010-11 not downloaded yet
+        # (the first run takes about an hour; it stops starting new work after 95 minutes)
+        run: python -m epl espn current --minutes 95
 
       - name: Publish
-        run: bash .github/scripts/publish.sh "Update Premier League data" "python -m epl fetch current && python -m epl probe" data/epl
+        run: bash .github/scripts/publish.sh "Update Premier League data" "python -m epl fetch current && python -m epl espn current --minutes 10" data/epl
