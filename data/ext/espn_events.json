@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-15T07:59+00:00",
+   "fetched": "2026-12-16T03:39+00:00",
    "ids": [
     "401938809"
    ]
@@ -2054,89 +2054,7 @@
    "clock": "90'+9'",
    "conference": "East",
    "date": "2026-12-06T00:30Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "8'",
-     "player": "J. Harrison",
-     "player_id": "199850",
-     "sec": 437.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "yellow",
-     "min": "26'",
-     "player": "I. Feingold",
-     "player_id": "343191",
-     "sec": 1555.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "pen_goal",
-     "min": "40'",
-     "player": "G. Tapia",
-     "player_id": "297128",
-     "sec": 2400.0,
-     "shootout": false,
-     "team": "183"
-    },
-    {
-     "kind": "yellow",
-     "min": "61'",
-     "player": "J. Wynder",
-     "player_id": "318374",
-     "sec": 3638.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "yellow",
-     "min": "64'",
-     "player": "J. Harrison",
-     "player_id": "199850",
-     "sec": 3814.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "yellow",
-     "min": "65'",
-     "player": "T. Habroune",
-     "player_id": "362812",
-     "sec": 3845.0,
-     "shootout": false,
-     "team": "183"
-    },
-    {
-     "kind": "yellow",
-     "min": "76'",
-     "player": "D. Gazdag",
-     "player_id": "257844",
-     "sec": 4544.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "pen_goal",
-     "min": "89'",
-     "player": "C. Gil",
-     "player_id": "152168",
-     "sec": 5297.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+6'",
-     "player": "B. Raines",
-     "player_id": "329364",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "189"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "NE",
     "advance": true,
