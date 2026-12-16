@@ -37,17 +37,22 @@
   const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const season = s => String(s || '').replace('-', '–');
 
+  /* Every crest here sits on the dark ground: the club's version for dark backgrounds where ESPN
+     has one, the usual one if not (or if that version fails to load). */
   const crest = (L, ab, size) => {
     const t = T(L, ab);
     const st = size ? ` style="--s:${size}px"` : '';
-    if (!t.logo && String(ab || '').length > 4) return `<span class="crest crest--none"${st}></span>`;
-    return t.logo
-      ? `<img class="crest" src="${esc(t.logo)}" alt="" width="96" height="96" loading="lazy" decoding="async" data-abbr="${esc(ab)}"${st}>`
+    const src = t.logo_dark || t.logo;
+    const alt = t.logo_dark && t.logo && t.logo !== t.logo_dark ? t.logo : '';
+    if (!src && String(ab || '').length > 4) return `<span class="crest crest--none"${st}></span>`;
+    return src
+      ? `<img class="crest" src="${esc(src)}"${alt ? ` data-alt="${esc(alt)}"` : ''} alt="" width="96" height="96" loading="lazy" decoding="async" data-abbr="${esc(ab)}"${st}>`
       : `<span class="crest crest--fallback"${st}>${esc(ab)}</span>`;
   };
   document.addEventListener('error', e => {
     const el = e.target;
     if (el && el.matches && el.matches('img.crest')) {
+      if (el.dataset.alt) { const a = el.dataset.alt; delete el.dataset.alt; el.src = a; return; }
       const s = document.createElement('span');
       s.className = 'crest crest--fallback';
       s.setAttribute('style', el.getAttribute('style') || '');

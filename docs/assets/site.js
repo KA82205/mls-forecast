@@ -78,17 +78,22 @@
     cup: '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 7h16v9a8 8 0 01-16 0V7zM14 10H8.5v2.5A5.5 5.5 0 0014 18M30 10h5.5v2.5A5.5 5.5 0 0130 18M22 24v7M15.5 36.5h13M17.5 31h9v5.5h-9z" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
 
-  const crest = (abbr, size) => {
+  /* Crests sit on the dark ground, so they use the club's version for dark backgrounds where
+     ESPN has one (a navy crest comes in white). The cream patches and discs take the usual one. */
+  const crest = (abbr, size, onLight) => {
     const t = T(abbr);
     const st = size ? ` style="--s:${size}px"` : '';
-    if (!t.logo && String(abbr || '').length > 4) return `<span class="crest crest--none"${st}></span>`;   // a club no longer in the league
-    return t.logo
-      ? `<img class="crest" src="${esc(t.logo)}" alt="" width="96" height="96" loading="lazy" decoding="async" data-abbr="${esc(abbr)}"${st}>`
+    const src = onLight ? t.logo : (t.logo_dark || t.logo);
+    const alt = onLight || !t.logo_dark || t.logo === t.logo_dark ? '' : t.logo;
+    if (!src && String(abbr || '').length > 4) return `<span class="crest crest--none"${st}></span>`;   // a club no longer in the league
+    return src
+      ? `<img class="crest" src="${esc(src)}"${alt ? ` data-alt="${esc(alt)}"` : ''} alt="" width="96" height="96" loading="lazy" decoding="async" data-abbr="${esc(abbr)}"${st}>`
       : `<span class="crest crest--fallback"${st}>${esc(abbr)}</span>`;
   };
   document.addEventListener('error', e => {
     const el = e.target;
     if (el && el.matches && el.matches('img.crest')) {
+      if (el.dataset.alt) { const a = el.dataset.alt; delete el.dataset.alt; el.src = a; return; }   // no dark version: the usual one
       const s = document.createElement('span');
       s.className = 'crest crest--fallback';
       s.setAttribute('style', el.getAttribute('style') || '');
@@ -232,7 +237,7 @@
         else if (adv != null) line = `<b>${shown}%</b> pre-match`;
       } else if (adv != null) line = `<b>${shown}%</b> ${isLive(v) ? 'pre-match' : ko ? 'to advance' : 'to win'}`;
       return `<div class="scarf__end${away ? ' scarf__end--away' : ''}">
-        <span class="patch">${crest(t.abbr)}</span>
+        <span class="patch">${crest(t.abbr, 0, true)}</span>
         <strong class="scarf__abbr">${esc(t.abbr)}</strong>
         ${small ? `<span class="scarf__name">${esc(t.name)}</span>` : ''}
         <span class="scarf__pct">${line}</span>
@@ -1294,9 +1299,9 @@
     return `<section class="card block livepanel on-panel" aria-labelledby="live-h" aria-live="polite" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="live-h">${ph === 'post' ? 'Full time' : 'Live'}</h2><span class="tag ${ph === 'post' ? '' : 'tag--live'}" style="${ph === 'post' ? 'color:var(--on-panel-muted)' : 'color:#ff8a93'}">${ph === 'post' ? '' : '<span class="dot"></span>'}${esc(statusLabel(v))}</span></div>
       ${v.preview ? `<p class="empty">Preview with made-up events, to show how this panel works during a match. Not a real match state. <a href="#match/${v.id}" style="color:#ffb596">Exit the preview</a></p>` : ''}
-      <div class="scoreline"><span class="scoreline__team"><span class="disc">${crest(v.home)}</span>${esc(v.home)}</span>
+      <div class="scoreline"><span class="scoreline__team"><span class="disc">${crest(v.home, 0, true)}</span>${esc(v.home)}</span>
         <span class="scoreline__score">${v.score[0] ?? 0}<span aria-hidden="true"> – </span>${v.score[1] ?? 0}${v.pens[0] != null ? ` <span class="cap">(${v.pens[0]}–${v.pens[1]} pens)</span>` : ''}</span>
-        <span class="scoreline__team">${esc(v.away)}<span class="disc">${crest(v.away)}</span></span></div>
+        <span class="scoreline__team">${esc(v.away)}<span class="disc">${crest(v.away, 0, true)}</span></span></div>
       ${odds}
       ${statsHTML(v)}
       ${feedHTML(v)}
