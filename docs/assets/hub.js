@@ -38,15 +38,17 @@
   const season = s => String(s || '').replace('-', '–');
 
   /* Every crest here sits on the dark ground: the club's version for dark backgrounds where ESPN
-     has one, the usual one if not (or if that version fails to load). */
+     has one, the usual one if not (or if that version fails to load). A crest that is still dark
+     there (the data marks it) gets the usual version on a small cream disc. */
   const crest = (L, ab, size) => {
     const t = T(L, ab);
     const st = size ? ` style="--s:${size}px"` : '';
-    const src = t.logo_dark || t.logo;
-    const alt = t.logo_dark && t.logo && t.logo !== t.logo_dark ? t.logo : '';
+    const disc = t.crest_disc && t.logo;
+    const src = disc ? t.logo : (t.logo_dark || t.logo);
+    const alt = !disc && t.logo_dark && t.logo && t.logo !== t.logo_dark ? t.logo : '';
     if (!src && String(ab || '').length > 4) return `<span class="crest crest--none"${st}></span>`;
     return src
-      ? `<img class="crest" src="${esc(src)}"${alt ? ` data-alt="${esc(alt)}"` : ''} alt="" width="96" height="96" loading="lazy" decoding="async" data-abbr="${esc(ab)}"${st}>`
+      ? `<img class="crest${disc ? ' crest--disc' : ''}" src="${esc(src)}"${alt ? ` data-alt="${esc(alt)}"` : ''} alt="" width="96" height="96" loading="lazy" decoding="async" data-abbr="${esc(ab)}"${st}>`
       : `<span class="crest crest--fallback"${st}>${esc(ab)}</span>`;
   };
   document.addEventListener('error', e => {

@@ -4,6 +4,7 @@ The same reductions as the MLS snapshots (mls/ext.py), pointed at ESPN's Premier
 League feed, saved under data/epl/ext/:
 
   espn_teams.json      id, abbreviation, names, colours, crest addresses
+  crests.json          how well each crest shows on the site's dark panels (mls/crests.py)
   espn_standings.json  rank, record, points, any points deduction
   espn_events.json     the current season's schedule and results, with goals and cards
   espn_matches.json    per match: lineups, formation, season leaders
@@ -18,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+from mls import crests as CR
 from mls import ext as M
 from mls import market as MK
 
@@ -293,6 +295,7 @@ def watch_wait(cache: dict | None = None, now: datetime | None = None) -> int | 
 
 def snapshot() -> None:
     teams = update_teams()
+    CR.update([u for t in teams for u in (t.get("logo"), t.get("logo_dark"))], EXT / "crests.json")
     update_standings()
     cache = update_events()
     update_matches(cache)

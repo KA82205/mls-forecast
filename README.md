@@ -78,6 +78,13 @@ the browser every 5 seconds. They are not an input to the model.
 | League player status report | Injuries and suspensions, entered by hand | `config/availability.json` |
 | Polymarket public API | Which match and MLS Cup markets exist, and the identifiers their prices are published under. The prices themselves are read by the site during matches and never stored | `data/ext/polymarket.json` |
 
+**Crests.** The pages are dark, so they use the version of each crest that ESPN makes for dark
+backgrounds (Tottenham's navy cockerel comes in white). Some crests are still mostly dark there, such
+as a black roundel with a thin coloured rim. `mls/crests.py` measures every crest on the site's panel
+colour, once per crest address (`data/ext/crests.json`, `data/epl/ext/crests.json`): its average
+brightness and the share of it with a contrast of at least 3:1. A club whose crest falls short of
+either bar is drawn with its usual crest on a small cream disc instead.
+
 ## Pipeline
 
 ```

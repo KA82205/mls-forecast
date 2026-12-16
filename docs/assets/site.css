@@ -107,6 +107,7 @@ h1, h2, h3, p { margin: 0; }
 .section { margin-top: 64px; }
 .section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
 .crest { width: var(--s, 28px); height: var(--s, 28px); object-fit: contain; flex: none; }
+.crest--disc { box-sizing: border-box; padding: calc(var(--s, 28px) * .12); border-radius: 50%; background: var(--ink); }
 .crest--fallback { display: inline-grid; place-items: center; border-radius: 50%; background: var(--raised); font: 700 calc(var(--s, 28px) * .32)/1 var(--body); font-stretch: 80%; color: var(--ink-2); }
 
 /* ---------- home ---------- */

@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from mls import crests as CR
 from mls import explain as EXPLAIN
 from mls import history as MH
 from mls import market as MK
@@ -153,6 +154,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
     st, _, _ = walk(m, p, champ=champ, closed=closed)
 
     espn_teams = load_ext("espn_teams.json", []) or []
+    crest_marks = load_ext("crests.json", {}) or {}
     standings = load_ext("espn_standings.json", []) or []
     cache = load_ext("espn_events.json", {}) or {}
     store = load_ext("espn_matches.json", {}) or {}
@@ -221,7 +223,8 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
         row = table.get(t, {})
         teams[abbr[t]] = {
             "abbr": abbr[t], "name": e["name"], "short": short[t], "color": e.get("color"), "alt": e.get("alt"),
-            "logo": e.get("logo"), "logo_dark": e.get("logo_dark"), "rank": order.index(t) + 1,
+            "logo": e.get("logo"), "logo_dark": e.get("logo_dark"), "crest_disc": CR.dim(e, crest_marks),
+            "rank": order.index(t) + 1,
             "played": row.get("played", 0), "points": row.get("pts", 0), "w": row.get("w", 0), "d": row.get("d", 0),
             "l": row.get("l", 0), "gf": row.get("gf", 0), "ga": row.get("ga", 0), "gd": row.get("gd", 0),
             "deduction": row.get("deduction", 0) or 0,

@@ -4,6 +4,7 @@ Everything is reduced to the facts the site needs (no headlines, articles or
 commentary text) and saved under data/ext/, so the site build runs offline.
 
   espn_teams.json      id, abbreviation, names, colours, logo addresses
+  crests.json          how well each crest shows on the site's dark panels (mls/crests.py)
   espn_standings.json  conference, rank, record, points
   espn_events.json     the current season's schedule and results (every match day
                        ESPN lists), with goals and cards for recent matches
@@ -21,6 +22,7 @@ from pathlib import Path
 
 import requests
 
+from . import crests as CR
 from . import market as MK
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/"
@@ -468,7 +470,8 @@ def watch_wait(cache: dict | None = None, now: datetime | None = None) -> int | 
 
 
 def snapshot() -> None:
-    update_teams()
+    teams = update_teams()
+    CR.update([u for t in teams for u in (t.get("logo"), t.get("logo_dark"))], EXT_DIR / "crests.json")
     update_standings()
     cache = update_events()
     update_matches(cache)

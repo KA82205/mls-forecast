@@ -79,15 +79,17 @@
   };
 
   /* Crests sit on the dark ground, so they use the club's version for dark backgrounds where
-     ESPN has one (a navy crest comes in white). The cream patches and discs take the usual one. */
+     ESPN has one (a navy crest comes in white). A crest that is still dark there (the data marks
+     it) gets the usual version on a small cream disc, as do the cream patches and discs. */
   const crest = (abbr, size, onLight) => {
     const t = T(abbr);
     const st = size ? ` style="--s:${size}px"` : '';
-    const src = onLight ? t.logo : (t.logo_dark || t.logo);
-    const alt = onLight || !t.logo_dark || t.logo === t.logo_dark ? '' : t.logo;
+    const disc = !onLight && t.crest_disc && t.logo;
+    const src = onLight || disc ? t.logo : (t.logo_dark || t.logo);
+    const alt = onLight || disc || !t.logo_dark || t.logo === t.logo_dark ? '' : t.logo;
     if (!src && String(abbr || '').length > 4) return `<span class="crest crest--none"${st}></span>`;   // a club no longer in the league
     return src
-      ? `<img class="crest" src="${esc(src)}"${alt ? ` data-alt="${esc(alt)}"` : ''} alt="" width="96" height="96" loading="lazy" decoding="async" data-abbr="${esc(abbr)}"${st}>`
+      ? `<img class="crest${disc ? ' crest--disc' : ''}" src="${esc(src)}"${alt ? ` data-alt="${esc(alt)}"` : ''} alt="" width="96" height="96" loading="lazy" decoding="async" data-abbr="${esc(abbr)}"${st}>`
       : `<span class="crest crest--fallback"${st}>${esc(abbr)}</span>`;
   };
   document.addEventListener('error', e => {

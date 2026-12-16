@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from . import crests as CR
 from . import explain as EXPLAIN
 from . import market as MK
 from . import history as HIST
@@ -134,6 +135,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
     asa_teams = pd.read_csv(DATA_DIR / "teams.csv")
 
     espn_teams = read_json(EXT / "espn_teams.json", []) or []
+    crest_marks = read_json(EXT / "crests.json", {}) or {}
     standings = read_json(EXT / "espn_standings.json", []) or []
     cache = read_json(EXT / "espn_events.json", {}) or {}
     store = read_json(EXT / "espn_matches.json", {}) or {}
@@ -286,6 +288,7 @@ def build(now: datetime | None = None, sims: int = 20000, write: bool = True) ->
         teams[abbr[t]] = {
             "abbr": abbr[t], "name": e["name"], "short": e.get("short") or e["name"],
             "color": e.get("color"), "alt": e.get("alt"), "logo": e.get("logo"), "logo_dark": e.get("logo_dark"),
+            "crest_disc": CR.dim(e, crest_marks),
             "conference": c, "rank": (order.get(c, []).index(t) + 1) if c in order and t in order[c] else None,
             "seed": seeds_now.get(t), "played": row.get("played", 0), "points": row.get("pts", 0),
             "w": row.get("w", 0), "d": row.get("d", 0), "l": row.get("l", 0),
