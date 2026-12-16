@@ -27,7 +27,7 @@ PANEL = (0x1E, 0x1C, 0x21)          # --panel in docs/assets/site.css
 SIZE = 64                            # crests are measured at this size, close to how they are drawn
 SHOWN = 3.0                          # contrast with the panel for a part of the crest to count as seen
 DIM_LUM = 0.15                       # a crest darker than this on average...
-DIM_SHOWN = 0.35                     # ...or with less than this share standing out is dim
+DIM_SHOWN = 0.40                     # ...or with less than this share standing out is dim
 HEADERS = {"User-Agent": "mls-forecast (+https://github.com/KA82205/mls-forecast)"}
 
 
