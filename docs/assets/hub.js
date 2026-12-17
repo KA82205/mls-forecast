@@ -36,6 +36,8 @@
   const T = (L, ab) => ((state[L.key] || {}).teams || {})[ab] || { abbr: ab, short: ab, name: ab };
   const ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const season = s => String(s || '').replace('-', '–');
+  // "2027" reads "2027 season"; a name that already says season ("2027 Sprint Season") keeps its own
+  const seasonName = s => (/\bseason$/i.test(String(s || '').trim()) ? season(s).trim() : `${season(s)} season`);
 
   /* Every crest here sits on the dark ground: the club's version for dark backgrounds where ESPN
      has one, the usual one if not (or if that version fails to load). A crest that is still dark
@@ -232,7 +234,7 @@
         <td>${t.played}</td><td><b>${t.points}</b></td>${cells}</tr>`;
     }).join('');
     const left = (D.season || {}).league_left;
-    const sub = `${esc(season((D.season || {}).label))} season · ${ph === 'complete' ? 'final table' : ph === 'preseason' ? 'before a ball is kicked' : `${left} matches left`}`;
+    const sub = `${esc(seasonName((D.season || {}).label))} · ${ph === 'complete' ? 'final table' : ph === 'preseason' ? 'before a ball is kicked' : `${left} matches left`}`;
     const head = `<th scope="col">#</th><th scope="col" class="gtable__club">Club</th><th scope="col">P</th><th scope="col">Pts</th>${proj ? `<th scope="col" class="gtable__proj">Proj.</th>${places.map(p => `<th scope="col">${esc(p.short || p.name)}</th>`).join('')}` : ''}`;
     return `<section class="card lp lp--${L.key}" aria-label="${esc(L.name)}">
       ${panelHead(L, sub)}

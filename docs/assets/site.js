@@ -39,6 +39,9 @@
   const kickShort = iso => `${fDow.format(new Date(iso))} ${fClock.format(new Date(iso))}`;
   const FMT = () => D.format || { rounds: [], final: { key: 'Final', name: 'MLS Cup', plural: 'MLS Cup' } };
   const RD = key => { const f = FMT(); return key === f.final.key ? f.final : f.rounds.find(r => r.key === key) || null; };
+  /* What a knockout chance is a chance of: going through, or in the final, the Cup itself. */
+  const isFinal = v => v.round === FMT().final.key;
+  const advTo = v => (isFinal(v) ? `to win ${FMT().final.name}` : 'to advance');
   const isKO = v => (v.knockout != null ? !!v.knockout : v.round !== 'RS');
   const PHASE = () => (D.season && D.season.phase) || 'playoffs';
   const knockoutPhase = () => ['playoffs', 'complete'].includes(PHASE());
@@ -237,7 +240,7 @@
         if (v.winner === t.abbr) line = !ko ? '<b>Won</b>' : v.round === FMT().final.key ? '<b>Champions</b>' : '<b>Through</b>';
         else if (!ko && !v.winner && v.score[0] != null) line = '<b>Draw</b>';
         else if (adv != null) line = `<b>${shown}%</b> pre-match`;
-      } else if (adv != null) line = `<b>${shown}%</b> ${isLive(v) ? 'pre-match' : ko ? 'to advance' : 'to win'}`;
+      } else if (adv != null) line = `<b>${shown}%</b> ${isLive(v) ? 'pre-match' : ko ? advTo(v) : 'to win'}`;
       return `<div class="scarf__end${away ? ' scarf__end--away' : ''}">
         <span class="patch">${crest(t.abbr, 0, true)}</span>
         <strong class="scarf__abbr">${esc(t.abbr)}</strong>
@@ -276,7 +279,7 @@
     const pre = v.state === 'pre';
     return `<div class="lockbox">
       <div class="lockbox__top"><span class="tag tag--accent stamp">${ICON.lock} Pre-match forecast</span><span class="tag tag--muted">${pre ? 'Locks at kickoff' : 'Locked · ' + esc(fClock.format(new Date(v.date)))}</span></div>
-      <div class="lockbox__line"><span>${esc(v.home)} <b>${fc.home_xg.toFixed(1)}</b> : <b>${fc.away_xg.toFixed(1)}</b> ${esc(v.away)} <span class="cap">expected goals</span></span><span><b>${esc(fav[0])} ${ko ? pct2(fav[1], fav[2]) : pct(fav[1])}%</b> ${ko ? 'to advance' : `to win · draw ${pct(fc.draw)}%`}</span></div>
+      <div class="lockbox__line"><span>${esc(v.home)} <b>${fc.home_xg.toFixed(1)}</b> : <b>${fc.away_xg.toFixed(1)}</b> ${esc(v.away)} <span class="cap">expected goals</span></span><span><b>${esc(fav[0])} ${ko ? pct2(fav[1], fav[2]) : pct(fav[1])}%</b> ${ko ? advTo(v) : `to win · draw ${pct(fc.draw)}%`}</span></div>
       ${pre && s ? `<div class="cap">Most likely score ${s.h}–${s.a} (${pct(s.p)}%)</div>` : ''}
     </div>`;
   }
@@ -290,10 +293,10 @@
         : (v.fc ? `${isKO(v) ? pct2(i ? v.fc.away_advance : v.fc.home_advance, i ? v.fc.home_advance : v.fc.away_advance) : pct(i ? v.fc.away_win : v.fc.home_win)}<small>%</small>` : '');
       return `<div class="fx__row${lost ? ' is-out' : ''}">${crest(t.abbr)}<span class="fx__team">${esc(t.abbr)}${i === 0 ? ' <span class="pill">Home</span>' : ''}</span><span class="fx__val">${val}</span></div>`;
     };
-    const pb = v.fc && v.state === 'pre' ? (isKO(v) ? twoBar(v.fc.home_advance, `Chance to advance: ${v.h.short} ${pct2(v.fc.home_advance, v.fc.away_advance)}%, ${v.a.short} ${pct2(v.fc.away_advance, v.fc.home_advance)}%`, v.id + ':fx')
+    const pb = v.fc && v.state === 'pre' ? (isKO(v) ? twoBar(v.fc.home_advance, `Chance ${advTo(v)}: ${v.h.short} ${pct2(v.fc.home_advance, v.fc.away_advance)}%, ${v.a.short} ${pct2(v.fc.away_advance, v.fc.home_advance)}%`, v.id + ':fx')
       : `<div class="bar bar--thin" role="img" aria-label="${esc(v.h.short)} ${pct(v.fc.home_win)}%, draw ${pct(v.fc.draw)}%, ${esc(v.a.short)} ${pct(v.fc.away_win)}%"><i class="b-home" style="flex:${v.fc.home_win} 1 0"></i><i class="b-draw" style="flex:${v.fc.draw} 1 0"></i><i class="b-away" style="flex:${v.fc.away_win} 1 0"></i></div>`) : '';
     return `<article class="fx" style="${tv(v.home, v.away)}">
-      <div class="fx__meta"><span class="tag ${isLive(v) ? 'tag--live' : 'tag--muted'}">${isLive(v) ? '<span class="dot"></span>' : ''}${esc(statusLabel(v))}</span><span class="tag tag--muted">${scored ? 'Score' : isKO(v) ? 'To advance' : 'To win'}</span></div>
+      <div class="fx__meta"><span class="tag ${isLive(v) ? 'tag--live' : 'tag--muted'}">${isLive(v) ? '<span class="dot"></span>' : ''}${esc(statusLabel(v))}</span><span class="tag tag--muted">${scored ? 'Score' : isKO(v) ? advTo(v).replace(/^t/, 'T') : 'To win'}</span></div>
       ${row(v.h, 0)}${row(v.a, 1)}
       ${pb}
       <div class="cap">${esc(v.conference ? v.conference + ' · ' : '')}${esc(v.venue || '')}</div>
@@ -774,7 +777,7 @@
       const pick = topPick(r.p);
       const extra = r.pens ? ` <small>(${r.pens[0]}–${r.pens[1]} pens)</small>` : r.et ? ' <small>(aet)</small>' : '';
       const won = r.winner === r.home ? 0 : 1;
-      const adv = r.ko && r.adv && r.winner ? `<small class="hadv">${esc(r.winner)} through · ${r.adv[0] === r.adv[1] ? 'called 50–50, not counted' : `had ${pct2(r.adv[won], r.adv[1 - won])}%`}</small>` : '';
+      const adv = r.ko && r.adv && r.winner ? `<small class="hadv">${esc(r.winner)} ${r.round === FMT().final.name ? 'won ' + esc(FMT().final.name) : 'through'} · ${r.adv[0] === r.adv[1] ? 'called 50–50, not counted' : `had ${pct2(r.adv[won], r.adv[1 - won])}%`}</small>` : '';
       return `<tr style="${tv(r.home, r.away)}">
         <td>${esc(shortDate(r.date))}</td>
         <td style="text-align:left"><span class="hmatch">${crest(r.home)}<b>${esc(r.home)}</b><span class="hscore">${r.g[0]}–${r.g[1]}${extra}</span><b>${esc(r.away)}</b>${crest(r.away)}</span>${adv}</td>
@@ -1244,8 +1247,8 @@
         const t = q.p.home + q.p.away;
         let [h, a] = wholeShares([q.p.home, q.p.away]);
         if (h === a && Math.abs(q.p.home - q.p.away) / t >= 0.001) [h, a] = [(q.p.home / t * 100).toFixed(1), (q.p.away / t * 100).toFixed(1)];
-        body = `<div class="advance">${side(h, q.p.home / t, `${v.h.short} to advance`)}<span></span>${side(a, q.p.away / t, `${v.a.short} to advance`)}</div>
-          ${twoBar(q.p.home / t, `Market odds to advance: ${v.h.short} ${h}%, ${v.a.short} ${a}%`, v.id + ':pm')}`;
+        body = `<div class="advance">${side(h, q.p.home / t, `${v.h.short} ${advTo(v)}`)}<span></span>${side(a, q.p.away / t, `${v.a.short} ${advTo(v)}`)}</div>
+          ${twoBar(q.p.home / t, `Market odds ${advTo(v)}: ${v.h.short} ${h}%, ${v.a.short} ${a}%`, v.id + ':pm')}`;
       } else {
         const t = q.p.home + q.p.draw + q.p.away, [h, d, a] = wholeShares([q.p.home, q.p.draw, q.p.away]);
         body = `<div class="advance advance--three">${side(h, q.p.home / t, `${v.h.short} win`)}${side(d, q.p.draw / t, 'Draw', ' advance__side--mid')}${side(a, q.p.away / t, `${v.a.short} win`)}</div>
@@ -1338,8 +1341,8 @@
     }
     return `<section class="card block" aria-labelledby="fc-h" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="fc-h">Pre-match forecast</h2><span class="tag ${pre ? 'tag--muted' : 'tag--accent'} stamp">${ICON.lock} ${pre ? 'Locks at kickoff' : 'Locked at kickoff · ' + esc(fClock.format(new Date(v.date)))}</span></div>
-      <div class="advance"><div class="advance__side"><span class="advance__pct">${pct2(fc.home_advance, fc.away_advance)}%</span><span class="advance__lab">${esc(v.h.short)} to advance</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct2(fc.away_advance, fc.home_advance)}%</span><span class="advance__lab">${esc(v.a.short)} to advance</span></div></div>
-      ${twoBar(fc.home_advance, `Chance to advance: ${v.h.short} ${pct2(fc.home_advance, fc.away_advance)}%, ${v.a.short} ${pct2(fc.away_advance, fc.home_advance)}%`, v.id + ':pre')}
+      <div class="advance"><div class="advance__side"><span class="advance__pct">${pct2(fc.home_advance, fc.away_advance)}%</span><span class="advance__lab">${esc(v.h.short)} ${esc(advTo(v))}</span></div><span></span><div class="advance__side"><span class="advance__pct">${pct2(fc.away_advance, fc.home_advance)}%</span><span class="advance__lab">${esc(v.a.short)} ${esc(advTo(v))}</span></div></div>
+      ${twoBar(fc.home_advance, `Chance ${advTo(v)}: ${v.h.short} ${pct2(fc.home_advance, fc.away_advance)}%, ${v.a.short} ${pct2(fc.away_advance, fc.home_advance)}%`, v.id + ':pre')}
       <div><p class="cap" style="margin-bottom:8px">After 90 minutes${fc.extra_time ? ', before extra time and penalties' : ', before penalties'}</p>${wdlBar(fc.home_win, fc.draw, fc.away_win, v.home, v.away)}</div>
       <dl class="kv" style="margin:0">
         <div><dt>Expected goals</dt><dd>${fc.home_xg.toFixed(2)} – ${fc.away_xg.toFixed(2)}</dd></div>
@@ -1418,7 +1421,7 @@
         ${r.nums.map((n, c) => `<span class="why__n"><span class="sr">${esc(said[c])} </span>${n}</span>`).join('')}
         ${r.text ? `<small class="why__text">${r.text}</small>` : ''}
       </li>`;
-    const what = (ser ? 'chance to win the series' : ko ? 'chance to advance' : 'result after 90 minutes');
+    const what = (ser ? 'chance to win the series' : ko ? `chance ${advTo(v)}` : 'result after 90 minutes');
     const cap = v.state === 'pre' ? what[0].toUpperCase() + what.slice(1) : `Pre-match ${what}`;
     return `<section class="card block why" aria-labelledby="why-h" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="why-h">How the forecast adds up</h2><span class="cap">${cap}, in percentage points${evenStart ? ' from an even <span class="nowrap">50–50</span>' : ''}</span></div>
