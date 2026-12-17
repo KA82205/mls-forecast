@@ -718,7 +718,7 @@ footer.foot { margin-top: 80px; border-top: 1px solid var(--line); padding: 28px
 .tie__score { font: 400 21px/1 var(--display); text-align: center; white-space: nowrap; }
 .tie__score small { font: 600 10px var(--body); color: var(--muted); }
 
-.champ { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding: 18px; border-radius: var(--r-sm); background: var(--deep); border: 1px solid var(--line); border-left: 4px solid var(--t, var(--mustard)); }
+.champ { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding: 18px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--t, var(--mustard)) 12%, var(--deep)); border: 1px solid color-mix(in srgb, var(--t, var(--mustard)) 50%, var(--line)); }
 .champ__name { display: block; font: 400 40px/1 var(--display); text-transform: uppercase; margin: 6px 0 4px; }
 
 @media (max-width: 960px) {
