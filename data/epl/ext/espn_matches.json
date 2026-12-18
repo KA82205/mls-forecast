@@ -37,6 +37,44 @@
   },
   "lineups": {}
  },
+ "401878733": {
+  "final": false,
+  "leaders": {
+   "306": [
+    {
+     "assists": 3,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 14,
+     "name": "Oliver McBurnie"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 7,
+     "matches": 14,
+     "name": "Oliver McBurnie"
+    }
+   ],
+   "364": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 14,
+     "name": "Alexander Isak"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 15,
+     "name": "Florian Wirtz"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401878734": {
   "final": false,
   "leaders": {
