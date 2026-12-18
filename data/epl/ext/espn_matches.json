@@ -37,6 +37,44 @@
   },
   "lineups": {}
  },
+ "401878732": {
+  "final": false,
+  "leaders": {
+   "361": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 15,
+     "name": "Harvey Barnes"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 14,
+     "name": "Jacob Murphy"
+    }
+   ],
+   "382": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 13,
+     "matches": 15,
+     "name": "Erling Haaland"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 15,
+     "name": "Josko Gvardiol"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401878733": {
   "final": false,
   "leaders": {
