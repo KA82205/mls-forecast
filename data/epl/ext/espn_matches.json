@@ -1,4 +1,118 @@
 {
+ "401878731": {
+  "final": false,
+  "leaders": {
+   "349": [
+    {
+     "assists": 5,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 15,
+     "name": "Evanilson"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 6,
+     "matches": 15,
+     "name": "Evanilson"
+    }
+   ],
+   "367": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 3,
+     "matches": 10,
+     "name": "James Maddison"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 14,
+     "name": "Andy Robertson"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401878734": {
+  "final": false,
+  "leaders": {
+   "331": [
+    {
+     "assists": 4,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 15,
+     "name": "Pascal Gross"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 5,
+     "matches": 15,
+     "name": "Pascal Gross"
+    }
+   ],
+   "370": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 4,
+     "matches": 13,
+     "name": "Rodrigo Muniz"
+    },
+    {
+     "assists": 1,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 15,
+     "name": "Sander Berge"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401878737": {
+  "final": false,
+  "leaders": {
+   "357": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 15,
+     "name": "Dominic Calvert-Lewin"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 15,
+     "name": "Tarik Muharemovic"
+    }
+   ],
+   "362": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 9,
+     "matches": 14,
+     "name": "Nicolas Jackson"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 15,
+     "name": "John McGinn"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401878738": {
   "final": false,
   "leaders": {
@@ -2878,6 +2992,82 @@
     "team": "359"
    }
   }
+ },
+ "401879196": {
+  "final": false,
+  "leaders": {
+   "337": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 15,
+     "name": "Keane Lewis-Potter"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 14,
+     "name": "Jaidon Anthony"
+    }
+   ],
+   "373": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 3,
+     "matches": 15,
+     "name": "Leif Davis"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 15,
+     "name": "Julio Enciso"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879197": {
+  "final": false,
+  "leaders": {
+   "366": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 3,
+     "matches": 13,
+     "name": "Wilson Isidor"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 14,
+     "name": "Trai Hume"
+    }
+   ],
+   "368": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 15,
+     "name": "Thierno Barry"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 7,
+     "matches": 15,
+     "name": "Thierno Barry"
+    }
+   ]
+  },
+  "lineups": {}
  },
  "401879198": {
   "final": false,
