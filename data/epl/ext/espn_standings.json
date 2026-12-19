@@ -54,15 +54,28 @@
  {
   "deduction": 0,
   "draws": 7,
-  "ga": 13,
-  "gf": 28,
+  "ga": 17,
+  "gf": 29,
   "id": "337",
-  "losses": 2,
+  "losses": 3,
   "note": "Europa League",
-  "played": 15,
+  "played": 16,
   "points": 25,
   "rank": 5,
   "wins": 6
+ },
+ {
+  "deduction": 0,
+  "draws": 4,
+  "ga": 21,
+  "gf": 25,
+  "id": "361",
+  "losses": 5,
+  "note": null,
+  "played": 16,
+  "points": 25,
+  "rank": 6,
+  "wins": 7
  },
  {
   "deduction": 0,
@@ -74,7 +87,7 @@
   "note": null,
   "played": 15,
   "points": 24,
-  "rank": 6,
+  "rank": 7,
   "wins": 6
  },
  {
@@ -87,7 +100,7 @@
   "note": null,
   "played": 15,
   "points": 24,
-  "rank": 7,
+  "rank": 8,
   "wins": 6
  },
  {
@@ -100,7 +113,7 @@
   "note": null,
   "played": 15,
   "points": 23,
-  "rank": 8,
+  "rank": 9,
   "wins": 7
  },
  {
@@ -113,21 +126,8 @@
   "note": null,
   "played": 15,
   "points": 22,
-  "rank": 9,
-  "wins": 5
- },
- {
-  "deduction": 0,
-  "draws": 4,
-  "ga": 20,
-  "gf": 21,
-  "id": "361",
-  "losses": 5,
-  "note": null,
-  "played": 15,
-  "points": 22,
   "rank": 10,
-  "wins": 6
+  "wins": 5
  },
  {
   "deduction": 0,

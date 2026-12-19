@@ -1,0 +1,30 @@
+{
+ "401879203": {
+  "adv": null,
+  "away": "NEW",
+  "date": "2026-12-19",
+  "et": false,
+  "home": "BRE",
+  "id": "401879203",
+  "knockout": false,
+  "made": "2026-12-16T17:41+00:00",
+  "p": [
+   0.5084,
+   0.244,
+   0.2477
+  ],
+  "pens": null,
+  "res": "A",
+  "round": "Premier League",
+  "score": [
+   1,
+   4
+  ],
+  "season": "2026\u201327",
+  "winner": "NEW",
+  "xg": [
+   1.85,
+   1.24
+  ]
+ }
+}
