@@ -358,25 +358,25 @@
       "starter": true
      },
      {
+      "id": "236912",
+      "n": "38",
+      "name": "Gustavo Hamer",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "CM-L",
+      "short": "G. Hamer",
+      "starter": true
+     },
+     {
       "id": "256015",
       "n": "29",
       "name": "Victor Torp",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "CM-L",
-      "short": "V. Torp",
-      "starter": true
-     },
-     {
-      "id": "387659",
-      "n": "8",
-      "name": "Caleb Yirenkyi",
-      "off": false,
-      "on": false,
       "place": 7,
       "pos": "CM-R",
-      "short": "C. Yirenkyi",
+      "short": "V. Torp",
       "starter": true
      },
      {
@@ -413,25 +413,25 @@
       "starter": true
      },
      {
-      "id": "236912",
-      "n": "38",
-      "name": "Gustavo Hamer",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "CF-L",
-      "short": "G. Hamer",
-      "starter": true
-     },
-     {
       "id": "286967",
       "n": "5",
       "name": "Jack Rudoni",
       "off": false,
       "on": false,
+      "place": 11,
+      "pos": "CF-L",
+      "short": "J. Rudoni",
+      "starter": true
+     },
+     {
+      "id": "387659",
+      "n": "8",
+      "name": "Caleb Yirenkyi",
+      "off": false,
+      "on": false,
       "place": 10,
       "pos": "CF-R",
-      "short": "J. Rudoni",
+      "short": "C. Yirenkyi",
       "starter": true
      },
      {
