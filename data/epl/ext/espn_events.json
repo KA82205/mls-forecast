@@ -428,7 +428,7 @@
   },
   "20261219": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401878740",
     "401879199",
@@ -439,7 +439,7 @@
   },
   "20261220": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401878738",
     "401878739",
@@ -449,14 +449,14 @@
   },
   "20261221": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401879202"
    ]
   },
   "20261226": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,7 +549,7 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-19T16:58+00:00",
+   "fetched": "2026-12-19T17:08+00:00",
    "ids": [
     "401879170"
    ]
@@ -3369,6 +3369,24 @@
      "player": "A. Silva",
      "player_id": "346588",
      "sec": 2700.0,
+     "shootout": false,
+     "team": "349"
+    },
+    {
+     "kind": "goal",
+     "min": "89'",
+     "player": "T. Sakamoto",
+     "player_id": "302002",
+     "sec": 5311.0,
+     "shootout": false,
+     "team": "388"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+1'",
+     "player": "L. Cook",
+     "player_id": "223452",
+     "sec": 5400.0,
      "shootout": false,
      "team": "349"
     }
@@ -9281,14 +9299,14 @@
   "401879199": {
    "away": {
     "abbr": "HUL",
-    "advance": null,
+    "advance": false,
     "id": "306",
     "pens": null,
     "score": 1,
     "winner": false
    },
    "city": "Manchester",
-   "clock": "90'+5'",
+   "clock": "90'+7'",
    "conference": "",
    "date": "2026-12-19T15:00Z",
    "details": [
@@ -9354,22 +9372,31 @@
      "sec": 4560.0,
      "shootout": false,
      "team": "382"
+    },
+    {
+     "kind": "goal",
+     "min": "86'",
+     "player": "I. Ansah",
+     "player_id": "366363",
+     "sec": 5139.0,
+     "shootout": false,
+     "team": "306"
     }
    ],
    "home": {
     "abbr": "MNC",
-    "advance": null,
+    "advance": true,
     "id": "382",
     "pens": null,
     "score": 2,
-    "winner": false
+    "winner": true
    },
    "id": "401879199",
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Etihad Stadium"
   },
   "401879200": {
@@ -9405,14 +9432,14 @@
   "401879201": {
    "away": {
     "abbr": "FUL",
-    "advance": null,
+    "advance": false,
     "id": "370",
     "pens": null,
     "score": 0,
     "winner": false
    },
    "city": "Leeds",
-   "clock": "90'+5'",
+   "clock": "90'+8'",
    "conference": "",
    "date": "2026-12-19T15:00Z",
    "details": [
@@ -9509,18 +9536,18 @@
    ],
    "home": {
     "abbr": "LEE",
-    "advance": null,
+    "advance": true,
     "id": "357",
     "pens": null,
     "score": 3,
-    "winner": false
+    "winner": true
    },
    "id": "401879201",
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Elland Road"
   },
   "401879202": {

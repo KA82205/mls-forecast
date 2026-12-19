@@ -27,6 +27,62 @@
    0.97
   ]
  },
+ "401879199": {
+  "adv": null,
+  "away": "HUL",
+  "date": "2026-12-19",
+  "et": false,
+  "home": "MNC",
+  "id": "401879199",
+  "knockout": false,
+  "made": "2026-12-19T14:35+00:00",
+  "p": [
+   0.6843,
+   0.1975,
+   0.1182
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   2,
+   1
+  ],
+  "season": "2026\u201327",
+  "winner": "MNC",
+  "xg": [
+   2.22,
+   0.82
+  ]
+ },
+ "401879201": {
+  "adv": null,
+  "away": "FUL",
+  "date": "2026-12-19",
+  "et": false,
+  "home": "LEE",
+  "id": "401879201",
+  "knockout": false,
+  "made": "2026-12-19T14:35+00:00",
+  "p": [
+   0.4539,
+   0.2897,
+   0.2564
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   3,
+   0
+  ],
+  "season": "2026\u201327",
+  "winner": "LEE",
+  "xg": [
+   1.4,
+   0.99
+  ]
+ },
  "401879203": {
   "adv": null,
   "away": "NEW",
