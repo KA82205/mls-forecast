@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-19T03:46+00:00",
+   "fetched": "2026-12-19T03:57+00:00",
    "ids": [
     "401938809"
    ]
@@ -1884,7 +1884,7 @@
     "winner": false
    },
    "city": "Vancouver",
-   "clock": "65'",
+   "clock": "76'",
    "conference": "",
    "date": "2026-12-19T02:00Z",
    "details": [
@@ -1905,6 +1905,15 @@
      "sec": 3719.0,
      "shootout": false,
      "team": "9727"
+    },
+    {
+     "kind": "yellow",
+     "min": "71'",
+     "player": "B. Raines",
+     "player_id": "329364",
+     "sec": 4203.0,
+     "shootout": false,
+     "team": "189"
     }
    ],
    "home": {
