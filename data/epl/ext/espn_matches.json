@@ -3338,38 +3338,8 @@
  "401879203": {
   "final": false,
   "leaders": {
-   "337": [
-    {
-     "assists": 1,
-     "cat": "goalsLeaders",
-     "goals": 5,
-     "matches": 15,
-     "name": "Keane Lewis-Potter"
-    },
-    {
-     "assists": 4,
-     "cat": "assistsLeaders",
-     "goals": 2,
-     "matches": 14,
-     "name": "Jaidon Anthony"
-    }
-   ],
-   "361": [
-    {
-     "assists": 2,
-     "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 15,
-     "name": "Harvey Barnes"
-    },
-    {
-     "assists": 3,
-     "cat": "assistsLeaders",
-     "goals": 1,
-     "matches": 14,
-     "name": "Jacob Murphy"
-    }
-   ]
+   "337": [],
+   "361": []
   },
   "lineups": {
    "away": {
@@ -3393,19 +3363,8 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "D. Burn",
-      "starter": true
-     },
-     {
-      "id": "106139",
-      "n": "3",
-      "name": "Lewis Hall",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "D",
-      "short": "L. Hall",
       "starter": true
      },
      {
@@ -3415,8 +3374,19 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "M. Thiaw",
+      "starter": true
+     },
+     {
+      "id": "106139",
+      "n": "3",
+      "name": "Lewis Hall",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LB",
+      "short": "L. Hall",
       "starter": true
      },
      {
@@ -3426,7 +3396,7 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "D",
+      "pos": "RB",
       "short": "L. Miley",
       "starter": true
      },
@@ -3437,19 +3407,8 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "Joelinton",
-      "starter": true
-     },
-     {
-      "id": "323986",
-      "n": "6",
-      "name": "Nico González",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "N. González",
       "starter": true
      },
      {
@@ -3459,30 +3418,19 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "LM",
       "short": "J. Ramsey",
       "starter": true
      },
      {
-      "id": "243386",
-      "n": "11",
-      "name": "Harvey Barnes",
+      "id": "323986",
+      "n": "6",
+      "name": "Nico González",
       "off": false,
       "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "H. Barnes",
-      "starter": true
-     },
-     {
-      "id": "172836",
-      "n": "23",
-      "name": "Jacob Murphy",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "J. Murphy",
+      "place": 8,
+      "pos": "RM",
+      "short": "N. González",
       "starter": true
      },
      {
@@ -3494,6 +3442,28 @@
       "place": 9,
       "pos": "F",
       "short": "M. Fernandez-Pardo",
+      "starter": true
+     },
+     {
+      "id": "243386",
+      "n": "11",
+      "name": "Harvey Barnes",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "H. Barnes",
+      "starter": true
+     },
+     {
+      "id": "172836",
+      "n": "23",
+      "name": "Jacob Murphy",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "J. Murphy",
       "starter": true
      },
      {
@@ -3619,19 +3589,8 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "S. van den Berg",
-      "starter": true
-     },
-     {
-      "id": "284490",
-      "n": "23",
-      "name": "Keane Lewis-Potter",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "D",
-      "short": "K. Lewis-Potter",
       "starter": true
      },
      {
@@ -3641,8 +3600,19 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "K. Ajer",
+      "starter": true
+     },
+     {
+      "id": "284490",
+      "n": "23",
+      "name": "Keane Lewis-Potter",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LB",
+      "short": "K. Lewis-Potter",
       "starter": true
      },
      {
@@ -3652,52 +3622,8 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "D",
+      "pos": "RB",
       "short": "M. Kayode",
-      "starter": true
-     },
-     {
-      "id": "228547",
-      "n": "18",
-      "name": "Mamadou Sangare",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "M. Sangare",
-      "starter": true
-     },
-     {
-      "id": "315530",
-      "n": "11",
-      "name": "Dango Ouattara",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "D. Ouattara",
-      "starter": true
-     },
-     {
-      "id": "225564",
-      "n": "27",
-      "name": "Vitaly Janelt",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "M",
-      "short": "V. Janelt",
-      "starter": true
-     },
-     {
-      "id": "307657",
-      "n": "19",
-      "name": "Jaidon Anthony",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "J. Anthony",
       "starter": true
      },
      {
@@ -3707,8 +3633,30 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "M. Damsgaard",
+      "starter": true
+     },
+     {
+      "id": "225564",
+      "n": "27",
+      "name": "Vitaly Janelt",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "V. Janelt",
+      "starter": true
+     },
+     {
+      "id": "228547",
+      "n": "18",
+      "name": "Mamadou Sangare",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "RM",
+      "short": "M. Sangare",
       "starter": true
      },
      {
@@ -3720,6 +3668,28 @@
       "place": 9,
       "pos": "F",
       "short": "I. Thiago",
+      "starter": true
+     },
+     {
+      "id": "307657",
+      "n": "19",
+      "name": "Jaidon Anthony",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "J. Anthony",
+      "starter": true
+     },
+     {
+      "id": "315530",
+      "n": "11",
+      "name": "Dango Ouattara",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "D. Ouattara",
       "starter": true
      },
      {
