@@ -428,7 +428,7 @@
   },
   "20261219": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401878740",
     "401879199",
@@ -439,7 +439,7 @@
   },
   "20261220": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401878738",
     "401878739",
@@ -449,14 +449,14 @@
   },
   "20261221": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401879202"
    ]
   },
   "20261226": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,7 +549,7 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-19T16:47+00:00",
+   "fetched": "2026-12-19T16:58+00:00",
    "ids": [
     "401879170"
    ]
@@ -3350,7 +3350,7 @@
     "winner": false
    },
    "city": "Bournemouth",
-   "clock": "90'",
+   "clock": "90'+6'",
    "conference": "",
    "date": "2026-12-19T15:00Z",
    "details": [
@@ -3371,15 +3371,6 @@
      "sec": 2700.0,
      "shootout": false,
      "team": "349"
-    },
-    {
-     "kind": "goal",
-     "min": "89'",
-     "player": "T. Sakamoto",
-     "player_id": "302002",
-     "sec": 5310.0,
-     "shootout": false,
-     "team": "388"
     }
    ],
    "home": {
@@ -3394,8 +3385,8 @@
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Vitality Stadium"
   },
   "401878741": {
@@ -9293,11 +9284,11 @@
     "advance": null,
     "id": "306",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "Manchester",
-   "clock": "84'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2026-12-19T15:00Z",
    "details": [
@@ -9421,7 +9412,7 @@
     "winner": false
    },
    "city": "Leeds",
-   "clock": "84'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2026-12-19T15:00Z",
    "details": [
@@ -9487,6 +9478,33 @@
      "sec": 4630.0,
      "shootout": false,
      "team": "357"
+    },
+    {
+     "kind": "goal",
+     "min": "86'",
+     "player": "D. James",
+     "player_id": "203072",
+     "sec": 5146.0,
+     "shootout": false,
+     "team": "357"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'",
+     "player": "S. Longstaff",
+     "player_id": "251658",
+     "sec": 5355.0,
+     "shootout": false,
+     "team": "357"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+2'",
+     "player": "D. Calvert-Lewin",
+     "player_id": "197717",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "357"
     }
    ],
    "home": {
@@ -9494,7 +9512,7 @@
     "advance": null,
     "id": "357",
     "pens": null,
-    "score": 1,
+    "score": 3,
     "winner": false
    },
    "id": "401879201",

@@ -1,4 +1,32 @@
 {
+ "401878740": {
+  "adv": null,
+  "away": "COV",
+  "date": "2026-12-19",
+  "et": false,
+  "home": "BOU",
+  "id": "401878740",
+  "knockout": false,
+  "made": "2026-12-19T14:35+00:00",
+  "p": [
+   0.6648,
+   0.1974,
+   0.1378
+  ],
+  "pens": null,
+  "res": "D",
+  "round": "Premier League",
+  "score": [
+   1,
+   1
+  ],
+  "season": "2026\u201327",
+  "winner": null,
+  "xg": [
+   2.29,
+   0.97
+  ]
+ },
  "401879203": {
   "adv": null,
   "away": "NEW",
