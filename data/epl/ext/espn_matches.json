@@ -4146,38 +4146,8 @@
  "401879200": {
   "final": false,
   "leaders": {
-   "364": [
-    {
-     "assists": 0,
-     "cat": "goalsLeaders",
-     "goals": 7,
-     "matches": 14,
-     "name": "Alexander Isak"
-    },
-    {
-     "assists": 5,
-     "cat": "assistsLeaders",
-     "goals": 3,
-     "matches": 15,
-     "name": "Florian Wirtz"
-    }
-   ],
-   "367": [
-    {
-     "assists": 0,
-     "cat": "goalsLeaders",
-     "goals": 3,
-     "matches": 10,
-     "name": "James Maddison"
-    },
-    {
-     "assists": 4,
-     "cat": "assistsLeaders",
-     "goals": 0,
-     "matches": 14,
-     "name": "Andy Robertson"
-    }
-   ]
+   "364": [],
+   "367": []
   },
   "lineups": {
    "away": {
@@ -4509,25 +4479,25 @@
       "starter": true
      },
      {
-      "id": "328238",
-      "n": "29",
-      "name": "Bradley Barcola",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "AM-L",
-      "short": "B. Barcola",
-      "starter": true
-     },
-     {
       "id": "249524",
       "n": "18",
       "name": "Cody Gakpo",
       "off": false,
       "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "C. Gakpo",
+      "starter": true
+     },
+     {
+      "id": "328238",
+      "n": "29",
+      "name": "Bradley Barcola",
+      "off": false,
+      "on": false,
       "place": 7,
       "pos": "AM-R",
-      "short": "C. Gakpo",
+      "short": "B. Barcola",
       "starter": true
      },
      {
