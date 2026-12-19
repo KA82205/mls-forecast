@@ -1019,8 +1019,8 @@
    ]
   },
   "20261218": {
-   "complete": false,
-   "fetched": "2026-12-19T04:18+00:00",
+   "complete": true,
+   "fetched": "2026-12-19T04:28+00:00",
    "ids": [
     "401938809"
    ]
@@ -1922,14 +1922,14 @@
     "id": "9727",
     "pens": null,
     "score": 1,
-    "winner": false
+    "winner": true
    },
    "id": "401938809",
    "period": 2,
    "round": "Final",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "BC Place"
   },
   "401938810": {
