@@ -151,6 +151,44 @@
   },
   "lineups": {}
  },
+ "401878735": {
+  "final": false,
+  "leaders": {
+   "359": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 15,
+     "name": "Martin Ødegaard"
+    },
+    {
+     "assists": 6,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 14,
+     "name": "Declan Rice"
+    }
+   ],
+   "384": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 7,
+     "name": "Jean-Philippe Mateta"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 15,
+     "name": "Daichi Kamada"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401878736": {
   "final": false,
   "leaders": {
@@ -4190,7 +4228,7 @@
       "id": "104943",
       "n": "3",
       "name": "Andy Robertson",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 3,
       "pos": "LB",
@@ -4256,7 +4294,7 @@
       "id": "325042",
       "n": "11",
       "name": "Mathys Tel",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 11,
       "pos": "AM-L",
@@ -4290,7 +4328,7 @@
       "n": "22",
       "name": "Omar Marmoush",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "O. Marmoush",
@@ -4367,7 +4405,7 @@
       "n": "13",
       "name": "Destiny Udogie",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "D. Udogie",
@@ -4427,7 +4465,7 @@
       "id": "257206",
       "n": "8",
       "name": "Dominik Szoboszlai",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 2,
       "pos": "RB",
@@ -4471,7 +4509,7 @@
       "id": "235662",
       "n": "9",
       "name": "Alexander Isak",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 9,
       "pos": "F",
@@ -4505,7 +4543,7 @@
       "n": "23",
       "name": "Víctor Muñoz",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "V. Muñoz",
@@ -4538,7 +4576,7 @@
       "n": "30",
       "name": "Jeremie Frimpong",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "J. Frimpong",
