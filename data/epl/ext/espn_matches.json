@@ -3530,6 +3530,44 @@
    }
   }
  },
+ "401879195": {
+  "final": false,
+  "leaders": {
+   "360": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 15,
+     "name": "Bryan Mbeumo"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 5,
+     "matches": 14,
+     "name": "Bruno Fernandes"
+    }
+   ],
+   "393": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 4,
+     "matches": 13,
+     "name": "Liam Delap"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 14,
+     "name": "Morgan Gibbs-White"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401879196": {
   "final": false,
   "leaders": {
@@ -4245,7 +4283,7 @@
       "id": "301525",
       "n": "9",
       "name": "Rodrigo Muniz",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 9,
       "pos": "F",
@@ -4256,7 +4294,7 @@
       "id": "175063",
       "n": "17",
       "name": "Alex Iwobi",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 11,
       "pos": "CF-L",
@@ -4279,7 +4317,7 @@
       "n": "5",
       "name": "Joachim Andersen",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "J. Andersen",
@@ -4356,7 +4394,7 @@
       "n": "20",
       "name": "Manuel Ángel",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "M. Ángel",
@@ -4416,7 +4454,7 @@
       "id": "250166",
       "n": "3",
       "name": "Gabriel Gudmundsson",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 3,
       "pos": "LB",
@@ -4427,7 +4465,7 @@
       "id": "231863",
       "n": "24",
       "name": "James Justin",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 2,
       "pos": "RB",
@@ -4449,7 +4487,7 @@
       "id": "253173",
       "n": "22",
       "name": "Ao Tanaka",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 4,
       "pos": "LM",
@@ -4516,7 +4554,7 @@
       "n": "18",
       "name": "Anton Stach",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "A. Stach",
@@ -4560,7 +4598,7 @@
       "n": "7",
       "name": "Daniel James",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "D. James",
@@ -4593,7 +4631,7 @@
       "n": "26",
       "name": "Melvin Bard",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "M. Bard",
