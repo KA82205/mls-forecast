@@ -463,38 +463,8 @@
  "401938809": {
   "final": false,
   "leaders": {
-   "189": [
-    {
-     "assists": 14,
-     "cat": "goalsLeaders",
-     "goals": 15,
-     "matches": 39,
-     "name": "Carles Gil"
-    },
-    {
-     "assists": 14,
-     "cat": "assistsLeaders",
-     "goals": 15,
-     "matches": 39,
-     "name": "Carles Gil"
-    }
-   ],
-   "9727": [
-    {
-     "assists": 2,
-     "cat": "goalsLeaders",
-     "goals": 23,
-     "matches": 34,
-     "name": "Brian White"
-    },
-    {
-     "assists": 10,
-     "cat": "assistsLeaders",
-     "goals": 3,
-     "matches": 36,
-     "name": "Édier Ocampo"
-    }
-   ]
+   "189": [],
+   "9727": []
   },
   "lineups": {
    "away": {
@@ -523,14 +493,14 @@
       "starter": true
      },
      {
-      "id": "360133",
-      "n": "22",
-      "name": "Ethan Kohler",
+      "id": "318374",
+      "n": "66",
+      "name": "Joshua Wynder",
       "off": false,
       "on": false,
       "place": 5,
       "pos": "CD-R",
-      "short": "E. Kohler",
+      "short": "J. Wynder",
       "starter": true
      },
      {
@@ -545,14 +515,14 @@
       "starter": true
      },
      {
-      "id": "318374",
-      "n": "66",
-      "name": "Joshua Wynder",
+      "id": "360133",
+      "n": "22",
+      "name": "Ethan Kohler",
       "off": false,
       "on": false,
       "place": 2,
       "pos": "RB",
-      "short": "J. Wynder",
+      "short": "E. Kohler",
       "starter": true
      },
      {

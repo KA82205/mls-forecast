@@ -1020,7 +1020,7 @@
   },
   "20261218": {
    "complete": false,
-   "fetched": "2026-12-19T02:10+00:00",
+   "fetched": "2026-12-19T02:21+00:00",
    "ids": [
     "401938809"
    ]
@@ -1880,11 +1880,11 @@
     "advance": null,
     "id": "189",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Vancouver",
-   "clock": "0'",
+   "clock": "4'",
    "conference": "",
    "date": "2026-12-19T02:00Z",
    "details": [],
@@ -1893,15 +1893,15 @@
     "advance": null,
     "id": "9727",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401938809",
-   "period": null,
+   "period": 1,
    "round": "Final",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "BC Place"
   },
   "401938810": {
