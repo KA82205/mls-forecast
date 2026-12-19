@@ -1425,6 +1425,7 @@
     const cap = v.state === 'pre' ? what[0].toUpperCase() + what.slice(1) : `Pre-match ${what}`;
     return `<section class="card block why" aria-labelledby="why-h" style="${tv(v.home, v.away)}">
       <div class="block__head"><h2 class="h3" id="why-h">How the forecast adds up</h2><span class="cap">${cap}, in percentage points${evenStart ? ' from an even <span class="nowrap">50–50</span>' : ''}</span></div>
+      <p class="cap why__note">Read down each column. ${evenStart ? 'Start from an even 50–50' : 'Start from two average sides'}, then each row adds or takes away percentage points (+${num(Math.max(...cols[0].out.map(Math.abs), 1))} is ${num(Math.max(...cols[0].out.map(Math.abs), 1))} points more likely) until you reach the forecast at the bottom.</p>
       <div class="why__grid${fine ? ' is-fine' : ''}" style="--cols:${heads.length}">
         <div class="why__row why__row--head" aria-hidden="true">
           <span class="why__label"></span>
