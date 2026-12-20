@@ -428,7 +428,7 @@
   },
   "20261219": {
    "complete": true,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401878740",
     "401879199",
@@ -439,7 +439,7 @@
   },
   "20261220": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401878738",
     "401878739",
@@ -449,14 +449,14 @@
   },
   "20261221": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401879202"
    ]
   },
   "20261226": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,7 +549,7 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-20T15:52+00:00",
+   "fetched": "2026-12-20T16:03+00:00",
    "ids": [
     "401879170"
    ]
@@ -3290,7 +3290,7 @@
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "90'+2'",
+   "clock": "90'+7'",
    "conference": "",
    "date": "2026-12-20T14:00Z",
    "details": [
@@ -3365,6 +3365,15 @@
      "sec": 4137.0,
      "shootout": false,
      "team": "384"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+5'",
+     "player": "K. Danso",
+     "player_id": "250543",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "366"
     }
    ],
    "home": {
@@ -3372,28 +3381,28 @@
     "advance": null,
     "id": "366",
     "pens": null,
-    "score": 1,
+    "score": 2,
     "winner": false
    },
    "id": "401878738",
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Stadium of Light"
   },
   "401878739": {
    "away": {
     "abbr": "IPS",
-    "advance": null,
+    "advance": false,
     "id": "373",
     "pens": null,
     "score": 0,
     "winner": false
    },
    "city": "Falmer",
-   "clock": "90'+3'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2026-12-20T14:00Z",
    "details": [
@@ -3456,25 +3465,25 @@
      "min": "86'",
      "player": "C. Walton",
      "player_id": "168746",
-     "sec": 5135.0,
+     "sec": 5136.0,
      "shootout": false,
      "team": "373"
     }
    ],
    "home": {
     "abbr": "BHA",
-    "advance": null,
+    "advance": true,
     "id": "331",
     "pens": null,
     "score": 4,
-    "winner": false
+    "winner": true
    },
    "id": "401878739",
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "American Express Stadium"
   },
   "401878740": {
@@ -9406,14 +9415,14 @@
   "401879198": {
    "away": {
     "abbr": "EVE",
-    "advance": null,
+    "advance": false,
     "id": "368",
     "pens": null,
     "score": 1,
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "88'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2026-12-20T14:00Z",
    "details": [
@@ -9479,22 +9488,31 @@
      "sec": 4467.0,
      "shootout": false,
      "team": "368"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+2'",
+     "player": "C. Hudson-Odoi",
+     "player_id": "261419",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "393"
     }
    ],
    "home": {
     "abbr": "NFO",
-    "advance": null,
+    "advance": true,
     "id": "393",
     "pens": null,
     "score": 2,
-    "winner": false
+    "winner": true
    },
    "id": "401879198",
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "The City Ground"
   },
   "401879199": {
