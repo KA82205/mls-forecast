@@ -222,5 +222,33 @@
    1.85,
    1.24
   ]
+ },
+ "401879204": {
+  "adv": null,
+  "away": "MAN",
+  "date": "2026-12-20",
+  "et": false,
+  "home": "ARS",
+  "id": "401879204",
+  "knockout": false,
+  "made": "2026-12-20T16:03+00:00",
+  "p": [
+   0.6779,
+   0.1962,
+   0.126
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   3,
+   2
+  ],
+  "season": "2026\u201327",
+  "winner": "ARS",
+  "xg": [
+   2.26,
+   0.89
+  ]
  }
 }

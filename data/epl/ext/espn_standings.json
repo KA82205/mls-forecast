@@ -2,15 +2,15 @@
  {
   "deduction": 0,
   "draws": 4,
-  "ga": 12,
-  "gf": 25,
+  "ga": 14,
+  "gf": 28,
   "id": "359",
   "losses": 1,
   "note": "Champions League",
-  "played": 15,
-  "points": 34,
+  "played": 16,
+  "points": 37,
   "rank": 1,
-  "wins": 10
+  "wins": 11
  },
  {
   "deduction": 0,
@@ -249,12 +249,12 @@
  {
   "deduction": 0,
   "draws": 5,
-  "ga": 32,
-  "gf": 19,
+  "ga": 35,
+  "gf": 21,
   "id": "360",
-  "losses": 8,
+  "losses": 9,
   "note": "Relegation",
-  "played": 15,
+  "played": 16,
   "points": 11,
   "rank": 20,
   "wins": 2
