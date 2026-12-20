@@ -7,14 +7,14 @@
      "assists": 5,
      "cat": "goalsLeaders",
      "goals": 6,
-     "matches": 15,
+     "matches": 16,
      "name": "Evanilson"
     },
     {
      "assists": 5,
      "cat": "assistsLeaders",
      "goals": 6,
-     "matches": 15,
+     "matches": 16,
      "name": "Evanilson"
     }
    ],
@@ -22,16 +22,16 @@
     {
      "assists": 0,
      "cat": "goalsLeaders",
-     "goals": 3,
-     "matches": 10,
+     "goals": 4,
+     "matches": 11,
      "name": "James Maddison"
     },
     {
      "assists": 4,
      "cat": "assistsLeaders",
-     "goals": 0,
-     "matches": 14,
-     "name": "Andy Robertson"
+     "goals": 1,
+     "matches": 15,
+     "name": "Mohammed Kudus"
     }
    ]
   },
@@ -42,17 +42,17 @@
   "leaders": {
    "361": [
     {
-     "assists": 2,
+     "assists": 3,
      "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 15,
+     "goals": 8,
+     "matches": 16,
      "name": "Harvey Barnes"
     },
     {
-     "assists": 3,
+     "assists": 4,
      "cat": "assistsLeaders",
      "goals": 1,
-     "matches": 14,
+     "matches": 15,
      "name": "Jacob Murphy"
     }
    ],
@@ -60,15 +60,15 @@
     {
      "assists": 0,
      "cat": "goalsLeaders",
-     "goals": 13,
-     "matches": 15,
+     "goals": 15,
+     "matches": 16,
      "name": "Erling Haaland"
     },
     {
-     "assists": 4,
+     "assists": 5,
      "cat": "assistsLeaders",
      "goals": 1,
-     "matches": 15,
+     "matches": 16,
      "name": "Josko Gvardiol"
     }
    ]
@@ -89,9 +89,9 @@
     {
      "assists": 3,
      "cat": "assistsLeaders",
-     "goals": 7,
-     "matches": 14,
-     "name": "Oliver McBurnie"
+     "goals": 4,
+     "matches": 15,
+     "name": "Mohamed Belloumi"
     }
    ],
    "364": [
@@ -99,14 +99,14 @@
      "assists": 0,
      "cat": "goalsLeaders",
      "goals": 7,
-     "matches": 14,
+     "matches": 15,
      "name": "Alexander Isak"
     },
     {
-     "assists": 5,
+     "assists": 6,
      "cat": "assistsLeaders",
      "goals": 3,
-     "matches": 15,
+     "matches": 16,
      "name": "Florian Wirtz"
     }
    ]
@@ -137,14 +137,14 @@
      "assists": 1,
      "cat": "goalsLeaders",
      "goals": 4,
-     "matches": 13,
+     "matches": 14,
      "name": "Rodrigo Muniz"
     },
     {
      "assists": 1,
      "cat": "assistsLeaders",
      "goals": 0,
-     "matches": 15,
+     "matches": 16,
      "name": "Sander Berge"
     }
    ]
@@ -213,14 +213,14 @@
      "assists": 3,
      "cat": "goalsLeaders",
      "goals": 4,
-     "matches": 15,
+     "matches": 16,
      "name": "Jack Rudoni"
     },
     {
      "assists": 3,
      "cat": "assistsLeaders",
      "goals": 4,
-     "matches": 15,
+     "matches": 16,
      "name": "Jack Rudoni"
     }
    ]
@@ -234,15 +234,15 @@
     {
      "assists": 2,
      "cat": "goalsLeaders",
-     "goals": 7,
-     "matches": 15,
+     "goals": 9,
+     "matches": 16,
      "name": "Dominic Calvert-Lewin"
     },
     {
      "assists": 2,
      "cat": "assistsLeaders",
      "goals": 0,
-     "matches": 15,
+     "matches": 16,
      "name": "Tarik Muharemovic"
     }
    ],
@@ -3153,14 +3153,14 @@
      "assists": 1,
      "cat": "goalsLeaders",
      "goals": 5,
-     "matches": 15,
+     "matches": 16,
      "name": "Keane Lewis-Potter"
     },
     {
      "assists": 4,
      "cat": "assistsLeaders",
      "goals": 2,
-     "matches": 14,
+     "matches": 15,
      "name": "Jaidon Anthony"
     }
    ],
