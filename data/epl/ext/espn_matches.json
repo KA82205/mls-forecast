@@ -317,14 +317,14 @@
       "starter": true
      },
      {
-      "id": "197399",
-      "n": "8",
-      "name": "Jefferson Lerma",
+      "id": "231718",
+      "n": "5",
+      "name": "Axel Disasi",
       "off": false,
       "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "J. Lerma",
+      "place": 5,
+      "pos": "CD",
+      "short": "A. Disasi",
       "starter": true
      },
      {
@@ -334,30 +334,41 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "C. Richards",
       "starter": true
      },
      {
-      "id": "231718",
-      "n": "5",
-      "name": "Axel Disasi",
+      "id": "197399",
+      "n": "8",
+      "name": "Jefferson Lerma",
       "off": false,
       "on": false,
-      "place": 5,
-      "pos": "D",
-      "short": "A. Disasi",
+      "place": 6,
+      "pos": "CD-R",
+      "short": "J. Lerma",
       "starter": true
      },
      {
-      "id": "315668",
-      "n": "24",
-      "name": "Darío Osorio",
+      "id": "219362",
+      "n": "18",
+      "name": "Daichi Kamada",
       "off": false,
       "on": false,
-      "place": 10,
-      "pos": "M",
-      "short": "D. Osorio",
+      "place": 8,
+      "pos": "CM-L",
+      "short": "D. Kamada",
+      "starter": true
+     },
+     {
+      "id": "333419",
+      "n": "20",
+      "name": "Adam Wharton",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "CM-R",
+      "short": "A. Wharton",
       "starter": true
      },
      {
@@ -367,7 +378,7 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "M",
+      "pos": "LM",
       "short": "B. Chilwell",
       "starter": true
      },
@@ -378,41 +389,8 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "M",
+      "pos": "RM",
       "short": "Ó. Mingueza",
-      "starter": true
-     },
-     {
-      "id": "333419",
-      "n": "20",
-      "name": "Adam Wharton",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "A. Wharton",
-      "starter": true
-     },
-     {
-      "id": "297370",
-      "n": "10",
-      "name": "Yéremy Pino",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "Y. Pino",
-      "starter": true
-     },
-     {
-      "id": "219362",
-      "n": "18",
-      "name": "Daichi Kamada",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "D. Kamada",
       "starter": true
      },
      {
@@ -424,6 +402,28 @@
       "place": 9,
       "pos": "F",
       "short": "J. Mateta",
+      "starter": true
+     },
+     {
+      "id": "297370",
+      "n": "10",
+      "name": "Yéremy Pino",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "CF-L",
+      "short": "Y. Pino",
+      "starter": true
+     },
+     {
+      "id": "315668",
+      "n": "24",
+      "name": "Darío Osorio",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "CF-R",
+      "short": "D. Osorio",
       "starter": true
      },
      {
@@ -504,17 +504,6 @@
       "starter": false
      },
      {
-      "id": "252747",
-      "n": "22",
-      "name": "Jørgen Strand Larsen",
-      "off": false,
-      "on": false,
-      "place": 0,
-      "pos": "SUB",
-      "short": "J. Larsen",
-      "starter": false
-     },
-     {
       "id": "332648",
       "n": "25",
       "name": "Anan Khalaili",
@@ -543,14 +532,14 @@
       "starter": true
      },
      {
-      "id": "214188",
-      "n": "20",
-      "name": "Nordi Mukiele",
+      "id": "250543",
+      "n": "4",
+      "name": "Kevin Danso",
       "off": false,
       "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "N. Mukiele",
+      "place": 5,
+      "pos": "CD",
+      "short": "K. Danso",
       "starter": true
      },
      {
@@ -560,74 +549,19 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "L. O'Nien",
       "starter": true
      },
      {
-      "id": "250543",
-      "n": "4",
-      "name": "Kevin Danso",
+      "id": "214188",
+      "n": "20",
+      "name": "Nordi Mukiele",
       "off": false,
       "on": false,
-      "place": 5,
-      "pos": "D",
-      "short": "K. Danso",
-      "starter": true
-     },
-     {
-      "id": "230081",
-      "n": "17",
-      "name": "Reinildo Mandava",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "M",
-      "short": "R. Mandava",
-      "starter": true
-     },
-     {
-      "id": "318090",
-      "n": "10",
-      "name": "Nilson Angulo",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "N. Angulo",
-      "starter": true
-     },
-     {
-      "id": "324991",
-      "n": "19",
-      "name": "Habib Diarra",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "H. Diarra",
-      "starter": true
-     },
-     {
-      "id": "166473",
-      "n": "12",
-      "name": "Thomas Meunier",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "M",
-      "short": "T. Meunier",
-      "starter": true
-     },
-     {
-      "id": "290207",
-      "n": "32",
-      "name": "Trai Hume",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "M",
-      "short": "T. Hume",
+      "place": 6,
+      "pos": "CD-R",
+      "short": "N. Mukiele",
       "starter": true
      },
      {
@@ -637,8 +571,41 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "CM-L",
       "short": "J. Ahoka",
+      "starter": true
+     },
+     {
+      "id": "324991",
+      "n": "19",
+      "name": "Habib Diarra",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "CM-R",
+      "short": "H. Diarra",
+      "starter": true
+     },
+     {
+      "id": "230081",
+      "n": "17",
+      "name": "Reinildo Mandava",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LM",
+      "short": "R. Mandava",
+      "starter": true
+     },
+     {
+      "id": "166473",
+      "n": "12",
+      "name": "Thomas Meunier",
+      "off": false,
+      "on": false,
+      "place": 2,
+      "pos": "RM",
+      "short": "T. Meunier",
       "starter": true
      },
      {
@@ -650,6 +617,28 @@
       "place": 9,
       "pos": "F",
       "short": "T. Tutierov",
+      "starter": true
+     },
+     {
+      "id": "318090",
+      "n": "10",
+      "name": "Nilson Angulo",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "CF-L",
+      "short": "N. Angulo",
+      "starter": true
+     },
+     {
+      "id": "290207",
+      "n": "32",
+      "name": "Trai Hume",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "CF-R",
+      "short": "T. Hume",
       "starter": true
      },
      {
