@@ -770,25 +770,25 @@
       "starter": true
      },
      {
-      "id": "256607",
-      "n": "12",
-      "name": "Florentino",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "CM-L",
-      "short": "Florentino",
-      "starter": true
-     },
-     {
       "id": "246825",
       "n": "5",
       "name": "Azor Matusiwa",
       "off": false,
       "on": false,
+      "place": 8,
+      "pos": "CM-L",
+      "short": "A. Matusiwa",
+      "starter": true
+     },
+     {
+      "id": "256607",
+      "n": "12",
+      "name": "Florentino",
+      "off": false,
+      "on": false,
       "place": 7,
       "pos": "CM-R",
-      "short": "A. Matusiwa",
+      "short": "Florentino",
       "starter": true
      },
      {
