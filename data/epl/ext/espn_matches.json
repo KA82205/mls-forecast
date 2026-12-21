@@ -4135,38 +4135,8 @@
  "401879202": {
   "final": false,
   "leaders": {
-   "362": [
-    {
-     "assists": 1,
-     "cat": "goalsLeaders",
-     "goals": 9,
-     "matches": 14,
-     "name": "Nicolas Jackson"
-    },
-    {
-     "assists": 5,
-     "cat": "assistsLeaders",
-     "goals": 2,
-     "matches": 15,
-     "name": "John McGinn"
-    }
-   ],
-   "363": [
-    {
-     "assists": 2,
-     "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 15,
-     "name": "Morgan Rogers"
-    },
-    {
-     "assists": 5,
-     "cat": "assistsLeaders",
-     "goals": 3,
-     "matches": 15,
-     "name": "Pedro Neto"
-    }
-   ]
+   "362": [],
+   "363": []
   },
   "lineups": {
    "away": {
@@ -4190,30 +4160,8 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "P. Torres",
-      "starter": true
-     },
-     {
-      "id": "234698",
-      "n": "2",
-      "name": "Matty Cash",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "M. Cash",
-      "starter": true
-     },
-     {
-      "id": "281125",
-      "n": "22",
-      "name": "Ian Maatsen",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "D",
-      "short": "I. Maatsen",
       "starter": true
      },
      {
@@ -4223,41 +4171,30 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "T. Harwood-Bellis",
       "starter": true
      },
      {
-      "id": "250936",
-      "n": "8",
-      "name": "Boubacar Kamara",
+      "id": "281125",
+      "n": "22",
+      "name": "Ian Maatsen",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "B. Kamara",
+      "place": 3,
+      "pos": "LB",
+      "short": "I. Maatsen",
       "starter": true
      },
      {
-      "id": "382839",
-      "n": "47",
-      "name": "Alysson",
+      "id": "234698",
+      "n": "2",
+      "name": "Matty Cash",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "Alysson",
-      "starter": true
-     },
-     {
-      "id": "386992",
-      "n": "44",
-      "name": "Johan Manzambi",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "J. Manzambi",
+      "place": 2,
+      "pos": "RB",
+      "short": "M. Cash",
       "starter": true
      },
      {
@@ -4267,7 +4204,7 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "J. McGinn",
       "starter": true
      },
@@ -4278,8 +4215,19 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "LM",
       "short": "J. Gomes",
+      "starter": true
+     },
+     {
+      "id": "250936",
+      "n": "8",
+      "name": "Boubacar Kamara",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "RM",
+      "short": "B. Kamara",
       "starter": true
      },
      {
@@ -4291,6 +4239,28 @@
       "place": 9,
       "pos": "F",
       "short": "N. Jackson",
+      "starter": true
+     },
+     {
+      "id": "386992",
+      "n": "44",
+      "name": "Johan Manzambi",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "J. Manzambi",
+      "starter": true
+     },
+     {
+      "id": "382839",
+      "n": "47",
+      "name": "Alysson",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "Alysson",
       "starter": true
      },
      {
@@ -4410,25 +4380,25 @@
       "starter": true
      },
      {
+      "id": "296410",
+      "n": "6",
+      "name": "Levi Colwill",
+      "off": false,
+      "on": false,
+      "place": 6,
+      "pos": "CD-L",
+      "short": "L. Colwill",
+      "starter": true
+     },
+     {
       "id": "368317",
       "n": "34",
       "name": "Josh Acheampong",
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "J. Acheampong",
-      "starter": true
-     },
-     {
-      "id": "308947",
-      "n": "27",
-      "name": "Malo Gusto",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "M. Gusto",
       "starter": true
      },
      {
@@ -4438,19 +4408,19 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "P. Chavarría",
       "starter": true
      },
      {
-      "id": "296410",
-      "n": "6",
-      "name": "Levi Colwill",
+      "id": "308947",
+      "n": "27",
+      "name": "Malo Gusto",
       "off": false,
       "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "L. Colwill",
+      "place": 2,
+      "pos": "RB",
+      "short": "M. Gusto",
       "starter": true
      },
      {
@@ -4460,41 +4430,8 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "M. Rogers",
-      "starter": true
-     },
-     {
-      "id": "308217",
-      "n": "45",
-      "name": "Romeo Lavia",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "R. Lavia",
-      "starter": true
-     },
-     {
-      "id": "376481",
-      "n": "41",
-      "name": "Estêvão",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "Estêvão",
-      "starter": true
-     },
-     {
-      "id": "256115",
-      "n": "7",
-      "name": "Pedro Neto",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "P. Neto",
       "starter": true
      },
      {
@@ -4504,8 +4441,19 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "LM",
       "short": "M. Caicedo",
+      "starter": true
+     },
+     {
+      "id": "308217",
+      "n": "45",
+      "name": "Romeo Lavia",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "RM",
+      "short": "R. Lavia",
       "starter": true
      },
      {
@@ -4517,6 +4465,28 @@
       "place": 9,
       "pos": "F",
       "short": "D. Welbeck",
+      "starter": true
+     },
+     {
+      "id": "256115",
+      "n": "7",
+      "name": "Pedro Neto",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "P. Neto",
+      "starter": true
+     },
+     {
+      "id": "376481",
+      "n": "41",
+      "name": "Estêvão",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "Estêvão",
       "starter": true
      },
      {
