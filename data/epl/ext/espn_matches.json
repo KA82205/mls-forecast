@@ -120,16 +120,16 @@
     {
      "assists": 4,
      "cat": "goalsLeaders",
-     "goals": 5,
-     "matches": 15,
+     "goals": 6,
+     "matches": 16,
      "name": "Pascal Gross"
     },
     {
-     "assists": 4,
+     "assists": 5,
      "cat": "assistsLeaders",
-     "goals": 5,
-     "matches": 15,
-     "name": "Pascal Gross"
+     "goals": 2,
+     "matches": 16,
+     "name": "Maxim De Cuyper"
     }
    ],
    "370": [
@@ -158,15 +158,15 @@
     {
      "assists": 1,
      "cat": "goalsLeaders",
-     "goals": 5,
-     "matches": 15,
-     "name": "Martin Ødegaard"
+     "goals": 6,
+     "matches": 16,
+     "name": "Kai Havertz"
     },
     {
      "assists": 6,
      "cat": "assistsLeaders",
      "goals": 0,
-     "matches": 14,
+     "matches": 15,
      "name": "Declan Rice"
     }
    ],
@@ -175,14 +175,14 @@
      "assists": 0,
      "cat": "goalsLeaders",
      "goals": 5,
-     "matches": 7,
+     "matches": 8,
      "name": "Jean-Philippe Mateta"
     },
     {
      "assists": 3,
      "cat": "assistsLeaders",
      "goals": 1,
-     "matches": 15,
+     "matches": 16,
      "name": "Daichi Kamada"
     }
    ]
@@ -2103,17 +2103,17 @@
   "leaders": {
    "360": [
     {
-     "assists": 1,
+     "assists": 4,
      "cat": "goalsLeaders",
-     "goals": 5,
+     "goals": 7,
      "matches": 15,
-     "name": "Bryan Mbeumo"
+     "name": "Bruno Fernandes"
     },
     {
      "assists": 4,
      "cat": "assistsLeaders",
-     "goals": 5,
-     "matches": 14,
+     "goals": 7,
+     "matches": 15,
      "name": "Bruno Fernandes"
     }
    ],
@@ -2121,15 +2121,15 @@
     {
      "assists": 0,
      "cat": "goalsLeaders",
-     "goals": 4,
-     "matches": 13,
+     "goals": 5,
+     "matches": 14,
      "name": "Liam Delap"
     },
     {
      "assists": 4,
      "cat": "assistsLeaders",
      "goals": 3,
-     "matches": 14,
+     "matches": 15,
      "name": "Morgan Gibbs-White"
     }
    ]
@@ -2160,14 +2160,14 @@
      "assists": 1,
      "cat": "goalsLeaders",
      "goals": 3,
-     "matches": 15,
+     "matches": 16,
      "name": "Leif Davis"
     },
     {
      "assists": 3,
      "cat": "assistsLeaders",
      "goals": 2,
-     "matches": 15,
+     "matches": 16,
      "name": "Julio Enciso"
     }
    ]
@@ -2186,10 +2186,10 @@
      "name": "Wilson Isidor"
     },
     {
-     "assists": 2,
+     "assists": 4,
      "cat": "assistsLeaders",
      "goals": 1,
-     "matches": 14,
+     "matches": 15,
      "name": "Trai Hume"
     }
    ],
@@ -2198,14 +2198,14 @@
      "assists": 2,
      "cat": "goalsLeaders",
      "goals": 7,
-     "matches": 15,
+     "matches": 16,
      "name": "Thierno Barry"
     },
     {
      "assists": 2,
      "cat": "assistsLeaders",
      "goals": 7,
-     "matches": 15,
+     "matches": 16,
      "name": "Thierno Barry"
     }
    ]
