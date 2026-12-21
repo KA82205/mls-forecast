@@ -2098,6 +2098,82 @@
    }
   }
  },
+ "401879186": {
+  "final": false,
+  "leaders": {
+   "331": [
+    {
+     "assists": 4,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 16,
+     "name": "Pascal Gross"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 16,
+     "name": "Maxim De Cuyper"
+    }
+   ],
+   "367": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 4,
+     "matches": 11,
+     "name": "James Maddison"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 15,
+     "name": "Mohammed Kudus"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879190": {
+  "final": false,
+  "leaders": {
+   "306": [
+    {
+     "assists": 3,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 14,
+     "name": "Oliver McBurnie"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 4,
+     "matches": 15,
+     "name": "Mohamed Belloumi"
+    }
+   ],
+   "357": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 9,
+     "matches": 16,
+     "name": "Dominic Calvert-Lewin"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 16,
+     "name": "Tarik Muharemovic"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401879195": {
   "final": false,
   "leaders": {
