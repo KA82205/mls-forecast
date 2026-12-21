@@ -2174,6 +2174,44 @@
   },
   "lineups": {}
  },
+ "401879192": {
+  "final": false,
+  "leaders": {
+   "368": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 16,
+     "name": "Thierno Barry"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 7,
+     "matches": 16,
+     "name": "Thierno Barry"
+    }
+   ],
+   "382": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 15,
+     "matches": 16,
+     "name": "Erling Haaland"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 16,
+     "name": "Josko Gvardiol"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401879195": {
   "final": false,
   "leaders": {
@@ -4435,25 +4473,25 @@
       "starter": true
      },
      {
-      "id": "289877",
-      "n": "25",
-      "name": "Moisés Caicedo",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "LM",
-      "short": "M. Caicedo",
-      "starter": true
-     },
-     {
       "id": "308217",
       "n": "45",
       "name": "Romeo Lavia",
       "off": false,
       "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "R. Lavia",
+      "starter": true
+     },
+     {
+      "id": "289877",
+      "n": "25",
+      "name": "Moisés Caicedo",
+      "off": false,
+      "on": false,
       "place": 8,
       "pos": "RM",
-      "short": "R. Lavia",
+      "short": "M. Caicedo",
       "starter": true
      },
      {
