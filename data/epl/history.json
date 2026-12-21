@@ -195,6 +195,34 @@
    0.99
   ]
  },
+ "401879202": {
+  "adv": null,
+  "away": "AVL",
+  "date": "2026-12-21",
+  "et": false,
+  "home": "CHE",
+  "id": "401879202",
+  "knockout": false,
+  "made": "2026-12-20T18:35+00:00",
+  "p": [
+   0.4287,
+   0.2376,
+   0.3337
+  ],
+  "pens": null,
+  "res": "A",
+  "round": "Premier League",
+  "score": [
+   0,
+   2
+  ],
+  "season": "2026\u201327",
+  "winner": "AVL",
+  "xg": [
+   1.84,
+   1.61
+  ]
+ },
  "401879203": {
   "adv": null,
   "away": "NEW",
