@@ -197,14 +197,14 @@
      "assists": 2,
      "cat": "goalsLeaders",
      "goals": 6,
-     "matches": 15,
+     "matches": 16,
      "name": "Morgan Rogers"
     },
     {
      "assists": 5,
      "cat": "assistsLeaders",
      "goals": 3,
-     "matches": 15,
+     "matches": 16,
      "name": "Pedro Neto"
     }
    ],
@@ -251,15 +251,15 @@
      "assists": 1,
      "cat": "goalsLeaders",
      "goals": 9,
-     "matches": 14,
+     "matches": 15,
      "name": "Nicolas Jackson"
     },
     {
-     "assists": 5,
+     "assists": 7,
      "cat": "assistsLeaders",
-     "goals": 2,
-     "matches": 15,
-     "name": "John McGinn"
+     "goals": 3,
+     "matches": 13,
+     "name": "Johan Manzambi"
     }
    ]
   },
