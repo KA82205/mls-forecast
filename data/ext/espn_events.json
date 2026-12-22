@@ -1820,44 +1820,7 @@
    "clock": "90'+7'",
    "conference": "East",
    "date": "2026-12-12T23:30Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "13'",
-     "player": "A. Yusuf",
-     "player_id": "276684",
-     "sec": 728.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "goal",
-     "min": "35'",
-     "player": "P. Miller",
-     "player_id": "376513",
-     "sec": 2061.0,
-     "shootout": false,
-     "team": "189"
-    },
-    {
-     "kind": "yellow",
-     "min": "62'",
-     "player": "D. Schnegg",
-     "player_id": "271242",
-     "sec": 3682.0,
-     "shootout": false,
-     "team": "21300"
-    },
-    {
-     "kind": "yellow",
-     "min": "86'",
-     "player": "M. Fofana",
-     "player_id": "164551",
-     "sec": 5140.0,
-     "shootout": false,
-     "team": "189"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "NE",
     "advance": null,
