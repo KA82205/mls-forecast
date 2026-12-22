@@ -1,4 +1,42 @@
 {
+ "401878730": {
+  "final": false,
+  "leaders": {
+   "337": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 16,
+     "name": "Keane Lewis-Potter"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 15,
+     "name": "Jaidon Anthony"
+    }
+   ],
+   "388": [
+    {
+     "assists": 3,
+     "cat": "goalsLeaders",
+     "goals": 4,
+     "matches": 16,
+     "name": "Jack Rudoni"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 4,
+     "matches": 16,
+     "name": "Jack Rudoni"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401878731": {
   "final": false,
   "leaders": {
@@ -1675,6 +1713,120 @@
   },
   "lineups": {}
  },
+ "401879187": {
+  "final": false,
+  "leaders": {
+   "361": [
+    {
+     "assists": 3,
+     "cat": "goalsLeaders",
+     "goals": 8,
+     "matches": 16,
+     "name": "Harvey Barnes"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 15,
+     "name": "Jacob Murphy"
+    }
+   ],
+   "393": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 14,
+     "name": "Liam Delap"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 15,
+     "name": "Morgan Gibbs-White"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879188": {
+  "final": false,
+  "leaders": {
+   "360": [
+    {
+     "assists": 4,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 15,
+     "name": "Bruno Fernandes"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 7,
+     "matches": 15,
+     "name": "Bruno Fernandes"
+    }
+   ],
+   "366": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 3,
+     "matches": 13,
+     "name": "Wilson Isidor"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 15,
+     "name": "Trai Hume"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879189": {
+  "final": false,
+  "leaders": {
+   "363": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 16,
+     "name": "Morgan Rogers"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 16,
+     "name": "Pedro Neto"
+    }
+   ],
+   "373": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 3,
+     "matches": 16,
+     "name": "Leif Davis"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 16,
+     "name": "Julio Enciso"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401879190": {
   "final": false,
   "leaders": {
@@ -1713,6 +1865,44 @@
   },
   "lineups": {}
  },
+ "401879191": {
+  "final": false,
+  "leaders": {
+   "359": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 16,
+     "name": "Kai Havertz"
+    },
+    {
+     "assists": 6,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 15,
+     "name": "Declan Rice"
+    }
+   ],
+   "370": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 4,
+     "matches": 14,
+     "name": "Rodrigo Muniz"
+    },
+    {
+     "assists": 1,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 16,
+     "name": "Sander Berge"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401879192": {
   "final": false,
   "leaders": {
@@ -1746,6 +1936,82 @@
      "goals": 1,
      "matches": 16,
      "name": "Josko Gvardiol"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879193": {
+  "final": false,
+  "leaders": {
+   "349": [
+    {
+     "assists": 5,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 16,
+     "name": "Evanilson"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 6,
+     "matches": 16,
+     "name": "Evanilson"
+    }
+   ],
+   "384": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 8,
+     "name": "Jean-Philippe Mateta"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 16,
+     "name": "Daichi Kamada"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879194": {
+  "final": false,
+  "leaders": {
+   "362": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 9,
+     "matches": 15,
+     "name": "Nicolas Jackson"
+    },
+    {
+     "assists": 7,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 13,
+     "name": "Johan Manzambi"
+    }
+   ],
+   "364": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 15,
+     "name": "Alexander Isak"
+    },
+    {
+     "assists": 6,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 16,
+     "name": "Florian Wirtz"
     }
    ]
   },
