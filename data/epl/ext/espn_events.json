@@ -449,14 +449,14 @@
   },
   "20261221": {
    "complete": true,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401879202"
    ]
   },
   "20261226": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,7 +549,7 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-23T15:02+00:00",
+   "fetched": "2026-12-23T20:34+00:00",
    "ids": [
     "401879170"
    ]
@@ -9997,62 +9997,7 @@
    "clock": "90'+7'",
    "conference": "",
    "date": "2026-12-13T19:00Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "14'",
-     "player": "Y. Pino",
-     "player_id": "297370",
-     "sec": 811.0,
-     "shootout": false,
-     "team": "384"
-    },
-    {
-     "kind": "goal",
-     "min": "35'",
-     "player": "J. Mateta",
-     "player_id": "241187",
-     "sec": 2076.0,
-     "shootout": false,
-     "team": "384"
-    },
-    {
-     "kind": "goal",
-     "min": "59'",
-     "player": "J. Mateta",
-     "player_id": "241187",
-     "sec": 3483.0,
-     "shootout": false,
-     "team": "384"
-    },
-    {
-     "kind": "yellow",
-     "min": "61'",
-     "player": "B. Mbeumo",
-     "player_id": "271170",
-     "sec": 3627.0,
-     "shootout": false,
-     "team": "360"
-    },
-    {
-     "kind": "goal",
-     "min": "81'",
-     "player": "B. Mbeumo",
-     "player_id": "271170",
-     "sec": 4802.0,
-     "shootout": false,
-     "team": "360"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+6'",
-     "player": "D. Kamada",
-     "player_id": "219362",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "384"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "CRY",
     "advance": true,
@@ -10082,98 +10027,7 @@
    "clock": "90'+3'",
    "conference": "",
    "date": "2026-12-13T16:30Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "13'",
-     "player": "N. Jackson",
-     "player_id": "308524",
-     "sec": 747.0,
-     "shootout": false,
-     "team": "362"
-    },
-    {
-     "kind": "goal",
-     "min": "18'",
-     "player": "J. Manzambi",
-     "player_id": "386992",
-     "sec": 1028.0,
-     "shootout": false,
-     "team": "362"
-    },
-    {
-     "kind": "yellow",
-     "min": "40'",
-     "player": "M. van Ewijk",
-     "player_id": "281139",
-     "sec": 2348.0,
-     "shootout": false,
-     "team": "388"
-    },
-    {
-     "kind": "goal",
-     "min": "49'",
-     "player": "N. Jackson",
-     "player_id": "308524",
-     "sec": 2888.0,
-     "shootout": false,
-     "team": "362"
-    },
-    {
-     "kind": "yellow",
-     "min": "51'",
-     "player": "J. Manzambi",
-     "player_id": "386992",
-     "sec": 3018.0,
-     "shootout": false,
-     "team": "362"
-    },
-    {
-     "kind": "yellow",
-     "min": "52'",
-     "player": "V. Lindelöf",
-     "player_id": "204679",
-     "sec": 3066.0,
-     "shootout": false,
-     "team": "362"
-    },
-    {
-     "kind": "yellow",
-     "min": "68'",
-     "player": "G. Hamer",
-     "player_id": "236912",
-     "sec": 4038.0,
-     "shootout": false,
-     "team": "388"
-    },
-    {
-     "kind": "goal",
-     "min": "78'",
-     "player": "Alysson",
-     "player_id": "382839",
-     "sec": 4656.0,
-     "shootout": false,
-     "team": "362"
-    },
-    {
-     "kind": "goal",
-     "min": "80'",
-     "player": "Alysson",
-     "player_id": "382839",
-     "sec": 4790.0,
-     "shootout": false,
-     "team": "362"
-    },
-    {
-     "kind": "goal",
-     "min": "89'",
-     "player": "N. Jackson",
-     "player_id": "308524",
-     "sec": 5286.0,
-     "shootout": false,
-     "team": "362"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "COV",
     "advance": false,
