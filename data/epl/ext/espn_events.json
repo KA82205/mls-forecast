@@ -456,7 +456,7 @@
   },
   "20261226": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,7 +549,7 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-24T14:57+00:00",
+   "fetched": "2026-12-24T20:34+00:00",
    "ids": [
     "401879170"
    ]
@@ -9855,89 +9855,7 @@
    "clock": "90'+7'",
    "conference": "",
    "date": "2026-12-14T20:00Z",
-   "details": [
-    {
-     "kind": "own_goal",
-     "min": "10'",
-     "player": "A. Kinsky",
-     "player_id": "324393",
-     "sec": 552.0,
-     "shootout": false,
-     "team": "306"
-    },
-    {
-     "kind": "yellow",
-     "min": "12'",
-     "player": "M. Crooks",
-     "player_id": "153613",
-     "sec": 662.0,
-     "shootout": false,
-     "team": "306"
-    },
-    {
-     "kind": "pen_goal",
-     "min": "21'",
-     "player": "O. McBurnie",
-     "player_id": "193010",
-     "sec": 1204.0,
-     "shootout": false,
-     "team": "306"
-    },
-    {
-     "kind": "yellow",
-     "min": "21'",
-     "player": "O. McBurnie",
-     "player_id": "193010",
-     "sec": 1245.0,
-     "shootout": false,
-     "team": "306"
-    },
-    {
-     "kind": "yellow",
-     "min": "31'",
-     "player": "J. Egan",
-     "player_id": "168424",
-     "sec": 1859.0,
-     "shootout": false,
-     "team": "306"
-    },
-    {
-     "kind": "yellow",
-     "min": "51'",
-     "player": "R. Giles",
-     "player_id": "243576",
-     "sec": 3043.0,
-     "shootout": false,
-     "team": "306"
-    },
-    {
-     "kind": "yellow",
-     "min": "54'",
-     "player": "M. Senesi",
-     "player_id": "233945",
-     "sec": 3188.0,
-     "shootout": false,
-     "team": "367"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+1'",
-     "player": "R. Bentancur",
-     "player_id": "215772",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "367"
-    },
-    {
-     "kind": "yellow",
-     "min": "90'+7'",
-     "player": "P. Porro",
-     "player_id": "268533",
-     "sec": 5400.0,
-     "shootout": false,
-     "team": "367"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "HUL",
     "advance": true,

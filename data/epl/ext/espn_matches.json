@@ -1675,6 +1675,44 @@
    }
   }
  },
+ "401879182": {
+  "final": false,
+  "leaders": {
+   "357": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 9,
+     "matches": 16,
+     "name": "Dominic Calvert-Lewin"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 16,
+     "name": "Tarik Muharemovic"
+    }
+   ],
+   "368": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 16,
+     "name": "Thierno Barry"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 7,
+     "matches": 16,
+     "name": "Thierno Barry"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401879186": {
   "final": false,
   "leaders": {
