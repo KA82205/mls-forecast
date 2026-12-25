@@ -37,6 +37,44 @@
   },
   "lineups": {}
  },
+ "401878729": {
+  "final": false,
+  "leaders": {
+   "349": [
+    {
+     "assists": 5,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 16,
+     "name": "Evanilson"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 6,
+     "matches": 16,
+     "name": "Evanilson"
+    }
+   ],
+   "362": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 9,
+     "matches": 15,
+     "name": "Nicolas Jackson"
+    },
+    {
+     "assists": 7,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 13,
+     "name": "Johan Manzambi"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401878730": {
   "final": false,
   "leaders": {
