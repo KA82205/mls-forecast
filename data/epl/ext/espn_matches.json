@@ -1,4 +1,42 @@
 {
+ "401878728": {
+  "final": false,
+  "leaders": {
+   "331": [
+    {
+     "assists": 4,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 16,
+     "name": "Pascal Gross"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 16,
+     "name": "Maxim De Cuyper"
+    }
+   ],
+   "360": [
+    {
+     "assists": 4,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 15,
+     "name": "Bruno Fernandes"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 7,
+     "matches": 15,
+     "name": "Bruno Fernandes"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401878730": {
   "final": false,
   "leaders": {
