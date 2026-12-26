@@ -349,7 +349,7 @@
   },
   "lineups": {
    "away": {
-    "formation": "4-2-3-1",
+    "formation": "3-4-2-1",
     "players": [
      {
       "id": "307118",
@@ -363,36 +363,25 @@
       "starter": true
      },
      {
-      "id": "318390",
-      "n": "5",
-      "name": "Tarik Muharemovic",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "CD-L",
-      "short": "T. Muharemovic",
-      "starter": true
-     },
-     {
       "id": "212237",
       "n": "30",
       "name": "Nico Elvedi",
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "CD-R",
+      "pos": "CD",
       "short": "N. Elvedi",
       "starter": true
      },
      {
-      "id": "265923",
-      "n": "26",
-      "name": "Melvin Bard",
+      "id": "318390",
+      "n": "5",
+      "name": "Tarik Muharemovic",
       "off": false,
       "on": false,
-      "place": 3,
-      "pos": "LB",
-      "short": "M. Bard",
+      "place": 4,
+      "pos": "CD-L",
+      "short": "T. Muharemovic",
       "starter": true
      },
      {
@@ -401,20 +390,9 @@
       "name": "James Justin",
       "off": false,
       "on": false,
-      "place": 2,
-      "pos": "RB",
+      "place": 6,
+      "pos": "CD-R",
       "short": "J. Justin",
-      "starter": true
-     },
-     {
-      "id": "251658",
-      "n": "8",
-      "name": "Sean Longstaff",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "AM",
-      "short": "S. Longstaff",
       "starter": true
      },
      {
@@ -423,8 +401,8 @@
       "name": "Ao Tanaka",
       "off": false,
       "on": false,
-      "place": 4,
-      "pos": "LM",
+      "place": 8,
+      "pos": "CM-L",
       "short": "A. Tanaka",
       "starter": true
      },
@@ -434,9 +412,31 @@
       "name": "Ilia Gruev",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "RM",
+      "place": 7,
+      "pos": "CM-R",
       "short": "I. Gruev",
+      "starter": true
+     },
+     {
+      "id": "265923",
+      "n": "26",
+      "name": "Melvin Bard",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LM",
+      "short": "M. Bard",
+      "starter": true
+     },
+     {
+      "id": "243408",
+      "n": "2",
+      "name": "Jayden Bogle",
+      "off": false,
+      "on": false,
+      "place": 2,
+      "pos": "RM",
+      "short": "J. Bogle",
       "starter": true
      },
      {
@@ -457,19 +457,19 @@
       "off": false,
       "on": false,
       "place": 11,
-      "pos": "AM-L",
+      "pos": "CF-L",
       "short": "H. Wilson",
       "starter": true
      },
      {
-      "id": "243408",
-      "n": "2",
-      "name": "Jayden Bogle",
+      "id": "251658",
+      "n": "8",
+      "name": "Sean Longstaff",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "AM-R",
-      "short": "J. Bogle",
+      "place": 10,
+      "pos": "CF-R",
+      "short": "S. Longstaff",
       "starter": true
      },
      {
