@@ -615,38 +615,8 @@
  "401878733": {
   "final": false,
   "leaders": {
-   "306": [
-    {
-     "assists": 3,
-     "cat": "goalsLeaders",
-     "goals": 7,
-     "matches": 14,
-     "name": "Oliver McBurnie"
-    },
-    {
-     "assists": 3,
-     "cat": "assistsLeaders",
-     "goals": 4,
-     "matches": 15,
-     "name": "Mohamed Belloumi"
-    }
-   ],
-   "364": [
-    {
-     "assists": 0,
-     "cat": "goalsLeaders",
-     "goals": 7,
-     "matches": 15,
-     "name": "Alexander Isak"
-    },
-    {
-     "assists": 6,
-     "cat": "assistsLeaders",
-     "goals": 3,
-     "matches": 16,
-     "name": "Florian Wirtz"
-    }
-   ]
+   "306": [],
+   "364": []
   },
   "lineups": {
    "away": {
@@ -752,25 +722,25 @@
       "starter": true
      },
      {
-      "id": "379588",
-      "n": "73",
-      "name": "Rio Ngumoha",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "LF",
-      "short": "R. Ngumoha",
-      "starter": true
-     },
-     {
       "id": "397545",
       "n": "23",
       "name": "Víctor Muñoz",
       "off": false,
       "on": false,
+      "place": 11,
+      "pos": "LF",
+      "short": "V. Muñoz",
+      "starter": true
+     },
+     {
+      "id": "379588",
+      "n": "73",
+      "name": "Rio Ngumoha",
+      "off": false,
+      "on": false,
       "place": 10,
       "pos": "RF",
-      "short": "V. Muñoz",
+      "short": "R. Ngumoha",
       "starter": true
      },
      {
@@ -876,7 +846,7 @@
     "team": "364"
    },
    "home": {
-    "formation": "5-3-2",
+    "formation": "4-3-3",
     "players": [
      {
       "id": "284199",
@@ -895,20 +865,9 @@
       "name": "John Egan",
       "off": false,
       "on": false,
-      "place": 5,
-      "pos": "CD",
-      "short": "J. Egan",
-      "starter": true
-     },
-     {
-      "id": "356212",
-      "n": "32",
-      "name": "Nobel Mendy",
-      "off": false,
-      "on": false,
-      "place": 4,
+      "place": 6,
       "pos": "CD-L",
-      "short": "N. Mendy",
+      "short": "J. Egan",
       "starter": true
      },
      {
@@ -917,20 +876,20 @@
       "name": "Semi Ajayi",
       "off": false,
       "on": false,
-      "place": 6,
+      "place": 5,
       "pos": "CD-R",
       "short": "S. Ajayi",
       "starter": true
      },
      {
-      "id": "250478",
-      "n": "7",
-      "name": "Sorba Thomas",
+      "id": "356212",
+      "n": "32",
+      "name": "Nobel Mendy",
       "off": false,
       "on": false,
       "place": 3,
       "pos": "LB",
-      "short": "S. Thomas",
+      "short": "N. Mendy",
       "starter": true
      },
      {
@@ -950,7 +909,7 @@
       "name": "Lucas Gourna-Douath",
       "off": false,
       "on": false,
-      "place": 8,
+      "place": 4,
       "pos": "CM",
       "short": "L. Gourna-Douath",
       "starter": true
@@ -961,8 +920,8 @@
       "name": "Regan Slater",
       "off": false,
       "on": false,
-      "place": 11,
-      "pos": "CM-L",
+      "place": 8,
+      "pos": "LM",
       "short": "R. Slater",
       "starter": true
      },
@@ -973,7 +932,7 @@
       "off": false,
       "on": false,
       "place": 7,
-      "pos": "CM-R",
+      "pos": "RM",
       "short": "M. Crooks",
       "starter": true
      },
@@ -984,8 +943,19 @@
       "off": false,
       "on": false,
       "place": 9,
-      "pos": "CF-L",
+      "pos": "F",
       "short": "I. Ansah",
+      "starter": true
+     },
+     {
+      "id": "250478",
+      "n": "7",
+      "name": "Sorba Thomas",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "LF",
+      "short": "S. Thomas",
       "starter": true
      },
      {
@@ -995,7 +965,7 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "CF-R",
+      "pos": "RF",
       "short": "M. Belloumi",
       "starter": true
      },
