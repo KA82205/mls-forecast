@@ -14,6 +14,19 @@
  },
  {
   "deduction": 0,
+  "draws": 4,
+  "ga": 22,
+  "gf": 34,
+  "id": "382",
+  "losses": 3,
+  "note": "Champions League",
+  "played": 17,
+  "points": 34,
+  "rank": 2,
+  "wins": 10
+ },
+ {
+  "deduction": 0,
   "draws": 3,
   "ga": 11,
   "gf": 36,
@@ -22,21 +35,8 @@
   "note": "Champions League",
   "played": 17,
   "points": 33,
-  "rank": 2,
-  "wins": 10
- },
- {
-  "deduction": 0,
-  "draws": 4,
-  "ga": 21,
-  "gf": 32,
-  "id": "382",
-  "losses": 3,
-  "note": "Champions League",
-  "played": 16,
-  "points": 31,
   "rank": 3,
-  "wins": 9
+  "wins": 10
  },
  {
   "deduction": 0,
@@ -106,12 +106,12 @@
  {
   "deduction": 0,
   "draws": 4,
-  "ga": 21,
-  "gf": 25,
+  "ga": 23,
+  "gf": 26,
   "id": "361",
-  "losses": 5,
+  "losses": 6,
   "note": null,
-  "played": 16,
+  "played": 17,
   "points": 25,
   "rank": 9,
   "wins": 7
