@@ -651,25 +651,25 @@
       "starter": true
      },
      {
-      "id": "373927",
-      "n": "32",
-      "name": "Ayyoub Bouaddi",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "LM",
-      "short": "A. Bouaddi",
-      "starter": true
-     },
-     {
       "id": "238472",
       "n": "5",
       "name": "Elliot Anderson",
       "off": false,
       "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "E. Anderson",
+      "starter": true
+     },
+     {
+      "id": "373927",
+      "n": "32",
+      "name": "Ayyoub Bouaddi",
+      "off": false,
+      "on": false,
       "place": 8,
       "pos": "RM",
-      "short": "E. Anderson",
+      "short": "A. Bouaddi",
       "starter": true
      },
      {
@@ -844,6 +844,17 @@
       "starter": true
      },
      {
+      "id": "323986",
+      "n": "6",
+      "name": "Nico González",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "DM",
+      "short": "N. González",
+      "starter": true
+     },
+     {
       "id": "106139",
       "n": "3",
       "name": "Lewis Hall",
@@ -866,36 +877,47 @@
       "starter": true
      },
      {
-      "id": "202232",
-      "n": "7",
-      "name": "Joelinton",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "AM",
-      "short": "Joelinton",
-      "starter": true
-     },
-     {
       "id": "286090",
       "n": "41",
       "name": "Jacob Ramsey",
       "off": false,
       "on": false,
-      "place": 4,
-      "pos": "LM",
+      "place": 10,
+      "pos": "CM-L",
       "short": "J. Ramsey",
       "starter": true
      },
      {
-      "id": "323986",
-      "n": "6",
-      "name": "Nico González",
+      "id": "202232",
+      "n": "7",
+      "name": "Joelinton",
       "off": false,
       "on": false,
       "place": 8,
+      "pos": "CM-R",
+      "short": "Joelinton",
+      "starter": true
+     },
+     {
+      "id": "243386",
+      "n": "11",
+      "name": "Harvey Barnes",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "LM",
+      "short": "H. Barnes",
+      "starter": true
+     },
+     {
+      "id": "172836",
+      "n": "23",
+      "name": "Jacob Murphy",
+      "off": false,
+      "on": false,
+      "place": 7,
       "pos": "RM",
-      "short": "N. González",
+      "short": "J. Murphy",
       "starter": true
      },
      {
@@ -907,28 +929,6 @@
       "place": 9,
       "pos": "F",
       "short": "M. Fernandez-Pardo",
-      "starter": true
-     },
-     {
-      "id": "243386",
-      "n": "11",
-      "name": "Harvey Barnes",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "AM-L",
-      "short": "H. Barnes",
-      "starter": true
-     },
-     {
-      "id": "172836",
-      "n": "23",
-      "name": "Jacob Murphy",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "AM-R",
-      "short": "J. Murphy",
       "starter": true
      },
      {
