@@ -27,6 +27,34 @@
    1.31
   ]
  },
+ "401878732": {
+  "adv": null,
+  "away": "MNC",
+  "date": "2026-12-26",
+  "et": false,
+  "home": "NEW",
+  "id": "401878732",
+  "knockout": false,
+  "made": "2026-12-26T19:28+00:00",
+  "p": [
+   0.2685,
+   0.2491,
+   0.4824
+  ],
+  "pens": null,
+  "res": "A",
+  "round": "Premier League",
+  "score": [
+   1,
+   2
+  ],
+  "season": "2026\u201327",
+  "winner": "MNC",
+  "xg": [
+   1.28,
+   1.78
+  ]
+ },
  "401878733": {
   "adv": null,
   "away": "LIV",
