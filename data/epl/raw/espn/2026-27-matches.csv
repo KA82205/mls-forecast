@@ -160,3 +160,7 @@ id,date,home,away,home_id,away_id,hg,ag,hs,as,hst,ast,hc,ac,hr,ar,hpk,apk,commen
 401879204,2026-12-20T16:30Z,Arsenal,Manchester United,359,360,3,2,11,16,6,6,4,6,0,0,0,1,110,27
 401879202,2026-12-21T20:00Z,Chelsea,Aston Villa,363,362,0,2,19,8,5,3,8,0,0,1,0,0,141,27
 401878737,2026-12-26T12:30Z,Aston Villa,Leeds United,362,357,2,0,19,9,6,4,5,5,0,0,0,0,107,28
+401878731,2026-12-26T15:00Z,Tottenham Hotspur,AFC Bournemouth,367,349,1,0,14,11,4,3,5,4,0,0,0,0,121,25
+401878734,2026-12-26T15:00Z,Fulham,Brighton & Hove Albion,370,331,0,4,4,21,3,8,4,11,0,0,0,0,116,25
+401879196,2026-12-26T15:00Z,Ipswich Town,Brentford,373,337,0,0,11,14,1,1,2,3,0,0,0,0,104,25
+401879197,2026-12-26T15:00Z,Everton,Sunderland,368,366,0,2,18,11,2,5,11,4,0,0,0,0,105,29

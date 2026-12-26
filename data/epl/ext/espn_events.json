@@ -456,7 +456,7 @@
   },
   "20261226": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-26T16:45+00:00",
+   "fetched": "2026-12-26T16:56+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -3121,14 +3121,14 @@
   "401878731": {
    "away": {
     "abbr": "BOU",
-    "advance": null,
+    "advance": false,
     "id": "349",
     "pens": null,
     "score": 0,
     "winner": false
    },
    "city": "London",
-   "clock": "88'",
+   "clock": "90'+6'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -3180,18 +3180,18 @@
    ],
    "home": {
     "abbr": "TOT",
-    "advance": null,
+    "advance": true,
     "id": "367",
     "pens": null,
     "score": 1,
-    "winner": false
+    "winner": true
    },
    "id": "401878731",
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Tottenham Hotspur Stadium"
   },
   "401878732": {
@@ -3257,14 +3257,14 @@
   "401878734": {
    "away": {
     "abbr": "BHA",
-    "advance": null,
+    "advance": true,
     "id": "331",
     "pens": null,
-    "score": 3,
-    "winner": false
+    "score": 4,
+    "winner": true
    },
    "city": "London",
-   "clock": "87'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -3339,11 +3339,29 @@
      "sec": 5043.0,
      "shootout": false,
      "team": "370"
+    },
+    {
+     "kind": "goal",
+     "min": "90'",
+     "player": "Y. Ayari",
+     "player_id": "304242",
+     "sec": 5349.0,
+     "shootout": false,
+     "team": "331"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+3'",
+     "player": "C. Bassey",
+     "player_id": "263110",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "370"
     }
    ],
    "home": {
     "abbr": "FUL",
-    "advance": null,
+    "advance": false,
     "id": "370",
     "pens": null,
     "score": 0,
@@ -3353,8 +3371,8 @@
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Craven Cottage"
   },
   "401878735": {
@@ -9164,7 +9182,7 @@
     "winner": false
    },
    "city": "Ipswich",
-   "clock": "87'",
+   "clock": "90'+8'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -9190,21 +9208,21 @@
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Portman Road"
   },
   "401879197": {
    "away": {
     "abbr": "SUN",
-    "advance": null,
+    "advance": true,
     "id": "366",
     "pens": null,
     "score": 2,
-    "winner": false
+    "winner": true
    },
    "city": "Liverpool",
-   "clock": "86'",
+   "clock": "90'+3'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -9261,11 +9279,20 @@
      "sec": 4180.0,
      "shootout": false,
      "team": "366"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+1'",
+     "player": "J. Tarkowski",
+     "player_id": "155226",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "368"
     }
    ],
    "home": {
     "abbr": "EVE",
-    "advance": null,
+    "advance": false,
     "id": "368",
     "pens": null,
     "score": 0,
@@ -9275,8 +9302,8 @@
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Hill Dickinson Stadium"
   },
   "401879198": {

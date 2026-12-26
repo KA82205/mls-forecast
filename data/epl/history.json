@@ -1,4 +1,60 @@
 {
+ "401878731": {
+  "adv": null,
+  "away": "BOU",
+  "date": "2026-12-26",
+  "et": false,
+  "home": "TOT",
+  "id": "401878731",
+  "knockout": false,
+  "made": "2026-12-26T14:24+00:00",
+  "p": [
+   0.3727,
+   0.2791,
+   0.3482
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   1,
+   0
+  ],
+  "season": "2026\u201327",
+  "winner": "TOT",
+  "xg": [
+   1.36,
+   1.31
+  ]
+ },
+ "401878734": {
+  "adv": null,
+  "away": "BHA",
+  "date": "2026-12-26",
+  "et": false,
+  "home": "FUL",
+  "id": "401878734",
+  "knockout": false,
+  "made": "2026-12-26T14:24+00:00",
+  "p": [
+   0.265,
+   0.2735,
+   0.4615
+  ],
+  "pens": null,
+  "res": "A",
+  "round": "Premier League",
+  "score": [
+   0,
+   4
+  ],
+  "season": "2026\u201327",
+  "winner": "BHA",
+  "xg": [
+   1.11,
+   1.53
+  ]
+ },
  "401878737": {
   "adv": null,
   "away": "LEE",
@@ -109,6 +165,62 @@
   "xg": [
    2.29,
    0.97
+  ]
+ },
+ "401879196": {
+  "adv": null,
+  "away": "BRE",
+  "date": "2026-12-26",
+  "et": false,
+  "home": "IPS",
+  "id": "401879196",
+  "knockout": false,
+  "made": "2026-12-26T14:24+00:00",
+  "p": [
+   0.2187,
+   0.2325,
+   0.5488
+  ],
+  "pens": null,
+  "res": "D",
+  "round": "Premier League",
+  "score": [
+   0,
+   0
+  ],
+  "season": "2026\u201327",
+  "winner": null,
+  "xg": [
+   1.19,
+   1.98
+  ]
+ },
+ "401879197": {
+  "adv": null,
+  "away": "SUN",
+  "date": "2026-12-26",
+  "et": false,
+  "home": "EVE",
+  "id": "401879197",
+  "knockout": false,
+  "made": "2026-12-26T14:24+00:00",
+  "p": [
+   0.447,
+   0.2801,
+   0.2729
+  ],
+  "pens": null,
+  "res": "A",
+  "round": "Premier League",
+  "score": [
+   0,
+   2
+  ],
+  "season": "2026\u201327",
+  "winner": "SUN",
+  "xg": [
+   1.46,
+   1.09
   ]
  },
  "401879198": {
