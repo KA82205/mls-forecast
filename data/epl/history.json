@@ -1,4 +1,32 @@
 {
+ "401878737": {
+  "adv": null,
+  "away": "LEE",
+  "date": "2026-12-26",
+  "et": false,
+  "home": "AVL",
+  "id": "401878737",
+  "knockout": false,
+  "made": "2026-12-21T22:08+00:00",
+  "p": [
+   0.4338,
+   0.2686,
+   0.2976
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   2,
+   0
+  ],
+  "season": "2026\u201327",
+  "winner": "AVL",
+  "xg": [
+   1.54,
+   1.24
+  ]
+ },
  "401878738": {
   "adv": null,
   "away": "CRY",

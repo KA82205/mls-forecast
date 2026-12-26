@@ -1248,7 +1248,7 @@
   "lineups": {}
  },
  "401878737": {
-  "final": false,
+  "final": true,
   "leaders": {
    "357": [],
    "362": []
@@ -1520,7 +1520,7 @@
       "id": "281125",
       "n": "22",
       "name": "Ian Maatsen",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 3,
       "pos": "LB",
@@ -1597,7 +1597,7 @@
       "id": "162843",
       "n": "7",
       "name": "John McGinn",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 7,
       "pos": "AM-R",
@@ -1609,7 +1609,7 @@
       "n": "53",
       "name": "George Hemmings",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "G. Hemmings",
@@ -1686,7 +1686,7 @@
       "n": "13",
       "name": "Matteo Ruggeri",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "M. Ruggeri",
