@@ -577,38 +577,8 @@
  "401878732": {
   "final": false,
   "leaders": {
-   "361": [
-    {
-     "assists": 3,
-     "cat": "goalsLeaders",
-     "goals": 8,
-     "matches": 16,
-     "name": "Harvey Barnes"
-    },
-    {
-     "assists": 4,
-     "cat": "assistsLeaders",
-     "goals": 1,
-     "matches": 15,
-     "name": "Jacob Murphy"
-    }
-   ],
-   "382": [
-    {
-     "assists": 0,
-     "cat": "goalsLeaders",
-     "goals": 15,
-     "matches": 16,
-     "name": "Erling Haaland"
-    },
-    {
-     "assists": 5,
-     "cat": "assistsLeaders",
-     "goals": 1,
-     "matches": 16,
-     "name": "Josko Gvardiol"
-    }
-   ]
+   "361": [],
+   "382": []
   },
   "lineups": {
    "away": {
@@ -626,13 +596,35 @@
       "starter": true
      },
      {
+      "id": "265907",
+      "n": "6",
+      "name": "Marc Guéhi",
+      "off": false,
+      "on": false,
+      "place": 6,
+      "pos": "CD-L",
+      "short": "M. Guéhi",
+      "starter": true
+     },
+     {
+      "id": "234878",
+      "n": "3",
+      "name": "Rúben Dias",
+      "off": false,
+      "on": false,
+      "place": 5,
+      "pos": "CD-R",
+      "short": "R. Dias",
+      "starter": true
+     },
+     {
       "id": "299910",
       "n": "24",
       "name": "Josko Gvardiol",
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "J. Gvardiol",
       "starter": true
      },
@@ -643,74 +635,8 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "D",
+      "pos": "RB",
       "short": "A. Khusanov",
-      "starter": true
-     },
-     {
-      "id": "234878",
-      "n": "3",
-      "name": "Rúben Dias",
-      "off": false,
-      "on": false,
-      "place": 5,
-      "pos": "D",
-      "short": "R. Dias",
-      "starter": true
-     },
-     {
-      "id": "265907",
-      "n": "6",
-      "name": "Marc Guéhi",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "M. Guéhi",
-      "starter": true
-     },
-     {
-      "id": "373927",
-      "n": "32",
-      "name": "Ayyoub Bouaddi",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "M",
-      "short": "A. Bouaddi",
-      "starter": true
-     },
-     {
-      "id": "273292",
-      "n": "42",
-      "name": "Antoine Semenyo",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "A. Semenyo",
-      "starter": true
-     },
-     {
-      "id": "238472",
-      "n": "5",
-      "name": "Elliot Anderson",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "E. Anderson",
-      "starter": true
-     },
-     {
-      "id": "283672",
-      "n": "11",
-      "name": "Jérémy Doku",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "J. Doku",
       "starter": true
      },
      {
@@ -720,8 +646,30 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "E. Fernández",
+      "starter": true
+     },
+     {
+      "id": "373927",
+      "n": "32",
+      "name": "Ayyoub Bouaddi",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "A. Bouaddi",
+      "starter": true
+     },
+     {
+      "id": "238472",
+      "n": "5",
+      "name": "Elliot Anderson",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "RM",
+      "short": "E. Anderson",
       "starter": true
      },
      {
@@ -733,6 +681,28 @@
       "place": 9,
       "pos": "F",
       "short": "E. Haaland",
+      "starter": true
+     },
+     {
+      "id": "283672",
+      "n": "11",
+      "name": "Jérémy Doku",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "J. Doku",
+      "starter": true
+     },
+     {
+      "id": "273292",
+      "n": "42",
+      "name": "Antoine Semenyo",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "A. Semenyo",
       "starter": true
      },
      {
@@ -838,7 +808,7 @@
     "team": "382"
    },
    "home": {
-    "formation": "4-2-3-1",
+    "formation": "4-1-4-1",
     "players": [
      {
       "id": "319267",
@@ -858,8 +828,19 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "D. Burn",
+      "starter": true
+     },
+     {
+      "id": "303444",
+      "n": "12",
+      "name": "Malick Thiaw",
+      "off": false,
+      "on": false,
+      "place": 5,
+      "pos": "CD-R",
+      "short": "M. Thiaw",
       "starter": true
      },
      {
@@ -869,7 +850,7 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "L. Hall",
       "starter": true
      },
@@ -880,63 +861,8 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "D",
+      "pos": "RB",
       "short": "L. Miley",
-      "starter": true
-     },
-     {
-      "id": "303444",
-      "n": "12",
-      "name": "Malick Thiaw",
-      "off": false,
-      "on": false,
-      "place": 5,
-      "pos": "D",
-      "short": "M. Thiaw",
-      "starter": true
-     },
-     {
-      "id": "243386",
-      "n": "11",
-      "name": "Harvey Barnes",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "H. Barnes",
-      "starter": true
-     },
-     {
-      "id": "172836",
-      "n": "23",
-      "name": "Jacob Murphy",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "J. Murphy",
-      "starter": true
-     },
-     {
-      "id": "323986",
-      "n": "6",
-      "name": "Nico González",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "N. González",
-      "starter": true
-     },
-     {
-      "id": "286090",
-      "n": "41",
-      "name": "Jacob Ramsey",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "M",
-      "short": "J. Ramsey",
       "starter": true
      },
      {
@@ -946,8 +872,30 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "Joelinton",
+      "starter": true
+     },
+     {
+      "id": "286090",
+      "n": "41",
+      "name": "Jacob Ramsey",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "J. Ramsey",
+      "starter": true
+     },
+     {
+      "id": "323986",
+      "n": "6",
+      "name": "Nico González",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "RM",
+      "short": "N. González",
       "starter": true
      },
      {
@@ -959,6 +907,28 @@
       "place": 9,
       "pos": "F",
       "short": "M. Fernandez-Pardo",
+      "starter": true
+     },
+     {
+      "id": "243386",
+      "n": "11",
+      "name": "Harvey Barnes",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "H. Barnes",
+      "starter": true
+     },
+     {
+      "id": "172836",
+      "n": "23",
+      "name": "Jacob Murphy",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "J. Murphy",
       "starter": true
      },
      {
