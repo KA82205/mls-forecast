@@ -456,7 +456,7 @@
   },
   "20261226": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-26T15:29+00:00",
+   "fetched": "2026-12-26T15:39+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -3128,7 +3128,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "28'",
+   "clock": "39'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -3138,6 +3138,15 @@
      "player": "J. Maddison",
      "player_id": "194450",
      "sec": 714.0,
+     "shootout": false,
+     "team": "367"
+    },
+    {
+     "kind": "yellow",
+     "min": "35'",
+     "player": "S. Tonali",
+     "player_id": "261047",
+     "sec": 2053.0,
      "shootout": false,
      "team": "367"
     }
@@ -3228,7 +3237,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "29'",
+   "clock": "40'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -3240,6 +3249,24 @@
      "sec": 306.0,
      "shootout": false,
      "team": "331"
+    },
+    {
+     "kind": "yellow",
+     "min": "33'",
+     "player": "D. Gómez",
+     "player_id": "192278",
+     "sec": 1960.0,
+     "shootout": false,
+     "team": "331"
+    },
+    {
+     "kind": "yellow",
+     "min": "35'",
+     "player": "R. Muniz",
+     "player_id": "301525",
+     "sec": 2053.0,
+     "shootout": false,
+     "team": "370"
     }
    ],
    "home": {
@@ -9065,7 +9092,7 @@
     "winner": false
    },
    "city": "Ipswich",
-   "clock": "29'",
+   "clock": "40'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -9105,10 +9132,29 @@
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "29'",
+   "clock": "40'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "31'",
+     "player": "J. Grealish",
+     "player_id": "172850",
+     "sec": 1855.0,
+     "shootout": false,
+     "team": "368"
+    },
+    {
+     "kind": "yellow",
+     "min": "38'",
+     "player": "N. Angulo",
+     "player_id": "318090",
+     "sec": 2225.0,
+     "shootout": false,
+     "team": "366"
+    }
+   ],
    "home": {
     "abbr": "EVE",
     "advance": null,
