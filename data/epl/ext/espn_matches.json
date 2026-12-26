@@ -116,38 +116,8 @@
  "401878731": {
   "final": false,
   "leaders": {
-   "349": [
-    {
-     "assists": 5,
-     "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 16,
-     "name": "Evanilson"
-    },
-    {
-     "assists": 5,
-     "cat": "assistsLeaders",
-     "goals": 6,
-     "matches": 16,
-     "name": "Evanilson"
-    }
-   ],
-   "367": [
-    {
-     "assists": 0,
-     "cat": "goalsLeaders",
-     "goals": 4,
-     "matches": 11,
-     "name": "James Maddison"
-    },
-    {
-     "assists": 4,
-     "cat": "assistsLeaders",
-     "goals": 1,
-     "matches": 15,
-     "name": "Mohammed Kudus"
-    }
-   ]
+   "349": [],
+   "367": []
   },
   "lineups": {
    "away": {
@@ -165,14 +135,14 @@
       "starter": true
      },
      {
-      "id": "122268",
-      "n": "15",
-      "name": "Adam Smith",
+      "id": "346588",
+      "n": "14",
+      "name": "António Silva",
       "off": false,
       "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "A. Smith",
+      "place": 6,
+      "pos": "CD-L",
+      "short": "A. Silva",
       "starter": true
      },
      {
@@ -182,19 +152,8 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "J. Hill",
-      "starter": true
-     },
-     {
-      "id": "346588",
-      "n": "14",
-      "name": "António Silva",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "A. Silva",
       "starter": true
      },
      {
@@ -204,8 +163,19 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "A. Truffert",
+      "starter": true
+     },
+     {
+      "id": "122268",
+      "n": "15",
+      "name": "Adam Smith",
+      "off": false,
+      "on": false,
+      "place": 2,
+      "pos": "RB",
+      "short": "A. Smith",
       "starter": true
      },
      {
@@ -214,8 +184,8 @@
       "name": "Rayan",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "M",
+      "place": 10,
+      "pos": "AM",
       "short": "Rayan",
       "starter": true
      },
@@ -226,19 +196,8 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "LM",
       "short": "A. Scott",
-      "starter": true
-     },
-     {
-      "id": "243364",
-      "n": "16",
-      "name": "Marcus Tavernier",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "M. Tavernier",
       "starter": true
      },
      {
@@ -248,19 +207,8 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "RM",
       "short": "T. Adams",
-      "starter": true
-     },
-     {
-      "id": "245916",
-      "n": "19",
-      "name": "Justin Kluivert",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "M",
-      "short": "J. Kluivert",
       "starter": true
      },
      {
@@ -272,6 +220,28 @@
       "place": 9,
       "pos": "F",
       "short": "J. Kroupi",
+      "starter": true
+     },
+     {
+      "id": "245916",
+      "n": "19",
+      "name": "Justin Kluivert",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "J. Kluivert",
+      "starter": true
+     },
+     {
+      "id": "243364",
+      "n": "16",
+      "name": "Marcus Tavernier",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "M. Tavernier",
       "starter": true
      },
      {
@@ -391,25 +361,14 @@
       "starter": true
      },
      {
-      "id": "268533",
-      "n": "23",
-      "name": "Pedro Porro",
+      "id": "296512",
+      "n": "37",
+      "name": "Micky van de Ven",
       "off": false,
       "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "P. Porro",
-      "starter": true
-     },
-     {
-      "id": "290076",
-      "n": "13",
-      "name": "Destiny Udogie",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "D",
-      "short": "D. Udogie",
+      "place": 6,
+      "pos": "CD-L",
+      "short": "M. van de Ven",
       "starter": true
      },
      {
@@ -419,30 +378,30 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "J. van Hecke",
       "starter": true
      },
      {
-      "id": "296512",
-      "n": "37",
-      "name": "Micky van de Ven",
+      "id": "290076",
+      "n": "13",
+      "name": "Destiny Udogie",
       "off": false,
       "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "M. van de Ven",
+      "place": 3,
+      "pos": "LB",
+      "short": "D. Udogie",
       "starter": true
      },
      {
-      "id": "346820",
-      "n": "18",
-      "name": "Mateus Fernandes",
+      "id": "268533",
+      "n": "23",
+      "name": "Pedro Porro",
       "off": false,
       "on": false,
-      "place": 4,
-      "pos": "M",
-      "short": "M. Fernandes",
+      "place": 2,
+      "pos": "RB",
+      "short": "P. Porro",
       "starter": true
      },
      {
@@ -452,19 +411,19 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "J. Maddison",
       "starter": true
      },
      {
-      "id": "395939",
-      "n": "68",
-      "name": "Luca Williams-Barnett",
+      "id": "346820",
+      "n": "18",
+      "name": "Mateus Fernandes",
       "off": false,
       "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "L. Williams-Barnett",
+      "place": 4,
+      "pos": "LM",
+      "short": "M. Fernandes",
       "starter": true
      },
      {
@@ -474,19 +433,8 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "RM",
       "short": "S. Tonali",
-      "starter": true
-     },
-     {
-      "id": "266599",
-      "n": "20",
-      "name": "Mohammed Kudus",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "M. Kudus",
       "starter": true
      },
      {
@@ -498,6 +446,28 @@
       "place": 9,
       "pos": "F",
       "short": "D. Solanke",
+      "starter": true
+     },
+     {
+      "id": "395939",
+      "n": "68",
+      "name": "Luca Williams-Barnett",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "L. Williams-Barnett",
+      "starter": true
+     },
+     {
+      "id": "266599",
+      "n": "20",
+      "name": "Mohammed Kudus",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "M. Kudus",
       "starter": true
      },
      {
@@ -683,38 +653,8 @@
  "401878734": {
   "final": false,
   "leaders": {
-   "331": [
-    {
-     "assists": 4,
-     "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 16,
-     "name": "Pascal Gross"
-    },
-    {
-     "assists": 5,
-     "cat": "assistsLeaders",
-     "goals": 2,
-     "matches": 16,
-     "name": "Maxim De Cuyper"
-    }
-   ],
-   "370": [
-    {
-     "assists": 1,
-     "cat": "goalsLeaders",
-     "goals": 4,
-     "matches": 14,
-     "name": "Rodrigo Muniz"
-    },
-    {
-     "assists": 1,
-     "cat": "assistsLeaders",
-     "goals": 0,
-     "matches": 16,
-     "name": "Sander Berge"
-    }
-   ]
+   "331": [],
+   "370": []
   },
   "lineups": {
    "away": {
@@ -732,14 +672,14 @@
       "starter": true
      },
      {
-      "id": "216017",
-      "n": "21",
-      "name": "Olivier Boscagli",
+      "id": "246771",
+      "n": "4",
+      "name": "Pascal Struijk",
       "off": false,
       "on": false,
-      "place": 3,
-      "pos": "D",
-      "short": "O. Boscagli",
+      "place": 6,
+      "pos": "CD-L",
+      "short": "P. Struijk",
       "starter": true
      },
      {
@@ -749,8 +689,19 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "L. Vuskovic",
+      "starter": true
+     },
+     {
+      "id": "216017",
+      "n": "21",
+      "name": "Olivier Boscagli",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LB",
+      "short": "O. Boscagli",
       "starter": true
      },
      {
@@ -760,63 +711,8 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "D",
+      "pos": "RB",
       "short": "F. Kadioglu",
-      "starter": true
-     },
-     {
-      "id": "246771",
-      "n": "4",
-      "name": "Pascal Struijk",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "P. Struijk",
-      "starter": true
-     },
-     {
-      "id": "301327",
-      "n": "29",
-      "name": "Maxim De Cuyper",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "M. De Cuyper",
-      "starter": true
-     },
-     {
-      "id": "387489",
-      "n": "14",
-      "name": "Chema Andrés",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "M",
-      "short": "C. Andrés",
-      "starter": true
-     },
-     {
-      "id": "192278",
-      "n": "25",
-      "name": "Diego Gómez",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "D. Gómez",
-      "starter": true
-     },
-     {
-      "id": "132659",
-      "n": "13",
-      "name": "Pascal Gross",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "P. Gross",
       "starter": true
      },
      {
@@ -826,8 +722,30 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "J. Hinshelwood",
+      "starter": true
+     },
+     {
+      "id": "132659",
+      "n": "13",
+      "name": "Pascal Gross",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "P. Gross",
+      "starter": true
+     },
+     {
+      "id": "387489",
+      "n": "14",
+      "name": "Chema Andrés",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "RM",
+      "short": "C. Andrés",
       "starter": true
      },
      {
@@ -839,6 +757,28 @@
       "place": 9,
       "pos": "F",
       "short": "C. Kostoulas",
+      "starter": true
+     },
+     {
+      "id": "301327",
+      "n": "29",
+      "name": "Maxim De Cuyper",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "M. De Cuyper",
+      "starter": true
+     },
+     {
+      "id": "192278",
+      "n": "25",
+      "name": "Diego Gómez",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "D. Gómez",
       "starter": true
      },
      {
@@ -958,14 +898,14 @@
       "starter": true
      },
      {
-      "id": "190974",
-      "n": "2",
-      "name": "Kenny Tete",
+      "id": "263110",
+      "n": "3",
+      "name": "Calvin Bassey",
       "off": false,
       "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "K. Tete",
+      "place": 6,
+      "pos": "CD-L",
+      "short": "C. Bassey",
       "starter": true
      },
      {
@@ -975,19 +915,8 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "D. Affengruber",
-      "starter": true
-     },
-     {
-      "id": "263110",
-      "n": "3",
-      "name": "Calvin Bassey",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "C. Bassey",
       "starter": true
      },
      {
@@ -997,19 +926,19 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "T. Castagne",
       "starter": true
      },
      {
-      "id": "193246",
-      "n": "6",
-      "name": "Harrison Reed",
+      "id": "190974",
+      "n": "2",
+      "name": "Kenny Tete",
       "off": false,
       "on": false,
-      "place": 4,
-      "pos": "M",
-      "short": "H. Reed",
+      "place": 2,
+      "pos": "RB",
+      "short": "K. Tete",
       "starter": true
      },
      {
@@ -1018,9 +947,20 @@
       "name": "Sander Berge",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "M",
+      "place": 4,
+      "pos": "CM",
       "short": "S. Berge",
+      "starter": true
+     },
+     {
+      "id": "193246",
+      "n": "6",
+      "name": "Harrison Reed",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "LM",
+      "short": "H. Reed",
       "starter": true
      },
      {
@@ -1030,19 +970,8 @@
       "off": false,
       "on": false,
       "place": 7,
-      "pos": "M",
+      "pos": "RM",
       "short": "M. Ángel",
-      "starter": true
-     },
-     {
-      "id": "392697",
-      "n": "35",
-      "name": "Macauley Zepa",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "F",
-      "short": "M. Zepa",
       "starter": true
      },
      {
@@ -1063,8 +992,19 @@
       "off": false,
       "on": false,
       "place": 11,
-      "pos": "F",
+      "pos": "LF",
       "short": "A. Iwobi",
+      "starter": true
+     },
+     {
+      "id": "392697",
+      "n": "35",
+      "name": "Macauley Zepa",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "RF",
+      "short": "M. Zepa",
       "starter": true
      },
      {
@@ -3729,38 +3669,8 @@
  "401879196": {
   "final": false,
   "leaders": {
-   "337": [
-    {
-     "assists": 1,
-     "cat": "goalsLeaders",
-     "goals": 5,
-     "matches": 16,
-     "name": "Keane Lewis-Potter"
-    },
-    {
-     "assists": 4,
-     "cat": "assistsLeaders",
-     "goals": 2,
-     "matches": 15,
-     "name": "Jaidon Anthony"
-    }
-   ],
-   "373": [
-    {
-     "assists": 1,
-     "cat": "goalsLeaders",
-     "goals": 3,
-     "matches": 16,
-     "name": "Leif Davis"
-    },
-    {
-     "assists": 3,
-     "cat": "assistsLeaders",
-     "goals": 2,
-     "matches": 16,
-     "name": "Julio Enciso"
-    }
-   ]
+   "337": [],
+   "373": []
   },
   "lineups": {
    "away": {
@@ -3778,24 +3688,13 @@
       "starter": true
      },
      {
-      "id": "356640",
-      "n": "33",
-      "name": "Michael Kayode",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "M. Kayode",
-      "starter": true
-     },
-     {
       "id": "270507",
       "n": "4",
       "name": "Sepp van den Berg",
       "off": false,
       "on": false,
-      "place": 5,
-      "pos": "D",
+      "place": 6,
+      "pos": "CD-L",
       "short": "S. van den Berg",
       "starter": true
      },
@@ -3805,8 +3704,8 @@
       "name": "Kristoffer Ajer",
       "off": false,
       "on": false,
-      "place": 6,
-      "pos": "D",
+      "place": 5,
+      "pos": "CD-R",
       "short": "K. Ajer",
       "starter": true
      },
@@ -3817,52 +3716,19 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "K. Lewis-Potter",
       "starter": true
      },
      {
-      "id": "315530",
-      "n": "11",
-      "name": "Dango Ouattara",
+      "id": "356640",
+      "n": "33",
+      "name": "Michael Kayode",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "D. Ouattara",
-      "starter": true
-     },
-     {
-      "id": "342029",
-      "n": "6",
-      "name": "Yehor Yarmoliuk",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "Y. Yarmoliuk",
-      "starter": true
-     },
-     {
-      "id": "225564",
-      "n": "27",
-      "name": "Vitaly Janelt",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "M",
-      "short": "V. Janelt",
-      "starter": true
-     },
-     {
-      "id": "307657",
-      "n": "19",
-      "name": "Jaidon Anthony",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "J. Anthony",
+      "place": 2,
+      "pos": "RB",
+      "short": "M. Kayode",
       "starter": true
      },
      {
@@ -3872,8 +3738,30 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "M. Damsgaard",
+      "starter": true
+     },
+     {
+      "id": "225564",
+      "n": "27",
+      "name": "Vitaly Janelt",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "V. Janelt",
+      "starter": true
+     },
+     {
+      "id": "342029",
+      "n": "6",
+      "name": "Yehor Yarmoliuk",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "RM",
+      "short": "Y. Yarmoliuk",
       "starter": true
      },
      {
@@ -3885,6 +3773,28 @@
       "place": 9,
       "pos": "F",
       "short": "I. Thiago",
+      "starter": true
+     },
+     {
+      "id": "307657",
+      "n": "19",
+      "name": "Jaidon Anthony",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "J. Anthony",
+      "starter": true
+     },
+     {
+      "id": "315530",
+      "n": "11",
+      "name": "Dango Ouattara",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "D. Ouattara",
       "starter": true
      },
      {
@@ -4004,25 +3914,25 @@
       "starter": true
      },
      {
-      "id": "246825",
-      "n": "5",
-      "name": "Azor Matusiwa",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "D",
-      "short": "A. Matusiwa",
-      "starter": true
-     },
-     {
       "id": "230963",
       "n": "6",
       "name": "Issa Diop",
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD",
       "short": "I. Diop",
+      "starter": true
+     },
+     {
+      "id": "246825",
+      "n": "5",
+      "name": "Azor Matusiwa",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "CD-L",
+      "short": "A. Matusiwa",
       "starter": true
      },
      {
@@ -4032,63 +3942,8 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "D. O'Shea",
-      "starter": true
-     },
-     {
-      "id": "336794",
-      "n": "42",
-      "name": "Abdoul Ouattara",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "M",
-      "short": "A. Ouattara",
-      "starter": true
-     },
-     {
-      "id": "318680",
-      "n": "7",
-      "name": "Fatawu Issahaku",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "M",
-      "short": "F. Issahaku",
-      "starter": true
-     },
-     {
-      "id": "269343",
-      "n": "47",
-      "name": "Jack Clarke",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "J. Clarke",
-      "starter": true
-     },
-     {
-      "id": "283086",
-      "n": "3",
-      "name": "Leif Davis",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "M",
-      "short": "L. Davis",
-      "starter": true
-     },
-     {
-      "id": "256607",
-      "n": "12",
-      "name": "Florentino",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "Florentino",
       "starter": true
      },
      {
@@ -4098,8 +3953,41 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "CM-L",
       "short": "S. Lukic",
+      "starter": true
+     },
+     {
+      "id": "256607",
+      "n": "12",
+      "name": "Florentino",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "CM-R",
+      "short": "Florentino",
+      "starter": true
+     },
+     {
+      "id": "283086",
+      "n": "3",
+      "name": "Leif Davis",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LM",
+      "short": "L. Davis",
+      "starter": true
+     },
+     {
+      "id": "336794",
+      "n": "42",
+      "name": "Abdoul Ouattara",
+      "off": false,
+      "on": false,
+      "place": 2,
+      "pos": "RM",
+      "short": "A. Ouattara",
       "starter": true
      },
      {
@@ -4111,6 +3999,28 @@
       "place": 9,
       "pos": "F",
       "short": "Z. Flemming",
+      "starter": true
+     },
+     {
+      "id": "269343",
+      "n": "47",
+      "name": "Jack Clarke",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "CF-L",
+      "short": "J. Clarke",
+      "starter": true
+     },
+     {
+      "id": "318680",
+      "n": "7",
+      "name": "Fatawu Issahaku",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "CF-R",
+      "short": "F. Issahaku",
       "starter": true
      },
      {
@@ -4220,42 +4130,12 @@
  "401879197": {
   "final": false,
   "leaders": {
-   "366": [
-    {
-     "assists": 0,
-     "cat": "goalsLeaders",
-     "goals": 3,
-     "matches": 13,
-     "name": "Wilson Isidor"
-    },
-    {
-     "assists": 4,
-     "cat": "assistsLeaders",
-     "goals": 1,
-     "matches": 15,
-     "name": "Trai Hume"
-    }
-   ],
-   "368": [
-    {
-     "assists": 2,
-     "cat": "goalsLeaders",
-     "goals": 7,
-     "matches": 16,
-     "name": "Thierno Barry"
-    },
-    {
-     "assists": 2,
-     "cat": "assistsLeaders",
-     "goals": 7,
-     "matches": 16,
-     "name": "Thierno Barry"
-    }
-   ]
+   "366": [],
+   "368": []
   },
   "lineups": {
    "away": {
-    "formation": "5-4-1",
+    "formation": "5-3-2",
     "players": [
      {
       "id": "301449",
@@ -4329,8 +4209,8 @@
       "name": "Jules Ahoka",
       "off": false,
       "on": false,
-      "place": 10,
-      "pos": "CM-L",
+      "place": 8,
+      "pos": "CM",
       "short": "J. Ahoka",
       "starter": true
      },
@@ -4340,8 +4220,8 @@
       "name": "Noah Sadiki",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "CM-R",
+      "place": 11,
+      "pos": "CM-L",
       "short": "N. Sadiki",
       "starter": true
      },
@@ -4351,8 +4231,8 @@
       "name": "Habib Diarra",
       "off": false,
       "on": false,
-      "place": 11,
-      "pos": "LM",
+      "place": 7,
+      "pos": "CM-R",
       "short": "H. Diarra",
       "starter": true
      },
@@ -4362,8 +4242,8 @@
       "name": "Nilson Angulo",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "RM",
+      "place": 9,
+      "pos": "CF-L",
       "short": "N. Angulo",
       "starter": true
      },
@@ -4373,8 +4253,8 @@
       "name": "Tymur Tutierov",
       "off": false,
       "on": false,
-      "place": 9,
-      "pos": "F",
+      "place": 10,
+      "pos": "CF-R",
       "short": "T. Tutierov",
       "starter": true
      },
