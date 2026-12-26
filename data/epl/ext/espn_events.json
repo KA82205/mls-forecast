@@ -456,7 +456,7 @@
   },
   "20261226": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-26T15:39+00:00",
+   "fetched": "2026-12-26T15:50+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -3128,7 +3128,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "39'",
+   "clock": "45'+1'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -3164,7 +3164,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Tottenham Hotspur Stadium"
   },
   "401878732": {
@@ -3237,7 +3237,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "40'",
+   "clock": "45'+3'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -3255,7 +3255,7 @@
      "min": "33'",
      "player": "D. Gómez",
      "player_id": "192278",
-     "sec": 1960.0,
+     "sec": 1955.0,
      "shootout": false,
      "team": "331"
     },
@@ -3282,7 +3282,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Craven Cottage"
   },
   "401878735": {
@@ -9092,7 +9092,7 @@
     "winner": false
    },
    "city": "Ipswich",
-   "clock": "40'",
+   "clock": "45'+4'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -9119,7 +9119,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Portman Road"
   },
   "401879197": {
@@ -9128,11 +9128,11 @@
     "advance": null,
     "id": "366",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "40'",
+   "clock": "45'+3'",
    "conference": "",
    "date": "2026-12-26T15:00Z",
    "details": [
@@ -9147,10 +9147,19 @@
     },
     {
      "kind": "yellow",
-     "min": "38'",
+     "min": "37'",
      "player": "N. Angulo",
      "player_id": "318090",
-     "sec": 2225.0,
+     "sec": 2216.0,
+     "shootout": false,
+     "team": "366"
+    },
+    {
+     "kind": "goal",
+     "min": "41'",
+     "player": "N. Angulo",
+     "player_id": "318090",
+     "sec": 2415.0,
      "shootout": false,
      "team": "366"
     }
@@ -9168,7 +9177,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Hill Dickinson Stadium"
   },
   "401879198": {
