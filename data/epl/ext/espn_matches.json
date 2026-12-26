@@ -670,8 +670,19 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "J. Jacquet",
+      "starter": true
+     },
+     {
+      "id": "102053",
+      "n": "2",
+      "name": "Joe Gomez",
+      "off": false,
+      "on": false,
+      "place": 5,
+      "pos": "CD-R",
+      "short": "J. Gomez",
       "starter": true
      },
      {
@@ -681,7 +692,7 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "M. Kerkez",
       "starter": true
      },
@@ -692,41 +703,8 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "D",
+      "pos": "RB",
       "short": "J. Frimpong",
-      "starter": true
-     },
-     {
-      "id": "102053",
-      "n": "2",
-      "name": "Joe Gomez",
-      "off": false,
-      "on": false,
-      "place": 5,
-      "pos": "D",
-      "short": "J. Gomez",
-      "starter": true
-     },
-     {
-      "id": "257206",
-      "n": "8",
-      "name": "Dominik Szoboszlai",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "D. Szoboszlai",
-      "starter": true
-     },
-     {
-      "id": "249299",
-      "n": "10",
-      "name": "Alexis Mac Allister",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "A. Mac Allister",
       "starter": true
      },
      {
@@ -736,30 +714,30 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "CM",
       "short": "T. Nyoni",
       "starter": true
      },
      {
-      "id": "379588",
-      "n": "73",
-      "name": "Rio Ngumoha",
+      "id": "249299",
+      "n": "10",
+      "name": "Alexis Mac Allister",
       "off": false,
       "on": false,
-      "place": 11,
-      "pos": "F",
-      "short": "R. Ngumoha",
+      "place": 8,
+      "pos": "LM",
+      "short": "A. Mac Allister",
       "starter": true
      },
      {
-      "id": "397545",
-      "n": "23",
-      "name": "Víctor Muñoz",
+      "id": "257206",
+      "n": "8",
+      "name": "Dominik Szoboszlai",
       "off": false,
       "on": false,
-      "place": 10,
-      "pos": "F",
-      "short": "V. Muñoz",
+      "place": 7,
+      "pos": "RM",
+      "short": "D. Szoboszlai",
       "starter": true
      },
      {
@@ -771,6 +749,28 @@
       "place": 9,
       "pos": "F",
       "short": "A. Isak",
+      "starter": true
+     },
+     {
+      "id": "379588",
+      "n": "73",
+      "name": "Rio Ngumoha",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "LF",
+      "short": "R. Ngumoha",
+      "starter": true
+     },
+     {
+      "id": "397545",
+      "n": "23",
+      "name": "Víctor Muñoz",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "RF",
+      "short": "V. Muñoz",
       "starter": true
      },
      {
@@ -890,25 +890,14 @@
       "starter": true
      },
      {
-      "id": "311173",
-      "n": "18",
-      "name": "Brooke Norton-Cuffy",
+      "id": "168424",
+      "n": "15",
+      "name": "John Egan",
       "off": false,
       "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "B. Norton-Cuffy",
-      "starter": true
-     },
-     {
-      "id": "250478",
-      "n": "7",
-      "name": "Sorba Thomas",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "D",
-      "short": "S. Thomas",
+      "place": 5,
+      "pos": "CD",
+      "short": "J. Egan",
       "starter": true
      },
      {
@@ -918,7 +907,7 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "N. Mendy",
       "starter": true
      },
@@ -929,41 +918,30 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "S. Ajayi",
       "starter": true
      },
      {
-      "id": "168424",
-      "n": "15",
-      "name": "John Egan",
+      "id": "250478",
+      "n": "7",
+      "name": "Sorba Thomas",
       "off": false,
       "on": false,
-      "place": 5,
-      "pos": "D",
-      "short": "J. Egan",
+      "place": 3,
+      "pos": "LB",
+      "short": "S. Thomas",
       "starter": true
      },
      {
-      "id": "153613",
-      "n": "25",
-      "name": "Matt Crooks",
+      "id": "311173",
+      "n": "18",
+      "name": "Brooke Norton-Cuffy",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "M. Crooks",
-      "starter": true
-     },
-     {
-      "id": "249851",
-      "n": "27",
-      "name": "Regan Slater",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "R. Slater",
+      "place": 2,
+      "pos": "RB",
+      "short": "B. Norton-Cuffy",
       "starter": true
      },
      {
@@ -973,8 +951,30 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "CM",
       "short": "L. Gourna-Douath",
+      "starter": true
+     },
+     {
+      "id": "249851",
+      "n": "27",
+      "name": "Regan Slater",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "CM-L",
+      "short": "R. Slater",
+      "starter": true
+     },
+     {
+      "id": "153613",
+      "n": "25",
+      "name": "Matt Crooks",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "CM-R",
+      "short": "M. Crooks",
       "starter": true
      },
      {
@@ -984,7 +984,7 @@
       "off": false,
       "on": false,
       "place": 9,
-      "pos": "F",
+      "pos": "CF-L",
       "short": "I. Ansah",
       "starter": true
      },
@@ -995,7 +995,7 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "F",
+      "pos": "CF-R",
       "short": "M. Belloumi",
       "starter": true
      },
