@@ -3900,7 +3900,7 @@
     "team": "337"
    },
    "home": {
-    "formation": "3-4-2-1",
+    "formation": "4-3-3",
     "players": [
      {
       "id": "168746",
@@ -3914,58 +3914,25 @@
       "starter": true
      },
      {
-      "id": "230963",
-      "n": "6",
-      "name": "Issa Diop",
-      "off": false,
-      "on": false,
-      "place": 5,
-      "pos": "CD",
-      "short": "I. Diop",
-      "starter": true
-     },
-     {
-      "id": "246825",
-      "n": "5",
-      "name": "Azor Matusiwa",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "CD-L",
-      "short": "A. Matusiwa",
-      "starter": true
-     },
-     {
       "id": "243440",
       "n": "26",
       "name": "Dara O'Shea",
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "CD-R",
+      "pos": "CD-L",
       "short": "D. O'Shea",
       "starter": true
      },
      {
-      "id": "222300",
-      "n": "23",
-      "name": "Sasa Lukic",
+      "id": "230963",
+      "n": "6",
+      "name": "Issa Diop",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "CM-L",
-      "short": "S. Lukic",
-      "starter": true
-     },
-     {
-      "id": "256607",
-      "n": "12",
-      "name": "Florentino",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "CM-R",
-      "short": "Florentino",
+      "place": 5,
+      "pos": "CD-R",
+      "short": "I. Diop",
       "starter": true
      },
      {
@@ -3975,7 +3942,7 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "LM",
+      "pos": "LB",
       "short": "L. Davis",
       "starter": true
      },
@@ -3986,8 +3953,41 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "RM",
+      "pos": "RB",
       "short": "A. Ouattara",
+      "starter": true
+     },
+     {
+      "id": "246825",
+      "n": "5",
+      "name": "Azor Matusiwa",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "CM",
+      "short": "A. Matusiwa",
+      "starter": true
+     },
+     {
+      "id": "222300",
+      "n": "23",
+      "name": "Sasa Lukic",
+      "off": false,
+      "on": false,
+      "place": 8,
+      "pos": "LM",
+      "short": "S. Lukic",
+      "starter": true
+     },
+     {
+      "id": "256607",
+      "n": "12",
+      "name": "Florentino",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "RM",
+      "short": "Florentino",
       "starter": true
      },
      {
@@ -4008,7 +4008,7 @@
       "off": false,
       "on": false,
       "place": 11,
-      "pos": "CF-L",
+      "pos": "LF",
       "short": "J. Clarke",
       "starter": true
      },
@@ -4019,7 +4019,7 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "CF-R",
+      "pos": "RF",
       "short": "F. Issahaku",
       "starter": true
      },
