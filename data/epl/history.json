@@ -27,6 +27,34 @@
    1.31
   ]
  },
+ "401878733": {
+  "adv": null,
+  "away": "LIV",
+  "date": "2026-12-26",
+  "et": false,
+  "home": "HUL",
+  "id": "401878733",
+  "knockout": false,
+  "made": "2026-12-26T16:56+00:00",
+  "p": [
+   0.2511,
+   0.2726,
+   0.4763
+  ],
+  "pens": null,
+  "res": "D",
+  "round": "Premier League",
+  "score": [
+   1,
+   1
+  ],
+  "season": "2026\u201327",
+  "winner": null,
+  "xg": [
+   1.06,
+   1.55
+  ]
+ },
  "401878734": {
   "adv": null,
   "away": "BHA",
