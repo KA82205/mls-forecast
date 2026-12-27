@@ -111,6 +111,34 @@
    1.53
   ]
  },
+ "401878735": {
+  "adv": null,
+  "away": "ARS",
+  "date": "2026-12-27",
+  "et": false,
+  "home": "CRY",
+  "id": "401878735",
+  "knockout": false,
+  "made": "2026-12-27T18:30+00:00",
+  "p": [
+   0.1503,
+   0.2171,
+   0.6326
+  ],
+  "pens": null,
+  "res": "D",
+  "round": "Premier League",
+  "score": [
+   1,
+   1
+  ],
+  "season": "2026\u201327",
+  "winner": null,
+  "xg": [
+   0.92,
+   2.07
+  ]
+ },
  "401878736": {
   "adv": null,
   "away": "CHE",

@@ -1,14 +1,14 @@
 [
  {
   "deduction": 0,
-  "draws": 4,
-  "ga": 14,
-  "gf": 28,
+  "draws": 5,
+  "ga": 15,
+  "gf": 29,
   "id": "359",
   "losses": 1,
   "note": "Champions League",
-  "played": 16,
-  "points": 37,
+  "played": 17,
+  "points": 38,
   "rank": 1,
   "wins": 11
  },
@@ -236,9 +236,9 @@
  {
   "deduction": 0,
   "draws": 4,
-  "ga": 35,
-  "gf": 18,
-  "id": "373",
+  "ga": 39,
+  "gf": 23,
+  "id": "384",
   "losses": 10,
   "note": "Relegation",
   "played": 17,
@@ -248,14 +248,14 @@
  },
  {
   "deduction": 0,
-  "draws": 3,
-  "ga": 38,
-  "gf": 22,
-  "id": "384",
+  "draws": 4,
+  "ga": 35,
+  "gf": 18,
+  "id": "373",
   "losses": 10,
   "note": "Relegation",
-  "played": 16,
-  "points": 12,
+  "played": 17,
+  "points": 13,
   "rank": 20,
   "wins": 3
  }
