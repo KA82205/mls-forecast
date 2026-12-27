@@ -4316,25 +4316,25 @@
       "starter": true
      },
      {
-      "id": "193297",
-      "n": "18",
-      "name": "Youri Tielemans",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "LM",
-      "short": "Y. Tielemans",
-      "starter": true
-     },
-     {
       "id": "328466",
       "n": "37",
       "name": "Kobbie Mainoo",
       "off": false,
       "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "K. Mainoo",
+      "starter": true
+     },
+     {
+      "id": "193297",
+      "n": "18",
+      "name": "Youri Tielemans",
+      "off": false,
+      "on": false,
       "place": 8,
       "pos": "RM",
-      "short": "K. Mainoo",
+      "short": "Y. Tielemans",
       "starter": true
      },
      {
