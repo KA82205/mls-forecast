@@ -1965,7 +1965,7 @@
   },
   "lineups": {
    "away": {
-    "formation": "4-2-3-1",
+    "formation": "4-3-3",
     "players": [
      {
       "id": "196176",
@@ -2023,24 +2023,13 @@
       "starter": true
      },
      {
-      "id": "203669",
-      "n": "8",
-      "name": "Martin Ødegaard",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "AM",
-      "short": "M. Ødegaard",
-      "starter": true
-     },
-     {
       "id": "209581",
       "n": "23",
       "name": "Mikel Merino",
       "off": false,
       "on": false,
-      "place": 4,
-      "pos": "LM",
+      "place": 8,
+      "pos": "CM",
       "short": "M. Merino",
       "starter": true
      },
@@ -2050,9 +2039,20 @@
       "name": "Declan Rice",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "RM",
+      "place": 4,
+      "pos": "LM",
       "short": "D. Rice",
+      "starter": true
+     },
+     {
+      "id": "397263",
+      "n": "56",
+      "name": "Max Dowman",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "RM",
+      "short": "M. Dowman",
       "starter": true
      },
      {
@@ -2073,19 +2073,19 @@
       "off": false,
       "on": false,
       "place": 11,
-      "pos": "AM-L",
+      "pos": "LF",
       "short": "C. Tzolis",
       "starter": true
      },
      {
-      "id": "397263",
-      "n": "56",
-      "name": "Max Dowman",
+      "id": "203669",
+      "n": "8",
+      "name": "Martin Ødegaard",
       "off": false,
       "on": false,
       "place": 7,
-      "pos": "AM-R",
-      "short": "M. Dowman",
+      "pos": "RF",
+      "short": "M. Ødegaard",
       "starter": true
      },
      {
