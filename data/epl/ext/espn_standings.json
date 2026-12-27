@@ -158,12 +158,12 @@
  {
   "deduction": 0,
   "draws": 6,
-  "ga": 21,
+  "ga": 23,
   "gf": 17,
   "id": "393",
-  "losses": 6,
+  "losses": 7,
   "note": null,
-  "played": 16,
+  "played": 17,
   "points": 18,
   "rank": 13,
   "wins": 4
@@ -209,15 +209,28 @@
  },
  {
   "deduction": 0,
+  "draws": 5,
+  "ga": 35,
+  "gf": 23,
+  "id": "360",
+  "losses": 9,
+  "note": null,
+  "played": 17,
+  "points": 14,
+  "rank": 17,
+  "wins": 3
+ },
+ {
+  "deduction": 0,
   "draws": 7,
   "ga": 27,
   "gf": 15,
   "id": "370",
   "losses": 8,
-  "note": null,
+  "note": "Relegation",
   "played": 17,
   "points": 13,
-  "rank": 17,
+  "rank": 18,
   "wins": 2
  },
  {
@@ -230,7 +243,7 @@
   "note": "Relegation",
   "played": 17,
   "points": 13,
-  "rank": 18,
+  "rank": 19,
   "wins": 3
  },
  {
@@ -243,20 +256,7 @@
   "note": "Relegation",
   "played": 16,
   "points": 12,
-  "rank": 19,
-  "wins": 3
- },
- {
-  "deduction": 0,
-  "draws": 5,
-  "ga": 35,
-  "gf": 21,
-  "id": "360",
-  "losses": 9,
-  "note": "Relegation",
-  "played": 16,
-  "points": 11,
   "rank": 20,
-  "wins": 2
+  "wins": 3
  }
 ]

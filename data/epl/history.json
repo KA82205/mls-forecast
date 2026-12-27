@@ -251,6 +251,34 @@
    0.97
   ]
  },
+ "401879195": {
+  "adv": null,
+  "away": "NFO",
+  "date": "2026-12-27",
+  "et": false,
+  "home": "MAN",
+  "id": "401879195",
+  "knockout": false,
+  "made": "2026-12-27T15:57+00:00",
+  "p": [
+   0.4394,
+   0.2519,
+   0.3087
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   2,
+   0
+  ],
+  "season": "2026\u201327",
+  "winner": "MAN",
+  "xg": [
+   1.7,
+   1.4
+  ]
+ },
  "401879196": {
   "adv": null,
   "away": "BRE",
