@@ -456,7 +456,7 @@
   },
   "20261226": {
    "complete": true,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401878731",
     "401878732",
@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-27T15:46+00:00",
+   "fetched": "2026-12-27T15:57+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -3500,14 +3500,14 @@
   "401878736": {
    "away": {
     "abbr": "CHE",
-    "advance": null,
+    "advance": true,
     "id": "363",
     "pens": null,
     "score": 3,
-    "winner": false
+    "winner": true
    },
    "city": "Coventry",
-   "clock": "90'",
+   "clock": "90'+8'",
    "conference": "",
    "date": "2026-12-27T14:00Z",
    "details": [
@@ -3573,11 +3573,29 @@
      "sec": 4915.0,
      "shootout": false,
      "team": "388"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+1'",
+     "player": "R. Lavia",
+     "player_id": "308217",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "363"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'+7'",
+     "player": "C. Yirenkyi",
+     "player_id": "387659",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "388"
     }
    ],
    "home": {
     "abbr": "COV",
-    "advance": null,
+    "advance": false,
     "id": "388",
     "pens": null,
     "score": 1,
@@ -3587,8 +3605,8 @@
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Coventry Building Society Arena"
   },
   "401878737": {

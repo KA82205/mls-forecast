@@ -92,6 +92,19 @@
  },
  {
   "deduction": 0,
+  "draws": 2,
+  "ga": 30,
+  "gf": 33,
+  "id": "363",
+  "losses": 7,
+  "note": null,
+  "played": 17,
+  "points": 26,
+  "rank": 8,
+  "wins": 8
+ },
+ {
+  "deduction": 0,
   "draws": 7,
   "ga": 17,
   "gf": 23,
@@ -100,7 +113,7 @@
   "note": null,
   "played": 17,
   "points": 25,
-  "rank": 8,
+  "rank": 9,
   "wins": 6
  },
  {
@@ -113,19 +126,6 @@
   "note": null,
   "played": 17,
   "points": 25,
-  "rank": 9,
-  "wins": 7
- },
- {
-  "deduction": 0,
-  "draws": 2,
-  "ga": 29,
-  "gf": 30,
-  "id": "363",
-  "losses": 7,
-  "note": null,
-  "played": 16,
-  "points": 23,
   "rank": 10,
   "wins": 7
  },
@@ -197,12 +197,12 @@
  {
   "deduction": 0,
   "draws": 1,
-  "ga": 34,
-  "gf": 17,
+  "ga": 37,
+  "gf": 18,
   "id": "388",
-  "losses": 10,
+  "losses": 11,
   "note": null,
-  "played": 16,
+  "played": 17,
   "points": 16,
   "rank": 16,
   "wins": 5
