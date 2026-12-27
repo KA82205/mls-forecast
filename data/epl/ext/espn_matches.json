@@ -2023,36 +2023,36 @@
       "starter": true
      },
      {
-      "id": "209581",
-      "n": "23",
-      "name": "Mikel Merino",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "CM",
-      "short": "M. Merino",
-      "starter": true
-     },
-     {
       "id": "238262",
       "n": "41",
       "name": "Declan Rice",
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "LM",
+      "pos": "CM",
       "short": "D. Rice",
       "starter": true
      },
      {
-      "id": "397263",
-      "n": "56",
-      "name": "Max Dowman",
+      "id": "209581",
+      "n": "23",
+      "name": "Mikel Merino",
       "off": false,
       "on": false,
-      "place": 10,
+      "place": 8,
+      "pos": "LM",
+      "short": "M. Merino",
+      "starter": true
+     },
+     {
+      "id": "203669",
+      "n": "8",
+      "name": "Martin Ødegaard",
+      "off": false,
+      "on": false,
+      "place": 7,
       "pos": "RM",
-      "short": "M. Dowman",
+      "short": "M. Ødegaard",
       "starter": true
      },
      {
@@ -2078,14 +2078,14 @@
       "starter": true
      },
      {
-      "id": "203669",
-      "n": "8",
-      "name": "Martin Ødegaard",
+      "id": "397263",
+      "n": "56",
+      "name": "Max Dowman",
       "off": false,
       "on": false,
-      "place": 7,
+      "place": 10,
       "pos": "RF",
-      "short": "M. Ødegaard",
+      "short": "M. Dowman",
       "starter": true
      },
      {
