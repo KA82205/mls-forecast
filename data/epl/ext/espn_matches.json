@@ -1998,38 +1998,8 @@
  "401878736": {
   "final": false,
   "leaders": {
-   "363": [
-    {
-     "assists": 2,
-     "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 16,
-     "name": "Morgan Rogers"
-    },
-    {
-     "assists": 5,
-     "cat": "assistsLeaders",
-     "goals": 3,
-     "matches": 16,
-     "name": "Pedro Neto"
-    }
-   ],
-   "388": [
-    {
-     "assists": 3,
-     "cat": "goalsLeaders",
-     "goals": 4,
-     "matches": 16,
-     "name": "Jack Rudoni"
-    },
-    {
-     "assists": 3,
-     "cat": "assistsLeaders",
-     "goals": 4,
-     "matches": 16,
-     "name": "Jack Rudoni"
-    }
-   ]
+   "363": [],
+   "388": []
   },
   "lineups": {
    "away": {
@@ -2053,19 +2023,8 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "M. Lacroix",
-      "starter": true
-     },
-     {
-      "id": "308947",
-      "n": "27",
-      "name": "Malo Gusto",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "M. Gusto",
       "starter": true
      },
      {
@@ -2075,7 +2034,7 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "J. Acheampong",
       "starter": true
      },
@@ -2086,30 +2045,19 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "P. Chavarría",
       "starter": true
      },
      {
-      "id": "289877",
-      "n": "25",
-      "name": "Moisés Caicedo",
+      "id": "308947",
+      "n": "27",
+      "name": "Malo Gusto",
       "off": false,
       "on": false,
-      "place": 4,
-      "pos": "M",
-      "short": "M. Caicedo",
-      "starter": true
-     },
-     {
-      "id": "296395",
-      "n": "10",
-      "name": "Cole Palmer",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "C. Palmer",
+      "place": 2,
+      "pos": "RB",
+      "short": "M. Gusto",
       "starter": true
      },
      {
@@ -2119,19 +2067,19 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "M. Rogers",
       "starter": true
      },
      {
-      "id": "256115",
-      "n": "7",
-      "name": "Pedro Neto",
+      "id": "289877",
+      "n": "25",
+      "name": "Moisés Caicedo",
       "off": false,
       "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "P. Neto",
+      "place": 4,
+      "pos": "LM",
+      "short": "M. Caicedo",
       "starter": true
      },
      {
@@ -2141,7 +2089,7 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "RM",
       "short": "J. Henderson",
       "starter": true
      },
@@ -2154,6 +2102,28 @@
       "place": 9,
       "pos": "F",
       "short": "João Pedro",
+      "starter": true
+     },
+     {
+      "id": "256115",
+      "n": "7",
+      "name": "Pedro Neto",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "P. Neto",
+      "starter": true
+     },
+     {
+      "id": "296395",
+      "n": "10",
+      "name": "Cole Palmer",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "C. Palmer",
       "starter": true
      },
      {
@@ -2273,24 +2243,13 @@
       "starter": true
      },
      {
-      "id": "319404",
-      "n": "24",
-      "name": "Aurèle Amenda",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "A. Amenda",
-      "starter": true
-     },
-     {
       "id": "303931",
       "n": "4",
       "name": "Bobby Thomas",
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD",
       "short": "B. Thomas",
       "starter": true
      },
@@ -2301,8 +2260,19 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "E. Pinnock",
+      "starter": true
+     },
+     {
+      "id": "319404",
+      "n": "24",
+      "name": "Aurèle Amenda",
+      "off": false,
+      "on": false,
+      "place": 6,
+      "pos": "CD-R",
+      "short": "A. Amenda",
       "starter": true
      },
      {
@@ -2312,8 +2282,19 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "CM-L",
       "short": "G. Hamer",
+      "starter": true
+     },
+     {
+      "id": "256015",
+      "n": "29",
+      "name": "Victor Torp",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "CM-R",
+      "short": "V. Torp",
       "starter": true
      },
      {
@@ -2323,7 +2304,7 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "M",
+      "pos": "LM",
       "short": "S. Mfuni",
       "starter": true
      },
@@ -2334,41 +2315,8 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "M",
+      "pos": "RM",
       "short": "M. van Ewijk",
-      "starter": true
-     },
-     {
-      "id": "302002",
-      "n": "7",
-      "name": "Tatsuhiro Sakamoto",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "T. Sakamoto",
-      "starter": true
-     },
-     {
-      "id": "277383",
-      "n": "34",
-      "name": "Yann Gboho",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "M",
-      "short": "Y. Gboho",
-      "starter": true
-     },
-     {
-      "id": "256015",
-      "n": "29",
-      "name": "Victor Torp",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "V. Torp",
       "starter": true
      },
      {
@@ -2380,6 +2328,28 @@
       "place": 9,
       "pos": "F",
       "short": "S. Cherif",
+      "starter": true
+     },
+     {
+      "id": "277383",
+      "n": "34",
+      "name": "Yann Gboho",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "CF-L",
+      "short": "Y. Gboho",
+      "starter": true
+     },
+     {
+      "id": "302002",
+      "n": "7",
+      "name": "Tatsuhiro Sakamoto",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "CF-R",
+      "short": "T. Sakamoto",
       "starter": true
      },
      {
