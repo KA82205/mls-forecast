@@ -1,4 +1,42 @@
 {
+ "401878727": {
+  "final": false,
+  "leaders": {
+   "364": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 16,
+     "name": "Alexander Isak"
+    },
+    {
+     "assists": 6,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 17,
+     "name": "Florian Wirtz"
+    }
+   ],
+   "366": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 3,
+     "matches": 14,
+     "name": "Wilson Isidor"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 16,
+     "name": "Trai Hume"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401878728": {
   "final": false,
   "leaders": {
@@ -3339,6 +3377,158 @@
     "team": "362"
    }
   }
+ },
+ "401879169": {
+  "final": false,
+  "leaders": {
+   "306": [
+    {
+     "assists": 3,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 14,
+     "name": "Oliver McBurnie"
+    },
+    {
+     "assists": 3,
+     "cat": "assistsLeaders",
+     "goals": 4,
+     "matches": 16,
+     "name": "Mohamed Belloumi"
+    }
+   ],
+   "393": [
+    {
+     "assists": 0,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 15,
+     "name": "Liam Delap"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 16,
+     "name": "Morgan Gibbs-White"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879174": {
+  "final": false,
+  "leaders": {
+   "362": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 10,
+     "matches": 16,
+     "name": "Nicolas Jackson"
+    },
+    {
+     "assists": 8,
+     "cat": "assistsLeaders",
+     "goals": 3,
+     "matches": 14,
+     "name": "Johan Manzambi"
+    }
+   ],
+   "368": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 17,
+     "name": "Thierno Barry"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 7,
+     "matches": 17,
+     "name": "Thierno Barry"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879176": {
+  "final": false,
+  "leaders": {
+   "331": [
+    {
+     "assists": 4,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 17,
+     "name": "Pascal Gross"
+    },
+    {
+     "assists": 6,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 17,
+     "name": "Maxim De Cuyper"
+    }
+   ],
+   "349": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 6,
+     "matches": 17,
+     "name": "Marcus Tavernier"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 6,
+     "matches": 17,
+     "name": "Evanilson"
+    }
+   ]
+  },
+  "lineups": {}
+ },
+ "401879177": {
+  "final": false,
+  "leaders": {
+   "337": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 5,
+     "matches": 17,
+     "name": "Keane Lewis-Potter"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 16,
+     "name": "Jaidon Anthony"
+    }
+   ],
+   "359": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 17,
+     "name": "Kai Havertz"
+    },
+    {
+     "assists": 6,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 16,
+     "name": "Declan Rice"
+    }
+   ]
+  },
+  "lineups": {}
  },
  "401879178": {
   "final": false,
