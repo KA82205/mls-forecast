@@ -20,17 +20,17 @@
    ],
    "360": [
     {
-     "assists": 4,
+     "assists": 5,
      "cat": "goalsLeaders",
      "goals": 7,
-     "matches": 15,
+     "matches": 16,
      "name": "Bruno Fernandes"
     },
     {
-     "assists": 4,
+     "assists": 5,
      "cat": "assistsLeaders",
      "goals": 7,
-     "matches": 15,
+     "matches": 16,
      "name": "Bruno Fernandes"
     }
    ]
@@ -105,9 +105,9 @@
     {
      "assists": 3,
      "cat": "assistsLeaders",
-     "goals": 4,
-     "matches": 16,
-     "name": "Jack Rudoni"
+     "goals": 2,
+     "matches": 17,
+     "name": "Brandon Thomas-Asante"
     }
    ]
   },
@@ -3402,14 +3402,14 @@
      "assists": 0,
      "cat": "goalsLeaders",
      "goals": 5,
-     "matches": 14,
+     "matches": 15,
      "name": "Liam Delap"
     },
     {
      "assists": 4,
      "cat": "assistsLeaders",
      "goals": 3,
-     "matches": 15,
+     "matches": 16,
      "name": "Morgan Gibbs-White"
     }
    ]
@@ -3484,9 +3484,9 @@
     {
      "assists": 3,
      "cat": "assistsLeaders",
-     "goals": 4,
-     "matches": 16,
-     "name": "Jack Rudoni"
+     "goals": 2,
+     "matches": 17,
+     "name": "Brandon Thomas-Asante"
     }
    ]
   },
@@ -3551,17 +3551,17 @@
    ],
    "363": [
     {
-     "assists": 2,
+     "assists": 3,
      "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 16,
-     "name": "Morgan Rogers"
+     "goals": 8,
+     "matches": 8,
+     "name": "João Pedro"
     },
     {
      "assists": 5,
      "cat": "assistsLeaders",
      "goals": 3,
-     "matches": 16,
+     "matches": 17,
      "name": "Pedro Neto"
     }
    ]
@@ -3596,10 +3596,10 @@
      "name": "Jean-Philippe Mateta"
     },
     {
-     "assists": 3,
+     "assists": 4,
      "cat": "assistsLeaders",
      "goals": 1,
-     "matches": 16,
+     "matches": 17,
      "name": "Daichi Kamada"
     }
    ]
@@ -3613,15 +3613,15 @@
     {
      "assists": 1,
      "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 16,
+     "goals": 7,
+     "matches": 17,
      "name": "Kai Havertz"
     },
     {
      "assists": 6,
      "cat": "assistsLeaders",
      "goals": 0,
-     "matches": 15,
+     "matches": 16,
      "name": "Declan Rice"
     }
    ],
@@ -3706,14 +3706,14 @@
      "assists": 0,
      "cat": "goalsLeaders",
      "goals": 5,
-     "matches": 14,
+     "matches": 15,
      "name": "Liam Delap"
     },
     {
      "assists": 4,
      "cat": "assistsLeaders",
      "goals": 3,
-     "matches": 15,
+     "matches": 16,
      "name": "Morgan Gibbs-White"
     }
    ]
@@ -3725,17 +3725,17 @@
   "leaders": {
    "360": [
     {
-     "assists": 4,
+     "assists": 5,
      "cat": "goalsLeaders",
      "goals": 7,
-     "matches": 15,
+     "matches": 16,
      "name": "Bruno Fernandes"
     },
     {
-     "assists": 4,
+     "assists": 5,
      "cat": "assistsLeaders",
      "goals": 7,
-     "matches": 15,
+     "matches": 16,
      "name": "Bruno Fernandes"
     }
    ],
@@ -3763,17 +3763,17 @@
   "leaders": {
    "363": [
     {
-     "assists": 2,
+     "assists": 3,
      "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 16,
-     "name": "Morgan Rogers"
+     "goals": 8,
+     "matches": 8,
+     "name": "João Pedro"
     },
     {
      "assists": 5,
      "cat": "assistsLeaders",
      "goals": 3,
-     "matches": 16,
+     "matches": 17,
      "name": "Pedro Neto"
     }
    ],
@@ -3841,15 +3841,15 @@
     {
      "assists": 1,
      "cat": "goalsLeaders",
-     "goals": 6,
-     "matches": 16,
+     "goals": 7,
+     "matches": 17,
      "name": "Kai Havertz"
     },
     {
      "assists": 6,
      "cat": "assistsLeaders",
      "goals": 0,
-     "matches": 15,
+     "matches": 16,
      "name": "Declan Rice"
     }
    ],
@@ -3938,10 +3938,10 @@
      "name": "Jean-Philippe Mateta"
     },
     {
-     "assists": 3,
+     "assists": 4,
      "cat": "assistsLeaders",
      "goals": 1,
-     "matches": 16,
+     "matches": 17,
      "name": "Daichi Kamada"
     }
    ]
