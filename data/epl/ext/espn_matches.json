@@ -3987,7 +3987,7 @@
   "lineups": {}
  },
  "401879186": {
-  "final": false,
+  "final": true,
   "leaders": {
    "331": [],
    "367": []
@@ -4562,7 +4562,7 @@
   "lineups": {}
  },
  "401879190": {
-  "final": false,
+  "final": true,
   "leaders": {
    "306": [],
    "357": []
