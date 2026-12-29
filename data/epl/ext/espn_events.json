@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": true,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-29T04:17+00:00",
+   "fetched": "2026-12-29T12:52+00:00",
    "ids": [
     "401879168"
    ]
@@ -10172,98 +10172,7 @@
    "clock": "90'+7'",
    "conference": "",
    "date": "2026-12-19T12:30Z",
-   "details": [
-    {
-     "kind": "goal",
-     "min": "4'",
-     "player": "D. Ouattara",
-     "player_id": "315530",
-     "sec": 237.0,
-     "shootout": false,
-     "team": "337"
-    },
-    {
-     "kind": "red",
-     "min": "31'",
-     "player": "C. Kelleher",
-     "player_id": "275599",
-     "sec": 1813.0,
-     "shootout": false,
-     "team": "337"
-    },
-    {
-     "kind": "goal",
-     "min": "34'",
-     "player": "H. Barnes",
-     "player_id": "243386",
-     "sec": 2004.0,
-     "shootout": false,
-     "team": "361"
-    },
-    {
-     "kind": "yellow",
-     "min": "42'",
-     "player": "Joelinton",
-     "player_id": "202232",
-     "sec": 2469.0,
-     "shootout": false,
-     "team": "361"
-    },
-    {
-     "kind": "goal",
-     "min": "47'",
-     "player": "Joelinton",
-     "player_id": "202232",
-     "sec": 2790.0,
-     "shootout": false,
-     "team": "361"
-    },
-    {
-     "kind": "yellow",
-     "min": "47'",
-     "player": "J. Ramsey",
-     "player_id": "286090",
-     "sec": 2820.0,
-     "shootout": false,
-     "team": "361"
-    },
-    {
-     "kind": "goal",
-     "min": "51'",
-     "player": "H. Barnes",
-     "player_id": "243386",
-     "sec": 3015.0,
-     "shootout": false,
-     "team": "361"
-    },
-    {
-     "kind": "goal",
-     "min": "57'",
-     "player": "M. Fernandez-Pardo",
-     "player_id": "359651",
-     "sec": 3415.0,
-     "shootout": false,
-     "team": "361"
-    },
-    {
-     "kind": "yellow",
-     "min": "62'",
-     "player": "N. González",
-     "player_id": "323986",
-     "sec": 3702.0,
-     "shootout": false,
-     "team": "361"
-    },
-    {
-     "kind": "yellow",
-     "min": "85'",
-     "player": "Y. Wissa",
-     "player_id": "224077",
-     "sec": 5100.0,
-     "shootout": false,
-     "team": "361"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "BRE",
     "advance": false,
