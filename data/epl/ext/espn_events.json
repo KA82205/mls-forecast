@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": true,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-29T20:00+00:00",
+   "fetched": "2026-12-29T20:11+00:00",
    "ids": [
     "401879168"
    ]
@@ -9079,11 +9079,11 @@
     "advance": null,
     "id": "331",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "London",
-   "clock": "31'",
+   "clock": "41'",
    "conference": "",
    "date": "2026-12-29T19:30Z",
    "details": [
@@ -9104,6 +9104,33 @@
      "sec": 1240.0,
      "shootout": false,
      "team": "367"
+    },
+    {
+     "kind": "goal",
+     "min": "33'",
+     "player": "C. Kostoulas",
+     "player_id": "387655",
+     "sec": 1923.0,
+     "shootout": false,
+     "team": "331"
+    },
+    {
+     "kind": "yellow",
+     "min": "38'",
+     "player": "O. Marmoush",
+     "player_id": "303745",
+     "sec": 2243.0,
+     "shootout": false,
+     "team": "367"
+    },
+    {
+     "kind": "yellow",
+     "min": "38'",
+     "player": "F. Kadioglu",
+     "player_id": "238318",
+     "sec": 2243.0,
+     "shootout": false,
+     "team": "331"
     }
    ],
    "home": {
@@ -9218,11 +9245,11 @@
     "advance": null,
     "id": "357",
     "pens": null,
-    "score": 1,
+    "score": 3,
     "winner": false
    },
    "city": "Hull",
-   "clock": "30'",
+   "clock": "41'",
    "conference": "",
    "date": "2026-12-29T19:30Z",
    "details": [
@@ -9243,6 +9270,24 @@
      "sec": 1465.0,
      "shootout": false,
      "team": "306"
+    },
+    {
+     "kind": "goal",
+     "min": "37'",
+     "player": "J. Justin",
+     "player_id": "231863",
+     "sec": 2181.0,
+     "shootout": false,
+     "team": "357"
+    },
+    {
+     "kind": "goal",
+     "min": "40'",
+     "player": "N. Elvedi",
+     "player_id": "212237",
+     "sec": 2346.0,
+     "shootout": false,
+     "team": "357"
     }
    ],
    "home": {
