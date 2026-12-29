@@ -469,7 +469,7 @@
   },
   "20261227": {
    "complete": true,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401878735",
     "401878736",
@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-29T17:00+00:00",
+   "fetched": "2026-12-29T17:31+00:00",
    "ids": [
     "401879168"
    ]
@@ -9708,98 +9708,7 @@
    "clock": "90'+7'",
    "conference": "",
    "date": "2026-12-19T17:30Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "35'",
-     "player": "M. Kerkez",
-     "player_id": "323110",
-     "sec": 2073.0,
-     "shootout": false,
-     "team": "364"
-    },
-    {
-     "kind": "goal",
-     "min": "37'",
-     "player": "C. Gakpo",
-     "player_id": "249524",
-     "sec": 2183.0,
-     "shootout": false,
-     "team": "364"
-    },
-    {
-     "kind": "yellow",
-     "min": "48'",
-     "player": "J. Jacquet",
-     "player_id": "355980",
-     "sec": 2839.0,
-     "shootout": false,
-     "team": "364"
-    },
-    {
-     "kind": "goal",
-     "min": "55'",
-     "player": "J. Maddison",
-     "player_id": "194450",
-     "sec": 3276.0,
-     "shootout": false,
-     "team": "367"
-    },
-    {
-     "kind": "yellow",
-     "min": "59'",
-     "player": "M. Kudus",
-     "player_id": "266599",
-     "sec": 3528.0,
-     "shootout": false,
-     "team": "367"
-    },
-    {
-     "kind": "yellow",
-     "min": "61'",
-     "player": "M. Fernandes",
-     "player_id": "346820",
-     "sec": 3620.0,
-     "shootout": false,
-     "team": "367"
-    },
-    {
-     "kind": "yellow",
-     "min": "70'",
-     "player": "M. Tel",
-     "player_id": "325042",
-     "sec": 4189.0,
-     "shootout": false,
-     "team": "367"
-    },
-    {
-     "kind": "yellow",
-     "min": "76'",
-     "player": "A. Becker",
-     "player_id": "196876",
-     "sec": 4508.0,
-     "shootout": false,
-     "team": "364"
-    },
-    {
-     "kind": "yellow",
-     "min": "77'",
-     "player": "R. Araujo",
-     "player_id": "270821",
-     "sec": 4570.0,
-     "shootout": false,
-     "team": "364"
-    },
-    {
-     "kind": "goal",
-     "min": "83'",
-     "player": "C. Gakpo",
-     "player_id": "249524",
-     "sec": 4928.0,
-     "shootout": false,
-     "team": "364"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "LIV",
     "advance": true,
