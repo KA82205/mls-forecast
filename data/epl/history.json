@@ -335,6 +335,34 @@
    1.25
   ]
  },
+ "401879192": {
+  "adv": null,
+  "away": "MNC",
+  "date": "2026-12-29",
+  "et": false,
+  "home": "EVE",
+  "id": "401879192",
+  "knockout": false,
+  "made": "2026-12-27T21:02+00:00",
+  "p": [
+   0.212,
+   0.2418,
+   0.5462
+  ],
+  "pens": null,
+  "res": "D",
+  "round": "Premier League",
+  "score": [
+   0,
+   0
+  ],
+  "season": "2026\u201327",
+  "winner": null,
+  "xg": [
+   1.09,
+   1.87
+  ]
+ },
  "401879195": {
   "adv": null,
   "away": "NFO",

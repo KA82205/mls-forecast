@@ -5061,7 +5061,7 @@
   "lineups": {}
  },
  "401879192": {
-  "final": false,
+  "final": true,
   "leaders": {
    "368": [],
    "382": []
@@ -5410,7 +5410,7 @@
       "id": "302162",
       "n": "24",
       "name": "Charly Alcaraz",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 7,
       "pos": "AM-R",
@@ -5499,7 +5499,7 @@
       "n": "34",
       "name": "Merlin Röhl",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "M. Röhl",
