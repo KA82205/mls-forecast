@@ -3416,6 +3416,44 @@
   },
   "lineups": {}
  },
+ "401879171": {
+  "final": false,
+  "leaders": {
+   "357": [
+    {
+     "assists": 2,
+     "cat": "goalsLeaders",
+     "goals": 9,
+     "matches": 17,
+     "name": "Dominic Calvert-Lewin"
+    },
+    {
+     "assists": 2,
+     "cat": "assistsLeaders",
+     "goals": 0,
+     "matches": 17,
+     "name": "Tarik Muharemovic"
+    }
+   ],
+   "382": [
+    {
+     "assists": 1,
+     "cat": "goalsLeaders",
+     "goals": 16,
+     "matches": 17,
+     "name": "Erling Haaland"
+    },
+    {
+     "assists": 6,
+     "cat": "assistsLeaders",
+     "goals": 1,
+     "matches": 17,
+     "name": "Josko Gvardiol"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401879172": {
   "final": false,
   "leaders": {
@@ -5025,38 +5063,8 @@
  "401879192": {
   "final": false,
   "leaders": {
-   "368": [
-    {
-     "assists": 2,
-     "cat": "goalsLeaders",
-     "goals": 7,
-     "matches": 17,
-     "name": "Thierno Barry"
-    },
-    {
-     "assists": 2,
-     "cat": "assistsLeaders",
-     "goals": 7,
-     "matches": 17,
-     "name": "Thierno Barry"
-    }
-   ],
-   "382": [
-    {
-     "assists": 1,
-     "cat": "goalsLeaders",
-     "goals": 16,
-     "matches": 17,
-     "name": "Erling Haaland"
-    },
-    {
-     "assists": 6,
-     "cat": "assistsLeaders",
-     "goals": 1,
-     "matches": 17,
-     "name": "Josko Gvardiol"
-    }
-   ]
+   "368": [],
+   "382": []
   },
   "lineups": {
    "away": {
@@ -5080,19 +5088,8 @@
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "M. Guéhi",
-      "starter": true
-     },
-     {
-      "id": "303785",
-      "n": "27",
-      "name": "Matheus Nunes",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "M. Nunes",
       "starter": true
      },
      {
@@ -5102,7 +5099,7 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "R. Dias",
       "starter": true
      },
@@ -5113,19 +5110,19 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "N. O'Reilly",
       "starter": true
      },
      {
-      "id": "373927",
-      "n": "32",
-      "name": "Ayyoub Bouaddi",
+      "id": "303785",
+      "n": "27",
+      "name": "Matheus Nunes",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "M",
-      "short": "A. Bouaddi",
+      "place": 2,
+      "pos": "RB",
+      "short": "M. Nunes",
       "starter": true
      },
      {
@@ -5135,19 +5132,8 @@
       "off": false,
       "on": false,
       "place": 10,
-      "pos": "M",
+      "pos": "AM",
       "short": "R. Cherki",
-      "starter": true
-     },
-     {
-      "id": "283672",
-      "n": "11",
-      "name": "Jérémy Doku",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "J. Doku",
       "starter": true
      },
      {
@@ -5157,19 +5143,19 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "LM",
       "short": "E. Anderson",
       "starter": true
      },
      {
-      "id": "273292",
-      "n": "42",
-      "name": "Antoine Semenyo",
+      "id": "373927",
+      "n": "32",
+      "name": "Ayyoub Bouaddi",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "A. Semenyo",
+      "place": 8,
+      "pos": "RM",
+      "short": "A. Bouaddi",
       "starter": true
      },
      {
@@ -5181,6 +5167,28 @@
       "place": 9,
       "pos": "F",
       "short": "E. Haaland",
+      "starter": true
+     },
+     {
+      "id": "283672",
+      "n": "11",
+      "name": "Jérémy Doku",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "J. Doku",
+      "starter": true
+     },
+     {
+      "id": "273292",
+      "n": "42",
+      "name": "Antoine Semenyo",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "A. Semenyo",
       "starter": true
      },
      {
@@ -5300,35 +5308,13 @@
       "starter": true
      },
      {
-      "id": "262594",
-      "n": "16",
-      "name": "Vitaliy Mykolenko",
-      "off": false,
-      "on": false,
-      "place": 3,
-      "pos": "D",
-      "short": "V. Mykolenko",
-      "starter": true
-     },
-     {
-      "id": "283586",
-      "n": "15",
-      "name": "Jake O'Brien",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "D",
-      "short": "J. O'Brien",
-      "starter": true
-     },
-     {
       "id": "286965",
       "n": "4",
       "name": "Jarrad Branthwaite",
       "off": false,
       "on": false,
       "place": 6,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "J. Branthwaite",
       "starter": true
      },
@@ -5339,8 +5325,41 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "J. Tarkowski",
+      "starter": true
+     },
+     {
+      "id": "262594",
+      "n": "16",
+      "name": "Vitaliy Mykolenko",
+      "off": false,
+      "on": false,
+      "place": 3,
+      "pos": "LB",
+      "short": "V. Mykolenko",
+      "starter": true
+     },
+     {
+      "id": "283586",
+      "n": "15",
+      "name": "Jake O'Brien",
+      "off": false,
+      "on": false,
+      "place": 2,
+      "pos": "RB",
+      "short": "J. O'Brien",
+      "starter": true
+     },
+     {
+      "id": "252389",
+      "n": "8",
+      "name": "Kiernan Dewsbury-Hall",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "AM",
+      "short": "K. Dewsbury-Hall",
       "starter": true
      },
      {
@@ -5350,7 +5369,7 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "LM",
       "short": "J. Garner",
       "starter": true
      },
@@ -5361,7 +5380,7 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "RM",
       "short": "H. Armstrong",
       "starter": true
      },
@@ -5371,8 +5390,8 @@
       "name": "Brennan Johnson",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "M",
+      "place": 9,
+      "pos": "F",
       "short": "B. Johnson",
       "starter": true
      },
@@ -5383,19 +5402,8 @@
       "off": false,
       "on": false,
       "place": 11,
-      "pos": "M",
+      "pos": "AM-L",
       "short": "T. George",
-      "starter": true
-     },
-     {
-      "id": "252389",
-      "n": "8",
-      "name": "Kiernan Dewsbury-Hall",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "M",
-      "short": "K. Dewsbury-Hall",
       "starter": true
      },
      {
@@ -5404,8 +5412,8 @@
       "name": "Charly Alcaraz",
       "off": false,
       "on": false,
-      "place": 9,
-      "pos": "F",
+      "place": 7,
+      "pos": "AM-R",
       "short": "C. Alcaraz",
       "starter": true
      },
