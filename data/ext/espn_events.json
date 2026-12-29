@@ -1850,35 +1850,7 @@
    "clock": "90'+7'",
    "conference": "",
    "date": "2026-12-19T02:00Z",
-   "details": [
-    {
-     "kind": "yellow",
-     "min": "60'",
-     "player": "A. Cubas",
-     "player_id": "202501",
-     "sec": 3587.0,
-     "shootout": false,
-     "team": "9727"
-    },
-    {
-     "kind": "goal",
-     "min": "62'",
-     "player": "M. Laborda",
-     "player_id": "286523",
-     "sec": 3719.0,
-     "shootout": false,
-     "team": "9727"
-    },
-    {
-     "kind": "yellow",
-     "min": "71'",
-     "player": "B. Raines",
-     "player_id": "329364",
-     "sec": 4203.0,
-     "shootout": false,
-     "team": "189"
-    }
-   ],
+   "details": [],
    "home": {
     "abbr": "VAN",
     "advance": null,
