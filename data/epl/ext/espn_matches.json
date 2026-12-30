@@ -4958,19 +4958,8 @@
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD",
       "short": "N. Milenkovic",
-      "starter": true
-     },
-     {
-      "id": "338876",
-      "n": "23",
-      "name": "Jair Cunha",
-      "off": false,
-      "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "J. Cunha",
       "starter": true
      },
      {
@@ -4980,30 +4969,19 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "D",
+      "pos": "CD-L",
       "short": "Murillo",
       "starter": true
      },
      {
-      "id": "291638",
-      "n": "3",
-      "name": "Neco Williams",
+      "id": "338876",
+      "n": "23",
+      "name": "Jair Cunha",
       "off": false,
       "on": false,
-      "place": 3,
-      "pos": "M",
-      "short": "N. Williams",
-      "starter": true
-     },
-     {
-      "id": "298518",
-      "n": "24",
-      "name": "James McAtee",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "J. McAtee",
+      "place": 6,
+      "pos": "CD-R",
+      "short": "J. Cunha",
       "starter": true
      },
      {
@@ -5013,8 +4991,19 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "CM-L",
       "short": "I. Sangaré",
+      "starter": true
+     },
+     {
+      "id": "298518",
+      "n": "24",
+      "name": "James McAtee",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "CM-R",
+      "short": "J. McAtee",
       "starter": true
      },
      {
@@ -5023,31 +5012,20 @@
       "name": "Luca Netz",
       "off": false,
       "on": false,
-      "place": 2,
-      "pos": "M",
+      "place": 3,
+      "pos": "LM",
       "short": "L. Netz",
       "starter": true
      },
      {
-      "id": "243396",
-      "n": "10",
-      "name": "Morgan Gibbs-White",
+      "id": "291638",
+      "n": "3",
+      "name": "Neco Williams",
       "off": false,
       "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "M. Gibbs-White",
-      "starter": true
-     },
-     {
-      "id": "275842",
-      "n": "14",
-      "name": "Dan Ndoye",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "M",
-      "short": "D. Ndoye",
+      "place": 2,
+      "pos": "RM",
+      "short": "N. Williams",
       "starter": true
      },
      {
@@ -5059,6 +5037,28 @@
       "place": 9,
       "pos": "F",
       "short": "L. Delap",
+      "starter": true
+     },
+     {
+      "id": "243396",
+      "n": "10",
+      "name": "Morgan Gibbs-White",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "CF-L",
+      "short": "M. Gibbs-White",
+      "starter": true
+     },
+     {
+      "id": "275842",
+      "n": "14",
+      "name": "Dan Ndoye",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "CF-R",
+      "short": "D. Ndoye",
       "starter": true
      },
      {
@@ -5178,13 +5178,24 @@
       "starter": true
      },
      {
+      "id": "198138",
+      "n": "33",
+      "name": "Dan Burn",
+      "off": false,
+      "on": false,
+      "place": 6,
+      "pos": "CD-L",
+      "short": "D. Burn",
+      "starter": true
+     },
+     {
       "id": "303444",
       "n": "12",
       "name": "Malick Thiaw",
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "D",
+      "pos": "CD-R",
       "short": "M. Thiaw",
       "starter": true
      },
@@ -5195,7 +5206,7 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "D",
+      "pos": "LB",
       "short": "L. Hall",
       "starter": true
      },
@@ -5206,41 +5217,19 @@
       "off": false,
       "on": false,
       "place": 2,
-      "pos": "D",
+      "pos": "RB",
       "short": "L. Miley",
       "starter": true
      },
      {
-      "id": "198138",
-      "n": "33",
-      "name": "Dan Burn",
+      "id": "259517",
+      "n": "28",
+      "name": "Joe Willock",
       "off": false,
       "on": false,
-      "place": 6,
-      "pos": "D",
-      "short": "D. Burn",
-      "starter": true
-     },
-     {
-      "id": "243386",
-      "n": "11",
-      "name": "Harvey Barnes",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "M",
-      "short": "H. Barnes",
-      "starter": true
-     },
-     {
-      "id": "172836",
-      "n": "23",
-      "name": "Jacob Murphy",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "M",
-      "short": "J. Murphy",
+      "place": 10,
+      "pos": "AM",
+      "short": "J. Willock",
       "starter": true
      },
      {
@@ -5250,7 +5239,7 @@
       "off": false,
       "on": false,
       "place": 4,
-      "pos": "M",
+      "pos": "LM",
       "short": "J. Ramsey",
       "starter": true
      },
@@ -5261,19 +5250,8 @@
       "off": false,
       "on": false,
       "place": 8,
-      "pos": "M",
+      "pos": "RM",
       "short": "N. González",
-      "starter": true
-     },
-     {
-      "id": "259517",
-      "n": "28",
-      "name": "Joe Willock",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "M",
-      "short": "J. Willock",
       "starter": true
      },
      {
@@ -5285,6 +5263,28 @@
       "place": 9,
       "pos": "F",
       "short": "M. Fernandez-Pardo",
+      "starter": true
+     },
+     {
+      "id": "243386",
+      "n": "11",
+      "name": "Harvey Barnes",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "H. Barnes",
+      "starter": true
+     },
+     {
+      "id": "172836",
+      "n": "23",
+      "name": "Jacob Murphy",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "J. Murphy",
       "starter": true
      },
      {
