@@ -3839,6 +3839,44 @@
   },
   "lineups": {}
  },
+ "401879170": {
+  "final": false,
+  "leaders": {
+   "360": [
+    {
+     "assists": 5,
+     "cat": "goalsLeaders",
+     "goals": 7,
+     "matches": 16,
+     "name": "Bruno Fernandes"
+    },
+    {
+     "assists": 5,
+     "cat": "assistsLeaders",
+     "goals": 7,
+     "matches": 16,
+     "name": "Bruno Fernandes"
+    }
+   ],
+   "361": [
+    {
+     "assists": 3,
+     "cat": "goalsLeaders",
+     "goals": 8,
+     "matches": 17,
+     "name": "Harvey Barnes"
+    },
+    {
+     "assists": 4,
+     "cat": "assistsLeaders",
+     "goals": 2,
+     "matches": 16,
+     "name": "Jacob Murphy"
+    }
+   ]
+  },
+  "lineups": {}
+ },
  "401879171": {
   "final": false,
   "leaders": {
