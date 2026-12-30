@@ -6978,7 +6978,7 @@
     "team": "359"
    },
    "home": {
-    "formation": "3-4-2-1",
+    "formation": "4-2-3-1",
     "players": [
      {
       "id": "153765",
@@ -6992,58 +6992,25 @@
       "starter": true
      },
      {
+      "id": "263110",
+      "n": "3",
+      "name": "Calvin Bassey",
+      "off": false,
+      "on": false,
+      "place": 6,
+      "pos": "CD-L",
+      "short": "C. Bassey",
+      "starter": true
+     },
+     {
       "id": "313230",
       "n": "22",
       "name": "David Affengruber",
       "off": false,
       "on": false,
       "place": 5,
-      "pos": "CD",
-      "short": "D. Affengruber",
-      "starter": true
-     },
-     {
-      "id": "263110",
-      "n": "3",
-      "name": "Calvin Bassey",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "CD-L",
-      "short": "C. Bassey",
-      "starter": true
-     },
-     {
-      "id": "190974",
-      "n": "2",
-      "name": "Kenny Tete",
-      "off": false,
-      "on": false,
-      "place": 6,
       "pos": "CD-R",
-      "short": "K. Tete",
-      "starter": true
-     },
-     {
-      "id": "324164",
-      "n": "19",
-      "name": "Shea Charles",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "CM-L",
-      "short": "S. Charles",
-      "starter": true
-     },
-     {
-      "id": "218998",
-      "n": "16",
-      "name": "Sander Berge",
-      "off": false,
-      "on": false,
-      "place": 7,
-      "pos": "CM-R",
-      "short": "S. Berge",
+      "short": "D. Affengruber",
       "starter": true
      },
      {
@@ -7053,19 +7020,52 @@
       "off": false,
       "on": false,
       "place": 3,
-      "pos": "LM",
+      "pos": "LB",
       "short": "A. Robinson",
       "starter": true
      },
      {
-      "id": "197163",
-      "n": "21",
-      "name": "Timothy Castagne",
+      "id": "190974",
+      "n": "2",
+      "name": "Kenny Tete",
       "off": false,
       "on": false,
       "place": 2,
+      "pos": "RB",
+      "short": "K. Tete",
+      "starter": true
+     },
+     {
+      "id": "140033",
+      "n": "10",
+      "name": "Tom Cairney",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "AM",
+      "short": "T. Cairney",
+      "starter": true
+     },
+     {
+      "id": "324164",
+      "n": "19",
+      "name": "Shea Charles",
+      "off": false,
+      "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "S. Charles",
+      "starter": true
+     },
+     {
+      "id": "218998",
+      "n": "16",
+      "name": "Sander Berge",
+      "off": false,
+      "on": false,
+      "place": 8,
       "pos": "RM",
-      "short": "T. Castagne",
+      "short": "S. Berge",
       "starter": true
      },
      {
@@ -7080,25 +7080,25 @@
       "starter": true
      },
      {
-      "id": "140033",
-      "n": "10",
-      "name": "Tom Cairney",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "CF-L",
-      "short": "T. Cairney",
-      "starter": true
-     },
-     {
       "id": "175063",
       "n": "17",
       "name": "Alex Iwobi",
       "off": false,
       "on": false,
-      "place": 10,
-      "pos": "CF-R",
+      "place": 11,
+      "pos": "AM-L",
       "short": "A. Iwobi",
+      "starter": true
+     },
+     {
+      "id": "197163",
+      "n": "21",
+      "name": "Timothy Castagne",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "AM-R",
+      "short": "T. Castagne",
       "starter": true
      },
      {

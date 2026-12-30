@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T19:37+00:00",
+   "fetched": "2026-12-30T19:47+00:00",
    "ids": [
     "401879168"
    ]
@@ -3098,7 +3098,7 @@
     "winner": false
    },
    "city": "Coventry",
-   "clock": "7'",
+   "clock": "18'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -3110,6 +3110,15 @@
      "sec": 258.0,
      "shootout": false,
      "team": "337"
+    },
+    {
+     "kind": "yellow",
+     "min": "10'",
+     "player": "F. Onyeka",
+     "player_id": "258491",
+     "sec": 581.0,
+     "shootout": false,
+     "team": "388"
     }
    ],
    "home": {
@@ -3125,7 +3134,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_IN_PROGRESS",
    "venue": "Coventry Building Society Arena"
   },
   "401878731": {
@@ -9068,16 +9077,26 @@
     "winner": false
    },
    "city": "Newcastle-upon-Tyne",
-   "clock": "7'",
+   "clock": "17'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "10'",
+     "player": "H. Barnes",
+     "player_id": "243386",
+     "sec": 591.0,
+     "shootout": false,
+     "team": "361"
+    }
+   ],
    "home": {
     "abbr": "NEW",
     "advance": null,
     "id": "361",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "id": "401879187",
@@ -9098,7 +9117,7 @@
     "winner": false
    },
    "city": "Manchester",
-   "clock": "7'",
+   "clock": "18'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9271,16 +9290,26 @@
     "winner": false
    },
    "city": "London",
-   "clock": "7'",
+   "clock": "18'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "12'",
+     "player": "C. Bassey",
+     "player_id": "263110",
+     "sec": 705.0,
+     "shootout": false,
+     "team": "370"
+    }
+   ],
    "home": {
     "abbr": "FUL",
     "advance": null,
     "id": "370",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "id": "401879191",
@@ -9350,7 +9379,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "7'",
+   "clock": "18'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9362,6 +9391,15 @@
      "sec": 256.0,
      "shootout": false,
      "team": "349"
+    },
+    {
+     "kind": "yellow",
+     "min": "13'",
+     "player": "A. Disasi",
+     "player_id": "231718",
+     "sec": 768.0,
+     "shootout": false,
+     "team": "384"
     }
    ],
    "home": {
