@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T21:04+00:00",
+   "fetched": "2026-12-30T21:15+00:00",
    "ids": [
     "401879168"
    ]
@@ -3098,7 +3098,7 @@
     "winner": false
    },
    "city": "Coventry",
-   "clock": "75'",
+   "clock": "85'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -3146,6 +3146,24 @@
      "sec": 3952.0,
      "shootout": false,
      "team": "388"
+    },
+    {
+     "kind": "yellow",
+     "min": "76'",
+     "player": "S. Mfuni",
+     "player_id": "374220",
+     "sec": 4503.0,
+     "shootout": false,
+     "team": "388"
+    },
+    {
+     "kind": "yellow",
+     "min": "83'",
+     "player": "M. Kayode",
+     "player_id": "356640",
+     "sec": 4934.0,
+     "shootout": false,
+     "team": "337"
     }
    ],
    "home": {
@@ -9104,7 +9122,7 @@
     "winner": false
    },
    "city": "Newcastle-upon-Tyne",
-   "clock": "76'",
+   "clock": "86'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9198,7 +9216,7 @@
     "winner": false
    },
    "city": "Manchester",
-   "clock": "76'",
+   "clock": "86'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9273,6 +9291,15 @@
      "sec": 4015.0,
      "shootout": false,
      "team": "360"
+    },
+    {
+     "kind": "yellow",
+     "min": "83'",
+     "player": "P. Dorgu",
+     "player_id": "366781",
+     "sec": 4942.0,
+     "shootout": false,
+     "team": "360"
     }
    ],
    "home": {
@@ -9288,7 +9315,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Old Trafford"
   },
   "401879189": {
@@ -9319,7 +9346,7 @@
      "min": "37'",
      "player": "M. Caicedo",
      "player_id": "289877",
-     "sec": 2188.0,
+     "sec": 2187.0,
      "shootout": false,
      "team": "363"
     }
@@ -9453,7 +9480,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "77'",
+   "clock": "88'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9481,6 +9508,24 @@
      "player": "C. Tzolis",
      "player_id": "303793",
      "sec": 2422.0,
+     "shootout": false,
+     "team": "359"
+    },
+    {
+     "kind": "yellow",
+     "min": "83'",
+     "player": "A. Robinson",
+     "player_id": "222396",
+     "sec": 4938.0,
+     "shootout": false,
+     "team": "370"
+    },
+    {
+     "kind": "yellow",
+     "min": "86'",
+     "player": "J. Timber",
+     "player_id": "282716",
+     "sec": 5119.0,
      "shootout": false,
      "team": "359"
     }
@@ -9556,11 +9601,11 @@
     "advance": null,
     "id": "349",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "London",
-   "clock": "71'",
+   "clock": "82'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9599,6 +9644,15 @@
      "sec": 2700.0,
      "shootout": false,
      "team": "349"
+    },
+    {
+     "kind": "goal",
+     "min": "72'",
+     "player": "D. Brooks",
+     "player_id": "72487",
+     "sec": 4288.0,
+     "shootout": false,
+     "team": "349"
     }
    ],
    "home": {
@@ -9614,7 +9668,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Selhurst Park"
   },
   "401879194": {
@@ -9623,11 +9677,11 @@
     "advance": null,
     "id": "364",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "Birmingham",
-   "clock": "45'+4'",
+   "clock": "45'+9'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
    "details": [
@@ -9657,6 +9711,24 @@
      "sec": 2375.0,
      "shootout": false,
      "team": "362"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'+5'",
+     "player": "J. Manzambi",
+     "player_id": "386992",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "362"
+    },
+    {
+     "kind": "goal",
+     "min": "45'+8'",
+     "player": "T. Nyoni",
+     "player_id": "356075",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "364"
     }
    ],
    "home": {
@@ -9672,7 +9744,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_HALFTIME",
    "venue": "Villa Park"
   },
   "401879195": {
