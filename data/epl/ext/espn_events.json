@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T19:47+00:00",
+   "fetched": "2026-12-30T19:58+00:00",
    "ids": [
     "401879168"
    ]
@@ -3098,7 +3098,7 @@
     "winner": false
    },
    "city": "Coventry",
-   "clock": "18'",
+   "clock": "28'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -3119,6 +3119,15 @@
      "sec": 581.0,
      "shootout": false,
      "team": "388"
+    },
+    {
+     "kind": "goal",
+     "min": "27'",
+     "player": "J. Rudoni",
+     "player_id": "286967",
+     "sec": 1593.0,
+     "shootout": false,
+     "team": "388"
     }
    ],
    "home": {
@@ -3126,7 +3135,7 @@
     "advance": null,
     "id": "388",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "id": "401878730",
@@ -3134,7 +3143,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Coventry Building Society Arena"
   },
   "401878731": {
@@ -9077,7 +9086,7 @@
     "winner": false
    },
    "city": "Newcastle-upon-Tyne",
-   "clock": "17'",
+   "clock": "28'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9089,6 +9098,24 @@
      "sec": 591.0,
      "shootout": false,
      "team": "361"
+    },
+    {
+     "kind": "goal",
+     "min": "20'",
+     "player": "H. Barnes",
+     "player_id": "243386",
+     "sec": 1198.0,
+     "shootout": false,
+     "team": "361"
+    },
+    {
+     "kind": "yellow",
+     "min": "23'",
+     "player": "L. Delap",
+     "player_id": "307114",
+     "sec": 1330.0,
+     "shootout": false,
+     "team": "393"
     }
    ],
    "home": {
@@ -9096,7 +9123,7 @@
     "advance": null,
     "id": "361",
     "pens": null,
-    "score": 1,
+    "score": 2,
     "winner": false
    },
    "id": "401879187",
@@ -9117,7 +9144,7 @@
     "winner": false
    },
    "city": "Manchester",
-   "clock": "18'",
+   "clock": "29'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9127,6 +9154,15 @@
      "player": "M. Rashford",
      "player_id": "230945",
      "sec": 101.0,
+     "shootout": false,
+     "team": "360"
+    },
+    {
+     "kind": "yellow",
+     "min": "26'",
+     "player": "B. Mbeumo",
+     "player_id": "271170",
+     "sec": 1510.0,
      "shootout": false,
      "team": "360"
     }
@@ -9286,11 +9322,11 @@
     "advance": null,
     "id": "359",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "London",
-   "clock": "18'",
+   "clock": "29'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9302,6 +9338,15 @@
      "sec": 705.0,
      "shootout": false,
      "team": "370"
+    },
+    {
+     "kind": "goal",
+     "min": "20'",
+     "player": "P. Hincapié",
+     "player_id": "292062",
+     "sec": 1152.0,
+     "shootout": false,
+     "team": "359"
     }
    ],
    "home": {
@@ -9379,7 +9424,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "18'",
+   "clock": "29'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9398,6 +9443,15 @@
      "player": "A. Disasi",
      "player_id": "231718",
      "sec": 768.0,
+     "shootout": false,
+     "team": "384"
+    },
+    {
+     "kind": "yellow",
+     "min": "26'",
+     "player": "D. Kamada",
+     "player_id": "219362",
+     "sec": 1539.0,
      "shootout": false,
      "team": "384"
     }
