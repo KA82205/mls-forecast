@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T20:31+00:00",
+   "fetched": "2026-12-30T20:42+00:00",
    "ids": [
     "401879168"
    ]
@@ -3098,7 +3098,7 @@
     "winner": false
    },
    "city": "Coventry",
-   "clock": "45'+5'",
+   "clock": "53'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -3148,11 +3148,11 @@
     "winner": false
    },
    "id": "401878730",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Coventry Building Society Arena"
   },
   "401878731": {
@@ -9091,11 +9091,11 @@
     "advance": null,
     "id": "393",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "Newcastle-upon-Tyne",
-   "clock": "45'+4'",
+   "clock": "53'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9134,6 +9134,15 @@
      "sec": 2334.0,
      "shootout": false,
      "team": "361"
+    },
+    {
+     "kind": "goal",
+     "min": "49'",
+     "player": "L. Delap",
+     "player_id": "307114",
+     "sec": 2920.0,
+     "shootout": false,
+     "team": "393"
     }
    ],
    "home": {
@@ -9145,11 +9154,11 @@
     "winner": false
    },
    "id": "401879187",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "St. James' Park"
   },
   "401879188": {
@@ -9162,7 +9171,7 @@
     "winner": false
    },
    "city": "Manchester",
-   "clock": "45'+3'",
+   "clock": "54'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9212,11 +9221,11 @@
     "winner": false
    },
    "id": "401879188",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Old Trafford"
   },
   "401879189": {
@@ -9229,7 +9238,7 @@
     "winner": false
    },
    "city": "Ipswich",
-   "clock": "17'",
+   "clock": "28'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
    "details": [],
@@ -9246,7 +9255,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_IN_PROGRESS",
    "venue": "Portman Road"
   },
   "401879190": {
@@ -9362,7 +9371,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "45'+2'",
+   "clock": "55'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9403,11 +9412,11 @@
     "winner": false
    },
    "id": "401879191",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Craven Cottage"
   },
   "401879192": {
@@ -9469,7 +9478,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "45'+8'",
+   "clock": "49'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9519,11 +9528,11 @@
     "winner": false
    },
    "id": "401879193",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Selhurst Park"
   },
   "401879194": {
@@ -9536,16 +9545,35 @@
     "winner": false
    },
    "city": "Birmingham",
-   "clock": "16'",
+   "clock": "27'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "21'",
+     "player": "P. Torres",
+     "player_id": "251100",
+     "sec": 1226.0,
+     "shootout": false,
+     "team": "362"
+    },
+    {
+     "kind": "pen_goal",
+     "min": "26'",
+     "player": "J. McGinn",
+     "player_id": "162843",
+     "sec": 1506.0,
+     "shootout": false,
+     "team": "362"
+    }
+   ],
    "home": {
     "abbr": "AVL",
     "advance": null,
     "id": "362",
     "pens": null,
-    "score": 0,
+    "score": 2,
     "winner": false
    },
    "id": "401879194",
