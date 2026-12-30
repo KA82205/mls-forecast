@@ -5907,25 +5907,25 @@
       "starter": true
      },
      {
-      "id": "289877",
-      "n": "25",
-      "name": "Moisés Caicedo",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "LM",
-      "short": "M. Caicedo",
-      "starter": true
-     },
-     {
       "id": "308217",
       "n": "45",
       "name": "Romeo Lavia",
       "off": false,
       "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "R. Lavia",
+      "starter": true
+     },
+     {
+      "id": "289877",
+      "n": "25",
+      "name": "Moisés Caicedo",
+      "off": false,
+      "on": false,
       "place": 8,
       "pos": "RM",
-      "short": "R. Lavia",
+      "short": "M. Caicedo",
       "starter": true
      },
      {
@@ -8416,36 +8416,25 @@
       "starter": true
      },
      {
-      "id": "234698",
-      "n": "2",
-      "name": "Matty Cash",
-      "off": false,
-      "on": false,
-      "place": 2,
-      "pos": "RB",
-      "short": "M. Cash",
-      "starter": true
-     },
-     {
-      "id": "162843",
-      "n": "7",
-      "name": "John McGinn",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "AM",
-      "short": "J. McGinn",
-      "starter": true
-     },
-     {
       "id": "281121",
       "n": "4",
       "name": "Taylor Harwood-Bellis",
       "off": false,
       "on": false,
-      "place": 4,
-      "pos": "LM",
+      "place": 2,
+      "pos": "RB",
       "short": "T. Harwood-Bellis",
+      "starter": true
+     },
+     {
+      "id": "386992",
+      "n": "44",
+      "name": "Johan Manzambi",
+      "off": false,
+      "on": false,
+      "place": 10,
+      "pos": "AM",
+      "short": "J. Manzambi",
       "starter": true
      },
      {
@@ -8454,9 +8443,20 @@
       "name": "Boubacar Kamara",
       "off": false,
       "on": false,
+      "place": 4,
+      "pos": "LM",
+      "short": "B. Kamara",
+      "starter": true
+     },
+     {
+      "id": "162843",
+      "n": "7",
+      "name": "John McGinn",
+      "off": false,
+      "on": false,
       "place": 8,
       "pos": "RM",
-      "short": "B. Kamara",
+      "short": "J. McGinn",
       "starter": true
      },
      {
@@ -8471,25 +8471,25 @@
       "starter": true
      },
      {
-      "id": "386992",
-      "n": "44",
-      "name": "Johan Manzambi",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "AM-L",
-      "short": "J. Manzambi",
-      "starter": true
-     },
-     {
       "id": "388522",
       "n": "19",
       "name": "Ibrahim Mbaye",
       "off": false,
       "on": false,
+      "place": 11,
+      "pos": "AM-L",
+      "short": "I. Mbaye",
+      "starter": true
+     },
+     {
+      "id": "234698",
+      "n": "2",
+      "name": "Matty Cash",
+      "off": false,
+      "on": false,
       "place": 7,
       "pos": "AM-R",
-      "short": "I. Mbaye",
+      "short": "M. Cash",
       "starter": true
      },
      {
