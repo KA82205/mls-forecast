@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T20:42+00:00",
+   "fetched": "2026-12-30T20:53+00:00",
    "ids": [
     "401879168"
    ]
@@ -3098,7 +3098,7 @@
     "winner": false
    },
    "city": "Coventry",
-   "clock": "53'",
+   "clock": "64'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9091,11 +9091,11 @@
     "advance": null,
     "id": "393",
     "pens": null,
-    "score": 1,
+    "score": 2,
     "winner": false
    },
    "city": "Newcastle-upon-Tyne",
-   "clock": "53'",
+   "clock": "64'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9143,6 +9143,15 @@
      "sec": 2920.0,
      "shootout": false,
      "team": "393"
+    },
+    {
+     "kind": "goal",
+     "min": "62'",
+     "player": "M. Gibbs-White",
+     "player_id": "243396",
+     "sec": 3713.0,
+     "shootout": false,
+     "team": "393"
     }
    ],
    "home": {
@@ -9171,7 +9180,7 @@
     "winner": false
    },
    "city": "Manchester",
-   "clock": "54'",
+   "clock": "65'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9210,6 +9219,15 @@
      "sec": 1990.0,
      "shootout": false,
      "team": "360"
+    },
+    {
+     "kind": "yellow",
+     "min": "58'",
+     "player": "A. Santos",
+     "player_id": "314858",
+     "sec": 3425.0,
+     "shootout": false,
+     "team": "360"
     }
    ],
    "home": {
@@ -9234,14 +9252,33 @@
     "advance": null,
     "id": "363",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "Ipswich",
-   "clock": "28'",
+   "clock": "39'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "31'",
+     "player": "P. Chavarría",
+     "player_id": "300331",
+     "sec": 1841.0,
+     "shootout": false,
+     "team": "363"
+    },
+    {
+     "kind": "goal",
+     "min": "37'",
+     "player": "M. Caicedo",
+     "player_id": "289877",
+     "sec": 2188.0,
+     "shootout": false,
+     "team": "363"
+    }
+   ],
    "home": {
     "abbr": "IPS",
     "advance": null,
@@ -9255,7 +9292,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Portman Road"
   },
   "401879190": {
@@ -9371,7 +9408,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "55'",
+   "clock": "65'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9478,7 +9515,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "49'",
+   "clock": "60'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9545,7 +9582,7 @@
     "winner": false
    },
    "city": "Birmingham",
-   "clock": "27'",
+   "clock": "38'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
    "details": [
