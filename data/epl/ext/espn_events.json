@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -486,8 +486,8 @@
    ]
   },
   "20261230": {
-   "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "complete": true,
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T22:10+00:00",
+   "fetched": "2026-12-30T22:20+00:00",
    "ids": [
     "401879168"
    ]
@@ -9782,14 +9782,14 @@
   "401879194": {
    "away": {
     "abbr": "LIV",
-    "advance": null,
+    "advance": true,
     "id": "364",
     "pens": null,
-    "score": 4,
-    "winner": false
+    "score": 5,
+    "winner": true
    },
    "city": "Birmingham",
-   "clock": "89'",
+   "clock": "90'+7'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
    "details": [
@@ -9891,11 +9891,20 @@
      "sec": 5204.0,
      "shootout": false,
      "team": "364"
+    },
+    {
+     "kind": "goal",
+     "min": "89'",
+     "player": "F. Wirtz",
+     "player_id": "303748",
+     "sec": 5330.0,
+     "shootout": false,
+     "team": "364"
     }
    ],
    "home": {
     "abbr": "AVL",
-    "advance": null,
+    "advance": false,
     "id": "362",
     "pens": null,
     "score": 2,
@@ -9905,8 +9914,8 @@
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Villa Park"
   },
   "401879195": {

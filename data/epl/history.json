@@ -531,6 +531,34 @@
    1.65
   ]
  },
+ "401879194": {
+  "adv": null,
+  "away": "LIV",
+  "date": "2026-12-30",
+  "et": false,
+  "home": "AVL",
+  "id": "401879194",
+  "knockout": false,
+  "made": "2026-12-29T22:12+00:00",
+  "p": [
+   0.391,
+   0.2576,
+   0.3514
+  ],
+  "pens": null,
+  "res": "A",
+  "round": "Premier League",
+  "score": [
+   2,
+   5
+  ],
+  "season": "2026\u201327",
+  "winner": "LIV",
+  "xg": [
+   1.57,
+   1.48
+  ]
+ },
  "401879195": {
   "adv": null,
   "away": "NFO",
