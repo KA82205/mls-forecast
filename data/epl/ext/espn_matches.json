@@ -42,17 +42,17 @@
   "leaders": {
    "331": [
     {
-     "assists": 4,
+     "assists": 5,
      "cat": "goalsLeaders",
      "goals": 6,
-     "matches": 17,
+     "matches": 18,
      "name": "Pascal Gross"
     },
     {
      "assists": 6,
      "cat": "assistsLeaders",
      "goals": 2,
-     "matches": 17,
+     "matches": 18,
      "name": "Maxim De Cuyper"
     }
    ],
@@ -3393,7 +3393,7 @@
      "assists": 3,
      "cat": "assistsLeaders",
      "goals": 4,
-     "matches": 16,
+     "matches": 17,
      "name": "Mohamed Belloumi"
     }
    ],
@@ -3423,16 +3423,16 @@
     {
      "assists": 2,
      "cat": "goalsLeaders",
-     "goals": 9,
-     "matches": 17,
+     "goals": 10,
+     "matches": 18,
      "name": "Dominic Calvert-Lewin"
     },
     {
-     "assists": 2,
+     "assists": 3,
      "cat": "assistsLeaders",
      "goals": 0,
-     "matches": 17,
-     "name": "Tarik Muharemovic"
+     "matches": 16,
+     "name": "Harry Wilson"
     }
    ],
    "382": [
@@ -3440,7 +3440,7 @@
      "assists": 1,
      "cat": "goalsLeaders",
      "goals": 16,
-     "matches": 17,
+     "matches": 18,
      "name": "Erling Haaland"
     },
     {
@@ -3500,7 +3500,7 @@
      "assists": 0,
      "cat": "goalsLeaders",
      "goals": 5,
-     "matches": 12,
+     "matches": 13,
      "name": "James Maddison"
     },
     {
@@ -3554,14 +3554,14 @@
      "assists": 2,
      "cat": "goalsLeaders",
      "goals": 7,
-     "matches": 17,
+     "matches": 18,
      "name": "Thierno Barry"
     },
     {
      "assists": 2,
      "cat": "assistsLeaders",
      "goals": 7,
-     "matches": 17,
+     "matches": 18,
      "name": "Thierno Barry"
     }
    ]
@@ -3611,17 +3611,17 @@
   "leaders": {
    "331": [
     {
-     "assists": 4,
+     "assists": 5,
      "cat": "goalsLeaders",
      "goals": 6,
-     "matches": 17,
+     "matches": 18,
      "name": "Pascal Gross"
     },
     {
      "assists": 6,
      "cat": "assistsLeaders",
      "goals": 2,
-     "matches": 17,
+     "matches": 18,
      "name": "Maxim De Cuyper"
     }
    ],
@@ -3697,7 +3697,7 @@
      "assists": 3,
      "cat": "assistsLeaders",
      "goals": 4,
-     "matches": 16,
+     "matches": 17,
      "name": "Mohamed Belloumi"
     }
    ],
@@ -3766,7 +3766,7 @@
      "assists": 0,
      "cat": "goalsLeaders",
      "goals": 5,
-     "matches": 12,
+     "matches": 13,
      "name": "James Maddison"
     },
     {
@@ -3782,7 +3782,7 @@
      "assists": 1,
      "cat": "goalsLeaders",
      "goals": 16,
-     "matches": 17,
+     "matches": 18,
      "name": "Erling Haaland"
     },
     {
@@ -3841,16 +3841,16 @@
     {
      "assists": 2,
      "cat": "goalsLeaders",
-     "goals": 9,
-     "matches": 17,
+     "goals": 10,
+     "matches": 18,
      "name": "Dominic Calvert-Lewin"
     },
     {
-     "assists": 2,
+     "assists": 3,
      "cat": "assistsLeaders",
      "goals": 0,
-     "matches": 17,
-     "name": "Tarik Muharemovic"
+     "matches": 16,
+     "name": "Harry Wilson"
     }
    ],
    "368": [
@@ -3858,14 +3858,14 @@
      "assists": 2,
      "cat": "goalsLeaders",
      "goals": 7,
-     "matches": 17,
+     "matches": 18,
      "name": "Thierno Barry"
     },
     {
      "assists": 2,
      "cat": "assistsLeaders",
      "goals": 7,
-     "matches": 17,
+     "matches": 18,
      "name": "Thierno Barry"
     }
    ]
