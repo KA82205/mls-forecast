@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T21:59+00:00",
+   "fetched": "2026-12-30T22:10+00:00",
    "ids": [
     "401879168"
    ]
@@ -9348,14 +9348,14 @@
   "401879189": {
    "away": {
     "abbr": "CHE",
-    "advance": null,
+    "advance": true,
     "id": "363",
     "pens": null,
     "score": 4,
-    "winner": false
+    "winner": true
    },
    "city": "Ipswich",
-   "clock": "87'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
    "details": [
@@ -9421,11 +9421,20 @@
      "sec": 4935.0,
      "shootout": false,
      "team": "363"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'",
+     "player": "M. Núñez",
+     "player_id": "301554",
+     "sec": 5374.0,
+     "shootout": false,
+     "team": "373"
     }
    ],
    "home": {
     "abbr": "IPS",
-    "advance": null,
+    "advance": false,
     "id": "373",
     "pens": null,
     "score": 0,
@@ -9435,8 +9444,8 @@
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Portman Road"
   },
   "401879190": {
@@ -9776,11 +9785,11 @@
     "advance": null,
     "id": "364",
     "pens": null,
-    "score": 3,
+    "score": 4,
     "winner": false
    },
    "city": "Birmingham",
-   "clock": "79'",
+   "clock": "89'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
    "details": [
@@ -9862,6 +9871,24 @@
      "player": "A. Mac Allister",
      "player_id": "249299",
      "sec": 4247.0,
+     "shootout": false,
+     "team": "364"
+    },
+    {
+     "kind": "yellow",
+     "min": "85'",
+     "player": "T. Harwood-Bellis",
+     "player_id": "281121",
+     "sec": 5067.0,
+     "shootout": false,
+     "team": "362"
+    },
+    {
+     "kind": "goal",
+     "min": "87'",
+     "player": "L. Koumas",
+     "player_id": "350661",
+     "sec": 5204.0,
      "shootout": false,
      "team": "364"
     }

@@ -391,6 +391,34 @@
    1.16
   ]
  },
+ "401879189": {
+  "adv": null,
+  "away": "CHE",
+  "date": "2026-12-30",
+  "et": false,
+  "home": "IPS",
+  "id": "401879189",
+  "knockout": false,
+  "made": "2026-12-29T22:12+00:00",
+  "p": [
+   0.2396,
+   0.2397,
+   0.5207
+  ],
+  "pens": null,
+  "res": "A",
+  "round": "Premier League",
+  "score": [
+   0,
+   4
+  ],
+  "season": "2026\u201327",
+  "winner": "CHE",
+  "xg": [
+   1.23,
+   1.9
+  ]
+ },
  "401879190": {
   "adv": null,
   "away": "LEE",
