@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T20:09+00:00",
+   "fetched": "2026-12-30T20:20+00:00",
    "ids": [
     "401879168"
    ]
@@ -3094,11 +3094,11 @@
     "advance": null,
     "id": "337",
     "pens": null,
-    "score": 1,
+    "score": 2,
     "winner": false
    },
    "city": "Coventry",
-   "clock": "39'",
+   "clock": "45'+5'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -3128,6 +3128,15 @@
      "sec": 1593.0,
      "shootout": false,
      "team": "388"
+    },
+    {
+     "kind": "pen_goal",
+     "min": "45'",
+     "player": "I. Thiago",
+     "player_id": "301894",
+     "sec": 2651.0,
+     "shootout": false,
+     "team": "337"
     }
    ],
    "home": {
@@ -3143,7 +3152,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Coventry Building Society Arena"
   },
   "401878731": {
@@ -9086,7 +9095,7 @@
     "winner": false
    },
    "city": "Newcastle-upon-Tyne",
-   "clock": "39'",
+   "clock": "45'+4'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9116,6 +9125,15 @@
      "sec": 1330.0,
      "shootout": false,
      "team": "393"
+    },
+    {
+     "kind": "yellow",
+     "min": "39'",
+     "player": "M. Thiaw",
+     "player_id": "303444",
+     "sec": 2334.0,
+     "shootout": false,
+     "team": "361"
     }
    ],
    "home": {
@@ -9131,7 +9149,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "St. James' Park"
   },
   "401879188": {
@@ -9144,7 +9162,7 @@
     "winner": false
    },
    "city": "Manchester",
-   "clock": "39'",
+   "clock": "45'+3'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9198,7 +9216,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Old Trafford"
   },
   "401879189": {
@@ -9207,11 +9225,11 @@
     "advance": null,
     "id": "363",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Ipswich",
-   "clock": "0'",
+   "clock": "6'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
    "details": [],
@@ -9220,15 +9238,15 @@
     "advance": null,
     "id": "373",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879189",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Portman Road"
   },
   "401879190": {
@@ -9340,11 +9358,11 @@
     "advance": null,
     "id": "359",
     "pens": null,
-    "score": 1,
+    "score": 2,
     "winner": false
    },
    "city": "London",
-   "clock": "39'",
+   "clock": "45'+2'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9365,6 +9383,15 @@
      "sec": 1152.0,
      "shootout": false,
      "team": "359"
+    },
+    {
+     "kind": "goal",
+     "min": "41'",
+     "player": "C. Tzolis",
+     "player_id": "303793",
+     "sec": 2422.0,
+     "shootout": false,
+     "team": "359"
     }
    ],
    "home": {
@@ -9380,7 +9407,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Craven Cottage"
   },
   "401879192": {
@@ -9442,7 +9469,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "40'",
+   "clock": "45'+6'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [
@@ -9472,6 +9499,15 @@
      "sec": 1539.0,
      "shootout": false,
      "team": "384"
+    },
+    {
+     "kind": "yellow",
+     "min": "45'+4'",
+     "player": "R. Christie",
+     "player_id": "93435",
+     "sec": 2700.0,
+     "shootout": false,
+     "team": "349"
     }
    ],
    "home": {
@@ -9487,7 +9523,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Selhurst Park"
   },
   "401879194": {
@@ -9496,11 +9532,11 @@
     "advance": null,
     "id": "364",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Birmingham",
-   "clock": "0'",
+   "clock": "4'",
    "conference": "",
    "date": "2026-12-30T20:15Z",
    "details": [],
@@ -9509,15 +9545,15 @@
     "advance": null,
     "id": "362",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879194",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Villa Park"
   },
   "401879195": {
