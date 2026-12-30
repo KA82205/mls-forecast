@@ -478,7 +478,7 @@
   },
   "20261229": {
    "complete": true,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401879186",
     "401879190",
@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2026-12-30T19:26+00:00",
+   "fetched": "2026-12-30T19:37+00:00",
    "ids": [
     "401879168"
    ]
@@ -3094,28 +3094,38 @@
     "advance": null,
     "id": "337",
     "pens": null,
-    "score": null,
+    "score": 1,
     "winner": false
    },
    "city": "Coventry",
-   "clock": "0'",
+   "clock": "7'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "5'",
+     "player": "J. Anthony",
+     "player_id": "307657",
+     "sec": 258.0,
+     "shootout": false,
+     "team": "337"
+    }
+   ],
    "home": {
     "abbr": "COV",
     "advance": null,
     "id": "388",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401878730",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Coventry Building Society Arena"
   },
   "401878731": {
@@ -9054,11 +9064,11 @@
     "advance": null,
     "id": "393",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Newcastle-upon-Tyne",
-   "clock": "0'",
+   "clock": "7'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [],
@@ -9067,15 +9077,15 @@
     "advance": null,
     "id": "361",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879187",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "St. James' Park"
   },
   "401879188": {
@@ -9084,28 +9094,38 @@
     "advance": null,
     "id": "366",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Manchester",
-   "clock": "0'",
+   "clock": "7'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "2'",
+     "player": "M. Rashford",
+     "player_id": "230945",
+     "sec": 101.0,
+     "shootout": false,
+     "team": "360"
+    }
+   ],
    "home": {
     "abbr": "MAN",
     "advance": null,
     "id": "360",
     "pens": null,
-    "score": null,
+    "score": 1,
     "winner": false
    },
    "id": "401879188",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Old Trafford"
   },
   "401879189": {
@@ -9247,11 +9267,11 @@
     "advance": null,
     "id": "359",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "London",
-   "clock": "0'",
+   "clock": "7'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
    "details": [],
@@ -9260,15 +9280,15 @@
     "advance": null,
     "id": "370",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879191",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Craven Cottage"
   },
   "401879192": {
@@ -9326,28 +9346,38 @@
     "advance": null,
     "id": "349",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "London",
-   "clock": "0'",
+   "clock": "7'",
    "conference": "",
    "date": "2026-12-30T19:30Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "5'",
+     "player": "J. Hill",
+     "player_id": "279155",
+     "sec": 256.0,
+     "shootout": false,
+     "team": "349"
+    }
+   ],
    "home": {
     "abbr": "CRY",
     "advance": null,
     "id": "384",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879193",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Selhurst Park"
   },
   "401879194": {
