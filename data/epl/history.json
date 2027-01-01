@@ -307,6 +307,34 @@
    0.97
   ]
  },
+ "401879182": {
+  "adv": null,
+  "away": "EVE",
+  "date": "2027-01-01",
+  "et": false,
+  "home": "LEE",
+  "id": "401879182",
+  "knockout": false,
+  "made": "2026-12-30T22:21+00:00",
+  "p": [
+   0.514,
+   0.2717,
+   0.2143
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   3,
+   1
+  ],
+  "season": "2026\u201327",
+  "winner": "LEE",
+  "xg": [
+   1.57,
+   0.93
+  ]
+ },
  "401879186": {
   "adv": null,
   "away": "BHA",

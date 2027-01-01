@@ -487,7 +487,7 @@
   },
   "20261230": {
    "complete": true,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401878730",
     "401879187",
@@ -499,15 +499,15 @@
    ]
   },
   "20270101": {
-   "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "complete": true,
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,7 +577,7 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-01T21:45+00:00",
+   "fetched": "2027-01-01T21:56+00:00",
    "ids": [
     "401879168"
    ]
@@ -8883,14 +8883,14 @@
   "401879182": {
    "away": {
     "abbr": "EVE",
-    "advance": null,
+    "advance": false,
     "id": "368",
     "pens": null,
     "score": 1,
     "winner": false
    },
    "city": "Leeds",
-   "clock": "85'",
+   "clock": "90'+4'",
    "conference": "",
    "date": "2027-01-01T20:00Z",
    "details": [
@@ -8947,22 +8947,40 @@
      "sec": 4798.0,
      "shootout": false,
      "team": "368"
+    },
+    {
+     "kind": "yellow",
+     "min": "88'",
+     "player": "H. Armstrong",
+     "player_id": "378458",
+     "sec": 5280.0,
+     "shootout": false,
+     "team": "368"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'",
+     "player": "J. Garner",
+     "player_id": "276220",
+     "sec": 5344.0,
+     "shootout": false,
+     "team": "368"
     }
    ],
    "home": {
     "abbr": "LEE",
-    "advance": null,
+    "advance": true,
     "id": "357",
     "pens": null,
     "score": 3,
-    "winner": false
+    "winner": true
    },
    "id": "401879182",
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Elland Road"
   },
   "401879183": {

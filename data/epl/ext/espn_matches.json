@@ -1069,7 +1069,7 @@
   "lineups": {}
  },
  "401879182": {
-  "final": false,
+  "final": true,
   "leaders": {
    "357": [],
    "368": []
@@ -1385,7 +1385,7 @@
       "id": "243408",
       "n": "2",
       "name": "Jayden Bogle",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 2,
       "pos": "RM",
@@ -1452,7 +1452,7 @@
       "n": "14",
       "name": "Lukas Nmecha",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "L. Nmecha",
