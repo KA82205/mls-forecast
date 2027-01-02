@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": true,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,14 +577,14 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401879168"
    ]
   },
   "20270123": {
    "complete": false,
-   "fetched": "2027-01-02T14:54+00:00",
+   "fetched": "2027-01-02T15:05+00:00",
    "ids": [
     "401878719",
     "401878720",
@@ -8839,11 +8839,11 @@
     "advance": null,
     "id": "306",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "0'",
+   "clock": "3'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -8852,15 +8852,15 @@
     "advance": null,
     "id": "366",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879178",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Stadium of Light"
   },
   "401879179": {
@@ -8869,11 +8869,11 @@
     "advance": null,
     "id": "370",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "0'",
+   "clock": "5'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -8882,15 +8882,15 @@
     "advance": null,
     "id": "393",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879179",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "The City Ground"
   },
   "401879180": {
@@ -8929,11 +8929,11 @@
     "advance": null,
     "id": "388",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "0'",
+   "clock": "6'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -8942,15 +8942,15 @@
     "advance": null,
     "id": "364",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879181",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Anfield"
   },
   "401879182": {
@@ -9092,11 +9092,11 @@
     "advance": null,
     "id": "384",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "Brentford",
-   "clock": "0'",
+   "clock": "5'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -9105,15 +9105,15 @@
     "advance": null,
     "id": "337",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879184",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Gtech Community Stadium"
   },
   "401879185": {
@@ -9122,11 +9122,11 @@
     "advance": null,
     "id": "373",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "city": "London",
-   "clock": "0'",
+   "clock": "5'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -9135,15 +9135,15 @@
     "advance": null,
     "id": "359",
     "pens": null,
-    "score": null,
+    "score": 0,
     "winner": false
    },
    "id": "401879185",
-   "period": null,
+   "period": 1,
    "round": "RS",
    "series_note": null,
-   "state": "pre",
-   "status": "STATUS_SCHEDULED",
+   "state": "in",
+   "status": "STATUS_FIRST_HALF",
    "venue": "Emirates Stadium"
   },
   "401879186": {
