@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": true,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,14 +577,14 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401879168"
    ]
   },
   "20270123": {
    "complete": false,
-   "fetched": "2027-01-02T15:05+00:00",
+   "fetched": "2027-01-02T15:16+00:00",
    "ids": [
     "401878719",
     "401878720",
@@ -8843,10 +8843,20 @@
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "3'",
+   "clock": "14'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "10'",
+     "player": "L. Gourna-Douath",
+     "player_id": "303338",
+     "sec": 591.0,
+     "shootout": false,
+     "team": "306"
+    }
+   ],
    "home": {
     "abbr": "SUN",
     "advance": null,
@@ -8873,7 +8883,7 @@
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "5'",
+   "clock": "16'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -8890,7 +8900,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_IN_PROGRESS",
    "venue": "The City Ground"
   },
   "401879180": {
@@ -8933,7 +8943,7 @@
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "6'",
+   "clock": "16'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -9092,14 +9102,24 @@
     "advance": null,
     "id": "384",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "Brentford",
-   "clock": "5'",
+   "clock": "16'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "7'",
+     "player": "D. Osorio",
+     "player_id": "315668",
+     "sec": 382.0,
+     "shootout": false,
+     "team": "384"
+    }
+   ],
    "home": {
     "abbr": "BRE",
     "advance": null,
@@ -9126,7 +9146,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "5'",
+   "clock": "16'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],

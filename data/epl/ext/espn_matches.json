@@ -1372,25 +1372,25 @@
       "starter": true
      },
      {
-      "id": "168424",
-      "n": "15",
-      "name": "John Egan",
-      "off": false,
-      "on": false,
-      "place": 4,
-      "pos": "CD-L",
-      "short": "J. Egan",
-      "starter": true
-     },
-     {
       "id": "392320",
       "n": "22",
       "name": "Lucas Herrington",
       "off": false,
       "on": false,
+      "place": 4,
+      "pos": "CD-L",
+      "short": "L. Herrington",
+      "starter": true
+     },
+     {
+      "id": "168424",
+      "n": "15",
+      "name": "John Egan",
+      "off": false,
+      "on": false,
       "place": 6,
       "pos": "CD-R",
-      "short": "L. Herrington",
+      "short": "J. Egan",
       "starter": true
      },
      {
@@ -1416,24 +1416,13 @@
       "starter": true
      },
      {
-      "id": "249851",
-      "n": "27",
-      "name": "Regan Slater",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "CM",
-      "short": "R. Slater",
-      "starter": true
-     },
-     {
       "id": "303338",
       "n": "29",
       "name": "Lucas Gourna-Douath",
       "off": false,
       "on": false,
-      "place": 11,
-      "pos": "CM-L",
+      "place": 8,
+      "pos": "CM",
       "short": "L. Gourna-Douath",
       "starter": true
      },
@@ -1443,9 +1432,20 @@
       "name": "Matt Crooks",
       "off": false,
       "on": false,
+      "place": 11,
+      "pos": "CM-L",
+      "short": "M. Crooks",
+      "starter": true
+     },
+     {
+      "id": "249851",
+      "n": "27",
+      "name": "Regan Slater",
+      "off": false,
+      "on": false,
       "place": 7,
       "pos": "CM-R",
-      "short": "M. Crooks",
+      "short": "R. Slater",
       "starter": true
      },
      {
@@ -2081,25 +2081,25 @@
       "starter": true
      },
      {
-      "id": "238886",
-      "n": "21",
-      "name": "Xaver Schlager",
-      "off": false,
-      "on": false,
-      "place": 8,
-      "pos": "CM-L",
-      "short": "X. Schlager",
-      "starter": true
-     },
-     {
       "id": "213718",
       "n": "6",
       "name": "Ibrahim Sangaré",
       "off": false,
       "on": false,
+      "place": 8,
+      "pos": "CM-L",
+      "short": "I. Sangaré",
+      "starter": true
+     },
+     {
+      "id": "238886",
+      "n": "21",
+      "name": "Xaver Schlager",
+      "off": false,
+      "on": false,
       "place": 7,
       "pos": "CM-R",
-      "short": "I. Sangaré",
+      "short": "X. Schlager",
       "starter": true
      },
      {
