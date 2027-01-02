@@ -45,7 +45,7 @@
   },
   "lineups": {
    "away": {
-    "formation": "4-2-3-1",
+    "formation": "4-4-2",
     "players": [
      {
       "id": "301425",
@@ -81,14 +81,14 @@
       "starter": true
      },
      {
-      "id": "238902",
-      "n": "2",
-      "name": "Diogo Dalot",
+      "id": "366781",
+      "n": "13",
+      "name": "Patrick Dorgu",
       "off": false,
       "on": false,
       "place": 3,
       "pos": "LB",
-      "short": "D. Dalot",
+      "short": "P. Dorgu",
       "starter": true
      },
      {
@@ -103,24 +103,13 @@
       "starter": true
      },
      {
-      "id": "124091",
-      "n": "8",
-      "name": "Bruno Fernandes",
-      "off": false,
-      "on": false,
-      "place": 10,
-      "pos": "AM",
-      "short": "B. Fernandes",
-      "starter": true
-     },
-     {
       "id": "328466",
       "n": "37",
       "name": "Kobbie Mainoo",
       "off": false,
       "on": false,
-      "place": 4,
-      "pos": "LM",
+      "place": 8,
+      "pos": "CM-L",
       "short": "K. Mainoo",
       "starter": true
      },
@@ -130,9 +119,31 @@
       "name": "Youri Tielemans",
       "off": false,
       "on": false,
-      "place": 8,
-      "pos": "RM",
+      "place": 4,
+      "pos": "CM-R",
       "short": "Y. Tielemans",
+      "starter": true
+     },
+     {
+      "id": "124091",
+      "n": "8",
+      "name": "Bruno Fernandes",
+      "off": false,
+      "on": false,
+      "place": 11,
+      "pos": "LM",
+      "short": "B. Fernandes",
+      "starter": true
+     },
+     {
+      "id": "238902",
+      "n": "2",
+      "name": "Diogo Dalot",
+      "off": false,
+      "on": false,
+      "place": 7,
+      "pos": "RM",
+      "short": "D. Dalot",
       "starter": true
      },
      {
@@ -142,19 +153,8 @@
       "off": false,
       "on": false,
       "place": 9,
-      "pos": "F",
+      "pos": "CF-L",
       "short": "M. Rashford",
-      "starter": true
-     },
-     {
-      "id": "366781",
-      "n": "13",
-      "name": "Patrick Dorgu",
-      "off": false,
-      "on": false,
-      "place": 11,
-      "pos": "AM-L",
-      "short": "P. Dorgu",
       "starter": true
      },
      {
@@ -163,8 +163,8 @@
       "name": "Bryan Mbeumo",
       "off": false,
       "on": false,
-      "place": 7,
-      "pos": "AM-R",
+      "place": 10,
+      "pos": "CF-R",
       "short": "B. Mbeumo",
       "starter": true
      },
