@@ -38,7 +38,7 @@
   "lineups": {}
  },
  "401878728": {
-  "final": false,
+  "final": true,
   "leaders": {
    "331": [],
    "360": []
@@ -161,7 +161,7 @@
       "id": "271170",
       "n": "19",
       "name": "Bryan Mbeumo",
-      "off": false,
+      "off": true,
       "on": false,
       "place": 10,
       "pos": "CF-R",
@@ -173,7 +173,7 @@
       "n": "31",
       "name": "Shea Lacey",
       "off": false,
-      "on": false,
+      "on": true,
       "place": 0,
       "pos": "SUB",
       "short": "S. Lacey",

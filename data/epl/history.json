@@ -1,4 +1,32 @@
 {
+ "401878728": {
+  "adv": null,
+  "away": "MAN",
+  "date": "2027-01-02",
+  "et": false,
+  "home": "BHA",
+  "id": "401878728",
+  "knockout": false,
+  "made": "2027-01-01T21:57+00:00",
+  "p": [
+   0.5695,
+   0.225,
+   0.2055
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   4,
+   2
+  ],
+  "season": "2026\u201327",
+  "winner": "BHA",
+  "xg": [
+   2.06,
+   1.18
+  ]
+ },
  "401878730": {
   "adv": null,
   "away": "BRE",
