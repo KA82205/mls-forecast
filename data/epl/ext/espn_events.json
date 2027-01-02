@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": true,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,14 +577,14 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401879168"
    ]
   },
   "20270123": {
    "complete": false,
-   "fetched": "2027-01-02T15:59+00:00",
+   "fetched": "2027-01-02T16:10+00:00",
    "ids": [
     "401878719",
     "401878720",
@@ -8843,7 +8843,7 @@
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "45'+1'",
+   "clock": "50'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8875,11 +8875,11 @@
     "winner": false
    },
    "id": "401879178",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Stadium of Light"
   },
   "401879179": {
@@ -8892,7 +8892,7 @@
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "45'+2'",
+   "clock": "52'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8904,6 +8904,15 @@
      "sec": 2198.0,
      "shootout": false,
      "team": "393"
+    },
+    {
+     "kind": "yellow",
+     "min": "47'",
+     "player": "J. Andersen",
+     "player_id": "196081",
+     "sec": 2780.0,
+     "shootout": false,
+     "team": "370"
     }
    ],
    "home": {
@@ -8915,11 +8924,11 @@
     "winner": false
    },
    "id": "401879179",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "The City Ground"
   },
   "401879180": {
@@ -8962,7 +8971,7 @@
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "45'+2'",
+   "clock": "54'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8985,11 +8994,11 @@
     "winner": false
    },
    "id": "401879181",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Anfield"
   },
   "401879182": {
@@ -9135,7 +9144,7 @@
     "winner": false
    },
    "city": "Brentford",
-   "clock": "45'+3'",
+   "clock": "53'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9203,11 +9212,11 @@
     "winner": false
    },
    "id": "401879184",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Gtech Community Stadium"
   },
   "401879185": {
@@ -9220,7 +9229,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "45'+2'",
+   "clock": "53'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -9233,11 +9242,11 @@
     "winner": false
    },
    "id": "401879185",
-   "period": 1,
+   "period": 2,
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_HALFTIME",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Emirates Stadium"
   },
   "401879186": {
