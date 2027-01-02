@@ -38,6 +38,30 @@ def test_csv_quirks():
     assert rows[0]["PSCH"] == ""                       # a column the file does not have is blank
 
 
+def test_source_down():
+    """A download that fails keeps the saved file; with nothing saved it is an error."""
+    import tempfile
+    from datetime import date
+    from unittest import mock
+
+    import requests
+
+    down = mock.Mock(side_effect=requests.exceptions.ReadTimeout("Read timed out."))
+    with tempfile.TemporaryDirectory() as tmp, mock.patch.object(F, "RAW", Path(tmp)), \
+            mock.patch.object(F.requests, "get", down), mock.patch.object(F.time, "sleep"):
+        try:
+            F.fetch(["2026-27"], date(2026, 12, 16))
+        except requests.exceptions.ReadTimeout:
+            pass
+        else:
+            raise AssertionError("nothing saved and nothing downloaded must be an error")
+        for div in ("E0", "E1"):
+            F.path(div, "2026-27").parent.mkdir(parents=True)
+            F.path(div, "2026-27").write_text("saved")
+        F.fetch(["2026-27"], date(2026, 12, 16))
+        assert all(F.path(div, "2026-27").read_text() == "saved" for div in ("E0", "E1"))
+
+
 def test_names():
     fd = ["Man City", "Man United", "Nott'm Forest", "Wolves", "Brighton", "Bournemouth", "Hull", "West Ham", "Tottenham"]
     espn = ["Manchester City", "Manchester United", "Nottingham Forest", "Wolverhampton Wanderers",

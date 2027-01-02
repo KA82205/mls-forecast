@@ -155,7 +155,15 @@ def fetch(tokens: list[str], today: date | None = None) -> None:
         else:
             want += [("E0", tok), ("E1", tok)]
     for div, s in dict.fromkeys(want):
-        rows = download(div, s)
+        try:
+            rows = download(div, s)
+        except requests.RequestException as e:
+            if not path(div, s).exists():
+                raise
+            # ESPN's match stats cover recent matches, so the saved file will do for now
+            print(f"::warning title=Match history::football-data.co.uk did not answer for {div} {s} "
+                  f"({type(e).__name__}). Keeping the saved file; the next run tries again.")
+            continue
         if rows is None:
             print(f"  {div} {s}: not published")
             continue
