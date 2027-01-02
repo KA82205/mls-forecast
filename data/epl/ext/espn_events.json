@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": true,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,14 +577,14 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401879168"
    ]
   },
   "20270123": {
    "complete": false,
-   "fetched": "2027-01-02T16:20+00:00",
+   "fetched": "2027-01-02T16:31+00:00",
    "ids": [
     "401878719",
     "401878720",
@@ -8843,7 +8843,7 @@
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "61'",
+   "clock": "72'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8873,6 +8873,15 @@
      "sec": 2980.0,
      "shootout": false,
      "team": "306"
+    },
+    {
+     "kind": "yellow",
+     "min": "68'",
+     "player": "K. Danso",
+     "player_id": "250543",
+     "sec": 4023.0,
+     "shootout": false,
+     "team": "366"
     }
    ],
    "home": {
@@ -8888,7 +8897,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "status": "STATUS_IN_PROGRESS",
    "venue": "Stadium of Light"
   },
   "401879179": {
@@ -8901,7 +8910,7 @@
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "63'",
+   "clock": "73'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8931,6 +8940,15 @@
      "sec": 3520.0,
      "shootout": false,
      "team": "370"
+    },
+    {
+     "kind": "yellow",
+     "min": "64'",
+     "player": "M. Gibbs-White",
+     "player_id": "243396",
+     "sec": 3797.0,
+     "shootout": false,
+     "team": "393"
     }
    ],
    "home": {
@@ -8989,7 +9007,7 @@
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "64'",
+   "clock": "75'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9001,6 +9019,33 @@
      "sec": 2484.0,
      "shootout": false,
      "team": "388"
+    },
+    {
+     "kind": "yellow",
+     "min": "66'",
+     "player": "A. Mac Allister",
+     "player_id": "249299",
+     "sec": 3916.0,
+     "shootout": false,
+     "team": "364"
+    },
+    {
+     "kind": "goal",
+     "min": "69'",
+     "player": "T. Nyoni",
+     "player_id": "356075",
+     "sec": 4131.0,
+     "shootout": false,
+     "team": "364"
+    },
+    {
+     "kind": "yellow",
+     "min": "73'",
+     "player": "R. Araujo",
+     "player_id": "270821",
+     "sec": 4360.0,
+     "shootout": false,
+     "team": "364"
     }
    ],
    "home": {
@@ -9008,7 +9053,7 @@
     "advance": null,
     "id": "364",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "id": "401879181",
@@ -9162,7 +9207,7 @@
     "winner": false
    },
    "city": "Brentford",
-   "clock": "63'",
+   "clock": "74'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9237,6 +9282,15 @@
      "sec": 3675.0,
      "shootout": false,
      "team": "384"
+    },
+    {
+     "kind": "goal",
+     "min": "67'",
+     "player": "J. Anthony",
+     "player_id": "307657",
+     "sec": 4018.0,
+     "shootout": false,
+     "team": "337"
     }
    ],
    "home": {
@@ -9244,7 +9298,7 @@
     "advance": null,
     "id": "337",
     "pens": null,
-    "score": 2,
+    "score": 3,
     "winner": false
    },
    "id": "401879184",
@@ -9265,7 +9319,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "63'",
+   "clock": "74'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
