@@ -9,6 +9,10 @@ on:
         description: "Refit parameters now, even if no new season has been completed"
         type: boolean
         default: false
+      full:
+        description: "Download every match of the season again, not only new and updated ones"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,6 +28,7 @@ jobs:
     timeout-minutes: 180   # a refit can take a while; this only stops a hung run
     env:
       REFIT: ${{ inputs.refit && '--force' || '' }}
+      FULL: ${{ inputs.full && '--full' || '' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -35,12 +40,13 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Download match history
-        # the season in progress, whatever the source calls it ("2026", "2027-28"...);
-        # on a first run, the whole history before it
-        run: python run.py fetch current
+        # new and updated matches of the season in progress, whatever the source calls it
+        # ("2026", "2027-28"...); on a first run, the whole history before it. If the source
+        # does not answer, the run goes on with the saved matches (see the last step)
+        run: python run.py fetch current $FULL
 
       - name: Save match history
-        run: bash .github/scripts/publish.sh "Update MLS data" "python run.py fetch current" data/raw
+        run: bash .github/scripts/publish.sh "Update MLS data" "python run.py fetch current $FULL" data/raw
 
       - name: Refit once a season is complete
         # validates on the four most recent seasons, keeps those numbers for the
@@ -60,3 +66,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash .github/scripts/next-run.sh --now
+
+      - name: Check that the match history is up to date
+        # one missed download does no harm; this fails the run, so that an email goes out,
+        # once matches that finished days ago are still missing
+        run: python run.py check

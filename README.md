@@ -89,7 +89,8 @@ either bar is drawn with its usual crest on a small cream disc instead.
 
 ```
 pip install -r requirements.txt
-python run.py fetch current       # the season in progress; the whole history on a first run
+python run.py fetch current       # new and corrected matches; the whole history on a first run
+python run.py check               # fails if matches that finished days ago are missing
 python run.py names               # club and head-coach names only (fetch does this too)
 python run.py fit                 # fit parameters, holding out the four most recent seasons
 python run.py backtest            # held-out scores, calibration, ablation
@@ -102,6 +103,10 @@ Seasons are named the way American Soccer Analysis names them: `2026` for a cale
 something like `2027-28` for one that spans two years. `fetch current` tries the likely names for
 today's date and keeps the ones that exist, so the move to a summer-to-spring calendar needs no
 code change. Season names sort correctly as text, which is all the model needs.
+
+`fetch` downloads only what it needs. The games list says when American Soccer Analysis last
+updated each match, so a finished match is downloaded when it is not saved yet or has been
+updated since; every other saved row stays as it is. Add `--full` to download every match again.
 
 `python run.py site` builds everything the site shows: team ratings, standings, the simulation of
 the rest of the season (or of the bracket, once the playoffs start), a forecast for every match
@@ -125,9 +130,15 @@ touched again; the site shows it as the pre-match forecast during and after the 
 
 - `.github/workflows/live.yml` runs every 20 minutes and on changes to code or config: ESPN
   snapshot, site build, commit if anything changed.
-- `.github/workflows/update.yml` runs four times a day: refreshes the current season's match
-  history, refits the parameters if a season has been completed since the last fit, then the
-  same snapshot and build. Run it by hand with **refit** ticked to force a refit.
+- `.github/workflows/update.yml` runs four times a day: adds new and corrected matches to the
+  match history, refits the parameters if a season has been completed since the last fit, then
+  the same snapshot and build. Run it by hand with **refit** ticked to force a refit, or **full**
+  to download every match of the season again.
+- If American Soccer Analysis does not answer, the update goes on with the saved matches, notes
+  it in the run's log and tries again next time. Its last step (`python run.py check`) fails the
+  run once a match that finished more than four days ago is still missing, whatever the reason.
+  The Premier League update goes on without football-data.co.uk in the same way: ESPN's match
+  stats cover recent matches there.
 - While a match is on or due within 12 hours, each live run starts the next one itself
   (`.github/scripts/next-run.sh`): every 10 minutes from 90 minutes before kickoff until the
   result is in, up to 30 minutes apart before that. The four-times-a-day update starts them

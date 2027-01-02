@@ -195,6 +195,7 @@ def test_workflows():
     # while a match is on, live runs start each other; the update can start them too
     assert (ROOT / ".github" / "scripts" / "next-run.sh").exists()
     assert "next-run.sh" in live and "next-run.sh --now" in upd
+    assert upd.rstrip().endswith("run: python run.py check")     # last, so that it holds nothing up
     assert "actions: write" in live and "group: live" in live and "group: update" in upd
     for text in (live, upd):
         assert "ref: main" in text and "pull --rebase" not in text
@@ -268,9 +269,146 @@ def test_market():
     assert MK.links(cfg, found, "mls-dal-stl-2026-12-06") is None and MK.links(cfg, {}, None) is None
 
 
+def test_fetch():
+    """Only new and updated matches are downloaded, the other saved rows stay as they are,
+    and a source that stops answering leaves the saved files alone: the run carries on with
+    them, and the check at its end fails once matches that finished days ago are missing."""
+    import argparse
+    import contextlib
+    import io
+    from datetime import date, datetime, timedelta, timezone
+    from unittest import mock
+
+    import requests
+
+    import run
+    from mls import fetch as F
+
+    def game(i, day, updated="1", status="FullTime"):     # 01:30 UTC: the evening before in the US
+        return {"game_id": f"g{i}", "date_time_utc": f"{day} 01:30:00 UTC", "home_team_id": "H", "away_team_id": "A",
+                "home_score": 1, "away_score": 0, "status": status, "last_updated_utc": updated}
+
+    first = date(2026, 3, 1)
+    games = [game(i, first + timedelta(days=3 * i)) for i in range(40)][::-1]
+    calls, down = [], set()
+
+    def get(url, params=None, timeout=None):
+        endpoint, q = url.removeprefix(F.BASE_URL), dict(params or {})
+        calls.append((endpoint, q))
+        if endpoint in down:
+            raise requests.exceptions.ReadTimeout("Read timed out.")
+        if endpoint in ("teams", "managers"):
+            rows = [{"team_id": "H"}, {"team_id": "A"}]
+        elif endpoint == "games":
+            rows = games if q["season_name"] == "2026" else []
+        else:
+            local = lambda g: date.fromisoformat(g["date_time_utc"][:10]) - timedelta(days=1)
+            rows = []
+            for g in games:
+                if g["status"] != "FullTime" or not q["start_date"] <= local(g) <= q["end_date"]:
+                    continue
+                v = float(g["last_updated_utc"]) + 0.1234
+                if endpoint == "games/xgoals":
+                    rows.append({"game_id": g["game_id"], "home_team_xgoals": v, "away_team_xgoals": 1.0})
+                elif endpoint == "players/goals-added":
+                    rows += [{"player_id": f"p{k}", "game_id": g["game_id"], "team_id": t,
+                              "data": [{"action_type": "Passing", "goals_added_raw": v},
+                                       {"action_type": "Shooting", "goals_added_raw": 0.5}]}
+                             for t in "AH" for k in range(15)]
+                else:
+                    rows += [{"team_id": t, "game_id": g["game_id"], "xgoals_for": v} for t in "AH"]
+        start = int(q.get("offset", 0))
+        r = mock.Mock(status_code=200)
+        r.json.return_value = rows[start:start + F.PAGE]
+        return r
+
+    with tempfile.TemporaryDirectory() as tmp:
+        raw, ext = Path(tmp) / "raw", Path(tmp) / "ext"
+        ext.mkdir()
+        files = lambda: {f.name: f.read_text() for f in sorted((raw / "2026").glob("*.csv"))}
+        stats_calls = lambda: [(e, q) for e, q in calls if "/" in e]
+
+        def update():
+            calls.clear()
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                run.cmd_fetch(argparse.Namespace(seasons=["2026"], full=False))
+            return out.getvalue()
+
+        with mock.patch.object(F.requests, "get", get), mock.patch.object(F.time, "sleep"), \
+                mock.patch.object(F, "DATA_DIR", raw), mock.patch.object(run, "DATA_DIR", raw), \
+                mock.patch.object(EXT, "EXT_DIR", ext):
+            # a first download: everything, a few weeks at a time
+            update()
+            assert set(files()) == {"games.csv", *(f"{n}.csv" for n in F.STATS)}
+            assert all((q["end_date"] - q["start_date"]).days <= F.SPAN_DAYS + 1 for _, q in stats_calls())
+            gp = pd.read_csv(raw / "2026" / "team_gplus.csv")
+            assert len(gp) == 80 and np.allclose(gp.gplus_buildup, 15 * 1.1234)
+
+            # nothing new: one look at the games list, and not a byte changes
+            before = files()
+            update()
+            assert not stats_calls() and files() == before
+
+            # a new match, a match ASA has corrected and one still to be played
+            games[:0] = [game(41, date(2026, 7, 9), status="PreMatch"), game(40, date(2026, 7, 2))]
+            games[-6] = {**games[-6], "last_updated_utc": "2"}      # g5, in March
+            update()
+            asked = {(q["start_date"], q["end_date"]) for _, q in stats_calls()}
+            assert asked == {(date(2026, 3, 15), date(2026, 3, 17)), (date(2026, 7, 1), date(2026, 7, 3))}
+            after = files()
+            for name in F.STATS:
+                old, new = before[f"{name}.csv"].splitlines(), after[f"{name}.csv"].splitlines()
+                assert [x for x in new if "g5," not in x and "g40," not in x] == \
+                       [x for x in old if "g5," not in x], name
+                assert any("g40," in x for x in new) and all("2.1234" in x or "31.851" in x for x in new if "g5," in x)
+
+            # a match missing from one file is downloaded again
+            path = raw / "2026" / "team_xpass.csv"
+            path.write_text("".join(x for x in path.read_text().splitlines(True) if "g7," not in x))
+            update()
+            assert files() == after and len(stats_calls()) == len(F.STATS)
+
+            # the source stops answering half-way: nothing is written, and the run carries on
+            games.insert(1, game(42, date(2026, 7, 5)))
+            down.add("players/goals-added")
+            assert "::warning" in update() and files() == after
+
+            # ... but the check fails once a match that finished days ago is missing
+            side = lambda t: {"id": t}
+            event = {"date": "2026-07-05T01:30Z", "status": "STATUS_FULL_TIME", "home": side("1"), "away": side("2")}
+            (ext / "espn_standings.json").write_text(json.dumps([side("1"), side("2")]))
+            (ext / "espn_events.json").write_text(json.dumps({"events": {"e": event}}))
+            at = lambda d: datetime(2026, 7, d, 12, tzinfo=timezone.utc)
+            assert not F.behind(at(8)) and F.behind(at(12))
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    run.cmd_check(None)
+            except SystemExit as e:
+                assert e.code == 1
+            else:
+                raise AssertionError("matches missing for days must fail the check")
+
+            # back up: the match that was missed is there on the next run
+            down.clear()
+            update()
+            assert not F.behind(at(12)) and all("g42," in x for x in files().values())
+            # a match that is listed without its numbers is not in the history yet
+            path.write_text("".join(x for x in path.read_text().splitlines(True) if "g42," not in x))
+            assert F.behind(at(12))
+            update()
+            # a full download gives the same files as the small ones did
+            small = files()
+            with contextlib.redirect_stdout(io.StringIO()):
+                run.cmd_fetch(argparse.Namespace(seasons=["2026"], full=True))
+            assert files() == small
+    print("match history downloads ok")
+
+
 def main():
     test_playoff_formulas()
     test_workflows()
+    test_fetch()
     test_table_matches()
     test_venue_city()
     test_watch()

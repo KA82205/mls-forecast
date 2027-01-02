@@ -1,7 +1,9 @@
 """MLS model command line.
 
   python run.py fetch current         refresh the season in progress (whatever ASA calls it)
-  python run.py fetch 2013..2026      download a range of calendar-year seasons; "all" = every saved one
+  python run.py fetch 2013..2026      refresh a range of calendar-year seasons; "all" = every saved one
+                                      (new and updated matches only; --full downloads every match again)
+  python run.py check                 fail if matches that finished days ago are missing from the history
   python run.py names                 refresh club and head-coach names only
   python run.py fit                   fit parameters, holding out the four most recent seasons
   python run.py fit --train-end 2026  fit on every season up to and including that one
@@ -24,6 +26,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pandas as pd
+import requests
 
 from mls import backtest as bt
 from mls.data import load_all
@@ -44,21 +47,37 @@ def load_params() -> Params:
 
 def cmd_fetch(args):
     from mls import fetch
-    fetch.fetch_teams()
     have = saved(DATA_DIR)
     today = date.today()
-    labels = []
-    for tok in args.seasons:
-        if tok == "current":
-            if not have:   # first run: the whole history first
-                labels += [str(y) for y in range(HISTORY_FROM, today.year)]
-            labels += fetch.current_seasons(today, have)
-        else:
-            labels += expand([tok], have, today)
-    for s in dict.fromkeys(labels):
-        print(f"fetching {s} ...", flush=True)
-        if not fetch.save_season(s, fetch.fetch_season(s)):
-            print(f"  no games listed for {s}")
+    try:
+        fetch.fetch_teams()
+        labels = []
+        for tok in args.seasons:
+            if tok == "current":
+                if not have:   # first run: the whole history first
+                    labels += [str(y) for y in range(HISTORY_FROM, today.year)]
+                labels += fetch.current_seasons(today, have)
+            else:
+                labels += expand([tok], have, today)
+        for s in dict.fromkeys(labels):
+            print(f"fetching {s} ...", flush=True)
+            if not fetch.update_season(s, full=args.full):
+                print(f"  no games listed for {s}")
+    except requests.RequestException as e:
+        if not have:
+            raise
+        # the saved matches are still good: the forecast goes ahead with them (see cmd_check)
+        print(f"::warning title=Match history::American Soccer Analysis did not answer ({type(e).__name__}). "
+              "Carrying on with the saved matches; the next run tries again.")
+
+
+def cmd_check(args):
+    from mls import fetch
+    if fetch.behind():
+        print(f"::error title=Match history::Matches that finished more than {fetch.LATE_DAYS} days ago are still "
+              "missing. American Soccer Analysis may be down, or may have changed something.")
+        raise SystemExit(1)
+    print("the match history is up to date")
 
 
 def cmd_names(args):
@@ -173,6 +192,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch")
     f.add_argument("seasons", nargs="+")
+    f.add_argument("--full", action="store_true", help="download every match again, not only new and updated ones")
+    sub.add_parser("check")
     sub.add_parser("names")
     ft = sub.add_parser("fit")
     ft.add_argument("--train-end", default="auto", help='"auto", "latest" or a season label')
@@ -187,7 +208,7 @@ def main():
     s.add_argument("--sims", type=int, default=20000)
     sub.add_parser("watch")
     a = ap.parse_args()
-    {"fetch": cmd_fetch, "names": cmd_names, "fit": cmd_fit, "backtest": cmd_backtest,
+    {"fetch": cmd_fetch, "check": cmd_check, "names": cmd_names, "fit": cmd_fit, "backtest": cmd_backtest,
      "refit-if-due": cmd_refit_if_due, "ext": cmd_ext, "site": cmd_site, "watch": cmd_watch}[a.cmd.replace("_", "-")](a)
 
 
