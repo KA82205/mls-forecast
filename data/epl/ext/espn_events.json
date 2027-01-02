@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": true,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,14 +577,14 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401879168"
    ]
   },
   "20270123": {
    "complete": false,
-   "fetched": "2027-01-02T16:31+00:00",
+   "fetched": "2027-01-02T16:42+00:00",
    "ids": [
     "401878719",
     "401878720",
@@ -8843,7 +8843,7 @@
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "72'",
+   "clock": "83'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8882,6 +8882,24 @@
      "sec": 4023.0,
      "shootout": false,
      "team": "366"
+    },
+    {
+     "kind": "yellow",
+     "min": "76'",
+     "player": "L. O'Nien",
+     "player_id": "191574",
+     "sec": 4554.0,
+     "shootout": false,
+     "team": "366"
+    },
+    {
+     "kind": "yellow",
+     "min": "81'",
+     "player": "D. Ballard",
+     "player_id": "282645",
+     "sec": 4848.0,
+     "shootout": false,
+     "team": "366"
     }
    ],
    "home": {
@@ -8897,7 +8915,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_SECOND_HALF",
    "venue": "Stadium of Light"
   },
   "401879179": {
@@ -8910,7 +8928,7 @@
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "73'",
+   "clock": "84'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8949,6 +8967,24 @@
      "sec": 3797.0,
      "shootout": false,
      "team": "393"
+    },
+    {
+     "kind": "goal",
+     "min": "73'",
+     "player": "N. Williams",
+     "player_id": "291638",
+     "sec": 4326.0,
+     "shootout": false,
+     "team": "393"
+    },
+    {
+     "kind": "red",
+     "min": "74'",
+     "player": "L. Delap",
+     "player_id": "307114",
+     "sec": 4427.0,
+     "shootout": false,
+     "team": "393"
     }
    ],
    "home": {
@@ -8956,7 +8992,7 @@
     "advance": null,
     "id": "393",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "id": "401879179",
@@ -9007,7 +9043,7 @@
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "75'",
+   "clock": "86'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9207,7 +9243,7 @@
     "winner": false
    },
    "city": "Brentford",
-   "clock": "74'",
+   "clock": "84'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9291,6 +9327,24 @@
      "sec": 4018.0,
      "shootout": false,
      "team": "337"
+    },
+    {
+     "kind": "goal",
+     "min": "78'",
+     "player": "I. Thiago",
+     "player_id": "301894",
+     "sec": 4662.0,
+     "shootout": false,
+     "team": "337"
+    },
+    {
+     "kind": "yellow",
+     "min": "83'",
+     "player": "M. Sangare",
+     "player_id": "228547",
+     "sec": 4947.0,
+     "shootout": false,
+     "team": "337"
     }
    ],
    "home": {
@@ -9298,7 +9352,7 @@
     "advance": null,
     "id": "337",
     "pens": null,
-    "score": 3,
+    "score": 4,
     "winner": false
    },
    "id": "401879184",
@@ -9319,7 +9373,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "74'",
+   "clock": "85'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9331,6 +9385,15 @@
      "sec": 3233.0,
      "shootout": false,
      "team": "359"
+    },
+    {
+     "kind": "goal",
+     "min": "83'",
+     "player": "M. Ødegaard",
+     "player_id": "203669",
+     "sec": 4948.0,
+     "shootout": false,
+     "team": "359"
     }
    ],
    "home": {
@@ -9338,7 +9401,7 @@
     "advance": null,
     "id": "359",
     "pens": null,
-    "score": 1,
+    "score": 2,
     "winner": false
    },
    "id": "401879185",
