@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": true,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,14 +577,14 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401879168"
    ]
   },
   "20270123": {
    "complete": false,
-   "fetched": "2027-01-02T16:42+00:00",
+   "fetched": "2027-01-02T16:52+00:00",
    "ids": [
     "401878719",
     "401878720",
@@ -8843,7 +8843,7 @@
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "83'",
+   "clock": "90'+4'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8900,6 +8900,15 @@
      "sec": 4848.0,
      "shootout": false,
      "team": "366"
+    },
+    {
+     "kind": "yellow",
+     "min": "90'",
+     "player": "C. Rigg",
+     "player_id": "356295",
+     "sec": 5388.0,
+     "shootout": false,
+     "team": "366"
     }
    ],
    "home": {
@@ -8928,7 +8937,7 @@
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "84'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9036,14 +9045,14 @@
   "401879181": {
    "away": {
     "abbr": "COV",
-    "advance": null,
+    "advance": false,
     "id": "388",
     "pens": null,
     "score": 1,
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "86'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9082,22 +9091,40 @@
      "sec": 4360.0,
      "shootout": false,
      "team": "364"
+    },
+    {
+     "kind": "yellow",
+     "min": "87'",
+     "player": "T. Sakamoto",
+     "player_id": "302002",
+     "sec": 5201.0,
+     "shootout": false,
+     "team": "388"
+    },
+    {
+     "kind": "goal",
+     "min": "90'+1'",
+     "player": "A. Mac Allister",
+     "player_id": "249299",
+     "sec": 5400.0,
+     "shootout": false,
+     "team": "364"
     }
    ],
    "home": {
     "abbr": "LIV",
-    "advance": null,
+    "advance": true,
     "id": "364",
     "pens": null,
-    "score": 1,
-    "winner": false
+    "score": 2,
+    "winner": true
    },
    "id": "401879181",
    "period": 2,
    "round": "RS",
    "series_note": null,
-   "state": "in",
-   "status": "STATUS_SECOND_HALF",
+   "state": "post",
+   "status": "STATUS_FULL_TIME",
    "venue": "Anfield"
   },
   "401879182": {
@@ -9239,11 +9266,11 @@
     "advance": null,
     "id": "384",
     "pens": null,
-    "score": 2,
+    "score": 3,
     "winner": false
    },
    "city": "Brentford",
-   "clock": "84'",
+   "clock": "90'+5'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9345,6 +9372,15 @@
      "sec": 4947.0,
      "shootout": false,
      "team": "337"
+    },
+    {
+     "kind": "goal",
+     "min": "87'",
+     "player": "D. McNeil",
+     "player_id": "273495",
+     "sec": 5184.0,
+     "shootout": false,
+     "team": "384"
     }
    ],
    "home": {
@@ -9373,7 +9409,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "85'",
+   "clock": "90'+6'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [

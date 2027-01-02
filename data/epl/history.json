@@ -335,6 +335,34 @@
    0.97
   ]
  },
+ "401879181": {
+  "adv": null,
+  "away": "COV",
+  "date": "2027-01-02",
+  "et": false,
+  "home": "LIV",
+  "id": "401879181",
+  "knockout": false,
+  "made": "2027-01-02T14:32+00:00",
+  "p": [
+   0.7498,
+   0.1584,
+   0.0918
+  ],
+  "pens": null,
+  "res": "H",
+  "round": "Premier League",
+  "score": [
+   2,
+   1
+  ],
+  "season": "2026\u201327",
+  "winner": "LIV",
+  "xg": [
+   2.65,
+   0.86
+  ]
+ },
  "401879182": {
   "adv": null,
   "away": "EVE",
