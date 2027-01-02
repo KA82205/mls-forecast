@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": true,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,14 +577,14 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401879168"
    ]
   },
   "20270123": {
    "complete": false,
-   "fetched": "2027-01-02T15:16+00:00",
+   "fetched": "2027-01-02T15:26+00:00",
    "ids": [
     "401878719",
     "401878720",
@@ -8843,7 +8843,7 @@
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "14'",
+   "clock": "25'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8883,7 +8883,7 @@
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "16'",
+   "clock": "26'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -8900,7 +8900,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_IN_PROGRESS",
+   "status": "STATUS_FIRST_HALF",
    "venue": "The City Ground"
   },
   "401879180": {
@@ -8943,7 +8943,7 @@
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "16'",
+   "clock": "27'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -9106,7 +9106,7 @@
     "winner": false
    },
    "city": "Brentford",
-   "clock": "16'",
+   "clock": "27'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9146,7 +9146,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "16'",
+   "clock": "27'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -9163,7 +9163,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_IN_PROGRESS",
    "venue": "Emirates Stadium"
   },
   "401879186": {
