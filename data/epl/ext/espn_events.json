@@ -500,14 +500,14 @@
   },
   "20270101": {
    "complete": true,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401879182"
    ]
   },
   "20270102": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401878728",
     "401878729",
@@ -520,7 +520,7 @@
   },
   "20270103": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401879180",
     "401879183"
@@ -528,7 +528,7 @@
   },
   "20270105": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401878727",
     "401879169",
@@ -539,7 +539,7 @@
   },
   "20270106": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401879171",
     "401879172",
@@ -549,14 +549,14 @@
   },
   "20270107": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401879170"
    ]
   },
   "20270116": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401878721",
     "401878722",
@@ -569,7 +569,7 @@
   },
   "20270117": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401878726",
     "401879165"
@@ -577,14 +577,14 @@
   },
   "20270118": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401879168"
    ]
   },
   "20270123": {
    "complete": false,
-   "fetched": "2027-01-02T15:37+00:00",
+   "fetched": "2027-01-02T15:48+00:00",
    "ids": [
     "401878719",
     "401878720",
@@ -8843,7 +8843,7 @@
     "winner": false
    },
    "city": "Sunderland",
-   "clock": "36'",
+   "clock": "45'+1'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -8892,10 +8892,20 @@
     "winner": false
    },
    "city": "Nottingham",
-   "clock": "37'",
+   "clock": "45'+2'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "yellow",
+     "min": "37'",
+     "player": "L. Delap",
+     "player_id": "307114",
+     "sec": 2198.0,
+     "shootout": false,
+     "team": "393"
+    }
+   ],
    "home": {
     "abbr": "NFO",
     "advance": null,
@@ -8909,7 +8919,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "The City Ground"
   },
   "401879180": {
@@ -8948,14 +8958,24 @@
     "advance": null,
     "id": "388",
     "pens": null,
-    "score": 0,
+    "score": 1,
     "winner": false
    },
    "city": "Liverpool",
-   "clock": "38'",
+   "clock": "45'+2'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
-   "details": [],
+   "details": [
+    {
+     "kind": "goal",
+     "min": "42'",
+     "player": "V. Torp",
+     "player_id": "256015",
+     "sec": 2484.0,
+     "shootout": false,
+     "team": "388"
+    }
+   ],
    "home": {
     "abbr": "LIV",
     "advance": null,
@@ -8969,7 +8989,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Anfield"
   },
   "401879182": {
@@ -9111,11 +9131,11 @@
     "advance": null,
     "id": "384",
     "pens": null,
-    "score": 1,
+    "score": 2,
     "winner": false
    },
    "city": "Brentford",
-   "clock": "37'",
+   "clock": "45'+3'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [
@@ -9154,6 +9174,24 @@
      "sec": 2097.0,
      "shootout": false,
      "team": "384"
+    },
+    {
+     "kind": "goal",
+     "min": "38'",
+     "player": "Y. Pino",
+     "player_id": "297370",
+     "sec": 2268.0,
+     "shootout": false,
+     "team": "384"
+    },
+    {
+     "kind": "yellow",
+     "min": "41'",
+     "player": "Y. Yarmoliuk",
+     "player_id": "342029",
+     "sec": 2456.0,
+     "shootout": false,
+     "team": "337"
     }
    ],
    "home": {
@@ -9182,7 +9220,7 @@
     "winner": false
    },
    "city": "London",
-   "clock": "37'",
+   "clock": "45'+2'",
    "conference": "",
    "date": "2027-01-02T15:00Z",
    "details": [],
@@ -9199,7 +9237,7 @@
    "round": "RS",
    "series_note": null,
    "state": "in",
-   "status": "STATUS_FIRST_HALF",
+   "status": "STATUS_HALFTIME",
    "venue": "Emirates Stadium"
   },
   "401879186": {
